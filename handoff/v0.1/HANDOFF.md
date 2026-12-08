@@ -53,8 +53,9 @@ Work in `../../build/` (a subfolder of the stackcheck git repo; package `stackch
 
 **P2 — bbl_enrichment** (`stackcheck/enrich.py`): fixture JSON → `building_state.public` per POL-LL84-ROW,
 POL-LL84-FUEL (kWh column `electricity_use_grid_purchase_1`, never the kBtu column), POL-CBL-ABSENT, POL-ZONES. Check:
-output equals `tools/build_vectors.enrich_public` for all 12 fixtures (golden), plus a live-fetch path that records a
-new fixture (Socrata 64uk-42ks, 5zyy-y8am; CBL from `sources/raw/ll97_cbl26.xlsx`), not used in tests.
+output equals each fixture vector's `building_state.public` (17 vectors over 12 fixtures). Live fetching stays in
+`tools/capture_fixtures.py` for v0.1 (Socrata 64uk-42ks, 5zyy-y8am; CBL from `sources/raw/ll97_cbl26.xlsx`); porting it
+into the package is deferred because no test can exercise it without the network.
 
 **P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, both modes (CONSERVATIVE,
 UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
