@@ -180,7 +180,7 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "applied_or_received_same_project": {"type": ["array", "null"], "items": {"enum": ["NYSERDA_FLEXTECH", "NYSERDA_OTHER", "CONED_CI", "CONED_OTHER", "OTHER_UTILITY"]}}
+            "applied_or_received_same_project": {"type": ["array", "null"], "description": "Incentives OTHER than the application being evaluated that were applied for or received for this project's measures. CONED_CI only for an earlier, separate C&I award for these same measures; the C&I application under evaluation is never listed (gate D13, 2026-12-08). Duplicate-award detection is out of scope.", "items": {"enum": ["NYSERDA_FLEXTECH", "NYSERDA_OTHER", "CONED_CI", "CONED_OTHER", "OTHER_UTILITY"]}}
           }
         },
         "events": {

@@ -360,7 +360,7 @@ def build():
     B("B43-ft-industrial", "Industrial study $50k: 50% conservative, 75% upside (electrification)", None, merge(study, {"building": {"sector_for_flextech": "industrial"}}))
     B("B44-ft-mf-market", "Multifamily market-rate study $50k: 50%", None, merge(study, {"building": {"sector_for_flextech": "multifamily_market_rate"}}))
     B("B45-ft-mf-affordable", "Multifamily affordable study $50k: 75% conservative, 100% upside", None, merge(study, {"building": {"sector_for_flextech": "multifamily_affordable"}}))
-    B("B46-ft-safety-net-400k", "First-time safety-net hospital, study $400k, spend $5M: pins the encoded footnote-6 reading (A-FT-HOSP-TIER: $262,500)", None,
+    B("B46-ft-safety-net-400k", "First-time safety-net hospital, study $400k, spend $5M: footnote 6 read as a cost-share cap (gate D3): 75% until $250,000 paid, then 50% -> $283,333.33", None,
       merge(study, {"building": {"sector_for_flextech": "safety_net_hospital", "annual_energy_expenditure_usd": "5000000"}, "study": {"study_cost_usd": "400000", "first_time_flextech_participant": True}}))
     B("B47-ft-hospital-400k", "Hospital (not safety-net, DAC unknown), study $400k -> commercial 50%", None,
       merge(study, {"building": {"sector_for_flextech": "hospital", "annual_energy_expenditure_usd": "5000000"}, "study": {"study_cost_usd": "400000"}}))
@@ -376,8 +376,8 @@ def build():
     B("B54-gsf-unknown", "No DOF or PLUTO floor area -> statutory test cannot run", {"pluto": {"gsf_total": None}})
     B("B55-cbl-unknown", "CBL membership unknown -> coverage PENDING, no disagreement flag", {"cbl": {"on_ll97_cbl": None}})
     full = merge(one, merge(study, {"project": {"requires_dob_permit": True}}))
-    B("B56-asof-2025-12-31", "Everything eligible, run on 2025-12-31: 2026 program rules not yet in force", None, full, as_of="2025-12-31", disputed="D6, D7")
-    B("B57-asof-2026-01-01", "Same lot run on 2026-01-01: 2026 program rules in force", None, full, tags=["equality"], as_of="2026-01-01", disputed="D6")
+    B("B56-asof-2025-12-31", "Everything eligible, run on 2025-12-31: 2026 program rules not yet in force", None, full, as_of="2025-12-31")
+    B("B57-asof-2026-01-01", "Same lot run on 2026-01-01: 2026 program rules in force", None, full, tags=["equality"], as_of="2026-01-01")
     B("B59-mixed-1sf", "Residential 1 sf and commercial 1 sf -> mixed-use rule applies ('> 0')", {"pluto": {"res_area": "1", "com_area": "1"}}, tags=["equality"])
     B("B60-gut-renovation", "Gut renovation, existing equipment not operational -> replacement rule still satisfied", None,
       merge(one, {"building": {"gut_renovation": True, "existing_equipment_fully_operational": False}}))
@@ -412,6 +412,15 @@ def build():
     B("B81-mixed-1sf-scoped", "Residential 1 sf with electric + gas measures at scope_share 0.6: '> 0' scopes both commodities",
       {"pluto": {"res_area": "1", "com_area": "1"}},
       {"project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000", scope="0.6"), M("g", "custom_gas", "1000", "20000", scope="0.6")]}}, tags=["equality"])
+    # ---- B82+ (2026-12-08, gate D3): footnote 6 as a cost-share cap, DAC hospitals, unknown first-time answer ----
+    hosp = merge(study, {"building": {"annual_energy_expenditure_usd": "5000000"}})
+    B("B82-ft-dac-hospital-400k", "First-time hospital in a Disadvantaged Community, study $400k -> footnote-6 tier, $283,333.33",
+      {"zones": {"nys_disadvantaged_community": True}},
+      merge(hosp, {"building": {"sector_for_flextech": "hospital"}, "study": {"study_cost_usd": "400000", "first_time_flextech_participant": True}}))
+    B("B83-ft-safety-net-first-time-unknown", "Safety-net hospital, first-time participation unknown, study $400k -> commercial 50% ($200,000), not PENDING", None,
+      merge(hosp, {"building": {"sector_for_flextech": "safety_net_hospital"}, "study": {"study_cost_usd": "400000"}}))
+    B("B84-ft-safety-net-kink-333334", "First-time safety-net hospital, study $333,334: just past the $250,000 cost-share point -> $250,000.33...", None,
+      merge(hosp, {"building": {"sector_for_flextech": "safety_net_hospital"}, "study": {"study_cost_usd": "333334", "first_time_flextech_participant": True}}), tags=["equality"])
     # window boundaries: one lot where every program is live, run on the day before / of each effective_window start
     # and the day of / after each end (mutation r2: 114 of 148 survivors were window +-1d mutants)
     wpub = merge(merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84), nws)
@@ -420,8 +429,7 @@ def build():
     for n, d in enumerate(["2023-12-31", "2024-01-01", "2025-04-30", "2025-05-01", "2025-12-31", "2026-01-01", "2026-02-28",
                            "2026-12-31", "2027-01-01", "2027-05-01", "2027-05-02", "2029-03-01", "2029-03-02", "2029-12-31",
                            "2030-01-01", "2030-12-31", "2031-01-01", "2034-12-31", "2035-01-01"]):
-        dis = ", ".join(x for x, hit in (("D6", "2024-01-01" <= d < "2026-03-01"), ("D7", d < "2026-01-01")) if hit) or None
-        B(f"W{n + 1:02d}-asof-{d}", f"Window boundary: every program live, run on {d}", wpub, wpriv, tags=["window"], as_of=d, disputed=dis)
+        B(f"W{n + 1:02d}-asof-{d}", f"Window boundary: every program live, run on {d}", wpub, wpriv, tags=["window"], as_of=d)
     return {"schema_version": "0.1", "generated_by": "tools/build_vectors.py", "oracle": "tools/derive_expected.py",
             "comparison": "rules/edges: exact string; outputs/payouts/totals: Decimal equality (exact, no rounding); null = UNKNOWN",
             "vectors": out}

@@ -138,7 +138,8 @@ def ll97(bs, x):
     else:
         cs = True if nb == 1 else None
     x["outputs"]["LL97-COV-002.covered_statutory"] = cs
-    x["rules"]["LL97-COV-003"] = "TRUE" if (on is not None and cs is not None and on != cs) else "FALSE"
+    # gate D6: COV-003 compares against CBL26 itself, which does not exist before 2026-03-01
+    x["rules"]["LL97-COV-003"] = outcome(as_of, ("2026-03-01", None), on is not None and cs is not None and on != cs)
     pw = cbl.get("compliance_pathways")
     a320 = OR(IN(0, pw), IN(1, pw), IN(2, pw))
     fy = None if pw is None else (2024 if 0 in pw else 2026 if 1 in pw else 2035 if 2 in pw else None)
@@ -277,8 +278,13 @@ def flextech(bs, x, upside=False):
     r["FT-EXCL-002"] = outcome(as_of, w, IN(st.get("service_type"), ["lighting_only", "detailed_engineering_design"]))
     cost, spend = dec(st.get("study_cost_usd")), dec(b.get("annual_energy_expenditure_usd"))
     rate = None if sec is None else (FT_RATE_UPSIDE.get(sec) if upside and sec in FT_RATE_UPSIDE else FT_RATE.get(sec, D("0.50")))
-    if sec == "safety_net_hospital" and st.get("first_time_flextech_participant") is True and cost is not None:
-        raw = min(cost, D(250000)) * D("0.75") + max(D(0), cost - D(250000)) * D("0.50")
+    # footnote 6 (gate D3, 2026-12-08): "up to 75% cost-share, up to $250,000, and up to 50% cost-share after that":
+    # $250,000 caps the 75% cost-share. First-time safety-net hospitals, and first-time hospitals in a DAC. The tier
+    # only raises the share, so an unknown first-time / DAC answer gets the commercial 50%.
+    dac = (bs["public"].get("zones") or {}).get("nys_disadvantaged_community")
+    tier = sec in ("safety_net_hospital", "hospital") and st.get("first_time_flextech_participant") is True         and (sec == "safety_net_hospital" or dac is True)
+    if tier and cost is not None:
+        raw = min(cost * D("0.75"), D("0.50") * cost + (D("0.75") - D("0.50")) * D(250000) / D("0.75"))
     else:
         raw = None if (cost is None or rate is None) else cost * rate
     amt = None if (raw is None or spend is None) else min(raw, D(500000), D("0.20") * spend)
@@ -349,7 +355,7 @@ def expected(bs):
     x["prov"]["STACK"] = "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
     pays = {k: _payout_of(x["rules"][k], x["payouts"].get(k)) for k in ("FT-PAY-001", "CE-PAY-001", "CE-NWS-001")}
     more(bs, x, pays)
-    x["rules"]["STK-TOT-001"] = outcome(dd(bs["as_of"]), ("2026-01-01", None), dd(bs["as_of"]) >= date(2026, 1, 1))
+    x["rules"]["STK-TOT-001"] = "TRUE"  # gate D7: arithmetic over the programs that fire; no window of its own
     if x["rules"]["STK-TOT-001"] == "TRUE":
         x["payouts"]["STK-TOT-001"] = cons
     x["outputs"]["STK-TOT-001.coned_usd"] = ce + nws
@@ -559,9 +565,11 @@ def missing(bs, x, pays):
         elif rid == "FT-PAY-001":
             sec = g("private.building.sector_for_flextech")  # let sector
             # let rate: if-chain on sector: reads only params
-            cond = _lazy_and(lambda: None if sec is None else sec == "safety_net_hospital",
-                             lambda: CMP(g("private.study.first_time_flextech_participant"), "==", True))
-            if cond is not None:
+            hosp = None if sec is None else sec in ("safety_net_hospital", "hospital")
+            if hosp is True:  # is_true(first_time == true and if(sector == 'hospital', dac == true, true))
+                if CMP(g("private.study.first_time_flextech_participant"), "==", True) is not False and sec == "hospital":
+                    g("public.zones.nys_disadvantaged_community")
+            if hosp is not None:  # either branch multiplies the study cost
                 g("private.study.study_cost_usd")
             for k in ("FT-WIN-001", "FT-ELIG-001", "FT-ELIG-002", "FT-ELIG-003", "FT-EXCL-001", "FT-EXCL-002"):
                 r.ref(k, None)

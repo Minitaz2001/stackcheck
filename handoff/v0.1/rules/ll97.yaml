@@ -32,7 +32,7 @@ rules:
     program: LL97
     kind: coverage
     title: "Covered building per DOB 2026 Covered Buildings List (operative fact)"
-    effective_window: {start: 2026-03-01, end: null}
+    effective_window: {start: 2024-01-01, end: null}
     preconditions: ["public.cbl.on_ll97_cbl == true"]
     exceptions: []
     payout_formula: null
@@ -43,7 +43,7 @@ rules:
       - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: On LL97 CBL (Y/N)", quote: "A covered building under Local Law 97 of 2019 as amended"}
       - {doc_id: ll97_law_2019, page: 5, section: "§ 28-320.1 COVERED BUILDING", quote: "The term \"covered building\" means, as it appears in the records of the department of finance"}
     determinism_flag: DETERMINISTIC
-    notes: "The CBL is DOB's reading of DOF records and is 'provided for reference only'; disagreement with the statutory test is flagged by LL97-COV-003."
+    notes: "The CBL is DOB's reading of DOF records and is 'provided for reference only'; disagreement with the statutory test is flagged by LL97-COV-003. Window starts 2024-01-01 (gate D6, 2026-12-08): coverage is the law's, in force since 2024; the CBL26 row is the evidence used to read it, not the start of coverage. LL97-COV-003, which compares against CBL26 itself, keeps 2026-03-01."
     outputs:
       pathways: "public.cbl.compliance_pathways"
 

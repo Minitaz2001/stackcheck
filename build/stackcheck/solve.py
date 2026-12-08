@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 from .dsl import UNKNOWN, evaluate, parse
+from .intake import check as intake_check
 
 STATE_ROOTS = ("public", "private", "as_of")
 TOTAL_RULE = "STK-TOT-001"
@@ -358,5 +359,6 @@ class Solver:
             "rules": cons["rules"], "edges": cons["edges"], "outputs": cons["outputs"], "payouts": cons["payouts"],
             "totals": {"conservative": cons["total"], "upside": up["total"]},
             "missing_inputs": cons["missing_inputs"],
+            "intake": intake_check(building_state),  # D14: never changes an outcome; the dossier reads it
             "upside": {"rules": up["rules"], "outputs": up["outputs"], "payouts": up["payouts"], "edges": up["edges"]},
         }

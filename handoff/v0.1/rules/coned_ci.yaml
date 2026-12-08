@@ -210,7 +210,7 @@ rules:
       - {doc_id: coned_ci_manual_2026, page: 8, section: "1.4 Customer Eligibility, General Requirements", quote: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility for the same project."}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-STACK-FLEXTECH-CONED]
-    notes: "Whether a FlexTech STUDY cost-share counts as an incentive 'for the same project' as the installed measures is unstated; decided at the gate (2026-12-08) as distinct projects, see rules/stacking.yaml STK-EXCL-001. Other NYSERDA incentives (capital/implementation) still fire this exclusion."
+    notes: "Whether a FlexTech STUDY cost-share counts as an incentive 'for the same project' as the installed measures is unstated; decided at the gate (2026-12-08) as distinct projects, see rules/stacking.yaml STK-EXCL-001. Other NYSERDA incentives (capital/implementation) still fire this exclusion. CONED_CI in the list is not read (gate D13, 2026-12-08): the field lists incentives other than the application being evaluated, so CONED_CI there can only be an earlier separate award, which is duplicate-award detection, out of scope."
 
   - rule_id: CE-PAYE-001
     program: CONED_CI

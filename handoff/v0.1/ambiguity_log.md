@@ -135,7 +135,7 @@ to specific cases (hospitals in DACs, industrial electrification) or are discret
 **default:** bottom of the range; tops only as upside (`rate_mf_affordable`, `rate_industrial`). Commercial 75% is
 hospital-only (fn 6), so it is never an upside for an office.
 
-### A-FT-HOSP-TIER (raised at the 2026-12-08 review, open)
+### A-FT-HOSP-TIER (raised at the 2026-12-08 review; resolved at the gate, D3)
 PON 4192 p3 footnote 6: first-time Safety Net Hospitals "and Hospitals located in a Disadvantaged Community" are
 "eligible for up to 75% cost-share, up to $250,000, and up to 50% cost-share after that, capped at $500,000". Two
 readings of "$250,000": a bracket on **study cost** (75% of the first $250k of cost, so at most $187,500 of cost-share

@@ -273,7 +273,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -547,7 +546,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -821,7 +819,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -1102,7 +1099,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -1374,7 +1370,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -1656,7 +1651,6 @@
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
      "private.project.total_project_cost_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type",
      "public.zones.coned_jamaica_network"
     ]
@@ -1936,7 +1930,6 @@
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
      "private.project.total_project_cost_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type",
      "public.zones.coned_jamaica_network"
     ]
@@ -2205,7 +2198,6 @@
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
      "private.project.total_project_cost_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type",
      "public.zones.coned_jamaica_network"
     ]
@@ -2473,7 +2465,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -2758,7 +2749,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -3039,7 +3029,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -3331,7 +3320,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -4212,7 +4200,6 @@
     "missing_inputs": [
      "private.building.annual_energy_expenditure_usd",
      "private.building.sector_for_flextech",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -4495,7 +4482,6 @@
     "missing_inputs": [
      "private.building.annual_energy_expenditure_usd",
      "private.building.sector_for_flextech",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -5039,7 +5025,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -5283,7 +5268,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -5529,7 +5513,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -5773,7 +5756,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -6029,7 +6011,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -6283,7 +6264,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -6529,7 +6509,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -6773,7 +6752,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -7029,7 +7007,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -7283,7 +7260,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -7529,7 +7505,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.measures",
      "private.project.planned_capex_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -7775,7 +7750,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.measures",
      "private.project.planned_capex_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -8035,7 +8009,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -8291,7 +8264,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -8556,7 +8528,6 @@
      "private.project.measures[1].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -9055,7 +9026,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -9310,7 +9280,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -9815,7 +9784,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -10071,7 +10039,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -10315,7 +10282,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -10568,7 +10534,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -10823,7 +10788,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -11800,7 +11764,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -12054,7 +12017,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -12311,7 +12273,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -12570,7 +12531,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -12826,7 +12786,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -13084,7 +13043,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -13339,7 +13297,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -13827,7 +13784,6 @@
      "private.building.sector_for_flextech",
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -14072,7 +14028,6 @@
      "private.building.sector_for_flextech",
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -14328,7 +14283,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -14582,7 +14536,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -14836,7 +14789,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -16058,7 +16010,7 @@
   {
    "id": "B46-ft-safety-net-400k",
    "kind": "boundary",
-   "description": "First-time safety-net hospital, study $400k, spend $5M: pins the encoded footnote-6 reading (A-FT-HOSP-TIER: $262,500)",
+   "description": "First-time safety-net hospital, study $400k, spend $5M: footnote 6 read as a cost-share cap (gate D3): 75% until $250,000 paid, then 50% -> $283,333.33",
    "fixture": null,
    "zone_evidence": null,
    "tags": [],
@@ -16251,12 +16203,12 @@
      "ICAP-MIN-001.min_expenditure_deadline": null,
      "STK-CAP-001.coned_total": null,
      "STK-TOT-001.coned_usd": "0",
-     "STK-TOT-001.flextech_usd": "262500",
+     "STK-TOT-001.flextech_usd": "283333.3333333333333333333333",
      "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "FT-PAY-001": "262500",
-     "STK-TOT-001": "262500"
+     "FT-PAY-001": "283333.3333333333333333333333",
+     "STK-TOT-001": "283333.3333333333333333333333"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -16278,8 +16230,8 @@
      "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
-     "conservative": "262500",
-     "upside": "262500"
+     "conservative": "283333.3333333333333333333333",
+     "upside": "283333.3333333333333333333333"
     },
     "missing_inputs": [
      "private.building.taxable_assessed_value_usd",
@@ -17504,7 +17456,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -17764,7 +17715,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -18022,7 +17972,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -18268,7 +18217,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type",
      "public.pluto.gsf_total"
     ]
@@ -18513,7 +18461,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type",
      "public.cbl.on_ll97_cbl"
     ]
@@ -18648,7 +18595,7 @@
    "expect": {
     "rules": {
      "LL97-COV-001": "FALSE",
-     "LL97-COV-003": "TRUE",
+     "LL97-COV-003": "FALSE",
      "LL97-PEN-001": "FALSE",
      "LL97-PEN-003": "FALSE",
      "CE-WIN-001": "FALSE",
@@ -18704,7 +18651,7 @@
      "STK-CAP-001": "FALSE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "FALSE",
-     "STK-TOT-001": "FALSE"
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -18735,7 +18682,8 @@
      "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "FT-PAY-001": "25000"
+     "FT-PAY-001": "25000",
+     "STK-TOT-001": "25000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
@@ -18771,8 +18719,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6, D7"
+   }
   },
   {
    "id": "B57-asof-2026-01-01",
@@ -18898,7 +18845,7 @@
    "expect": {
     "rules": {
      "LL97-COV-001": "FALSE",
-     "LL97-COV-003": "TRUE",
+     "LL97-COV-003": "FALSE",
      "LL97-PEN-001": "FALSE",
      "LL97-PEN-003": "FALSE",
      "CE-WIN-001": "TRUE",
@@ -19024,8 +18971,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6"
+   }
   },
   {
    "id": "B59-mixed-1sf",
@@ -19261,7 +19207,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -19515,7 +19460,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -19770,7 +19714,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -20031,7 +19974,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -20292,7 +20234,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -20553,7 +20494,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -20815,7 +20755,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -21077,7 +21016,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -21339,7 +21277,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -21601,7 +21538,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -21863,7 +21799,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -22125,7 +22060,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -22368,7 +22302,6 @@
      "private.building.annual_energy_expenditure_usd",
      "private.building.sector_for_flextech",
      "private.project.measures",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -22609,7 +22542,6 @@
      "private.building.annual_energy_expenditure_usd",
      "private.building.sector_for_flextech",
      "private.project.measures",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -22855,7 +22787,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -23099,7 +23030,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -23345,7 +23275,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -23589,7 +23518,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -23833,7 +23761,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -24078,7 +24005,6 @@
      "private.building.taxable_assessed_value_usd",
      "private.project.measures",
      "private.project.planned_capex_usd",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -24331,7 +24257,6 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -24591,7 +24516,6 @@
      "private.project.measures",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
     ]
    },
@@ -24857,8 +24781,732 @@
      "private.project.measures[0].peak_kw_saved",
      "private.project.planned_capex_usd",
      "private.project.requires_dob_permit",
-     "private.study.first_time_flextech_participant",
      "private.study.service_type"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B82-ft-dac-hospital-400k",
+   "kind": "boundary",
+   "description": "First-time hospital in a Disadvantaged Community, study $400k -> footnote-6 tier, $283,333.33",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": false,
+      "nys_disadvantaged_community": true
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": "hospital",
+      "annual_energy_expenditure_usd": "5000000"
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": "400000",
+      "service_type": "energy_study",
+      "first_time_flextech_participant": true,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": null,
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": null
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "PENDING",
+     "CE-PAYG-001": "PENDING",
+     "CE-PAY-001": "PENDING",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "PENDING",
+     "CE-NWS-001": "FALSE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "TRUE",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "FALSE",
+     "FT-PAY-001": "TRUE",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "283333.3333333333333333333333",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "FT-PAY-001": "283333.3333333333333333333333",
+     "STK-TOT-001": "283333.3333333333333333333333"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "DEAD",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "283333.3333333333333333333333",
+     "upside": "283333.3333333333333333333333"
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B83-ft-safety-net-first-time-unknown",
+   "kind": "boundary",
+   "description": "Safety-net hospital, first-time participation unknown, study $400k -> commercial 50% ($200,000), not PENDING",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": false,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": "safety_net_hospital",
+      "annual_energy_expenditure_usd": "5000000"
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": "400000",
+      "service_type": "energy_study",
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": null,
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": null
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "PENDING",
+     "CE-PAYG-001": "PENDING",
+     "CE-PAY-001": "PENDING",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "PENDING",
+     "CE-NWS-001": "FALSE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "TRUE",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "FALSE",
+     "FT-PAY-001": "TRUE",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "200000",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "FT-PAY-001": "200000",
+     "STK-TOT-001": "200000"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "DEAD",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "200000",
+     "upside": "200000"
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B84-ft-safety-net-kink-333334",
+   "kind": "boundary",
+   "description": "First-time safety-net hospital, study $333,334: just past the $250,000 cost-share point -> $250,000.33...",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [
+    "equality"
+   ],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": false,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": "safety_net_hospital",
+      "annual_energy_expenditure_usd": "5000000"
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": "333334",
+      "service_type": "energy_study",
+      "first_time_flextech_participant": true,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": null,
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": null
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "PENDING",
+     "CE-PAYG-001": "PENDING",
+     "CE-PAY-001": "PENDING",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "PENDING",
+     "CE-NWS-001": "FALSE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "TRUE",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "FALSE",
+     "FT-PAY-001": "TRUE",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "250000.3333333333333333333333",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "FT-PAY-001": "250000.3333333333333333333333",
+     "STK-TOT-001": "250000.3333333333333333333333"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "DEAD",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "250000.3333333333333333333333",
+     "upside": "250000.3333333333333333333333"
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
     ]
    },
    "provenance": {
@@ -25058,7 +25706,7 @@
      "STK-CAP-001": "FALSE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "FALSE",
-     "STK-TOT-001": "FALSE"
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -25091,7 +25739,8 @@
      "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "FT-PAY-001": "25000"
+     "FT-PAY-001": "25000",
+     "STK-TOT-001": "25000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
@@ -25127,8 +25776,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D7"
+   }
   },
   {
    "id": "W02-asof-2024-01-01",
@@ -25319,7 +25967,7 @@
      "STK-CAP-001": "FALSE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "TRUE",
-     "STK-TOT-001": "FALSE"
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -25354,7 +26002,8 @@
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "11701.26056",
-     "FT-PAY-001": "25000"
+     "FT-PAY-001": "25000",
+     "STK-TOT-001": "25000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
@@ -25390,8 +26039,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6, D7"
+   }
   },
   {
    "id": "W03-asof-2025-04-30",
@@ -25582,7 +26230,7 @@
      "STK-CAP-001": "FALSE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "TRUE",
-     "STK-TOT-001": "FALSE"
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -25617,7 +26265,8 @@
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "11701.26056",
-     "FT-PAY-001": "25000"
+     "FT-PAY-001": "25000",
+     "STK-TOT-001": "25000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
@@ -25653,8 +26302,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6, D7"
+   }
   },
   {
    "id": "W04-asof-2025-05-01",
@@ -25845,7 +26493,7 @@
      "STK-CAP-001": "FALSE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "TRUE",
-     "STK-TOT-001": "FALSE"
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -25881,7 +26529,8 @@
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "11701.26056",
      "FT-PAY-001": "25000",
-     "LL97-PEN-002": "20000"
+     "LL97-PEN-002": "20000",
+     "STK-TOT-001": "25000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
@@ -25917,8 +26566,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6, D7"
+   }
   },
   {
    "id": "W05-asof-2025-12-31",
@@ -26109,7 +26757,7 @@
      "STK-CAP-001": "FALSE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "TRUE",
-     "STK-TOT-001": "FALSE"
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -26145,7 +26793,8 @@
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "11701.26056",
      "FT-PAY-001": "25000",
-     "LL97-PEN-002": "20000"
+     "LL97-PEN-002": "20000",
+     "STK-TOT-001": "25000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
@@ -26181,8 +26830,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6, D7"
+   }
   },
   {
    "id": "W06-asof-2026-01-01",
@@ -26448,8 +27096,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6"
+   }
   },
   {
    "id": "W07-asof-2026-02-28",
@@ -26715,8 +27362,7 @@
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
     "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
-   },
-   "disputed": "D6"
+   }
   },
   {
    "id": "W08-asof-2026-12-31",

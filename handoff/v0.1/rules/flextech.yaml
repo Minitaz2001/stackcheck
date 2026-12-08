@@ -139,7 +139,7 @@ rules:
     let:
       sector: "private.building.sector_for_flextech"
       rate: "if(sector == 'multifamily_affordable', params.rate_mf_affordable, if(sector == 'multifamily_market_rate', params.rate_mf_market, if(sector == 'industrial', params.rate_industrial, params.rate_commercial)))"
-      hospital_tier: "if(sector == 'safety_net_hospital' and private.study.first_time_flextech_participant == true, min(private.study.study_cost_usd, params.hospital_first_tier_cap_usd) * params.hospital_first_tier_rate + max(0, private.study.study_cost_usd - params.hospital_first_tier_cap_usd) * params.rate_commercial, private.study.study_cost_usd * rate)"
+      hospital_tier: "if(sector == 'safety_net_hospital' or sector == 'hospital', if(is_true(private.study.first_time_flextech_participant == true and if(sector == 'hospital', public.zones.nys_disadvantaged_community == true, true)), min(private.study.study_cost_usd * params.hospital_first_tier_rate, params.rate_commercial * private.study.study_cost_usd + (params.hospital_first_tier_rate - params.rate_commercial) * params.hospital_first_tier_cap_usd / params.hospital_first_tier_rate), private.study.study_cost_usd * rate), private.study.study_cost_usd * rate)"
     preconditions: ["outputs.FT-WIN-001.fires == true", "outputs.FT-ELIG-001.fires == true", "outputs.FT-ELIG-002.fires == true", "outputs.FT-ELIG-003.fires == true"]
     exceptions: ["outputs.FT-EXCL-001.fires == true", "outputs.FT-EXCL-002.fires == true"]
     payout_formula: "hospital_tier"
@@ -157,12 +157,12 @@ rules:
       - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "Funds may be used for technical assistance only and may not be used toward implementation, equipment purchase"}
       - {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, cap column", quote: "up to $500,00010 or up to 20% Annual Energy Expenditure7, whichever is less"}
     determinism_flag: HUMAN_REVIEW_REQUIRED
-    ambiguity_refs: [A-FT-RATE-RANGE, A-FT-CAP-DISCRETION]
+    ambiguity_refs: [A-FT-RATE-RANGE, A-FT-CAP-DISCRETION, A-FT-HOSP-TIER]
     upside_assumptions:
       rate_mf_affordable: {replace: "params.rate_mf_affordable", with: "params.rate_mf_affordable_max", basis: "Published range 75%-100%; the top of the range is upside only (A-FT-RATE-RANGE)."}
       rate_industrial: {replace: "params.rate_industrial", with: "params.rate_industrial_dac_or_electrification", basis: "Up to 75% for industrial studies investigating electrification (footnote 5); upside only."}
     missing_input_prompt: "Provide the study proposal (scope, schedule, budget) and the facility's annual energy spend."
-    notes: "Conservative rate = bottom of the published range for the sector. NYSERDA 'reserves the right to adjust the 20% cap' and 'may limit the cost share' -> the dossier shows this as an estimate."
+    notes: "Hospital tier (footnote 6, gate D3 2026-12-08): $250,000 caps the 75% COST-SHARE, so 75% runs until NYSERDA has paid $250,000 (study cost $333,333.33), then 50%; $283,333.33 on a $400k study. Written as min(75% x cost, 50% x cost + 25% x $250,000 / 75%), the same function as '$250,000 + 50% of the cost past $333,333.33' with one rounding instead of two, so the 28-digit Decimal value matches the exact rational (T7). It applies to first-time safety-net hospitals and first-time hospitals in a Disadvantaged Community (public.zones.nys_disadvantaged_community). The tier only raises the share, so an unknown first-time or DAC answer falls to the commercial 50% (is_true), never PENDING. Conservative rate = bottom of the published range for the sector. NYSERDA 'reserves the right to adjust the 20% cap' and 'may limit the cost share' -> the dossier shows this as an estimate."
 
   - rule_id: FT-CAP-002
     program: FLEXTECH

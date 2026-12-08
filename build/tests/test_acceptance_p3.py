@@ -70,15 +70,12 @@ def diff(v, res):
 
 
 # keys each logged disagreement may move (bracketed key prefix in diff()); anything else on a disputed vector still fails
-DISPUTE_SCOPE = {
-    "D6": ("LL97-COV-001", "LL97-COV-003", "LL97-PATH-001", "LL97-PEN-001", "LL97-PEN-002", "LL97-PEN-003",
-           "FT-INFO-001", "STK-INFO-001"),
-    "D7": ("conservative", "upside"),
-}
+# (D6/D7 decided at the 2026-12-08 gate; no vector is disputed now. Add an entry here when a new one is logged.)
+DISPUTE_SCOPE: dict[str, tuple[str, ...]] = {}
 
 
 def test_vector_count():
-    assert len(GOLDEN) == 116
+    assert len(GOLDEN) == 119
 
 
 @pytest.mark.parametrize("v", GOLDEN, ids=[v["id"] for v in GOLDEN])
