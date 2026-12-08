@@ -147,6 +147,9 @@ study cost; the oracle does the same, so 47/47 agreement could not see it). Stud
 **flip →** cost-share cap: `min(cost × 0.75, 250000 + (cost − 250000/0.75) × 0.50)`, $283,333.33 on $400k; plus a
 `private.building.in_disadvantaged_community` leaf and the DAC-hospital branch. No golden vector has a hospital
 sector, so no dollar in v0.1 moves. Reviewer's reading (cost-share) is the more natural one for parallel wording.
+**resolved (gate D3, 2026-12-08, research agent's pick adopted):** cost-share cap, $283,333.33 on $400k. The DAC branch
+reads the existing `public.zones.nys_disadvantaged_community` leaf (no new leaf). An unknown first-time or DAC answer
+gets the commercial 50% (the tier can only raise the share). Vectors B46 (moved), B82-B84 (new).
 
 ### A-FT-CAP-DISCRETION
 NYSERDA "may limit the cost share associated with a study" and may cap an entity at $1M per two years (fn 10).

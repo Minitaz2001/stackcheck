@@ -33,6 +33,11 @@ Suite after the fix: 350/350.
   also covers "Hospitals located in a Disadvantaged Community", which the schema cannot express.
 - **Stakes:** hospitals only; no golden vector has a hospital sector. Logged as A-FT-HOSP-TIER; not flipped.
 
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** cost-share reading, with the DAC branch on the existing `nys_disadvantaged_community` zone leaf. An unknown
+first-time or DAC answer gets 50%, not PENDING. Written as `min(0.75 c, 0.5 c + 0.25 x 250000 / 0.75)`: the first
+transcription (`250000 + 0.5 (c - 250000/0.75)`) rounded twice and T7 caught the Decimal value one ulp off the exact
+rational (B46: ...334 vs ...333). B46 moved to $283,333.33; B82-B84 added.
+
 ## D4 — solver counted reads from `outputs:` as missing inputs (oracle-derived missing inputs, 2026-12-08) — FIXED
 
 - **Vectors:** 40 of 47; solver extra `private.events.dob_first_permit_issued`, `private.events.construction_start`.
@@ -68,6 +73,10 @@ already matched on all 58 rules after the oracle was widened to cover them.
   2026-03-01** (rules): it compares against CBL26 itself, which does not exist before that date; oracle gains the window.
 - **Vectors now disputed D6:** B56, B57, W02–W07.
 
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** the split. COV-001 starts 2024-01-01 (rules changed), COV-003 keeps 2026-03-01 (oracle gained the window).
+LL97-PATH-001 keeps 2026-03-01: its `fires` is not read by the penalty rules, which read its pure outputs. Disputes
+cleared on B56, B57, W02-W07.
+
 ## D7 — STK-TOT-001 starts 2026-01-01, zeroing the stack total for earlier as_of (widened vectors, 2026-12-08) — OPEN, human gate
 
 - **Vectors:** B56, W01–W05 (as_of before 2026-01-01; W01 is 2023-12-31, where FlexTech has no start window). `totals.conservative` and `totals.upside`: golden 25000, solver 0.
@@ -76,6 +85,8 @@ already matched on all 58 rules after the oracle was widened to cover them.
 - **Oracle follows:** the total is arithmetic over the programs that fire; each program's own window already gates it.
 - **Research agent's pick:** the oracle. The window on an arithmetic rule encodes "program year 2026" in the wrong
   place: it reports $0 beside a TRUE $25,000 payout. Fix = drop STK-TOT-001's window and as_of precondition.
+
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** done; STK-TOT-001 has no window and precondition `true`. Disputes cleared on B56, W01-W05.
 
 ## D8 — NWS bonus gated on the C&I rate guarantee (blind cross-family encoding, 2026-12-08) — OPEN, human gate
 
@@ -228,6 +239,8 @@ already matched on all 58 rules after the oracle was widened to cover them.
   evaluated; CONED_CI only for an earlier, separate C&I award for these measures." Leave duplicate-award detection out
   of scope. The blind reading turns an honest checkbox into a $0 dossier, which is the worse error.
 
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** mine kept; the description is in `building_state.json` and CE-EXCL-002's note. No outcome moves.
+
 ## D14 — CE + NWS can exceed total project cost when measure costs exceed it (T2-NWS / T8-1, blind diff, 2026-12-08) — OPEN, human gate
 
 - **Found by:** T2-NWS and T8-1 clause 3 (travis's blind invariant "when CE-NWS-001 fires, CE-PAY-001 + CE-NWS-001 ≤
@@ -242,3 +255,8 @@ already matched on all 58 rules after the oracle was widened to cover them.
   documenting that the two cost fields are independent.
 - **Research agent's pick:** (a). The witness is an inconsistent input, not a program reading, and (b) would invent a
   cap the manual does not state. **Does not move dollars on any consistent input.**
+
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** (a), as a flag. `stackcheck/intake.py` reports `MEASURE_COST_EXCEEDS_PROJECT_COST` (severity error) in the
+solver result's new `intake` list; it never changes an outcome, and the dossier must not present the ConEd + NWS sum as
+bounded by project cost while it is raised. The theorems keep both rows: as written (counterexample, labelled D14) and
+under the antecedent, which the intake now enforces. Every golden vector passes the check (tests/test_intake.py).
