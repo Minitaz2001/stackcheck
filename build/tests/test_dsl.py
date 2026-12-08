@@ -187,7 +187,7 @@ def test_nested_sum_over_innermost_variable_wins():
 def test_sum_over_records_missing_loop_reads():
     env = MapEnv({"xs": [{}, {"q": None}]})
     assert evaluate(parse("sum_over(xs, m, m.q)"), env) is U
-    assert env.unknown_reads == ["m.q", "m.q"]
+    assert env.unknown_reads == ["xs[0].q", "xs[1].q"]  # element paths (rule_dsl §3a, 2026-12-08)
 
 
 def test_sum_over_term_types_and_div_zero():

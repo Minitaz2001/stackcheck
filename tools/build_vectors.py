@@ -202,13 +202,9 @@ def vec(vid, kind, desc, as_of, public, private, fixture=None, zone_note=None, t
     bs = {"schema_version": "0.1", "as_of": as_of, "public": public, "private": private}
     exp = oracle.jsonable(oracle.expected(bs))
     v = {"id": vid, "kind": kind, "description": desc, "fixture": fixture, "zone_evidence": zone_note, "tags": list(tags),
-         "building_state": bs, "expect": {k: exp[k] for k in ("rules", "outputs", "payouts", "edges", "totals")},
+         "building_state": bs, "expect": {k: exp[k] for k in ("rules", "outputs", "payouts", "edges", "totals", "missing_inputs")},
          "provenance": exp["prov"]}
-    if kind == "real_public":
-        v["expect"]["missing_includes"] = ["private.coned_account.account_class", "private.coned_account.rolling12_avg_peak_kw",
-                                           "private.building.sector_for_flextech"]
-        # D1 (2026-12-08, travis: option 2+3): study cost is not asked while the sector is unknown; lazy `if` reads
-        # neither branch of FT-PAY-001's hospital tier. P5 stages the interview in rounds.
+    # missing_inputs is oracle-derived (travis 2026-12-08, Q2); the hand-set missing_includes list (source of D1) is gone.
     return v
 
 

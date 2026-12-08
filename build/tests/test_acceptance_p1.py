@@ -220,10 +220,11 @@ def test_sum_over():
     assert ev("sum_over(xs, m, m.q)", {"xs": None}) is U
 
 
-def test_loop_variable_unknown_read_is_recorded_by_loop_name():
+def test_loop_variable_unknown_read_is_recorded_by_element_path():
+    # rule_dsl §3a (2026-12-08): a leaf read through a sum_over variable is named by its element
     e = MapEnv({"xs": [{"q": None}]})
     assert evaluate(parse("sum_over(xs, m, m.q)"), e) is U
-    assert e.unknown_reads == ["m.q"]
+    assert e.unknown_reads == ["xs[0].q"]
 
 
 # ---------- dates ----------

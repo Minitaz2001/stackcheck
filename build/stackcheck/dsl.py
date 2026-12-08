@@ -536,7 +536,8 @@ def evaluate(node, env):
 
 
 def _ev(node, env, loops):
-    """loops: list of (var, element), innermost last."""
+    """loops: list of (var, element, element_path), innermost last; element_path names the element as
+    `<list path>[<index>]` so UNKNOWN reads inside sum_over report the BuildingState leaf they came from."""
     t = type(node)
     if t is Lit:
         return node.value
@@ -650,8 +651,9 @@ def _ev(node, env, loops):
             raise DSLTypeError(f"sum_over() expects a list, got {_kind(lst)}")
         total = decimal.Decimal(0)
         saw_unknown = False
-        for elem in lst:
-            loops.append((node.var, elem))
+        list_name = _loop_path(node.list_path.segs, loops)
+        for i, elem in enumerate(lst):
+            loops.append((node.var, elem, f"{list_name}[{i}]"))
             try:
                 term = _ev(node.body, env, loops)
             finally:
@@ -713,17 +715,25 @@ def _read_path(segs, env, loops):
     """Loop variables first (innermost first), then env.lookup. Every read that
     yields UNKNOWN appends the dotted path to env.unknown_reads, in read order."""
     dotted = ".".join(segs)
-    for name, elem in reversed(loops):
+    for name, elem, elem_path in reversed(loops):
         if name != segs[0]:
             continue
         val = elem if len(segs) == 1 else _walk(elem, segs[1:])
         if val is UNKNOWN:
-            env.unknown_reads.append(dotted)
+            env.unknown_reads.append(".".join([elem_path, *segs[1:]]))
         return val
     val = env.lookup(tuple(segs))
     if val is UNKNOWN:
         env.unknown_reads.append(dotted)
     return val
+
+
+def _loop_path(segs, loops):
+    """Dotted name of a list path, resolving a leading loop variable to its element path."""
+    for name, _elem, elem_path in reversed(loops):
+        if name == segs[0]:
+            return ".".join([elem_path, *segs[1:]])
+    return ".".join(segs)
 
 
 def _walk(elem, rest):

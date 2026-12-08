@@ -32,3 +32,22 @@ Suite after the fix: 350/350.
 - **Alternative:** $250,000 is cost-share (parallel to "capped at $500,000") → $283,333.33 on $400k; and the footnote
   also covers "Hospitals located in a Disadvantaged Community", which the schema cannot express.
 - **Stakes:** hospitals only; no golden vector has a hospital sector. Logged as A-FT-HOSP-TIER; not flipped.
+
+## D4 — solver counted reads from `outputs:` as missing inputs (oracle-derived missing inputs, 2026-12-08) — FIXED
+
+- **Vectors:** 40 of 47; solver extra `private.events.dob_first_permit_issued`, `private.events.construction_start`.
+- **Cause:** `_eval_rule` evaluated `outputs:` with the same environment and returned every UNKNOWN read, so ICAP
+  deadline outputs (ICAP-MIN-001, ICAP-SEQ-002/003) asked the owner for permit and construction dates whenever those
+  rules were PENDING. rule_dsl §3a lists preconditions, exceptions, let, payout and caps only.
+- **Fix:** solver snapshots reads before outputs; contract now says outputs are not a source.
+
+## D5 — solver dropped leaves read through a `sum_over` variable (oracle-derived missing inputs, 2026-12-08) — FIXED
+
+- **Vectors:** 11; solver lacks `private.project.measures[i].peak_kw_saved`.
+- **Cause:** the evaluator recorded loop reads as `m.peak_kw_saved`; the solver keeps only reads rooted at the state,
+  so a measure with no kW figure never produced an owner question.
+- **Fix:** loop reads are recorded by element path (`private.project.measures[0].peak_kw_saved`); contract states the
+  naming; two P1 tests that pinned the old `m.q` naming updated.
+
+Both found only because missing inputs became oracle-derived (travis, Q2). Every status, edge, output, payout and total
+already matched on all 58 rules after the oracle was widened to cover them.

@@ -169,7 +169,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -179,11 +203,33 @@
      "LL97-LIM-002.limit_tco2e": "810.290881056",
      "LL97-EMI-002.emissions_tco2e": "478.51757039",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "13313835"
+     "ICAP-MIN-001.min_expenditure_usd": "13313835",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "0"
+     "LL97-PEN-003": "0",
+     "LL97-PEN-002": "150564",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -193,16 +239,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -373,7 +445,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -383,9 +479,32 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "4224150"
+     "ICAP-MIN-001.min_expenditure_usd": "4224150",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "LL97-PEN-002": "21432",
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -394,16 +513,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -574,7 +719,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "TRUE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -584,9 +753,32 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0.2757521637587580711636213766",
-     "ICAP-MIN-001.min_expenditure_usd": "8838855"
+     "ICAP-MIN-001.min_expenditure_usd": "8838855",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": false,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "LL97-PEN-002": "54592.5",
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -595,16 +787,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -780,7 +998,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -790,11 +1032,33 @@
      "LL97-LIM-002.limit_tco2e": "202.11362952",
      "LL97-EMI-002.emissions_tco2e": "211.87439608",
      "ICAP-EXCL-001.residential_share": "1",
-     "ICAP-MIN-001.min_expenditure_usd": "2668005"
+     "ICAP-MIN-001.min_expenditure_usd": "2668005",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": false,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "2615.88543808"
+     "LL97-PEN-003": "2615.88543808",
+     "LL97-PEN-002": "30000",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -804,16 +1068,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -985,7 +1275,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": null,
@@ -995,9 +1309,29 @@
      "LL97-LIM-002.limit_tco2e": "86.3763492",
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "2734965"
+     "ICAP-MIN-001.min_expenditure_usd": "2734965",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -1006,16 +1340,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -1191,7 +1551,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "TRUE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "PENDING",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "PENDING",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -1201,11 +1585,33 @@
      "LL97-LIM-002.limit_tco2e": "94.109857848",
      "LL97-EMI-002.emissions_tco2e": "130.77991189",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "771390"
+     "ICAP-MIN-001.min_expenditure_usd": "771390",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "9827.574483256"
+     "LL97-PEN-003": "9827.574483256",
+     "LL97-PEN-002": "15000",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -1215,16 +1621,44 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.project.total_project_cost_usd",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type",
+     "public.zones.coned_jamaica_network"
     ]
    },
    "provenance": {
@@ -1400,7 +1834,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "TRUE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "PENDING",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "PENDING",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -1410,9 +1868,31 @@
      "LL97-LIM-002.limit_tco2e": "82.13389286",
      "LL97-EMI-002.emissions_tco2e": "128.446858689",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "501660"
+     "ICAP-MIN-001.min_expenditure_usd": "501660",
+     "LL97-COV-001.pathways": [
+      4
+     ],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -1421,16 +1901,44 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.project.total_project_cost_usd",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type",
+     "public.zones.coned_jamaica_network"
     ]
    },
    "provenance": {
@@ -1597,7 +2105,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "PENDING",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "PENDING",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -1607,9 +2139,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "470610"
+     "ICAP-MIN-001.min_expenditure_usd": "470610",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -1618,16 +2170,44 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.project.total_project_cost_usd",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type",
+     "public.zones.coned_jamaica_network"
     ]
    },
    "provenance": {
@@ -1794,7 +2374,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": false,
@@ -1804,9 +2408,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1760805"
+     "ICAP-MIN-001.min_expenditure_usd": "1760805",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -1815,16 +2439,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -2004,7 +2654,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -2014,11 +2688,33 @@
      "LL97-LIM-002.limit_tco2e": "63.74653344",
      "LL97-EMI-002.emissions_tco2e": "16.330915",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1012230"
+     "ICAP-MIN-001.min_expenditure_usd": "1012230",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "0"
+     "LL97-PEN-003": "0",
+     "LL97-PEN-002": "12506",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -2028,16 +2724,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -2213,7 +2935,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -2223,11 +2969,33 @@
      "LL97-LIM-002.limit_tco2e": "35.32748",
      "LL97-EMI-002.emissions_tco2e": "123.326192129",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "608715"
+     "ICAP-MIN-001.min_expenditure_usd": "608715",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "23583.654850572"
+     "LL97-PEN-003": "23583.654850572",
+     "LL97-PEN-002": "20000",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -2237,16 +3005,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -2432,7 +3226,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "TRUE",
+     "CE-INFO-001": "PENDING",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -2442,11 +3260,34 @@
      "LL97-LIM-002.limit_tco2e": "68.06406517",
      "LL97-EMI-002.emissions_tco2e": "113.48759837",
      "ICAP-EXCL-001.residential_share": "0.08",
-     "ICAP-MIN-001.min_expenditure_usd": "764370"
+     "ICAP-MIN-001.min_expenditure_usd": "764370",
+     "LL97-COV-001.pathways": [
+      0,
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": false,
+     "ICAP-EXCL-003.new_construction_barred": null,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "12173.5068976"
+     "LL97-PEN-003": "12173.5068976",
+     "LL97-PEN-002": "15000",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -2456,16 +3297,42 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
     },
-    "missing_includes": [
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.customer_controls_hvac",
+     "private.building.existing_equipment_fully_operational",
+     "private.building.gut_renovation",
+     "private.building.in_operation_more_than_1yr",
+     "private.building.is_multifamily_per_coned",
+     "private.building.new_construction",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
      "private.coned_account.account_class",
+     "private.coned_account.directly_metered",
+     "private.coned_account.gas_service_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech"
+     "private.coned_account.sbc_paid",
+     "private.prior_incentives.applied_or_received_same_project",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
     ]
    },
    "provenance": {
@@ -2677,7 +3544,31 @@
      "ICAP-MIN-001": "TRUE",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "TRUE",
-     "STK-EXCL-001": "TRUE"
+     "STK-EXCL-001": "TRUE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "TRUE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "FALSE",
+     "ICAP-SEQ-003": "TRUE",
+     "ICAP-SEQ-004": "TRUE",
+     "ICAP-EXCL-004": "TRUE",
+     "ICAP-INFO-001": "TRUE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -2687,13 +3578,35 @@
      "LL97-LIM-002.limit_tco2e": "810.290881056",
      "LL97-EMI-002.emissions_tco2e": "478.51757039",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "13313835"
+     "ICAP-MIN-001.min_expenditure_usd": "13313835",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": "2028-03-24",
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "550000",
+     "CE-PAYG-001.eligible_cost": "60000",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": "12703835",
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "305000",
+     "STK-TOT-001.coned_usd": "305000",
+     "STK-TOT-001.flextech_usd": "40000",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "0",
      "CE-PAY-001": "305000",
-     "FT-PAY-001": "40000"
+     "FT-PAY-001": "40000",
+     "LL97-PEN-002": "150564",
+     "STK-TOT-001": "345000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "SATISFIED",
@@ -2703,12 +3616,25 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "SATISFIED",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "SATISFIED",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "SATISFIED",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "SATISFIED",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "DEAD",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "345000",
      "upside": "345000"
-    }
+    },
+    "missing_inputs": [
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.measures[1].peak_kw_saved"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -2908,7 +3834,31 @@
      "ICAP-MIN-001": "TRUE",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "TRUE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "FALSE",
+     "ICAP-SEQ-003": "TRUE",
+     "ICAP-SEQ-004": "TRUE",
+     "ICAP-EXCL-004": "TRUE",
+     "ICAP-INFO-001": "TRUE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -2918,12 +3868,34 @@
      "LL97-LIM-002.limit_tco2e": "810.290881056",
      "LL97-EMI-002.emissions_tco2e": "478.51757039",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "13313835"
+     "ICAP-MIN-001.min_expenditure_usd": "13313835",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "550000",
+     "CE-PAYG-001.eligible_cost": "60000",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": "12703835",
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "40000",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "0",
-     "FT-PAY-001": "40000"
+     "FT-PAY-001": "40000",
+     "LL97-PEN-002": "150564",
+     "STK-TOT-001": "40000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -2933,12 +3905,25 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "DEAD",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "40000",
      "upside": "345000"
-    }
+    },
+    "missing_inputs": [
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.measures[1].peak_kw_saved"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -3137,7 +4122,31 @@
      "ICAP-MIN-001": "TRUE",
      "ICAP-INFO-002": "TRUE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "TRUE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "TRUE",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "TRUE",
+     "ICAP-INFO-001": "TRUE",
+     "STK-CAP-001": "TRUE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -3147,13 +4156,35 @@
      "LL97-LIM-002.limit_tco2e": "94.109857848",
      "LL97-EMI-002.emissions_tco2e": "130.77991189",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "771390"
+     "ICAP-MIN-001.min_expenditure_usd": "771390",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "150000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": "621390",
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "112100",
+     "STK-TOT-001.coned_usd": "112100",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "9827.574483256",
      "CE-PAY-001": "60100",
-     "CE-NWS-001": "52000"
+     "CE-NWS-001": "52000",
+     "LL97-PEN-002": "15000",
+     "STK-TOT-001": "112100"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "SATISFIED",
@@ -3163,12 +4194,27 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "SATISFIED",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "SATISFIED",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "112100",
      "upside": "112100"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -3361,7 +4407,31 @@
      "ICAP-MIN-001": "TRUE",
      "ICAP-INFO-002": "TRUE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "TRUE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "TRUE",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "TRUE",
+     "ICAP-INFO-001": "TRUE",
+     "STK-CAP-001": "PENDING",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -3371,11 +4441,33 @@
      "LL97-LIM-002.limit_tco2e": "94.109857848",
      "LL97-EMI-002.emissions_tco2e": "130.77991189",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "771390"
+     "ICAP-MIN-001.min_expenditure_usd": "771390",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "150000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": "621390",
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "9827.574483256"
+     "LL97-PEN-003": "9827.574483256",
+     "LL97-PEN-002": "15000",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -3385,12 +4477,27 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "112100"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -3598,7 +4705,31 @@
      "ICAP-MIN-001": "TRUE",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "TRUE",
-     "STK-EXCL-001": "TRUE"
+     "STK-EXCL-001": "TRUE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "TRUE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "FALSE",
+     "ICAP-SEQ-003": "TRUE",
+     "ICAP-SEQ-004": "TRUE",
+     "ICAP-EXCL-004": "TRUE",
+     "ICAP-INFO-001": "TRUE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -3608,13 +4739,35 @@
      "LL97-LIM-002.limit_tco2e": "35.32748",
      "LL97-EMI-002.emissions_tco2e": "123.326192129",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "608715"
+     "ICAP-MIN-001.min_expenditure_usd": "608715",
+     "LL97-COV-001.pathways": [
+      0
+     ],
+     "LL97-PATH-001.first_penalty_year": 2024,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": "2028-03-19",
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "90000",
+     "CE-PAYG-001.eligible_cost": "208000",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": "2027-04-01",
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": "310715",
+     "ICAP-MIN-001.min_expenditure_deadline": "2030-04-01",
+     "STK-CAP-001.coned_total": "104000",
+     "STK-TOT-001.coned_usd": "104000",
+     "STK-TOT-001.flextech_usd": "24000",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "23583.654850572",
      "CE-PAY-001": "104000",
-     "FT-PAY-001": "24000"
+     "FT-PAY-001": "24000",
+     "LL97-PEN-002": "20000",
+     "STK-TOT-001": "128000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -3624,12 +4777,25 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "SATISFIED",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "VIOLATED",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "SATISFIED",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "VIOLATED"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "VIOLATED",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "DEAD",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "128000",
      "upside": "128000"
-    }
+    },
+    "missing_inputs": [
+     "private.coned_account.rolling12_avg_peak_kw",
+     "private.project.measures[2].peak_kw_saved"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -3786,7 +4952,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": false,
@@ -3796,9 +4986,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -3807,12 +5017,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -3967,7 +5196,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -3977,9 +5230,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -3988,12 +5261,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -4150,7 +5442,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": null,
@@ -4160,9 +5476,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -4171,12 +5507,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -4331,7 +5686,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -4341,9 +5720,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -4352,12 +5751,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -4523,7 +5941,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "TRUE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -4533,10 +5975,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "CE-PAY-001": "0"
+     "CE-PAY-001": "0",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -4546,12 +6007,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -4715,7 +6195,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "TRUE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -4725,10 +6229,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "35000",
+     "STK-TOT-001.coned_usd": "35000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "CE-PAY-001": "35000"
+     "CE-PAY-001": "35000",
+     "STK-TOT-001": "35000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -4738,12 +6261,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "35000",
      "upside": "35000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -4900,7 +6442,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -4910,9 +6476,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0.2",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": false,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -4921,12 +6507,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -5081,7 +6686,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -5091,9 +6720,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0.1999",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": false,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -5102,12 +6751,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -5273,7 +6941,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "TRUE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -5283,11 +6975,30 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "65000",
+     "STK-TOT-001.coned_usd": "65000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "CE-PAY-001": "35000",
-     "CE-NWS-001": "30000"
+     "CE-NWS-001": "30000",
+     "STK-TOT-001": "65000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -5297,12 +7008,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "65000",
      "upside": "65000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -5466,7 +7195,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "TRUE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -5476,11 +7229,30 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "35000",
+     "STK-TOT-001.coned_usd": "35000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "CE-PAY-001": "35000",
-     "CE-NWS-001": "0"
+     "CE-NWS-001": "0",
+     "STK-TOT-001": "35000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -5490,12 +7262,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "35000",
      "upside": "35000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -5653,7 +7443,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "FALSE",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -5663,9 +7477,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": "2027-05-01",
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": "2030-05-01",
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -5674,12 +7508,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "VIOLATED",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "VIOLATED"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "VIOLATED",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "DEAD",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -5837,7 +7689,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "TRUE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "FALSE",
+     "ICAP-SEQ-003": "TRUE",
+     "ICAP-SEQ-004": "TRUE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -5847,9 +7723,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": "2027-05-01",
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": "2030-05-01",
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -5858,12 +7754,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "SATISFIED",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "SATISFIED"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "SATISFIED",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "DEAD",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -6034,7 +7948,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -6044,9 +7982,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "SATISFIED",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "SATISFIED",
@@ -6055,12 +8013,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "SATISFIED",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "SATISFIED",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -6226,7 +8203,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -6236,10 +8237,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "3000000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "1000000",
+     "STK-TOT-001.coned_usd": "1000000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "CE-PAY-001": "1000000"
+     "CE-PAY-001": "1000000",
+     "STK-TOT-001": "1000000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -6249,12 +8269,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "1000000",
      "upside": "1000000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -6428,7 +8467,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -6438,10 +8501,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "150000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "53500",
+     "STK-TOT-001.coned_usd": "53500",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "CE-PAY-001": "53500"
+     "CE-PAY-001": "53500",
+     "STK-TOT-001": "53500"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -6451,12 +8533,32 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "53500",
      "upside": "53500"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.measures[1].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -6613,7 +8715,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -6623,10 +8749,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "500000",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "FT-PAY-001": "500000"
+     "FT-PAY-001": "500000",
+     "STK-TOT-001": "500000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -6636,12 +8781,27 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "500000",
      "upside": "500000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -6807,7 +8967,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "TRUE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -6817,11 +9001,30 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "40000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "40000",
+     "STK-TOT-001.coned_usd": "40000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "CE-PAY-001": "17500",
-     "CE-NWS-001": "22500"
+     "CE-NWS-001": "22500",
+     "STK-TOT-001": "40000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -6831,12 +9034,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "40000",
      "upside": "40000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -7001,7 +9222,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "TRUE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -7011,10 +9256,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0.25",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "36000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": false,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "18000",
+     "STK-TOT-001.coned_usd": "18000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
-     "CE-PAY-001": "18000"
+     "CE-PAY-001": "18000",
+     "STK-TOT-001": "18000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -7024,12 +9288,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "18000",
      "upside": "18000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -7193,7 +9476,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "FALSE",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "FALSE",
+     "ICAP-SEQ-003": "FALSE",
+     "ICAP-SEQ-004": "FALSE",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -7203,9 +9510,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "DEAD",
@@ -7214,12 +9541,25 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "DEAD",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "DEAD",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "DEAD",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "DEAD",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "DEAD",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "DEAD",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -7383,7 +9723,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -7393,11 +9757,33 @@
      "LL97-LIM-002.limit_tco2e": "107.63408",
      "LL97-EMI-002.emissions_tco2e": "140.11",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [
+      1
+     ],
+     "LL97-PATH-001.first_penalty_year": 2026,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
-     "LL97-PEN-003": "8703.54656"
+     "LL97-PEN-003": "8703.54656",
+     "LL97-PEN-002": "20000",
+     "STK-TOT-001": "0"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -7407,12 +9793,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -7576,7 +9981,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "TRUE",
+     "LL97-ESPM-001": "TRUE",
+     "LL97-LIM-001": "TRUE",
+     "LL97-LIM-002": "TRUE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "TRUE",
+     "LL97-EMI-002": "TRUE",
+     "LL97-PEN-002": "TRUE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "TRUE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "TRUE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -7586,9 +10015,32 @@
      "LL97-LIM-002.limit_tco2e": "107.63408",
      "LL97-EMI-002.emissions_tco2e": "140.11",
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [
+      2
+     ],
+     "LL97-PATH-001.first_penalty_year": 2035,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "LL97-PEN-002": "20000",
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -7597,12 +10049,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "OPEN",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -7757,7 +10228,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -7767,9 +10262,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -7778,12 +10293,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -7947,7 +10481,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -7957,9 +10515,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "DEAD",
@@ -7968,12 +10546,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "DEAD",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "DEAD",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "DEAD",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -8139,7 +10736,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -8149,9 +10770,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "DEAD",
@@ -8160,12 +10801,31 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "DEAD",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "DEAD",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "DEAD",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -8320,7 +10980,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -8330,9 +11014,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -8341,12 +11045,27 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "DEAD",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "DEAD",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -8501,7 +11220,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -8511,9 +11254,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -8522,12 +11285,27 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "DEAD",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "DEAD",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -8685,7 +11463,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -8695,9 +11497,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": null,
+     "CE-PAYG-001.eligible_cost": null,
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -8706,12 +11528,27 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "VIOLATED",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -8877,7 +11714,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "PENDING"
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -8887,9 +11748,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
@@ -8898,12 +11779,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "35000"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -9069,7 +11968,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -9079,9 +12002,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "DEAD",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "DEAD",
@@ -9090,12 +12033,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "DEAD",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "DEAD",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "DEAD",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "DEAD",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
@@ -9264,7 +12225,31 @@
      "ICAP-MIN-001": "PENDING",
      "ICAP-INFO-002": "FALSE",
      "ICAP-SEQ-001": "PENDING",
-     "STK-EXCL-001": "FALSE"
+     "STK-EXCL-001": "FALSE",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "FALSE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
     },
     "outputs": {
      "LL97-COV-002.covered_statutory": true,
@@ -9274,9 +12259,29 @@
      "LL97-LIM-002.limit_tco2e": null,
      "LL97-EMI-002.emissions_tco2e": null,
      "ICAP-EXCL-001.residential_share": "0",
-     "ICAP-MIN-001.min_expenditure_usd": "1500000"
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "0",
+     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
     },
-    "payouts": {},
+    "payouts": {
+     "STK-TOT-001": "0"
+    },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "SATISFIED",
      "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "SATISFIED",
@@ -9285,12 +12290,30 @@
      "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
      "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
      "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
-     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "SATISFIED",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "SATISFIED",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
      "conservative": "0",
      "upside": "0"
-    }
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.first_time_flextech_participant",
+     "private.study.service_type"
+    ]
    },
    "provenance": {
     "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",

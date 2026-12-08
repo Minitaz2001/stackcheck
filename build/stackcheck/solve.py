@@ -307,12 +307,13 @@ class Solver:
             payout = amount if status == "TRUE" else Decimal(0) if status == "FALSE" else UNKNOWN
 
         result = {"fires": _fires(status), "payout": payout}
+        reads = list(env.unknown_reads)  # §3a: outputs are not a source of missing inputs, so snapshot before them
         outputs = {}
         for key, node in c["outputs"]:  # §3a: outputs are pure, always evaluated
             v = evaluate(node, env)
             result[key] = v
             outputs[f"{rid}.{key}"] = v
-        return status, result, outputs, edges, env.unknown_reads
+        return status, result, outputs, edges, reads
 
     # -- one mode -----------------------------------------------------------
 

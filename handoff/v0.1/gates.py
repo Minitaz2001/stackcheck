@@ -232,6 +232,8 @@ def g7_vectors():
                     keys = [k for k in ref if json.dumps(ref[k], sort_keys=True) != json.dumps(got.get(k), sort_keys=True)]
                     errs.append(f"{vid}: building_state.public differs from reference enrichment of the fixture in {keys}")
         exp = oracle.jsonable(oracle.expected(bs))
+        if json.dumps(exp["missing_inputs"]) != json.dumps(v["expect"].get("missing_inputs")):
+            errs.append(f"{vid}: expect.missing_inputs: stored != oracle")
         for k in ("rules", "outputs", "payouts", "edges", "totals"):
             a, b = exp[k], v["expect"].get(k, {})
             for key in sorted(set(a) | set(b)):

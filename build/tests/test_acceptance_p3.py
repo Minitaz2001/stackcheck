@@ -4,6 +4,7 @@ The golden `expect` is a subset: only keys present are compared (HANDOFF P3). A 
 log it in build/DISAGREEMENTS.md with the rule and source sentence each side relies on, then stop.
 """
 import json
+from datetime import date
 from decimal import Decimal as D
 from pathlib import Path
 
@@ -29,6 +30,8 @@ def same(exp, got):
     if isinstance(exp, bool):
         return got is exp
     if isinstance(exp, str):
+        if isinstance(got, date):
+            return got.isoformat() == exp
         if isinstance(got, D):
             try:
                 return D(exp) == got
@@ -56,6 +59,10 @@ def diff(v, res):
         if not same(e["totals"][k], res["totals"].get(k)):
             out.append(f"totals[{k}]: golden {e['totals'][k]}, solver {res['totals'].get(k)}")
     missing = set(res.get("missing_inputs") or [])
+    if "missing_inputs" in e:  # oracle-derived since 2026-12-08: exact set equality
+        want = set(e["missing_inputs"])
+        if missing != want:
+            out.append(f"missing_inputs: solver extra {sorted(missing - want)}, solver lacks {sorted(want - missing)}")
     for p in e.get("missing_includes") or []:
         if p not in missing:
             out.append(f"missing_inputs lacks {p}")

@@ -210,11 +210,14 @@ def coned(bs, x, upside=False):
         raw, cost = group_sum(g)
         R[rid] = outcome(as_of, ("2026-01-01", None), AND(*base, fires(R[gate])), exc, raw)
         sub[rid] = (raw, cost)
+    if not upside:
+        x["_ce_cost"] = {"elec": sub["CE-PAYE-001"][1], "gas": sub["CE-PAYG-001"][1]}
     pre = AND(OR(fires(R["CE-PAYE-001"]), fires(R["CE-PAYG-001"])), time_ok)
     raw = sum((sub[k][0] for k in sub if R[k] == "TRUE"), D(0))
     cost = sum((sub[k][1] for k in sub if R[k] == "TRUE"), D(0))
     o = outcome(as_of, ("2026-01-01", None), pre, False, raw)
     live = o != "FALSE"
+    x["_ce_pay_live"] = live
     for bef in ("coned_piol_signed", "coned_pre_inspection_complete", "coned_ntp_issued"):
         st = edge_status(live, ev, bef, "equipment_install_start", "<")
         x["edges"][f"CE-PAY-001:{bef}<equipment_install_start:FATAL"] = st
@@ -246,6 +249,7 @@ def coned(bs, x, upside=False):
     amt = None if (bonus is None or tpc is None) else min(bonus, tpc - ce_pay)
     pre = AND(fires(R["CE-PAYE-001"]), fires(R["CE-PAY-001"]), CMP(nws, "==", True), fires(R["CE-NWS-004"]))
     o = outcome(as_of, ("2026-01-01", "2026-12-31"), pre, False, amt)
+    x["_nws_live"] = o != "FALSE"
     st = edge_status(o != "FALSE", ev, "coned_nws_pre_mv_complete", "equipment_install_start", "<")
     x["edges"]["CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL"] = st
     if st == "VIOLATED":
@@ -343,6 +347,17 @@ def expected(bs):
     ce_up, nws_up = coned(bs, x, upside=True)
     x["totals"] = {"conservative": cons, "upside": ce_up + nws_up + ft_up}
     x["prov"]["STACK"] = "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+    pays = {k: _payout_of(x["rules"][k], x["payouts"].get(k)) for k in ("FT-PAY-001", "CE-PAY-001", "CE-NWS-001")}
+    more(bs, x, pays)
+    x["rules"]["STK-TOT-001"] = outcome(dd(bs["as_of"]), ("2026-01-01", None), dd(bs["as_of"]) >= date(2026, 1, 1))
+    if x["rules"]["STK-TOT-001"] == "TRUE":
+        x["payouts"]["STK-TOT-001"] = cons
+    x["outputs"]["STK-TOT-001.coned_usd"] = ce + nws
+    x["outputs"]["STK-TOT-001.flextech_usd"] = ft
+    x["outputs"]["STK-TOT-001.icap_usd"] = D(0)
+    x["missing_inputs"] = missing(bs, x, pays)
+    for k in [k for k in x if k.startswith("_")]:
+        del x[k]
     return x
 
 
@@ -353,4 +368,323 @@ def jsonable(x):
         return [jsonable(v) for v in x]
     if isinstance(x, D):
         return format(x.normalize(), "f") if x != 0 else "0"
+    if isinstance(x, date):
+        return x.isoformat()
     return x
+
+
+# =====================================================================================================================
+# v0.1.1 (2026-12-08, P4 step 0): the oracle reports every rule, edge and output, and derives missing inputs.
+#
+# Before this, the oracle reported 34/58 rules, 8/17 edges and 8/26 outputs, so mutation analysis could never kill a
+# mutant in the other rules. These additions were written by the same author AFTER the rule files existed: they are a
+# second transcription, not an independent reading (see build/MUTATION.md).
+# =====================================================================================================================
+from datetime import timedelta
+
+
+def _payout_of(status, amt):
+    return amt if status == "TRUE" else (D(0) if status == "FALSE" else None)
+
+
+def more(bs, x, pays):
+    """Statuses/outputs/edges for the rules the per-program functions above leave out. pays: rule -> payout value."""
+    pub, pv, as_of = bs["public"], bs["private"], dd(bs["as_of"])
+    cbl, pl, l84, z = pub["cbl"], pub["pluto"], pub["ll84"], pub["zones"] or {}
+    b, ca, st, pr, ev = pv["building"], pv["coned_account"], pv["study"], pv["project"], pv.get("events") or {}
+    R, O, E = x["rules"], x["outputs"], x["edges"]
+    # ---- LL97 ----
+    pw = cbl.get("compliance_pathways")
+    O["LL97-COV-001.pathways"] = pw
+    R["LL97-COV-002"] = outcome(as_of, ("2024-01-01", None), pl.get("gsf_total") is not None or cbl.get("dof_gsf") is not None)
+    R["LL97-PATH-001"] = outcome(as_of, ("2026-03-01", None), fires(R["LL97-COV-001"]))
+    O["LL97-PATH-001.first_penalty_year"] = None if pw is None else (2024 if 0 in pw else 2026 if 1 in pw else 2035 if 2 in pw else None)
+    O["LL97-PATH-001.mixed_pathways"] = AND(O["LL97-PATH-001.article_320"], OR(IN(3, pw), IN(4, pw)))
+    uses_known = l84.get("property_uses") is not None
+    R["LL97-ESPM-001"] = outcome(as_of, ("2024-01-01", None), uses_known)
+    R["LL97-LIM-001"] = outcome(as_of, ("2024-01-01", "2029-12-31"), uses_known)
+    R["LL97-LIM-002"] = outcome(as_of, ("2024-01-01", "2034-12-31"), uses_known)
+    R["LL97-LIM-003"] = "FALSE"  # A-LL97-OCC-MAP: disabled
+    elec_known = l84.get("elec_grid_kwh") is not None
+    R["LL97-EMI-001"] = outcome(as_of, ("2024-01-01", "2029-12-31"), elec_known)
+    R["LL97-EMI-002"] = outcome(as_of, ("2024-01-01", "2034-12-31"), elec_known)
+    gsf = coalesce(dec(cbl.get("dof_gsf")), dec(pl.get("gsf_total")))
+    late = None if gsf is None else min(gsf * LATE, gsf * LATE * 12)
+    o = outcome(as_of, ("2025-05-01", None), AND(fires(R["LL97-COV-001"]), CMP(O["LL97-PATH-001.article_320"], "==", True)), False, late)
+    R["LL97-PEN-002"] = o
+    if o == "TRUE":
+        x["payouts"]["LL97-PEN-002"] = late
+    E["LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK"] = edge_status(o != "FALSE", ev, "ll97_report_filed", "ll97_report_due", "<=")
+    # ---- FlexTech ----
+    w = (None, "2030-12-31")
+    ent = dec(st.get("entity_flextech_2yr_total_usd"))
+    ftp = pays["FT-PAY-001"]
+    R["FT-CAP-002"] = outcome(as_of, w, AND(ent is not None, CMP(None if (ent is None or ftp is None) else ent + ftp, ">", D(1000000))))
+    po = dd(ev.get("flextech_po_issued"))
+    R["FT-TIME-001"] = outcome(as_of, w, po is not None)
+    O["FT-TIME-001.study_deadline"] = None if po is None else po + timedelta(days=730)
+    R["FT-INFO-001"] = outcome(as_of, w, CMP(fires(R["LL97-COV-001"]), "==", True))
+    # ---- ConEd ----
+    cw = ("2026-01-01", None)
+    R["CE-ELIG-002"] = outcome(as_of, cw, AND(CMP(dec(pl.get("res_area")), ">", D(0)), CMP(dec(pl.get("com_area")), ">", D(0))))
+    O["CE-ELIG-002.eligible_scope_share"] = dec(b.get("commercial_share_of_mixed_use"))
+    pk = dec(ca.get("rolling12_avg_peak_kw"))
+    R["CE-INFO-001"] = outcome(as_of, cw, AND(CMP(pk, ">=", D(100)), CMP(pk, "<=", D(300)), CMP(ca.get("account_class"), "==", "commercial")))
+    R["CE-NWS-003"] = outcome(as_of, ("2026-01-01", "2026-12-31"), CMP(z.get("coned_jamaica_network"), "==", True))
+    O["CE-NWS-004.install_deadline"] = date(2027, 5, 1)
+    O["CE-PAYE-001.eligible_cost"] = x["_ce_cost"]["elec"]
+    O["CE-PAYG-001.eligible_cost"] = x["_ce_cost"]["gas"]
+    live_pay = x["_ce_pay_live"]
+    for bef, aft, rel in (("coned_application_submitted", "coned_piol_issued", "<"), ("coned_piol_issued", "coned_piol_signed", "<="),
+                          ("coned_piol_signed", "coned_pre_inspection_complete", "<="), ("coned_pre_inspection_complete", "coned_ntp_issued", "<="),
+                          ("equipment_install_complete", "coned_completion_submitted", "<=")):
+        E[f"CE-PAY-001:{bef}{rel}{aft}:RISK"] = edge_status(live_pay, ev, bef, aft, rel)
+    E["CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK"] = edge_status(x["_nws_live"], ev, "coned_nws_agreement_signed", "equipment_install_start", "<")
+    # ---- ICAP ----
+    req = pr.get("requires_dob_permit")
+    o = outcome(as_of, (None, "2029-03-01"), AND(fires(R["ICAP-WIN-001"]), CMP(req, "==", False)))
+    R["ICAP-SEQ-002"] = o
+    cs = dd(ev.get("construction_start"))
+    O["ICAP-SEQ-002.letter_deadline"] = None if cs is None else cs + timedelta(days=30)
+    E["ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK"] = edge_status(o != "FALSE", ev, "construction_start", "icap_no_permit_letter_filed", "<=")
+    seq1 = fires(R["ICAP-SEQ-001"])
+    o = outcome(as_of, (None, None), CMP(seq1, "==", True))
+    R["ICAP-SEQ-003"] = o
+    pm = dd(ev.get("dob_first_permit_issued"))
+    O["ICAP-SEQ-003.final_application_target"] = None if pm is None else pm + timedelta(days=365)
+    E["ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK"] = edge_status(o != "FALSE", ev, "icap_preliminary_filed", "icap_final_filed", "<")
+    R["ICAP-SEQ-004"] = outcome(as_of, (None, None), CMP(seq1, "==", True))
+    share = O["ICAP-EXCL-001.residential_share"]
+    O["ICAP-EXCL-001.deminimis"] = CMP(share, "<", D("0.05"))
+    O["ICAP-EXCL-003.new_construction_barred"] = CMP(b.get("new_construction"), "==", True)
+    capex = dec(pr.get("planned_capex_usd"))
+    R["ICAP-EXCL-004"] = outcome(as_of, (None, None), capex is not None)
+    R["ICAP-INFO-001"] = outcome(as_of, (None, None), capex is not None)
+    thr = O["ICAP-MIN-001.min_expenditure_usd"]
+    O["ICAP-MIN-001.shortfall_usd"] = None if (thr is None or capex is None) else max(D(0), thr - capex)
+    O["ICAP-MIN-001.min_expenditure_deadline"] = None if pm is None else pm + timedelta(days=1461)
+    # ---- stacking ----
+    nwsf, cepf = fires(R["CE-NWS-001"]), fires(R["CE-PAY-001"])
+    R["STK-CAP-001"] = outcome(as_of, ("2026-01-01", "2026-12-31"), CMP(nwsf, "==", True))
+    tpc = dec(pr.get("total_project_cost_usd"))
+    cp, np_ = pays["CE-PAY-001"], pays["CE-NWS-001"]
+    O["STK-CAP-001.coned_total"] = None if (cp is None or np_ is None or tpc is None) else min(cp + np_, tpc)
+    R["STK-SEQ-001"] = outcome(as_of, ("2026-01-01", "2029-03-01"), AND(seq1 is not False, cepf is not False))
+    R["STK-INFO-001"] = outcome(as_of, ("2024-01-01", None), fires(R["LL97-COV-001"]) is not False)
+
+
+# ---- missing inputs (rule_dsl §3a): UNKNOWN leaves a PENDING rule actually reaches, plus those of PENDING rules it
+# references. Transcribed per rule, honouring left-to-right short-circuit of and/or, lazy if/coalesce, and the
+# precondition list stopping at the first FALSE. Element leaves are named <list>[i].<field>. ----
+class _Reads:
+    def __init__(self, bs):
+        self.bs, self.paths, self.refs = bs, [], []
+
+    def g(self, path):
+        cur = self.bs
+        for seg in path.split("."):
+            cur = cur.get(seg) if isinstance(cur, dict) else None
+        if cur is None:
+            self.paths.append(path)
+        return cur
+
+    def el(self, lst_path, i, elem, field):
+        v = elem.get(field) if isinstance(elem, dict) else None
+        if v is None:
+            self.paths.append(f"{lst_path}[{i}].{field}")
+        return v
+
+    def ref(self, rid, value):
+        self.refs.append(rid)
+        return value
+
+
+def _lazy_or(*thunks):
+    saw = False
+    for t in thunks:
+        v = t()
+        if v is True:
+            return True
+        if v is None:
+            saw = True
+    return None if saw else False
+
+
+def _lazy_and(*thunks):
+    saw = False
+    for t in thunks:
+        v = t()
+        if v is False:
+            return False
+        if v is None:
+            saw = True
+    return None if saw else True
+
+
+def _pre_list(*thunks):  # precondition list: stop at the first FALSE
+    return _lazy_and(*thunks)
+
+
+def missing(bs, x, pays):
+    S = x["rules"]
+    F = {k: fires(v) for k, v in S.items()}
+    MEAS = "private.project.measures"
+
+    def reads_of(rid, r):
+        g = r.g
+        if rid == "LL97-COV-001":
+            g("public.cbl.on_ll97_cbl")
+        elif rid in ("LL97-PATH-001", "FT-INFO-001", "STK-INFO-001"):
+            r.ref("LL97-COV-001", None)
+        elif rid in ("LL97-PEN-001", "LL97-PEN-003"):
+            if _pre_list(lambda: r.ref("LL97-COV-001", F["LL97-COV-001"]), lambda: r.ref("LL97-PATH-001", x["outputs"]["LL97-PATH-001.article_320"]),
+                         lambda: r.ref("LL97-PATH-001", True)) is not False:
+                r.refs += ["LL97-EMI-001", "LL97-LIM-001"] if rid == "LL97-PEN-001" else ["LL97-EMI-002", "LL97-LIM-002"]
+        elif rid == "LL97-PEN-002":
+            r.ref("LL97-COV-001", None); r.ref("LL97-PATH-001", None)
+            if g("public.cbl.dof_gsf") is None:
+                g("public.pluto.gsf_total")
+            if g("public.cbl.dof_gsf") is None:  # cap re-reads the same coalesce
+                g("public.pluto.gsf_total")
+        elif rid == "FT-ELIG-001":
+            g("private.building.sector_for_flextech")
+        elif rid == "FT-ELIG-002":
+            g("private.coned_account.sbc_paid")
+        elif rid == "FT-ELIG-003":
+            g("private.building.in_operation_more_than_1yr")
+        elif rid == "FT-EXCL-001":
+            g("private.building.customer_controls_hvac")
+        elif rid == "FT-EXCL-002":
+            g("private.study.service_type")
+        elif rid == "FT-PAY-001":
+            sec = g("private.building.sector_for_flextech")  # let sector
+            # let rate: if-chain on sector: reads only params
+            cond = _lazy_and(lambda: None if sec is None else sec == "safety_net_hospital",
+                             lambda: CMP(g("private.study.first_time_flextech_participant"), "==", True))
+            if cond is not None:
+                g("private.study.study_cost_usd")
+            for k in ("FT-WIN-001", "FT-ELIG-001", "FT-ELIG-002", "FT-ELIG-003", "FT-EXCL-001", "FT-EXCL-002"):
+                r.ref(k, None)
+            g("private.building.annual_energy_expenditure_usd")
+        elif rid == "FT-CAP-002":
+            if g("private.study.entity_flextech_2yr_total_usd") is not None:
+                r.ref("FT-PAY-001", None)
+        elif rid == "CE-ELIG-001":
+            _pre_list(lambda: IN(g("private.coned_account.account_class"), ["commercial", "industrial"]),
+                      lambda: CMP(g("private.coned_account.directly_metered"), "==", True))
+        elif rid == "CE-EXCL-001":
+            g("private.building.is_multifamily_per_coned")
+        elif rid == "CE-ELIG-002":
+            _pre_list(lambda: CMP(dec(g("public.pluto.res_area")), ">", D(0)), lambda: CMP(dec(g("public.pluto.com_area")), ">", D(0)))
+        elif rid == "CE-ELIG-003":
+            g("private.coned_account.rolling12_avg_peak_kw")
+        elif rid == "CE-INFO-001":
+            _pre_list(lambda: CMP(dec(g("private.coned_account.rolling12_avg_peak_kw")), ">=", D(100)),
+                      lambda: CMP(dec(g("private.coned_account.rolling12_avg_peak_kw")), "<=", D(300)),
+                      lambda: CMP(g("private.coned_account.account_class"), "==", "commercial"))
+        elif rid == "CE-ELIG-004":
+            g("private.coned_account.gas_service_class")
+        elif rid == "CE-ELIG-005":
+            g("private.building.new_construction")
+        elif rid == "CE-ELIG-006":
+            _lazy_or(lambda: CMP(g("private.building.gut_renovation"), "==", True),
+                     lambda: CMP(g("private.building.existing_equipment_fully_operational"), "==", True))
+        elif rid == "CE-EXCL-002":
+            L = "private.prior_incentives.applied_or_received_same_project"
+            _lazy_or(*(lambda t=t: IN(t, g(L)) for t in ("NYSERDA_OTHER", "CONED_OTHER", "OTHER_UTILITY")))
+        elif rid in ("CE-PAYE-001", "CE-PAYG-001"):
+            grp = "elec" if rid == "CE-PAYE-001" else "gas"
+            for _let in ("raw", "cost"):
+                ms = g(MEAS)
+                if ms is not None:
+                    for i, m in enumerate(ms):
+                        rid_ = r.el(MEAS, i, m, "rate_id")
+                        if rid_ is None:
+                            continue
+                        if RATES[rid_][1] != grp:
+                            continue
+                        if _let == "raw":
+                            r.el(MEAS, i, m, "quantity")
+                        r.el(MEAS, i, m, "cost_usd")
+                        if CMP(dec(g("public.pluto.res_area")), ">", D(0)) is True:
+                            r.el(MEAS, i, m, "scope_share")
+            for k in ("CE-WIN-001", "CE-ELIG-001", "CE-ELIG-005", "CE-ELIG-006", "CE-ELIG-003" if grp == "elec" else "CE-ELIG-004", "CE-EXCL-001", "CE-EXCL-002"):
+                r.ref(k, None)
+        elif rid == "CE-PAY-001":
+            for k in ("CE-PAYE-001", "CE-PAYG-001"):  # lets eligible_cost and raw read both fires
+                r.ref(k, None)
+            r.ref("CE-TIME-001", None)
+        elif rid == "CE-NWS-002":
+            ms = g(MEAS)
+            if ms is not None:
+                for i, m in enumerate(ms):
+                    rid_ = r.el(MEAS, i, m, "rate_id")
+                    if rid_ is not None and RATES[rid_][2] == "custom":
+                        r.el(MEAS, i, m, "peak_kw_saved")
+        elif rid == "CE-NWS-001":
+            ms = g(MEAS)
+            if ms is not None:
+                for i, m in enumerate(ms):
+                    rid_ = r.el(MEAS, i, m, "rate_id")
+                    if rid_ is None or RATES[rid_][2] == "none":
+                        continue
+                    if RATES[rid_][2] == "custom":
+                        r.ref("CE-NWS-002", None)
+                        if S["CE-NWS-002"] != "TRUE":
+                            continue
+                    r.el(MEAS, i, m, "peak_kw_saved"); r.el(MEAS, i, m, "cost_usd")
+            _pre_list(lambda: r.ref("CE-PAYE-001", F["CE-PAYE-001"]), lambda: r.ref("CE-PAY-001", F["CE-PAY-001"]),
+                      lambda: CMP(g("public.zones.coned_jamaica_network"), "==", True), lambda: r.ref("CE-NWS-004", F["CE-NWS-004"]))
+            g("private.project.total_project_cost_usd"); r.ref("CE-PAY-001", None)
+        elif rid == "CE-NWS-003":
+            g("public.zones.coned_jamaica_network")
+        elif rid in ("ICAP-SEQ-001", "ICAP-SEQ-002"):
+            want = rid == "ICAP-SEQ-001"
+            thunks = [lambda: r.ref("ICAP-WIN-001", F["ICAP-WIN-001"]), lambda: CMP(g("private.project.requires_dob_permit"), "==", want)]
+            if want:
+                thunks += [lambda: r.ref("ICAP-EXCL-001", F["ICAP-EXCL-001"] is not True), lambda: r.ref("ICAP-EXCL-002", F["ICAP-EXCL-002"] is not True)]
+            _pre_list(*thunks)
+        elif rid in ("ICAP-SEQ-003", "ICAP-SEQ-004"):
+            r.ref("ICAP-SEQ-001", None)
+        elif rid == "ICAP-EXCL-001":
+            a, c = dec(g("private.building.rentable_sf_residential")), dec(g("private.building.rentable_sf_total"))
+            if a is None or c is None or c == 0:
+                g("public.pluto.res_area"); g("public.pluto.gsf_total")
+        elif rid == "ICAP-EXCL-002":
+            _pre_list(lambda: CMP(g("public.borough"), "==", "MN"), lambda: CMP(g("public.zones.mn_south_of_96th_centerline"), "==", True),
+                      lambda: CMP(g("public.zones.mn_south_of_59th_centerline"), "==", False))
+        elif rid == "ICAP-EXCL-003":
+            _pre_list(lambda: CMP(g("public.borough"), "==", "MN"), lambda: CMP(g("public.zones.mn_south_of_59th_centerline"), "==", True))
+        elif rid == "ICAP-MIN-001":
+            if g("private.building.taxable_assessed_value_usd") is None:
+                g("public.pluto.assessed_total_usd")
+            g("private.project.planned_capex_usd")
+        elif rid == "ICAP-INFO-002":
+            _pre_list(lambda: CMP(dec(g("public.pluto.exempt_total_usd")), ">=", dec(g("public.pluto.assessed_total_usd"))),
+                      lambda: CMP(dec(g("public.pluto.assessed_total_usd")), ">", D(0)))
+        elif rid == "STK-EXCL-001":
+            _pre_list(lambda: r.ref("FT-PAY-001", F["FT-PAY-001"]), lambda: r.ref("CE-PAY-001", F["CE-PAY-001"]))
+        elif rid == "STK-CAP-001":
+            r.ref("CE-NWS-001", None)
+        # every other rule is two-valued (known()/as_of/is_true guards) and can never be PENDING
+
+    memo = {}
+
+    def miss(rid):
+        if rid in memo:
+            return memo[rid]
+        memo[rid] = []
+        r = _Reads(bs)
+        reads_of(rid, r)
+        out = list(r.paths)
+        for ref in r.refs:
+            if S.get(ref) == "PENDING":
+                out += miss(ref)
+        memo[rid] = list(dict.fromkeys(out))
+        return memo[rid]
+
+    allm = []
+    for rid, st_ in S.items():
+        if st_ == "PENDING":
+            allm += miss(rid)
+    return sorted(set(allm))
