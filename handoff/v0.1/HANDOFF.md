@@ -36,7 +36,7 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 | `rules/stacking.yaml` | same-project warning (FlexTech study vs ConEd measures, distinct projects by gate decision), NWS stack cap, shared-PNR timeline, stack total |
 | `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
 | `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
-| `test_vectors/` | 12 recorded fixtures + 47 golden vectors (12 real public-only, 5 real + synthetic owner answers, 30 boundary/cap/exclusion) |
+| `test_vectors/` | 12 recorded fixtures + 116 golden vectors (12 real public-only, 5 real + synthetic owner answers, 80 boundary/cap/exclusion/equality, 19 window-boundary W01–W19); `expect` covers every rule, edge and output, missing inputs included, all oracle-derived; 9 carry `disputed` (D6/D7, build/DISAGREEMENTS.md) |
 
 Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (171) ·
 G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
@@ -59,9 +59,9 @@ into the package is deferred because no test can exercise it without the network
 
 **P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, both modes (CONSERVATIVE,
 UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
-`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all 47 vectors,
+`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all golden vectors,
 every key present in `expect.rules`, `edges` (key `RULE:before<rel>after:SEV`), `outputs`, `payouts` and `totals`
-matches exactly; `missing_includes` ⊆ missing inputs. `expect` is a subset: the oracle omits output-only rules
+matches exactly; `missing_inputs` equals the oracle's set exactly (oracle-derived since 2026-12-08). `expect` is a subset: the oracle omits output-only rules
 (LL97-PATH-001, LL97-COV-002 report through `outputs`) and lists payouts only for TRUE rules. A solver key absent from
 `expect` is not a disagreement.
 
@@ -74,17 +74,32 @@ matches exactly; `missing_includes` ⊆ missing inputs. `expect` is a subset: th
 - **T3 consistency:** each rule has exactly one outcome; an exclusion that is TRUE forces its dependent payout FALSE;
   no TRUE rule has an UNKNOWN payout.
 - **T4 traceability:** every dossier line maps to a rule_id (with ≥1 G2-verified citation) or a policy_id.
-- **T5 information monotonicity:** for rules whose expressions avoid `known`, `is_true`, `is_false`, `coalesce`,
-  filling an UNKNOWN leaf never flips TRUE↔FALSE. The verifier lists the exempt rules it skipped.
+- **T5a pre-edge monotonicity (gate 2026-12-08, replaces T5):** per rule, before edges and FATAL forcing, filling an
+  UNKNOWN leaf never flips TRUE↔FALSE; intentional collapses (e.g. CE-TIME-001) sit on an explicit allowlist built
+  from counterexamples. **T5b edges are a one-way door:** filling an event date can move a rule TRUE/PENDING→FALSE,
+  never FALSE→TRUE.
+- **valid_state(s), mandatory (gate):** tiered: schema tier (types, enums, non-negative money, shares in [0,1],
+  dates ordered where the schema says so) and domain tier (e.g. MN zone flags ⇒ borough MN, Σ measure cost ≤ total
+  project cost where a theorem is stated under it). Every proof also checks sat(valid_state ∧ antecedent): a vacuous
+  proof reports VACUOUS, never PROVED.
+- **Encoding bounds (gate):** K=4 measures, K=6 property uses in Z3 (no golden lot exceeds 6); random property tests
+  at K=10. scope_share: exact QF_NRA (nlsat, 5 s) on single-state ConEd slices; grid {0, .01, .25, .5, .6, .75, .99, 1}
+  plus Hypothesis for two-copy relational theorems. Every query is sliced to the rule's cone of influence.
+- **T8 blind invariants (travis, gate):** T8-1..T8-5 as written in build/BRIEF_P4.md; counterexamples are reported
+  with the minimal added antecedent, never silently weakened.
+- **Reporting buckets (gate):** "interpreter & encoding soundness" = T1, T2-caps, T2-STK, T3, T7; "specification &
+  reading evidence" = T2-NWS, T2-cons≤upside, T5a/b, mutation kill rate (build/MUTATION.md), blind diff
+  (build/BLIND_DIFF.md), T8.
 - **T6 boundaries:** for every `operator_text` threshold, fuzz equality and ±ε (and ±1 day for date edges); outcomes
   follow §4.
-- **T7 equivalence:** Python evaluator ≡ Z3 encoding on ≥ 10k random states + all golden and boundary states.
+- **T7 equivalence:** Python evaluator ≡ Z3 encoding on ≥ 10k random states + all golden and boundary states; a Z3
+  rational rounded half-even to 28 significant digits equals the Decimal result (gate).
 
 **P5 — dossier_generator** (`stackcheck/dossier.py`): per lot, a markdown/HTML dossier: conservative and upside stack
 (labelled with the upside assumptions each dollar rides on), LL97 exposure beside (never netted), a timeline of OPEN
 FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), traps, owner questions from
 `missing_input_prompt`, each line citing doc/page/section; any number depending on a policy is labelled
-"policy-dependent". Check: render all 47 vectors; T4 test passes on the output.
+"policy-dependent". Check: render all golden vectors; missing inputs as rounds ("blocking now" + non-blocking "likely next", D1); T4 test passes on the output.
 
 Dossier wording required by the gate (2026-12-08):
 - STK-EXCL-001 TRUE or PENDING → "Get ConEd's written confirmation that the FlexTech study is a separate project before
