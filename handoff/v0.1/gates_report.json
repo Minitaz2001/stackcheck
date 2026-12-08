@@ -5,7 +5,7 @@
   "citations_checked": 171,
   "table_rows_checked": 262,
   "dag_edges": 17,
-  "ambiguity_entries": 31,
+  "ambiguity_entries": 32,
   "golden_vectors": 47,
   "dsl_expressions": 168
  },

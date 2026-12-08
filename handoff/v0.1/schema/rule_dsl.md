@@ -163,8 +163,8 @@ upside_assumptions:
 ```
 
 The CONSERVATIVE stack evaluates rules as written. The UPSIDE stack re-evaluates with every `replace` substituted by
-its `with`, and additionally treats a PENDING rule's UNKNOWN leaf as satisfied only when an upside assumption names
-that leaf. Each upside dollar in the dossier lists the assumption names it depends on. No other literal defaults exist.
+its `with`; that substitution is the whole of UPSIDE mode (no other check runs). Each upside dollar in the dossier lists
+the assumption names it depends on. No other literal defaults exist.
 
 UPSIDE is a whole-stack evaluation: a `replace` applies only inside the rule that declares it (other rules reading the
 same reference see its normal value), and every `outputs.<rule>` reference read during the UPSIDE pass returns that

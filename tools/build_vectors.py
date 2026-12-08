@@ -206,7 +206,9 @@ def vec(vid, kind, desc, as_of, public, private, fixture=None, zone_note=None, t
          "provenance": exp["prov"]}
     if kind == "real_public":
         v["expect"]["missing_includes"] = ["private.coned_account.account_class", "private.coned_account.rolling12_avg_peak_kw",
-                                           "private.building.sector_for_flextech", "private.study.study_cost_usd"]
+                                           "private.building.sector_for_flextech"]
+        # D1 (2026-12-08, travis: option 2+3): study cost is not asked while the sector is unknown; lazy `if` reads
+        # neither branch of FT-PAY-001's hospital tier. P5 stages the interview in rounds.
     return v
 
 

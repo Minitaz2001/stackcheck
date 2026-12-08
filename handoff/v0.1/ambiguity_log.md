@@ -135,6 +135,19 @@ to specific cases (hospitals in DACs, industrial electrification) or are discret
 **default:** bottom of the range; tops only as upside (`rate_mf_affordable`, `rate_industrial`). Commercial 75% is
 hospital-only (fn 6), so it is never an upside for an office.
 
+### A-FT-HOSP-TIER (raised at the 2026-12-08 review, open)
+PON 4192 p3 footnote 6: first-time Safety Net Hospitals "and Hospitals located in a Disadvantaged Community" are
+"eligible for up to 75% cost-share, up to $250,000, and up to 50% cost-share after that, capped at $500,000". Two
+readings of "$250,000": a bracket on **study cost** (75% of the first $250k of cost, so at most $187,500 of cost-share
+from the tier) or a cap on **cost-share** (75% until NYSERDA has paid $250,000, i.e. the first $333,333.33 of cost),
+parallel to "capped at $500,000", which is cost-share. The schema also has no DAC flag, so a DAC hospital falls to the
+commercial 50%.
+**encoded now:** study-cost bracket, safety-net only (FT-PAY-001 `hospital_first_tier_cap_usd: 250000` applied to
+study cost; the oracle does the same, so 47/47 agreement could not see it). Study $400k: $262,500.
+**flip →** cost-share cap: `min(cost × 0.75, 250000 + (cost − 250000/0.75) × 0.50)`, $283,333.33 on $400k; plus a
+`private.building.in_disadvantaged_community` leaf and the DAC-hospital branch. No golden vector has a hospital
+sector, so no dollar in v0.1 moves. Reviewer's reading (cost-share) is the more natural one for parallel wording.
+
 ### A-FT-CAP-DISCRETION
 NYSERDA "may limit the cost share associated with a study" and may cap an entity at $1M per two years (fn 10).
 **default:** shown as an estimate; FT-CAP-002 fires a warning (not a reduction) when the entity's 2-yr total crosses $1M.

@@ -202,8 +202,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -404,8 +403,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -606,8 +604,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -816,8 +813,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -1019,8 +1015,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -1229,8 +1224,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -1436,8 +1430,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -1634,8 +1627,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -1832,8 +1824,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -2046,8 +2037,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -2256,8 +2246,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
@@ -2476,8 +2465,7 @@
     "missing_includes": [
      "private.coned_account.account_class",
      "private.coned_account.rolling12_avg_peak_kw",
-     "private.building.sector_for_flextech",
-     "private.study.study_cost_usd"
+     "private.building.sector_for_flextech"
     ]
    },
    "provenance": {
