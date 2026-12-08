@@ -613,7 +613,7 @@ def _ev(node, env, loops):
             return UNKNOWN
         has_unknown = False
         for it in values:
-            if it is UNKNOWN:
+            if it is UNKNOWN or it is None:  # a null list item is UNKNOWN (§3a), never a value that matches nothing (D10)
                 has_unknown = True
             elif type(it) is type(x) and it == x:
                 return True

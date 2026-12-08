@@ -1,0 +1,21 @@
+{
+ "vectors": 116,
+ "vector_mismatches": {},
+ "random_states": 10000,
+ "by_kind": {
+  "perturbed": 6928,
+  "uniform": 3072
+ },
+ "random_mismatches": 0,
+ "first_mismatches": [],
+ "seconds": 463.9,
+ "rules_dir": null,
+ "leaves": 109,
+ "K": {
+  "private.project.measures": 4,
+  "public.ll84.property_uses": 6,
+  "public.cbl.compliance_pathways": 5,
+  "private.prior_incentives.applied_or_received_same_project": 5,
+  "public.cbl.bins": 2
+ }
+}

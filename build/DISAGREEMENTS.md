@@ -121,3 +121,96 @@ already matched on all 58 rules after the oracle was widened to cover them.
   date with `coalesce(event, as_of)`, as CE-WIN-001 already does; LL97 year ranges key on `ll84.report_year`, not
   as_of. Add the four probes as vectors. The blind encoding found the ConEd instance only because it was the only
   program re-encoded.
+
+## D2 — CE-NWS-001 cap goes negative when CE-PAY-001 exceeds total project cost (T8-1, 2026-12-08) — FIXED per gate decision 11
+
+- **Found by:** T8-1 "CE-NWS-001 payout ≥ 0" (travis's blind invariant), run unclamped first as decision 11 asked.
+  Counterexample (both modes): measure cost $2,000,000, total_project_cost $999,999, CE-PAY-001 $1,000,000 (account
+  cap), NWS cap `total_project_cost − CE-PAY-001.payout` = −$1, so CE-NWS-001 TRUE with payout −$1.
+- **Does it need an invalid total_project_cost?** Yes. Under "Σ known live measure cost ≤ total_project_cost" the
+  invariant is PROVED (grid) in both modes; the first attempt at that assumption was vacuous on unknown gas-measure
+  costs and had to be tightened to known costs only. T2-NWS (CE + NWS ≤ project cost) was PROVED unclamped: the `min`
+  already enforces the sum; the defect is the sign of the bonus alone.
+- **Fix:** cap is now `max(0, total_project_cost − CE-PAY-001.payout)` in `coned_ci.yaml` and the oracle; no golden
+  vector moved; T8-1 NWS ≥ 0 PROVED (exact) in both modes after the clamp.
+
+## D10 — a null item inside a list was read as a known value that matches nothing (T7 random states, 2026-12-08) — FIXED
+
+- **Found by:** T7, 11 of 10,000 random states, all with a null *inside* a scalar list (`compliance_pathways: [null]`,
+  `applied_or_received_same_project: [null]`). Schema-invalid input (items are non-null), produced by my generator.
+- **Interpreter:** `dsl.In` skipped `None` items as non-matching, so `[null]` meant "no competing incentive" and
+  CE-EXCL-002 went FALSE; `0 in [null]` made LL97 PATH/PEN rules FALSE. **Encoding:** UNKNOWN item, so PENDING.
+- **Contract:** null is UNKNOWN (§3a). The interpreter was wrong; fixed in `dsl.py` (`it is None` → UNKNOWN). The
+  deeper gap: the solver does not validate input against `building_state.json`, so schema-invalid states get answers.
+
+## D11 — `coalesce(private.events.X, as_of)` defaults an unreported event to "today" (T5b, 2026-12-08) — OPEN, human gate
+
+- **Found by:** T5b (edges/events are a one-way door: filling an event date may move a rule TRUE/PENDING→FALSE, never
+  FALSE→TRUE). 18 counterexamples = 9 rules × 2 modes. One is by design (FT-TIME-001, a `known()` relevance gate,
+  allowlisted). Eight are this:
+- **Shape:** CE-WIN-001 `coalesce(coned_application_submitted, as_of) <= 2026-12-31`; as_of 2027-01-01 with no
+  application date → FALSE ("too late to apply"); fill in an application date of 2026-12-31 → TRUE. Same in
+  CE-TIME-001 (completion), CE-NWS-004 (application), and downstream in CE-PAYE/PAYG/PAY, STK-EXCL, STK-SEQ.
+- **Contract:** rule_dsl §2 allows coalesce "only to fall back from one data source to another ... never to supply a
+  literal default for an unknown fact". `as_of` is not a source for a filing date; it is a default meaning "not filed
+  yet, so at the earliest today". The rules break their own contract, and T5b is how it surfaced.
+- **Stakes:** an owner who filed on time but did not enter the date is told, confidently, that the window is closed.
+  In CONSERVATIVE, PENDING and FALSE both count $0, so the totals do not move; the dossier sentence and the owner
+  question do.
+- **Interaction with D9:** my proposed D9 fix spreads `coalesce(event, as_of)` to FT, ICAP and NWS. D11 says that
+  pattern is itself the problem, so D11 has to be decided first.
+- **Research agent's pick:** PENDING with an owner question. Encode the deadline as
+  `coalesce(event <= deadline, if(as_of <= deadline, true, null))` (a fallback between two
+  readings of the same fact, no literal default, no `known()`): still open today → TRUE; past the deadline
+  with no date → PENDING ("did you file before 2026-12-31?"). Alternative: keep the closed-world reading ("an event
+  with no date has not happened") but write it into events.yaml and §2, and restate T5b to exempt it.
+
+**D11 addendum (blind Z3 diff + T5a, 2026-12-08 evening).**
+- *The schema itself says the two meanings are one:* `building_state.json` events: "null = not yet / unknown". D11 is that
+  conflation, and the rules picked "not yet".
+- *The blind encoding wrote the same pattern* (`coalesce(event, as_of)` in CE-TIME-001, CE-NWS-004) without seeing mine.
+  So the DSL contract and the schema teach it; it is not one author's slip.
+- *But the blind encoding adds a lower bound I lack:* completion cannot precede installation, so
+  `coalesce(completion_submitted, coalesce(equipment_install_complete, as_of))`. Witness: as_of 2026-01-01,
+  install complete (scheduled) 2026-10-16, completion unknown → mine CE-TIME-001 TRUE (full 2026 rates in
+  CONSERVATIVE), blind FALSE. Mine is wrong there: a known install date after the deadline already decides it.
+- *T5a says my D11 pick is not monotone either:* "still open today → TRUE" flips to FALSE when a late date is filled
+  (CE-WIN-001, CE-TIME-001, CE-NWS-004, ICAP-WIN-001: all 4 are T5a counterexamples, labelled D11).
+- **Revised pick:** split the deadlines by who controls them. *Action windows* (apply by: CE-WIN-001, CE-NWS-004's
+  application leg, ICAP-WIN-001's permit leg) stay TRUE while `as_of <= deadline`. That is a planning assumption
+  ("you can still do this"). Allowlist it in T5a with that wording. *Outcome deadlines* (complete / ready by:
+  CE-TIME-001, CE-NWS-004's install leg) are PENDING until the event or a known lower bound decides them, using the
+  blind encoding's install-complete bound. **Dollar effect:** only for as_of before 2026-10-16. In CONSERVATIVE, the
+  full-rate C&I payout then waits for a completion date. For live use (as_of today, 2026-12-08) the two readings
+  agree, because the Oct 15 deadline has passed.
+
+## D12 — per-measure `replaces_operational_equipment` is never read (blind Z3 diff, 2026-12-08) — OPEN, research agent says rules defect
+
+- **Found by:** blind chain-dollar diff, CONSERVATIVE CE-PAY-001 mine > blind. In the witness, mine's CE-PAYE-001 pays
+  $999,999.69 and blind's pays $0 for the same measures. Traced through both interpreters (Z3 and Python agree to
+  the cent).
+- **Source:** ConEd C&I manual p9: "All incentives provided are for replacement of existing fully operational systems
+  unless the project is a gut renovation."
+- **Mine:** a building-level gate only (CE-ELIG-006: `gut_renovation or existing_equipment_fully_operational`). The
+  per-measure flag exists in the schema (`project.measures[].replaces_operational_equipment`), and my own
+  CE-ELIG-006 note names it as the sequence-trap flag. **No rule, and not the oracle, reads it.** A project whose
+  building is "fully operational" but where one measure replaces a dead chiller gets that measure paid.
+- **Blind:** each payout sums only measures with
+  `coalesce(m.replaces_operational_equipment, building.existing_equipment_fully_operational) == true or gut_renovation`.
+  It applies this in CE-PAYE-001, CE-PAYG-001, CE-NWS-002 and CE-NWS-001.
+- **Why the suite missed it:** no golden vector sets the per-measure flag to false while the building flag is true;
+  the oracle shares the omission. This is the mutation lesson again: a shared wrong reading is invisible to
+  vectors.
+- **Research agent's pick:** adopt the blind reading in rules and oracle. Add two vectors (one measure on failed
+  equipment, building flag true; and the same with gut renovation). **Moves conservative dollars** (down) whenever
+  that flag is false.
+
+## D13 — `applied_or_received_same_project` containing CONED_CI (blind Z3 diff, 2026-12-08) — OPEN, schema question
+
+- **Found by:** blind diff, CE-EXCL-002. The blind encoding treats CONED_CI in the list as a disqualifying prior
+  incentive. That zeroes every ConEd dollar, NWS included (chain witnesses, both modes). Mine ignores CONED_CI there.
+- **Cause:** the schema field has no description, and its enum includes the program being evaluated. "Applied for
+  CONED_CI for this project" is true of every applicant, or it means an earlier award for the same measures.
+- **Research agent's pick:** keep mine. Write the description: "incentives other than the application being
+  evaluated; CONED_CI only for an earlier, separate C&I award for these measures." Leave duplicate-award detection out
+  of scope. The blind reading turns an honest checkbox into a $0 dossier, which is the worse error.

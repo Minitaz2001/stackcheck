@@ -246,7 +246,7 @@ def coned(bs, x, upside=False):
                 break
             bonus += min(kw * 2000, c)
     tpc = dec(pr.get("total_project_cost_usd"))
-    amt = None if (bonus is None or tpc is None) else min(bonus, tpc - ce_pay)
+    amt = None if (bonus is None or tpc is None) else min(bonus, max(D(0), tpc - ce_pay))  # D2: clamped (gate decision 11)
     pre = AND(fires(R["CE-PAYE-001"]), fires(R["CE-PAY-001"]), CMP(nws, "==", True), fires(R["CE-NWS-004"]))
     o = outcome(as_of, ("2026-01-01", "2026-12-31"), pre, False, amt)
     x["_nws_live"] = o != "FALSE"

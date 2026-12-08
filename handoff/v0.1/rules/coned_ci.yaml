@@ -312,7 +312,7 @@ rules:
     exceptions: []
     payout_formula: "raw_bonus"
     caps:
-      - {expr: "private.project.total_project_cost_usd - outputs.CE-PAY-001.payout", basis: "up to 100% of the total project cost, including all offers through the C&I program", citation_ref: 0}
+      - {expr: "max(0, private.project.total_project_cost_usd - outputs.CE-PAY-001.payout)", basis: "up to 100% of the total project cost, including all offers through the C&I program", citation_ref: 0}
     mutual_exclusions: []
     chronological_prerequisites:
       - {before: coned_nws_pre_mv_complete, after: equipment_install_start, relation: "<", severity: FATAL, effect: "Custom NWS pathway: installation may not start before NWS pre-installation measurement is completed or waived (bonus is lost, base C&I incentive unaffected)."}

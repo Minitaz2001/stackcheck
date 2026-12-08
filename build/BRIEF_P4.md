@@ -46,6 +46,19 @@ blind diff). Every query sliced to the cone of influence of the rules it names.
 `pytest -q` green (theorem tests report PROVED / VACUOUS / COUNTEREXAMPLE explicitly, a counterexample is a logged
 finding, not a red test), `build/THEOREMS.md` written with the two reporting buckets, and the blind Z3 diff run.
 
-## result
+## result (2026-12-08)
 
-(written at the end of the phase)
+Done-when met: `pytest -q` green (421 passed, 9 xfailed), THEOREMS.md written with both buckets, blind Z3 diff run
+(BLIND_DIFF.md, BLIND_Z3.json).
+
+- **Soundness bucket all PROVED:** T1 8, T2-caps 8, T2-STK 2, T3 146. T7: 116 vectors + 10,000 random states, 0
+  mismatches at 28 digits (the first run found D10, an interpreter bug, now fixed).
+- **Specification bucket:** T2-NWS and cons ≤ upside PROVED (grid); T8-1 PROVED (eligible-cost cap exactly, the rest on
+  the grid); T8-2 10, T8-3 2 + witness, T8-4 2 (point $262,500; D3 decides it), T8-5 6. T5a 40 and T5b 18
+  counterexamples, every one labelled: 32 by-design allowlist entries, the rest D11.
+- **Findings this phase:** D2 (NWS cap negative, clamped), D10 (fixed), D11, D12, D13, and a valid_state gap (Σ measure
+  cost ≤ total project cost, added to the domain tier; it was producing witnesses no real project has).
+- **D8 under both readings:** T3/T2-NWS/T8-1/T8-2 hold under either, so D8 stays a reading question
+  (`variants/d8_blind`, `THEOREMS_D8blind.json`).
+- **Not established:** beyond K (covered only by the K=10 Hypothesis properties), off the share grid, or about the
+  reading itself, which only the blind diff and mutation run test.

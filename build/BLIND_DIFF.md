@@ -27,5 +27,47 @@ under my decomposition, not the decomposition.
 no PIOL-before-pre-inspection edge (blind says manual p6 and application p1 give opposite orders); air compressors
 grouped under the custom 15 kW threshold (schema cannot tell 1:1 from multi-compressor).
 
-**Next:** the Z3 rule-by-rule diff with upstream outputs as free shared variables (P4) can only find more of the
+## Z3 diff (P4, 2026-12-08): `python -m stackcheck.blind_diff` → `BLIND_Z3.json`
+
+Two encoders share leaf names and one string-code table. Every query runs under the domain valid_state of both.
+
+**Chain diff** (the one that counts): dollars of CE-PAY-001, CE-NWS-001 and the stack total as functions of the state
+alone, asked in both directions (mine > blind, mine < blind), both modes. All 12 queries are SAT, so on the full
+state space the two encodings disagree in dollars both ways. Each witness was turned back into a BuildingState and
+run through both Python interpreters (`trace` in blind_diff.py). The interpreters reproduce the Z3 dollars, and
+the trace names the first rule that diverges. The 12 witnesses fall into five families, three of them new:
+
+| family | first divergence | direction | class |
+|---|---|---|---|
+| **per-measure "replaces operational equipment" gate** | CE-PAYE/PAYG/NWS-002 | mine pays more | **D12: defect in mine and oracle** (manual p9; schema has the flag, nothing reads it) |
+| **CONED_CI in prior-incentive list** | CE-EXCL-002 | blind $0 everything | **D13: schema question** (field undescribed, enum contains the program itself) |
+| **install-complete as lower bound on completion** | CE-TIME-001, CE-NWS-004 | mine pays more (back-dated as_of) | **D11 addendum**: blind's bound is right; both share `coalesce(event, as_of)` |
+| measure scope_share unknown → building share | CE-PAYE/PAYG, CE-NWS-002 (+CE-ELIG-002 polarity) | blind decides where mine is PENDING | reading; mine kept (§2: a building share is not a source for a measure share) |
+| NWS cap basis | CE-NWS-001 | either | reading: mine caps at total_project_cost − C&I payout. Blind caps per measure at cost − allocated C&I payout, and overall at eligible cost − full-2026 payout. Blind is tighter when the project has non-eligible cost |
+
+Rerun under the tightened domain tier (Σ measure cost ≤ total project cost): same families. The NWS-cap witness
+drops out (it needed the inconsistent cost), and D8 surfaces as its own witness: mine CE-NWS-001 PENDING, blind
+$31,999, because CE-PAY-001 is PENDING in CONSERVATIVE.
+
+Also visible, already known: air compressor (`prescriptive_or_custom`) counted toward the 15 kW custom minimum by
+the blind encoding (its notes flagged this; behaviour now confirmed); D8; D9.
+
+**A valid_state gap the chain diff exposed** (and T2-NWS / T8-1 with it): several witnesses had total_project_cost below
+the sum of the measures' costs, which no real project has. The domain tier now requires Σ known measure cost ≤
+total_project_cost. All 116 golden vectors satisfy it.
+
+**Local diff** (per rule, upstream outputs free and shared): attribution only. The free upstream inputs are Kleene-
+consistent and non-negative but not jointly feasible: CE-PAY-001 can see CE-PAYE-001 TRUE while CE-WIN-001 is FALSE.
+So local disagreements over-approximate. They confirm the gate-placement families in the table above (blind folds
+CE-EXCL-001 into CE-ELIG-001 and reads CE-ELIG-001 from CE-ELIG-003/004/INFO). Per rule they also enumerate every
+distinct (mine, blind) Kleene outcome pattern, up to 8. Equal under local diff: CE-WIN-001, CE-EXCL-001,
+CE-ELIG-005, CE-ELIG-006.
+
+**Independence check on the blind run.** It saw my decomposition (rule ids, kinds, citations), not my
+expressions. It reproduced my D9/D11 deadline pattern on its own, so that pattern comes from the DSL contract and
+the schema's "null = not yet / unknown", not from copying. Its disagreements are concentrated in the clauses where
+my rules are silent (D12) or the schema is (D13). That is the profile you would expect from an independent reading
+that inherits shared priors, not from a second copy of mine.
+
+**Superseded note (pre-Z3):** the Z3 rule-by-rule diff with upstream outputs as free shared variables (P4) can only find more of the
 first two classes; the representation classes need a normalisation (absent ≡ $0) before diffing.

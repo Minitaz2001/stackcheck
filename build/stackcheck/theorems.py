@@ -1,0 +1,608 @@
+"""P4 verifier suite: theorems over the Z3 encoding (stackcheck.z3enc).
+
+Every check is reported as one of
+  PROVED          unsat(valid_state ∧ antecedent ∧ ¬consequent), and sat(valid_state ∧ antecedent) (non-vacuity)
+  PROVED (grid)   same, after fixing every share leaf in the query to the gate's grid (nonlinear fallback)
+  VACUOUS         unsat(valid_state ∧ antecedent): the proof would be empty, so it is never reported as PROVED
+  COUNTEREXAMPLE  a model of valid_state ∧ antecedent ∧ ¬consequent, rendered as BuildingState leaves
+  UNKNOWN         the solver timed out on every route
+A theorem names the rules it is about (unlike the interpreter and the encoding, which name none); the query only
+contains the terms of those rules and the leaves they read, and valid_state is sliced to those leaves.
+
+    python -m stackcheck.theorems [--rules DIR] [--out THEOREMS.json]
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import random
+import re
+import time
+from dataclasses import asdict, dataclass, field
+from decimal import Decimal
+from pathlib import Path
+
+import z3
+
+from .z3enc import EDGE, FALSE, SV, TRUE, Encoder, boolv, num
+
+GRID = ["0", "0.01", "0.25", "0.5", "0.6", "0.75", "0.99", "1"]
+SHARE_LEAVES = ("scope_share", "commercial_share_of_mixed_use")
+HANDOFF = Path(__file__).resolve().parents[2] / "handoff" / "v0.1"
+
+
+# ---------------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------------
+
+def consts(*es):
+    seen, out, stack = set(), set(), [e for e in es if e is not None]
+    while stack:
+        x = stack.pop()
+        if not z3.is_expr(x):
+            continue
+        i = x.get_id()
+        if i in seen:
+            continue
+        seen.add(i)
+        if z3.is_const(x) and x.decl().kind() == z3.Z3_OP_UNINTERPRETED:
+            out.add(x)
+        else:
+            stack.extend(x.children())
+    return out
+
+
+def prime(c):
+    return z3.Const(c.decl().name() + "'", c.sort())
+
+
+@dataclass
+class Result:
+    theorem: str
+    name: str
+    mode: str
+    status: str
+    method: str = "exact"
+    detail: str = ""
+    cex: dict = field(default_factory=dict)
+    seconds: float = 0.0
+    tier: str = "domain"
+
+
+class Prover:
+    def __init__(self, enc: Encoder, timeout_ms=5000):
+        self.enc = enc
+        self.timeout = timeout_ms
+        self._vs = {t: [(c, consts(c)) for c in enc.valid_state(t)] for t in ("schema", "domain")}
+        self.by_const = {}
+        self.leaves = dict(enc.leaves)
+        for path, (kind, v, k, extra) in enc.leaves.items():
+            self.by_const[v.get_id()] = (path, "v", kind)
+            self.by_const[k.get_id()] = (path, "k", kind)
+
+    def vs(self, tier, qc, copy2=None):
+        out = [c for c, cs in self._vs[tier] if cs & qc]
+        if copy2 is not None:
+            out += [z3.substitute(c, copy2) for c, cs in self._vs[tier] if cs & qc]
+        return out
+
+    def _solve(self, cs):
+        s = z3.Solver()
+        s.set("timeout", self.timeout)
+        s.add(*cs)
+        r = s.check()
+        return r, (s.model() if r == z3.sat else None)
+
+    def render(self, m, qc, show=None):
+        out = {}
+        for c in sorted(qc, key=lambda c: c.decl().name()):
+            meta = self.by_const.get(c.get_id())
+            if meta is None or meta[1] != "v":
+                continue
+            path, _, kind = meta
+            kc = self.leaves[path][2]
+            if kind == "len":
+                known = z3.is_true(m.eval(kc, model_completion=True))
+                out[path[:-2] + " (length)"] = str(m.eval(c, model_completion=True)) if known else "UNKNOWN (list)"
+                continue
+            known = z3.is_true(m.eval(kc, model_completion=True))
+            if not known:
+                out[path] = "UNKNOWN"
+                continue
+            val = m.eval(c, model_completion=True)
+            if kind == "date":
+                from .z3enc import EPOCH
+                from datetime import timedelta
+                out[path] = (EPOCH + timedelta(days=val.as_long())).isoformat()
+            elif kind in ("str", "enum"):
+                rev = {v: s for s, v in self.enc.codes.items()}
+                out[path] = rev.get(val.as_long(), f"<code {val.as_long()}>")
+            elif kind == "tri":
+                out[path] = z3.is_true(val)
+            else:
+                out[path] = str(val.as_decimal(6)) if z3.is_rational_value(val) or z3.is_algebraic_value(val) else str(val)
+        for name, term in (show or {}).items():
+            out["=> " + name] = str(m.eval(term, model_completion=True))
+        return out
+
+    def check(self, theorem, name, mode, ante, cons, tier="domain", extra=(), show=None, copy2=None, grid=True):
+        t0 = time.time()
+        qc = consts(ante, cons, *extra)
+        base = self.vs(tier, qc, copy2) + list(extra)
+        res = self._route(base, ante, cons)
+        method = "exact"
+        if res[0] == "UNKNOWN" and grid:
+            res, method = self._grid(base, ante, cons, qc, copy2), "grid"
+        status, m = res
+        self.last_model = m
+        r = Result(theorem, name, mode, status if not (status == "PROVED" and method == "grid") else "PROVED (grid)",
+                   method, tier=tier)
+        if status == "COUNTEREXAMPLE":
+            r.cex = self.render(m, qc, show)
+            if copy2 is not None:  # the refined copy: show only the leaves whose value differs from copy 1
+                for c, c2 in copy2:
+                    meta = self.by_const.get(c.get_id())
+                    if meta is None or meta[1] != "v":
+                        continue
+                    path = meta[0]
+                    k1 = z3.is_true(m.eval(self.leaves[path][2], model_completion=True))
+                    k2c = next((b for a, b in copy2 if a.eq(self.leaves[path][2])), None)
+                    k2 = z3.is_true(m.eval(k2c, model_completion=True)) if k2c is not None else k1
+                    v1, v2 = m.eval(c, model_completion=True), m.eval(c2, model_completion=True)
+                    if k1 != k2 or (k2 and not v1.eq(v2)):
+                        r.cex[f"{path} (refined)"] = self.render_value(path, v2) if k2 else "UNKNOWN"
+        r.seconds = round(time.time() - t0, 2)
+        return r
+
+    def render_value(self, path, val):
+        kind = self.leaves[path][0]
+        if kind == "date":
+            from datetime import timedelta
+            from .z3enc import EPOCH
+            return (EPOCH + timedelta(days=val.as_long())).isoformat()
+        if kind in ("str", "enum"):
+            rev = {v: s for s, v in self.enc.codes.items()}
+            return rev.get(val.as_long(), f"<code {val.as_long()}>")
+        if kind == "tri":
+            return z3.is_true(val)
+        return str(val)
+
+    def _route(self, base, ante, cons):
+        w, _ = self._solve(base + [ante])
+        if w == z3.unsat:
+            return "VACUOUS", None
+        r, m = self._solve(base + [ante, z3.Not(cons)])
+        if r == z3.unsat:
+            return ("PROVED", None) if w == z3.sat else ("UNKNOWN", None)
+        if r == z3.sat:
+            return "COUNTEREXAMPLE", m
+        return "UNKNOWN", None
+
+    def _grid(self, base, ante, cons, qc, copy2):
+        shares = [c for c in qc if self.by_const.get(c.get_id(), ("", "", ""))[1] == "v"
+                  and self.by_const[c.get_id()][0].rsplit(".", 1)[-1] in SHARE_LEAVES]
+        if copy2 is not None:
+            shares += [copy2_c for c in shares for (orig, copy2_c) in copy2 if orig.eq(c)]
+        if not shares:
+            return "UNKNOWN", None
+        combos = [[g] * len(shares) for g in GRID]
+        rng = random.Random(0)
+        combos += [[rng.choice(GRID) for _ in shares] for _ in range(24)]
+        any_unknown = False
+        for combo in combos:
+            sub = [(c, z3.RealVal(g)) for c, g in zip(shares, combo)]
+            fix = lambda e: z3.substitute(e, sub)
+            r = self._route([fix(b) for b in base], fix(ante), fix(cons))
+            if r[0] == "COUNTEREXAMPLE":
+                return r
+            if r[0] == "UNKNOWN":
+                any_unknown = True
+        return ("UNKNOWN", None) if any_unknown else ("PROVED", None)
+
+
+# ---------------------------------------------------------------------------
+# local (single-rule) encoding with free upstream inputs, for T5a
+# ---------------------------------------------------------------------------
+
+def local_rule(enc: Encoder, rid: str, mode: str):
+    full = enc.model()[mode]
+    inputs = []
+
+    def fresh_like(src: SV, tag):
+        if src.kind == "bool":
+            sv = boolv(z3.Bool(tag + ".t"), z3.Bool(tag + ".f"))
+        elif src.kind == "num":
+            sv = num(z3.Real(tag), z3.Bool(tag + "?"))
+        elif src.kind in ("date", "str"):
+            sv = SV(src.kind, v=z3.Int(tag), k=z3.Bool(tag + "?"))
+        else:
+            return src  # lists and records stay functions of the leaves (which are refined)
+        inputs.append(sv)
+        return sv
+
+    class Row(dict):
+        def __init__(self, dep):
+            super().__init__()
+            self.dep = dep
+
+        def get(self, key, default=None):
+            if not dict.__contains__(self, key):
+                dr = full.rules[self.dep]
+                src = {"fires": boolv(dr.t, dr.f), "payout": dr.payout}.get(key) or dr.outputs.get(key)
+                if src is None:
+                    return default
+                self[key] = fresh_like(src, f"in:{rid}:{self.dep}.{key}")
+            return dict.__getitem__(self, key)
+
+    class Res(dict):
+        def __contains__(self, k):
+            return k in full.rules
+
+        def __getitem__(self, k):
+            if not dict.__contains__(self, k):
+                dict.__setitem__(self, k, Row(k))
+            return dict.__getitem__(self, k)
+
+    rt = enc._eval_rule(rid, Res(), mode)
+    return rt, inputs
+
+
+def refinement(enc: Encoder, qc, inputs, pairs, only=None):
+    """Copy 2 refines copy 1: every leaf known in copy 1 is known in copy 2 with the same value. `only`: restrict
+    refinement to leaves whose path passes the filter; other leaves are equal in both copies."""
+    p = {c.get_id(): c2 for c, c2 in pairs}
+    cs = []
+    for path, (kind, v, k, extra) in enc.leaves.items():
+        if v not in qc and k not in qc:
+            continue
+        v2, k2 = p.get(v.get_id(), v), p.get(k.get_id(), k)
+        if only is None or only(path):
+            cs.append(z3.Implies(k, z3.And(k2, v2 == v)))
+        else:
+            cs += [k2 == k, v2 == v]
+    for sv in inputs:
+        if sv.kind == "bool":
+            t2, f2 = p.get(sv.t.get_id(), sv.t), p.get(sv.f.get_id(), sv.f)
+            cs += [z3.Implies(sv.t, t2), z3.Implies(sv.f, f2), z3.Not(z3.And(sv.t, sv.f)), z3.Not(z3.And(t2, f2))]
+        else:
+            v2, k2 = p.get(sv.v.get_id(), sv.v), p.get(sv.k.get_id(), sv.k)
+            cs.append(z3.Implies(sv.k, z3.And(k2, v2 == sv.v)))
+    return cs
+
+
+# ---------------------------------------------------------------------------
+# theorems
+# ---------------------------------------------------------------------------
+
+def t1(enc, P):
+    out = []
+    for mode, run in enc.model().items():
+        for rid, rt in run.rules.items():
+            fatal = [k for k in rt.edges if k.endswith(":FATAL")]
+            if fatal:
+                out.append(P.check("T1", rid, mode, rt.t, z3.And([rt.edges[k] != EDGE["VIOLATED"] for k in fatal]), tier="schema"))
+    return out
+
+
+def t2_caps(enc, P):
+    out = []
+    for mode, run in enc.model().items():
+        for rid, rt in run.rules.items():
+            if rt.has_payout and rt.caps:
+                out.append(P.check("T2-caps", rid, mode, rt.t, z3.And([rt.payout.v <= c.v for c in rt.caps]), tier="schema"))
+    return out
+
+
+def t2_stk(enc, P):
+    out = []
+    deps = sorted(enc.solver._compiled["STK-TOT-001"]["deps"])
+    for mode, run in enc.model().items():
+        tot = run.rules["STK-TOT-001"]
+        parts = [z3.If(run.rules[d].t, run.rules[d].payout.v, 0) for d in deps if run.rules[d].has_payout]
+        out.append(P.check("T2-STK", "STK-TOT-001", mode, tot.t, tot.payout.v <= z3.Sum(parts), tier="schema"))
+    return out
+
+
+def t2_nws(enc, P, extra_name="", extra=()):
+    out = []
+    for mode, run in enc.model().items():
+        nws, pay = run.rules["CE-NWS-001"], run.rules["CE-PAY-001"]
+        tpc = enc.state_path(("private", "project", "total_project_cost_usd"))
+        cons = z3.And(tpc.k, z3.If(pay.t, pay.payout.v, 0) + nws.payout.v <= tpc.v)
+        out.append(P.check("T2-NWS", "CE-NWS-001" + extra_name, mode, nws.t, cons, extra=extra,
+                           show={"CE-PAY-001.payout": pay.payout.v, "CE-NWS-001.payout": nws.payout.v}))
+    return out
+
+
+def t2_cons_le_up(enc, P):
+    m = enc.model()
+    return [P.check("T2-cons<=upside", "STK-TOT-001", "both", TRUE, m["CONSERVATIVE"].total <= m["UPSIDE"].total,
+                    show={"conservative": m["CONSERVATIVE"].total, "upside": m["UPSIDE"].total})]
+
+
+_EXC_REF = re.compile(r"^(?:is_true\()?outputs\.([A-Z0-9-]+)\.fires(?:\)| == true)?$")
+
+
+def t3(enc, P):
+    out = []
+    for mode, run in enc.model().items():
+        for rid, rt in run.rules.items():
+            out.append(P.check("T3-one-outcome", rid, mode, TRUE, z3.Not(z3.And(rt.t, rt.f)), tier="schema"))
+            if rt.has_payout:
+                out.append(P.check("T3-known-payout", rid, mode, rt.t, rt.payout.k, tier="schema"))
+            for e in enc.solver.rules[rid].get("exceptions") or []:
+                m_ = _EXC_REF.match(str(e).strip())
+                if m_ and m_.group(1) in run.rules:
+                    x = run.rules[m_.group(1)]
+                    out.append(P.check("T3-exclusion", f"{m_.group(1)} => not {rid}", mode, x.t, rt.f, tier="schema"))
+    return out
+
+
+_KNOWN_GATE = "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it"
+_PROXY = "coalesce(private, public proxy): better data replaces the PLUTO/DOF proxy by design; ICAP is trap-only, no payout"
+_WARN = "not is_true / not is_false of an upstream rule: a warning shown while still possible, withdrawn once ruled out"
+T5A_ALLOW = {  # rule -> why its pre-edge outcome may flip TRUE<->FALSE when an UNKNOWN is filled (built from the 12-08 run)
+    "FT-CAP-002": _KNOWN_GATE + " (the soft cap is 'may be limited', a warning)",
+    "FT-TIME-001": _KNOWN_GATE,
+    "ICAP-EXCL-004": _KNOWN_GATE,
+    "ICAP-INFO-001": _KNOWN_GATE,
+    "LL97-COV-002": _KNOWN_GATE,
+    "LL97-COV-003": _KNOWN_GATE + " (CBL-vs-statute disagreement note)",
+    "LL97-ESPM-001": _KNOWN_GATE,
+    "LL97-LIM-001": _KNOWN_GATE + " (limit is computed only once LL84 uses are known; penalty never netted)",
+    "LL97-LIM-002": _KNOWN_GATE + " (as LL97-LIM-001)",
+    "LL97-EMI-001": _KNOWN_GATE + " (emissions computed only once LL84 is known)",
+    "LL97-EMI-002": _KNOWN_GATE + " (as LL97-EMI-001)",
+    "ICAP-EXCL-001": _PROXY,
+    "ICAP-MIN-001": _PROXY,
+    "ICAP-SEQ-001": _WARN,
+    "STK-SEQ-001": _WARN,
+    "STK-INFO-001": _WARN,
+}
+T5A_D11 = {"CE-WIN-001", "CE-TIME-001", "CE-NWS-004", "ICAP-WIN-001"}
+
+
+def t5a(enc, P, rules=None):
+    out = []
+    for mode in ("CONSERVATIVE", "UPSIDE"):
+        for rid in rules or enc.solver.order:
+            rt, inputs = local_rule(enc, rid, mode)
+            qc = consts(rt.pre_t, rt.pre_f, *[x for sv in inputs for x in (sv.t, sv.f, sv.v, sv.k) if x is not None])
+            pairs = [(c, prime(c)) for c in qc]
+            sub = lambda e: z3.substitute(e, pairs)
+            ref = refinement(enc, qc, inputs, pairs)
+            cons = z3.And(z3.Not(z3.And(rt.pre_t, sub(rt.pre_f))), z3.Not(z3.And(rt.pre_f, sub(rt.pre_t))))
+            show = {"pre (copy 1)": _k3(rt.pre_t, rt.pre_f), "pre (copy 2)": _k3(sub(rt.pre_t), sub(rt.pre_f))}
+            for sv in inputs:
+                nm = str(sv.t)[:-2] if sv.kind == "bool" else str(sv.v)
+                one = _k3(sv.t, sv.f) if sv.kind == "bool" else z3.If(sv.k, sv.v, -1)
+                two = sub(one)
+                show[nm] = one
+                show[nm + " (refined)"] = two
+            r = P.check("T5a", rid, mode, TRUE, cons, extra=ref, copy2=pairs, show=show)
+            if r.status == "COUNTEREXAMPLE":
+                r.detail = T5A_ALLOW.get(rid) or ("D11: coalesce(event, as_of): the outcome flips when the unreported event "
+                                                  "is filled with a date on the other side of the deadline from as_of"
+                                                  if rid in T5A_D11 else "")
+                r.cex = {k: v for k, v in r.cex.items() if "'" not in k}
+                r.cex.update(_render_copy2(P, enc, r, qc, pairs))
+            out.append(r)
+    return out
+
+
+def _k3(t, f):
+    return z3.If(t, z3.StringVal("TRUE"), z3.If(f, z3.StringVal("FALSE"), z3.StringVal("PENDING")))
+
+
+def _render_copy2(P, enc, r, qc, pairs):
+    return {}
+
+
+T5B_ALLOW = {  # rule -> why filling an event may move it FALSE -> TRUE (by design, not a defect)
+    "FT-TIME-001": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl §2 allows known() for this)",
+}
+T5B_D11 = {"CE-WIN-001", "CE-TIME-001", "CE-NWS-004", "CE-PAYE-001", "CE-PAYG-001", "CE-PAY-001", "STK-EXCL-001", "STK-SEQ-001"}
+
+
+def t5b(enc, P):
+    out = []
+    m = enc.model()
+    for mode, run in m.items():
+        for rid, rt in run.rules.items():
+            qc = consts(rt.t, rt.f)
+            if not any(enc.leaves.get(P.by_const.get(c.get_id(), ("", "", ""))[0], ("",))[0] == "date"
+                       and P.by_const[c.get_id()][0].startswith("private.events.") for c in qc):
+                continue
+            pairs = [(c, prime(c)) for c in qc]
+            ref = refinement(enc, qc, [], pairs, only=lambda p: p.startswith("private.events."))
+            r = P.check("T5b", rid, mode, rt.f, z3.Not(z3.substitute(rt.t, pairs)), extra=ref, copy2=pairs)
+            if r.status == "COUNTEREXAMPLE":
+                r.detail = T5B_ALLOW.get(rid) or ("D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'"
+                                                   if rid in T5B_D11 else "")
+            out.append(r)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# T8 — travis's blind invariants
+# ---------------------------------------------------------------------------
+
+def _leaf(enc, dotted):
+    return enc.state_path(tuple(dotted.split(".")))
+
+
+def _measures(enc):
+    return enc.lists.get("private.project.measures")
+
+
+def t8_1(enc, P):
+    out = []
+    for mode, run in enc.model().items():
+        pay, nws = run.rules["CE-PAY-001"], run.rules["CE-NWS-001"]
+        tpc = _leaf(enc, "private.project.total_project_cost_usd")
+        ms = _measures(enc)
+        # eligible cost restated from the manual (p8 "project cost for eligible measure(s)"), independent of the rules'
+        # lets: every C&I commodity counts; a mixed-use lot (res_area > 0) counts the measure's C&I scope share
+        res = _leaf(enc, "public.pluto.res_area")
+        elig = [enc.code(c) for c in ("electric", "steam", "oil", "electrification", "gas")]
+        terms, known = [], []
+        for i, it in enumerate(ms.items):
+            live = z3.IntVal(i) < ms.n
+            c, sh = enc.rec_field(it, "cost_usd"), enc.rec_field(it, "scope_share")
+            com = enc._rate_field(enc.rec_field(it, "rate_id"), "commodity")
+            is_elig = z3.And(com.k, z3.Or([com.v == e for e in elig]))
+            mixed = z3.And(res.k, res.v > 0)
+            terms.append(z3.If(z3.And(live, is_elig), c.v * z3.If(mixed, sh.v, 1), 0))
+            known.append(z3.Implies(live, z3.And(c.k, com.k, res.k, z3.Implies(mixed, sh.k))))
+        cost, cost_known = z3.Sum(terms), z3.And(known)
+        out.append(P.check("T8-1", "CE-PAY-001 payout >= 0", mode, pay.t, pay.payout.v >= 0))
+        out.append(P.check("T8-1", "CE-NWS-001 payout >= 0", mode, nws.t, nws.payout.v >= 0,
+                           show={"CE-NWS-001.payout": nws.payout.v, "CE-PAY-001.payout": pay.payout.v}))
+        out.append(P.check("T8-1", "CE-PAY-001 <= min(1M, 0.5 x eligible cost)", mode, z3.And(pay.t, ms.k, cost_known),
+                           z3.And(pay.payout.v <= 1_000_000, pay.payout.v <= z3.RealVal("0.5") * cost),
+                           show={"CE-PAY-001.payout": pay.payout.v, "eligible cost": cost}))
+        out.append(P.check("T8-1", "NWS fires => CE + NWS <= total project cost", mode, nws.t,
+                           z3.And(tpc.k, z3.If(pay.t, pay.payout.v, 0) + nws.payout.v <= tpc.v),
+                           show={"CE-PAY-001.payout": pay.payout.v, "CE-NWS-001.payout": nws.payout.v}))
+    return out
+
+
+def t8_2(enc, P):
+    out = []
+    ev = lambda e: _leaf(enc, f"private.events.{e}")
+    inst = ev("equipment_install_start")
+    forfeits = {
+        "install on/before NTP": z3.And(inst.k, ev("coned_ntp_issued").k, inst.v <= ev("coned_ntp_issued").v),
+        "install on/before pre-inspection": z3.And(inst.k, ev("coned_pre_inspection_complete").k, inst.v <= ev("coned_pre_inspection_complete").v),
+        "install on/before PIOL signed": z3.And(inst.k, ev("coned_piol_signed").k, inst.v <= ev("coned_piol_signed").v),
+    }
+    mf = _leaf(enc, "private.building.is_multifamily_per_coned")
+    forfeits["excluded multifamily"] = mf.t
+    prior = enc.state_path(("private", "prior_incentives", "applied_or_received_same_project"))
+    code = enc.code("NYSERDA_OTHER")
+    forfeits["competing NYSERDA capital incentive"] = z3.And(prior.k, z3.Or([z3.And(z3.IntVal(i) < prior.n, it.k, it.v == code) for i, it in enumerate(prior.items)]))
+    for mode, run in enc.model().items():
+        pay, nws = run.rules["CE-PAY-001"], run.rules["CE-NWS-001"]
+        for name, ante in forfeits.items():
+            cons = z3.And(pay.f, nws.f, pay.payout.v == 0, nws.payout.v == 0)
+            out.append(P.check("T8-2", name, mode, ante, cons,
+                               show={"CE-PAY-001.t": pay.t, "CE-NWS-001.t": nws.t, "CE-PAY-001.f": pay.f, "CE-NWS-001.f": nws.f}))
+    return out
+
+
+def t8_3(enc, P):
+    run = enc.model()["CONSERVATIVE"]
+    peak = _leaf(enc, "private.coned_account.rolling12_avg_peak_kw")
+    ante = z3.Or(z3.Not(peak.k), peak.v <= 100)
+    out = [P.check("T8-3", f"peak <= 100 or UNKNOWN => {rid} not TRUE", "CONSERVATIVE", ante, z3.Not(run.rules[rid].t))
+           for rid in ("CE-ELIG-003", "CE-PAYE-001")]
+    gas = run.rules["CE-PAYG-001"]
+    gsc = _leaf(enc, "private.coned_account.gas_service_class")
+    ex = z3.And(peak.k, peak.v <= 100, gsc.k, gsc.v != enc.code("SC-14"), gas.t, gas.payout.v > 0)
+    r = P.check("T8-3", "exists: non-SC-14 gas customer, peak <= 100, gas payout > 0", "CONSERVATIVE", TRUE, z3.Not(ex),
+                show={"CE-PAYG-001.payout": gas.payout.v})
+    # existence check: a COUNTEREXAMPLE to "no such state" is the witness
+    r.status = {"COUNTEREXAMPLE": "WITNESS FOUND", "PROVED": "NO WITNESS", "PROVED (grid)": "NO WITNESS (grid)"}.get(r.status, r.status)
+    out.append(r)
+    return out
+
+
+def t8_4(enc, P):
+    out = []
+    sector = _leaf(enc, "private.building.sector_for_flextech")
+    stype = _leaf(enc, "private.study.service_type")
+    study = _leaf(enc, "private.study.study_cost_usd")
+    spend = _leaf(enc, "private.building.annual_energy_expenditure_usd")
+    for mode, run in enc.model().items():
+        ft = run.rules["FT-PAY-001"]
+        ante = z3.And(ft.t, sector.k, sector.v == enc.code("commercial"), stype.k, stype.v == enc.code("energy_study"))
+        cons = z3.And(ft.payout.v <= z3.RealVal("0.5") * study.v, ft.payout.v <= 500_000, ft.payout.v <= z3.RealVal("0.2") * spend.v)
+        out.append(P.check("T8-4", "standard commercial study => FT <= min(0.5 study, 500k, 0.2 spend)", mode, ante, cons,
+                           show={"FT-PAY-001.payout": ft.payout.v}))
+    return out
+
+
+def t8_4_point(enc):
+    """First-time safety-net hospital, study $400k, spend $5M: the interpreter's figure (D3 decides which is right)."""
+    bs = {"as_of": "2026-03-01", "public": {"bbl": "1000000001", "borough": "MN"},
+          "private": {"building": {"sector_for_flextech": "safety_net_hospital", "annual_energy_expenditure_usd": "5000000",
+                                   "in_operation_more_than_1yr": True, "customer_controls_hvac": True},
+                      "coned_account": {"sbc_paid": True},
+                      "study": {"study_cost_usd": "400000", "service_type": "energy_study", "first_time_flextech_participant": True,
+                                "entity_flextech_2yr_total_usd": "0"}}}
+    res = enc.solver.solve(bs)
+    return {"FT-PAY-001": res["rules"].get("FT-PAY-001"), "payout": str(res["payouts"].get("FT-PAY-001")),
+            "bracket reading": "262500.00", "cost-share-cap reading": "283333.33",
+            "DAC hospital": "not expressible: the schema has public.zones.nys_disadvantaged_community but FT-PAY-001 reads no DAC leaf"}
+
+
+def t8_5(enc, P):
+    out = []
+    tot = _leaf(enc, "private.building.rentable_sf_total")
+    res_ = _leaf(enc, "private.building.rentable_sf_residential")
+    prelim, permit = _leaf(enc, "private.events.icap_preliminary_filed"), _leaf(enc, "private.events.dob_first_permit_issued")
+    for mode, run in enc.model().items():
+        ex1 = run.rules["ICAP-EXCL-001"]
+        ante = z3.And(tot.k, res_.k, tot.v > 0, res_.v >= z3.RealVal("0.2") * tot.v)
+        out.append(P.check("T8-5", "residential share >= 0.20 => ICAP-EXCL-001 TRUE", mode, ante, ex1.t,
+                           show={"ICAP-EXCL-001.t": ex1.t}))
+        seq = run.rules["ICAP-SEQ-001"]
+        e_stat = next(k for k in seq.edges if k.endswith("<=dob_first_permit_issued:FATAL"))
+        e_risk = next(k for k in seq.edges if k.endswith("<dob_first_permit_issued:RISK"))
+        live = z3.Not(seq.pre_f)
+        same = z3.And(prelim.k, permit.k, prelim.v == permit.v, live)
+        out.append(P.check("T8-5", "prelim == permit => statutory SATISFIED, DOF RISK VIOLATED", mode, same,
+                           z3.And(seq.edges[e_stat] == EDGE["SATISFIED"], seq.edges[e_risk] == EDGE["VIOLATED"])))
+        late = z3.And(prelim.k, permit.k, prelim.v > permit.v, live)
+        out.append(P.check("T8-5", "prelim > permit => both VIOLATED", mode, late,
+                           z3.And(seq.edges[e_stat] == EDGE["VIOLATED"], seq.edges[e_risk] == EDGE["VIOLATED"])))
+    return out
+
+
+SOUNDNESS = ("T1", "T2-caps", "T2-STK", "T3-one-outcome", "T3-known-payout", "T3-exclusion")
+
+
+SLOW_STEPS = {"T2-NWS": 30000, "T8-1": 30000}  # ms; the nonlinear NWS cap needs longer than the 5 s default (12-08 run: UNKNOWN at 5 s)
+
+
+def run_all(enc, P, log=print, only=None):
+    results, notes = [], {}
+    steps = [("T1", t1), ("T2-caps", t2_caps), ("T2-STK", t2_stk), ("T3", t3), ("T2-NWS", t2_nws),
+             ("T2-cons<=upside", t2_cons_le_up), ("T8-1", t8_1), ("T8-2", t8_2), ("T8-3", t8_3), ("T8-4", t8_4),
+             ("T8-5", t8_5), ("T5b", t5b), ("T5a", t5a)]
+    for name, fn in steps:
+        if only and name not in only:
+            continue
+        t0 = time.time()
+        saved = P.timeout
+        if name in SLOW_STEPS:
+            P.timeout = max(P.timeout, SLOW_STEPS[name])
+        rs = fn(enc, P)
+        P.timeout = saved
+        results += rs
+        counts = {}
+        for r in rs:
+            counts[r.status] = counts.get(r.status, 0) + 1
+        log(f"{name}: {counts} ({round(time.time() - t0, 1)} s)")
+    if not only or "T8-4" in only:
+        notes["T8-4 point"] = t8_4_point(enc)
+    return results, notes
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rules", default=None)
+    ap.add_argument("--out", default="THEOREMS.json")
+    ap.add_argument("--timeout", type=int, default=5000)
+    ap.add_argument("--only", default=None, help="comma-separated step names")
+    a = ap.parse_args()
+    enc = Encoder(HANDOFF, rules_dir=a.rules)
+    P = Prover(enc, a.timeout)
+    results, notes = run_all(enc, P, only=a.only.split(",") if a.only else None)
+    Path(a.out).write_text(json.dumps({"rules_dir": a.rules, "K": enc.K, "results": [asdict(r) for r in results],
+                                       "notes": notes}, indent=1, default=str), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
