@@ -39,22 +39,21 @@ the trace names the first rule that diverges. The 12 witnesses fall into five fa
 
 | family | first divergence | direction | class |
 |---|---|---|---|
-| **per-measure "replaces operational equipment" gate** | CE-PAYE/PAYG/NWS-002 | mine pays more | **D12: defect in mine and oracle** (manual p9; schema has the flag, nothing reads it) |
+| **per-measure "replaces operational equipment" gate** | CE-PAYE/PAYG/NWS-002 | mine pays more | **D12: reading question** (manual p9; schema has the flag, nothing reads it; what `false` means is undefined) |
 | **CONED_CI in prior-incentive list** | CE-EXCL-002 | blind $0 everything | **D13: schema question** (field undescribed, enum contains the program itself) |
 | **install-complete as lower bound on completion** | CE-TIME-001, CE-NWS-004 | mine pays more (back-dated as_of) | **D11 addendum**: blind's bound is right; both share `coalesce(event, as_of)` |
 | measure scope_share unknown → building share | CE-PAYE/PAYG, CE-NWS-002 (+CE-ELIG-002 polarity) | blind decides where mine is PENDING | reading; mine kept (§2: a building share is not a source for a measure share) |
 | NWS cap basis | CE-NWS-001 | either | reading: mine caps at total_project_cost − C&I payout. Blind caps per measure at cost − allocated C&I payout, and overall at eligible cost − full-2026 payout. Blind is tighter when the project has non-eligible cost |
 
-Rerun under the tightened domain tier (Σ measure cost ≤ total project cost): same families. The NWS-cap witness
-drops out (it needed the inconsistent cost), and D8 surfaces as its own witness: mine CE-NWS-001 PENDING, blind
-$31,999, because CE-PAY-001 is PENDING in CONSERVATIVE.
-
 Also visible, already known: air compressor (`prescriptive_or_custom`) counted toward the 15 kW custom minimum by
 the blind encoding (its notes flagged this; behaviour now confirmed); D8; D9.
 
-**A valid_state gap the chain diff exposed** (and T2-NWS / T8-1 with it): several witnesses had total_project_cost below
-the sum of the measures' costs, which no real project has. The domain tier now requires Σ known measure cost ≤
-total_project_cost. All 116 golden vectors satisfy it.
+**D14, exposed here and by T2-NWS / T8-1:** several witnesses have total_project_cost below the sum of the measures'
+costs. Nothing in the solver forbids that input, and on it CE + NWS can exceed total project cost. It is logged as
+D14 and carried as a named antecedent on the two theorems that need it, not folded into valid_state. (A run with it
+folded in is how I first wrote this up. That turned "false as written" into a bare PROVED, which is the silent
+weakening BRIEF_P4 forbids, so I reverted it.) Without the antecedent the chain diff shows the NWS-cap family and
+D8 above.
 
 **Local diff** (per rule, upstream outputs free and shared): attribution only. The free upstream inputs are Kleene-
 consistent and non-negative but not jointly feasible: CE-PAY-001 can see CE-PAYE-001 TRUE while CE-WIN-001 is FALSE.

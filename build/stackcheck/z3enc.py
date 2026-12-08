@@ -593,17 +593,6 @@ class Encoder:
                     cs.append(z3.Implies(k, v >= 0))
                 if kind == "num" and "share" in leaf:
                     cs.append(z3.Implies(k, z3.And(v >= 0, v <= 1)))
-            # the project's total cost includes every measure's cost (found by T2-NWS / T8-1 on the first P4 run)
-            tpc = self.leaves.get("private.project.total_project_cost_usd")
-            ml = self.lists.get("private.project.measures")
-            if tpc is not None and ml is not None:
-                costs = []
-                for i in range(len(ml.items)):
-                    c = self.leaves.get(f"private.project.measures[{i}].cost_usd")
-                    if c is not None:
-                        costs.append(z3.If(z3.And(z3.IntVal(i) < ml.n, c[2]), c[1], 0))
-                if costs:
-                    cs.append(z3.Implies(z3.And(tpc[2], ml.k), z3.Sum(costs) <= tpc[1]))
             zone = [p for p in self.leaves if p.startswith("public.zones.mn_south_of_")]
             if "public.borough" in self.leaves:
                 _, bv, bk, _ = self.leaves["public.borough"]
@@ -611,6 +600,21 @@ class Encoder:
                     _, zv, zk, _ = self.leaves[p]
                     cs.append(z3.Implies(z3.And(zk, zv), z3.And(bk, bv == self.code("MN"))))
         return cs
+
+    def cost_consistency(self):
+        """Σ known measure cost <= total_project_cost. NOT part of valid_state: nothing in the solver enforces it, so a
+        theorem that needs it states it as a named antecedent (D14)."""
+        self.model()
+        tpc = self.leaves.get("private.project.total_project_cost_usd")
+        ml = self.lists.get("private.project.measures")
+        if tpc is None or ml is None:
+            return TRUE
+        costs = []
+        for i in range(len(ml.items)):
+            c = self.leaves.get(f"private.project.measures[{i}].cost_usd")
+            if c is not None:
+                costs.append(z3.If(z3.And(z3.IntVal(i) < ml.n, c[2]), c[1], 0))
+        return z3.Implies(z3.And(tpc[2], ml.k), z3.Sum(costs) <= tpc[1]) if costs else TRUE
 
     # -- concrete states ----------------------------------------------------
 

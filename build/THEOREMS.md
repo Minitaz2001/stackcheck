@@ -11,11 +11,15 @@ booleans are (t, f) pairs, numbers/dates/strings are (value, known). Lists are K
 flag. String codes are interned in a shareable table, dates are days since 1970-01-01, edges are Int codes, and in
 UPSIDE `upside_assumptions` replace. Bounds: measures 4, property uses 6, compliance pathways 5, prior incentives 5,
 CBL bins 2. Every golden lot fits (asserted). `valid_state` has two tiers. *Schema*: enums, integers, list bounds,
-as_of known. *Domain* adds non-negative money/area/kW/quantities, shares in [0,1], MN-zone ⇒ borough MN, and (new
-this phase) Σ known measure cost ≤ total project cost. Every proof first checks `sat(valid_state ∧ antecedent)`: an
+as_of known. *Domain* adds non-negative money/area/kW/quantities, shares in [0,1], and MN-zone ⇒ borough MN. An assumption the
+solver does not enforce never goes in valid_state; a theorem that needs one carries it as a named antecedent and
+also reports the result without it (D14). Every proof first checks `sat(valid_state ∧ antecedent)`: an
 unsatisfiable antecedent reports **VACUOUS**, never PROVED. Queries are cone-sliced. Single-state ConEd queries run
-exact (nlsat, 5 s; 30 s for T2-NWS and T8-1). Where exact times out on a share leaf, the query falls back to the grid
-{0, .01, .25, .5, .6, .75, .99, 1}: reported **PROVED (grid)**, a weaker claim than PROVED.
+exact (nlsat, 5 s; 30 s for T2-NWS and T8-1). Where exact times out on a share leaf, the query falls back to a share grid: the 8 diagonal assignments (every
+share leaf set to the same value from {0, .01, .25, .5, .6, .75, .99, 1}) plus 24 seeded random mixes from those
+values, with every other leaf symbolic. That is reported **PROVED (grid)**: a claim on 32 share assignments, not on
+[0,1] and not on the full product. The off-grid backing is the K=10 property tests, which draw shares
+continuously (below).
 
 ## T7: the encoding is the interpreter
 
@@ -43,11 +47,11 @@ everything below is a statement about what the solver computes, not about a para
 
 | theorem | obligations | result |
 |---|---|---|
-| T2-NWS | 2 | PROVED (grid) 2 |
-| T2-cons<=upside | 1 | PROVED (grid) 1 |
+| T2-NWS | 4 | COUNTEREXAMPLE 2, PROVED (grid) 2 |
+| T2-cons<=upside | 1 | PROVED 1 |
 | T5a | 116 | COUNTEREXAMPLE 40, PROVED 76 |
 | T5b | 38 | COUNTEREXAMPLE 18, PROVED 20 |
-| T8-1 | 8 | PROVED (grid) 3, PROVED 5 |
+| T8-1 | 10 | PROVED (grid) 3, PROVED 5, COUNTEREXAMPLE 2 |
 | T8-2 | 10 | PROVED 10 |
 | T8-3 | 3 | PROVED 2, WITNESS FOUND 1 |
 | T8-4 | 2 | PROVED 2 |
@@ -55,6 +59,10 @@ everything below is a statement about what the solver computes, not about a para
 
 #### specification counterexamples, with their labels
 
+- T2-NWS `CE-NWS-001 (as written)` CONSERVATIVE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
+- T2-NWS `CE-NWS-001 (as written)` UPSIDE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
+- T8-1 `NWS fires => CE + NWS <= total project cost (as written)` CONSERVATIVE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
+- T8-1 `NWS fires => CE + NWS <= total project cost (as written)` UPSIDE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
 - T5b `CE-WIN-001` CONSERVATIVE: **COUNTEREXAMPLE** — D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'
 - T5b `CE-TIME-001` CONSERVATIVE: **COUNTEREXAMPLE** — D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'
 - T5b `CE-PAYE-001` CONSERVATIVE: **COUNTEREXAMPLE** — D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'
@@ -118,32 +126,37 @@ everything below is a statement about what the solver computes, not about a para
 
 - T8-4 point: {'FT-PAY-001': 'TRUE', 'payout': '262500.00', 'bracket reading': '262500.00', 'cost-share-cap reading': '283333.33', 'DAC hospital': 'not expressible: the schema has public.zones.nys_disadvantaged_community but FT-PAY-001 reads no DAC leaf'}
 
-### under the D8 blind reading (`variants/d8_blind`; T8-1 there is the earlier total-measure-cost form)
+### under the D8 blind reading (`variants/d8_blind`)
 
 | theorem | obligations | result |
 |---|---|---|
 | T3-one-outcome | 116 | PROVED 116 |
 | T3-known-payout | 18 | PROVED 18 |
 | T3-exclusion | 12 | PROVED 12 |
-| T2-NWS | 2 | PROVED (grid) 2 |
-| T8-1 | 8 | PROVED (grid) 6, PROVED 2 |
+| T2-NWS | 4 | COUNTEREXAMPLE 2, PROVED (grid) 2 |
+| T8-1 | 10 | PROVED (grid) 3, PROVED 5, COUNTEREXAMPLE 2 |
 | T8-2 | 10 | PROVED 10 |
 
-
-
+- T2-NWS `CE-NWS-001 (as written)` CONSERVATIVE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
+- T2-NWS `CE-NWS-001 (as written)` UPSIDE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
+- T8-1 `NWS fires => CE + NWS <= total project cost (as written)` CONSERVATIVE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
+- T8-1 `NWS fires => CE + NWS <= total project cost (as written)` UPSIDE: **COUNTEREXAMPLE** — D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)
 
 ## reading the specification bucket
 
-**T2-NWS / T8-1 (CE + NWS ≤ total project cost).** The first run, after the D2 clamp, gave counterexamples: CE-PAY-001
-$1,000,000 on a project whose total cost was $999,999 but whose measures summed to $4M. No real project has that.
-It was a gap in valid_state, not in the rules, so the domain tier now requires Σ measure cost ≤ total project cost.
-All 116 vectors satisfy it, and both theorems prove (grid). Recorded rather than quietly fixed: a witness no real
-project has is still worth reading before calling it a defect, and here reading it is what saved the rules from a
-wrong fix.
+**T2-NWS / T8-1 clause 3 (CE + NWS ≤ total project cost): false as written, PROVED (grid) under an antecedent
+(D14).** The first run after the D2 clamp gave a counterexample: CE-PAY-001 $1,000,000 on a project whose total cost
+is $999,999 but whose measures sum to $4,000,009. CE-PAY-001 is capped by measure costs and CE-NWS-001 by total
+project cost, and nothing ties the two inputs together. I first put Σ measure cost ≤ total project cost into
+valid_state, which made both theorems read PROVED. That was the silent weakening the brief forbids, and it also
+cost cons ≤ upside its exact proof, so it is reverted. Now each theorem reports twice: as written
+(COUNTEREXAMPLE, labelled D14) and given the antecedent. The intake question (validate the input, or cap CE-PAY-001
+at total cost) is D14.
 
-**T8-1 eligible cost.** Restated from the manual (p8 "project cost for eligible measure(s)"), not from the rules' lets.
-Every C&I commodity counts; on a mixed-use lot the measure's C&I scope share counts. CE-PAY-001 ≤ min($1M, 0.5 ×
-that) proves *exactly*, not just on the grid.
+**T8-1 eligible cost.** Restated directly over the leaves (manual p8 "project cost for eligible measure(s)") rather
+than read from the rules' outputs. But it is the same formula as the rules' `cost` lets: every commodity in the rate
+table is a C&I commodity, and the scope share applies on mixed-use lots. So the exact proof checks the cap plumbing,
+not the reading of "eligible". CE-PAY-001 ≤ min($1M, 0.5 × eligible cost) proves exactly.
 
 **T5a (pre-edge monotonicity: filling an UNKNOWN never flips TRUE↔FALSE).** 40 counterexamples, all labelled.
 - 22 are `known()` relevance gates on warning/info rules (FALSE = "nothing to report yet"; no payout reads them).
@@ -162,8 +175,8 @@ reported, not encoded).
 
 **Under the D8 blind reading** (CE-NWS-001 gated on `not is_false(CE-PAY-001)`, project-cost cap bounded by the full
 2026 C&I payout; `variants/d8_blind`): it reproduces the blind numbers on O5 ($52,000 conservative vs mine $0) and
-W08 ($40,000 bonus). T3, T2-NWS, T8-1 and T8-2 all hold under it (table above), so the theorems do not choose
-between the readings. D8 is a reading question, not a soundness one.
+W08 ($40,000 bonus). T3, T2-NWS, T8-1 and T8-2 come out identically under it (same PROVED / D14 split; table above). The theorems
+do not choose between the readings. D8 is a reading question, not a soundness one.
 
 ## mutation analysis (ran before P4, decision 8)
 
@@ -185,8 +198,13 @@ scope-share fallback (a reading; mine kept).
 ## what this phase does not establish
 
 - Proofs are relative to K. Lots with more than 4 measures or 6 property uses are covered only by the K=10
-  interpreter property tests (Hypothesis, 300 examples: conservative ≤ upside, payouts ≥ 0, CE-PAY caps).
-- PROVED (grid) is a claim on eight share values, not on [0,1].
+  interpreter property tests. These grow the 27 paying golden lots to up to 10 measures, are mixed-use 30% of the
+  time, and draw shares continuously in [0,1]. They check conservative ≤ upside, payouts ≥ 0, the CE-PAY caps, and
+  CE + NWS ≤ total cost under D14's antecedent. A test pins the generator's reach (on 300 states: CE-PAY fires ≥50%,
+  NWS ≥15%, >4 measures ≥40%, mixed-use ≥15%). The first version drew uniform random states, which never fire
+  CE-PAY-001 (0 of 2,000), so those checks were vacuous until the generator was replaced.
+- PROVED (grid) is a claim on 32 share assignments (see the encoding section), backed off-grid only by those
+  property tests.
 - Every theorem is relative to the rules' reading of the sources. The blind diff and the mutation run are the only
   checks on the reading, and D9/D12 show that a reading shared by rules, oracle and vectors passes all of them.
 - The local blind diff over-approximates: free upstream inputs are not jointly feasible. Treat it as attribution,

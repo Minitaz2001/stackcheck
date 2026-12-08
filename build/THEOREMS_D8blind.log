@@ -1,0 +1,4 @@
+T3: {'PROVED': 146} (3.9 s)
+T2-NWS: {'COUNTEREXAMPLE': 2, 'PROVED (grid)': 2} (190.4 s)
+T8-1: {'PROVED (grid)': 3, 'PROVED': 5, 'COUNTEREXAMPLE': 2} (255.3 s)
+T8-2: {'PROVED': 10} (1.6 s)

@@ -48,17 +48,19 @@ finding, not a red test), `build/THEOREMS.md` written with the two reporting buc
 
 ## result (2026-12-08)
 
-Done-when met: `pytest -q` green (421 passed, 9 xfailed), THEOREMS.md written with both buckets, blind Z3 diff run
-(BLIND_DIFF.md, BLIND_Z3.json).
+Done-when met: `pytest -q` green, THEOREMS.md written with both buckets, blind Z3 diff run (BLIND_DIFF.md,
+BLIND_Z3.json).
 
 - **Soundness bucket all PROVED:** T1 8, T2-caps 8, T2-STK 2, T3 146. T7: 116 vectors + 10,000 random states, 0
   mismatches at 28 digits (the first run found D10, an interpreter bug, now fixed).
-- **Specification bucket:** T2-NWS and cons ≤ upside PROVED (grid); T8-1 PROVED (eligible-cost cap exactly, the rest on
-  the grid); T8-2 10, T8-3 2 + witness, T8-4 2 (point $262,500; D3 decides it), T8-5 6. T5a 40 and T5b 18
-  counterexamples, every one labelled: 32 by-design allowlist entries, the rest D11.
-- **Findings this phase:** D2 (NWS cap negative, clamped), D10 (fixed), D11, D12, D13, and a valid_state gap (Σ measure
-  cost ≤ total project cost, added to the domain tier; it was producing witnesses no real project has).
-- **D8 under both readings:** T3/T2-NWS/T8-1/T8-2 hold under either, so D8 stays a reading question
-  (`variants/d8_blind`, `THEOREMS_D8blind.json`).
-- **Not established:** beyond K (covered only by the K=10 Hypothesis properties), off the share grid, or about the
+- **Specification bucket:** cons ≤ upside PROVED (exact). T2-NWS and T8-1 clause 3 are **false as written (D14)** and
+  PROVED (grid) under the antecedent Σ measure cost ≤ total project cost. Rest of T8-1 PROVED (the eligible-cost cap
+  exactly). T8-2 10, T8-3 2 + witness, T8-4 2 (point $262,500; D3 decides it), T8-5 6. T5a 40 and T5b 18
+  counterexamples, every one labelled: 34 by-design allowlist entries (32 T5a + 2 T5b), 24 D11.
+- **Findings this phase:** D2 (NWS cap negative, clamped), D10 (fixed), D11, D12, D13, D14.
+- **D8 under both readings:** identical theorem results (`variants/d8_blind`, `THEOREMS_D8blind.json`), so D8 stays a
+  reading question.
+- **Off-grid / beyond-K backing:** K=10 property tests on grown golden lots with continuous shares; a test pins that
+  their guards fire. The first generator never fired CE-PAY-001 (0/2000), so those checks had been vacuous.
+- **Not established:** beyond K except by those tests; off the 32-assignment share grid except by those tests; the
   reading itself, which only the blind diff and mutation run test.

@@ -121,6 +121,12 @@ already matched on all 58 rules after the oracle was widened to cover them.
   date with `coalesce(event, as_of)`, as CE-WIN-001 already does; LL97 year ranges key on `ll84.report_year`, not
   as_of. Add the four probes as vectors. The blind encoding found the ConEd instance only because it was the only
   program re-encoded.
+- **Restated under the revised D11 pick (2026-12-08 evening):** the fix no longer spreads `coalesce(event, as_of)`.
+  Each deadline becomes an event precondition on its own event: TRUE when the event is dated on time, FALSE when it
+  is dated late or a known lower bound (for example install complete) is already past the deadline. With no date:
+  action windows (apply / file by) are TRUE while `as_of <= deadline`, a planning assumption allowlisted in T5a;
+  outcome deadlines (complete / ready / PO by) are PENDING. LL97 keys on report_year as before. D11 decides the
+  no-date branch, so D11 first, then D9.
 
 ## D2 — CE-NWS-001 cap goes negative when CE-PAY-001 exceeds total project cost (T8-1, 2026-12-08) — FIXED per gate decision 11
 
@@ -159,7 +165,7 @@ already matched on all 58 rules after the oracle was widened to cover them.
   question do.
 - **Interaction with D9:** my proposed D9 fix spreads `coalesce(event, as_of)` to FT, ICAP and NWS. D11 says that
   pattern is itself the problem, so D11 has to be decided first.
-- **Research agent's pick:** PENDING with an owner question. Encode the deadline as
+- **Research agent's pick (SUPERSEDED by the revised pick in the addendum below):** PENDING with an owner question. Encode the deadline as
   `coalesce(event <= deadline, if(as_of <= deadline, true, null))` (a fallback between two
   readings of the same fact, no literal default, no `known()`): still open today → TRUE; past the deadline
   with no date → PENDING ("did you file before 2026-12-31?"). Alternative: keep the closed-world reading ("an event
@@ -184,7 +190,7 @@ already matched on all 58 rules after the oracle was widened to cover them.
   full-rate C&I payout then waits for a completion date. For live use (as_of today, 2026-12-08) the two readings
   agree, because the Oct 15 deadline has passed.
 
-## D12 — per-measure `replaces_operational_equipment` is never read (blind Z3 diff, 2026-12-08) — OPEN, research agent says rules defect
+## D12 — per-measure `replaces_operational_equipment` is never read (blind Z3 diff, 2026-12-08) — OPEN, reading question (was: rules defect)
 
 - **Found by:** blind chain-dollar diff, CONSERVATIVE CE-PAY-001 mine > blind. In the witness, mine's CE-PAYE-001 pays
   $999,999.69 and blind's pays $0 for the same measures. Traced through both interpreters (Z3 and Python agree to
@@ -201,9 +207,16 @@ already matched on all 58 rules after the oracle was widened to cover them.
 - **Why the suite missed it:** no golden vector sets the per-measure flag to false while the building flag is true;
   the oracle shares the omission. This is the mutation lesson again: a shared wrong reading is invisible to
   vectors.
-- **Research agent's pick:** adopt the blind reading in rules and oracle. Add two vectors (one measure on failed
-  equipment, building flag true; and the same with gut renovation). **Moves conservative dollars** (down) whenever
-  that flag is false.
+- **What `false` means is undefined.** The schema gives the flag no description. "Does not replace operational
+  equipment" is also true of add-on measures that replace nothing (BAS, envelope, controls, anti-sweat controls).
+  Read literally, p9 would then exclude listed measures, which cannot be the intent. So adopting the blind gate as
+  written could zero legitimate add-ons. That makes this a reading question, not yet a defect.
+- **Research agent's pick:** define the flag as "the equipment this measure replaces was fully operational";
+  null / not applicable for add-ons, which fall back to the building flag. Then adopt the blind gate: `false`
+  excludes the measure unless gut renovation. Write that into the schema, the rules and the oracle, and add two
+  vectors (one measure on failed equipment with the building flag true; the same with gut renovation). **Moves
+  conservative dollars, down**, for every measure with the flag false. On the adversarial witness that is $999,999.69
+  vs $0. On a real lot it is that measure's whole incentive.
 
 ## D13 — `applied_or_received_same_project` containing CONED_CI (blind Z3 diff, 2026-12-08) — OPEN, schema question
 
@@ -214,3 +227,18 @@ already matched on all 58 rules after the oracle was widened to cover them.
 - **Research agent's pick:** keep mine. Write the description: "incentives other than the application being
   evaluated; CONED_CI only for an earlier, separate C&I award for these measures." Leave duplicate-award detection out
   of scope. The blind reading turns an honest checkbox into a $0 dossier, which is the worse error.
+
+## D14 — CE + NWS can exceed total project cost when measure costs exceed it (T2-NWS / T8-1, blind diff, 2026-12-08) — OPEN, human gate
+
+- **Found by:** T2-NWS and T8-1 clause 3 (travis's blind invariant "when CE-NWS-001 fires, CE-PAY-001 + CE-NWS-001 ≤
+  total_project_cost"), first run after the D2 clamp. Also in the blind chain diff.
+- **Witness:** measures summing to $4,000,009 and total_project_cost $999,999. CE-PAY-001 pays $1,000,000 (capped
+  by 50% of *eligible measure cost* and $1M); the clamped NWS pays $0; the sum is $1,000,000 > $999,999.
+- **Cause:** CE-PAY-001 is capped by measure costs, CE-NWS-001 by total project cost, and nothing ties the two inputs
+  together. The invariant is false of the rules as written. It holds under the antecedent Σ measure cost ≤
+  total project cost: PROVED (grid) under that antecedent, and checked off the grid at K=10 with continuous shares.
+- **Options:** (a) the intake rejects or flags a total project cost below the measure costs (input validation; the
+  invariant then carries the antecedent explicitly); (b) cap CE-PAY-001 at total project cost as well; (c) accept,
+  documenting that the two cost fields are independent.
+- **Research agent's pick:** (a). The witness is an inconsistent input, not a program reading, and (b) would invent a
+  cap the manual does not state. **Does not move dollars on any consistent input.**

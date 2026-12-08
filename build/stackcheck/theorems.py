@@ -303,14 +303,24 @@ def t2_stk(enc, P):
     return out
 
 
+D14 = ("D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project "
+       "cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project "
+       "cost (the next result)")
+
+
 def t2_nws(enc, P, extra_name="", extra=()):
     out = []
     for mode, run in enc.model().items():
         nws, pay = run.rules["CE-NWS-001"], run.rules["CE-PAY-001"]
         tpc = enc.state_path(("private", "project", "total_project_cost_usd"))
         cons = z3.And(tpc.k, z3.If(pay.t, pay.payout.v, 0) + nws.payout.v <= tpc.v)
-        out.append(P.check("T2-NWS", "CE-NWS-001" + extra_name, mode, nws.t, cons, extra=extra,
-                           show={"CE-PAY-001.payout": pay.payout.v, "CE-NWS-001.payout": nws.payout.v}))
+        show = {"CE-PAY-001.payout": pay.payout.v, "CE-NWS-001.payout": nws.payout.v}
+        r = P.check("T2-NWS", "CE-NWS-001 (as written)" + extra_name, mode, nws.t, cons, extra=extra, show=show)
+        if r.status == "COUNTEREXAMPLE":
+            r.detail = D14
+        out.append(r)
+        out.append(P.check("T2-NWS", "CE-NWS-001 given sum(measure cost) <= total project cost" + extra_name, mode,
+                           nws.t, cons, extra=tuple(extra) + (enc.cost_consistency(),), show=show))
     return out
 
 
@@ -441,8 +451,9 @@ def t8_1(enc, P):
         pay, nws = run.rules["CE-PAY-001"], run.rules["CE-NWS-001"]
         tpc = _leaf(enc, "private.project.total_project_cost_usd")
         ms = _measures(enc)
-        # eligible cost restated from the manual (p8 "project cost for eligible measure(s)"), independent of the rules'
-        # lets: every C&I commodity counts; a mixed-use lot (res_area > 0) counts the measure's C&I scope share
+        # eligible cost (manual p8 "project cost for eligible measure(s)") restated directly over the leaves rather than read
+        # from the rules' outputs. It is the same formula as the rules' `cost` lets (every commodity in the rate table is
+        # a C&I commodity), so this checks the cap plumbing, not the reading of "eligible"
         res = _leaf(enc, "public.pluto.res_area")
         elig = [enc.code(c) for c in ("electric", "steam", "oil", "electrification", "gas")]
         terms, known = [], []
@@ -461,9 +472,14 @@ def t8_1(enc, P):
         out.append(P.check("T8-1", "CE-PAY-001 <= min(1M, 0.5 x eligible cost)", mode, z3.And(pay.t, ms.k, cost_known),
                            z3.And(pay.payout.v <= 1_000_000, pay.payout.v <= z3.RealVal("0.5") * cost),
                            show={"CE-PAY-001.payout": pay.payout.v, "eligible cost": cost}))
-        out.append(P.check("T8-1", "NWS fires => CE + NWS <= total project cost", mode, nws.t,
-                           z3.And(tpc.k, z3.If(pay.t, pay.payout.v, 0) + nws.payout.v <= tpc.v),
-                           show={"CE-PAY-001.payout": pay.payout.v, "CE-NWS-001.payout": nws.payout.v}))
+        inv = z3.And(tpc.k, z3.If(pay.t, pay.payout.v, 0) + nws.payout.v <= tpc.v)
+        show = {"CE-PAY-001.payout": pay.payout.v, "CE-NWS-001.payout": nws.payout.v}
+        r = P.check("T8-1", "NWS fires => CE + NWS <= total project cost (as written)", mode, nws.t, inv, show=show)
+        if r.status == "COUNTEREXAMPLE":
+            r.detail = D14
+        out.append(r)
+        out.append(P.check("T8-1", "NWS fires => CE + NWS <= total project cost, given sum(measure cost) <= total project cost",
+                           mode, nws.t, inv, extra=(enc.cost_consistency(),), show=show))
     return out
 
 

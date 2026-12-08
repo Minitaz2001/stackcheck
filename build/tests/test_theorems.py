@@ -113,6 +113,51 @@ def test_no_vacuous_proof():
 # --- interpreter property tests at K=10 (Hypothesis drives the generator's seed and knobs) -----------------------
 
 K10 = {k: 10 for k in K_DEFAULT}
+_PAY_BASES = None
+
+
+def _pay_bases(solver):
+    """Golden lots where CE-PAY-001 fires (27); NWS lots listed twice so the NWS invariants are reached often."""
+    global _PAY_BASES
+    if _PAY_BASES is None:
+        out = []
+        for v in VECTORS:
+            r = solver.solve(v["building_state"])
+            if r["rules"]["CE-PAY-001"] == "TRUE" or r["upside"]["rules"]["CE-NWS-001"] == "TRUE":
+                out.append(v["building_state"])
+                if r["upside"]["rules"]["CE-NWS-001"] == "TRUE":
+                    out.append(v["building_state"])
+        _PAY_BASES = out
+    return _PAY_BASES
+
+
+def grown_state(solver, rng):
+    """A paying golden lot grown to up to 10 measures (clones with scaled cost/quantity/kW, or a fresh ConEd rate),
+    mixed-use 30% of the time so scope shares bite. Shares are set by the caller."""
+    import copy
+    bs = copy.deepcopy(rng.choice(_pay_bases(solver)))
+    proj = bs["private"].setdefault("project", {})
+    ms = proj.get("measures") or []
+    target = rng.randint(max(1, len(ms)), 10)
+    rates = [r for r in solver.rates]
+    while len(ms) < target:
+        if ms and rng.random() < 0.7:
+            m = copy.deepcopy(rng.choice(ms))
+        else:
+            m = {"rate_id": rng.choice(rates), "replaces_operational_equipment": True}
+        f = Decimal(str(round(rng.uniform(0.05, 3.0), 4)))
+        m["measure_id"] = f"g{len(ms)}"
+        m["cost_usd"] = str((Decimal(str(m.get("cost_usd") or rng.randint(1000, 400000))) * f).quantize(Decimal("0.01")))
+        m["quantity"] = str(Decimal(str(m.get("quantity") or rng.randint(1, 50000))) * f)
+        m["peak_kw_saved"] = str(Decimal(str(m.get("peak_kw_saved") or rng.randint(0, 40))) * f)
+        m["scope_share"] = "1"
+        ms.append(m)
+    proj["measures"] = ms
+    if rng.random() < 0.3:
+        pl = bs["public"].setdefault("pluto", {})
+        pl["res_area"], pl["com_area"] = rng.choice([1000, 5000, 20000]), rng.choice([1000, 5000, 20000])
+        bs["private"].setdefault("building", {})["commercial_share_of_mixed_use"] = "0.5"
+    return bs
 
 
 @pytest.fixture(scope="module")
@@ -130,7 +175,8 @@ def _total(res, mode):
 @given(seed=st.integers(0, 2**32 - 1), p_unknown=st.sampled_from([0.0, 0.1, 0.25, 0.5]))
 def test_k10_properties(gen10, seed, p_unknown):
     e, pools = gen10
-    bs = random_state(e, random.Random(seed), pools, p_unknown=p_unknown)
+    rng = random.Random(seed)
+    bs = grown_state(e.solver, rng) if rng.random() < 0.6 else random_state(e, rng, pools, p_unknown=p_unknown)
     res = e.solver.solve(bs)
     up = res["upside"]
     # conservative never exceeds upside; no negative payout in either mode
@@ -148,3 +194,88 @@ def test_k10_properties(gen10, seed, p_unknown):
             and all(isinstance(m, dict) and m.get("cost_usd") is not None for m in ms):
         cost = sum(Decimal(str(m["cost_usd"])) for m in ms)
         assert Decimal(str(pay)) <= min(Decimal(1_000_000), Decimal("0.5") * cost) + Decimal("1e-20")
+
+
+# --- the T5a allowlist's "no payout reads it", checked mechanically -----------------------------------------------
+
+def _downstream(solver, rid):
+    import re
+    text = {r: json.dumps(rule, default=str) for r, rule in solver.rules.items()}
+    seen, todo = set(), [rid]
+    while todo:
+        cur = todo.pop()
+        pat = re.compile(r"outputs\.%s\." % re.escape(cur))
+        for r, t in text.items():
+            if r not in seen and r != cur and pat.search(t):
+                seen.add(r)
+                todo.append(r)
+    return seen
+
+
+@pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW))
+def test_t5a_allowlisted_rules_feed_no_total(enc, rid):
+    rule = enc.solver.rules[rid]
+    assert not rule.get("payout_formula"), f"{rid} has a payout"
+    down = _downstream(enc.solver, rid)
+    assert "STK-TOT-001" not in down, f"{rid} reaches the stack total via {sorted(down)}"
+    assert not [r for r in down if enc.solver.rules[r].get("payout_formula") and not r.startswith("LL97-")], \
+        f"{rid} feeds an incentive payout: {sorted(down)}"
+
+
+# --- off-grid backing for every PROVED (grid) result: shares drawn continuously at K=10 ---------------------------
+
+def _shares(bs):
+    for m in (((bs.get("private") or {}).get("project") or {}).get("measures") or []):
+        if isinstance(m, dict) and "scope_share" in m:
+            yield m, "scope_share"
+    b = (bs.get("private") or {}).get("building") or {}
+    if "commercial_share_of_mixed_use" in b:
+        yield b, "commercial_share_of_mixed_use"
+
+
+@settings(max_examples=400, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(seed=st.integers(0, 2**32 - 1),
+       shares=st.lists(st.fractions(0, 1, max_denominator=10**6), min_size=12, max_size=12),
+       slack=st.fractions(0, 2, max_denominator=1000))
+def test_k10_continuous_shares(gen10, seed, shares, slack):
+    e, pools = gen10
+    bs = grown_state(e.solver, random.Random(seed))
+    for (holder, key), fr in zip(_shares(bs), shares):
+        holder[key] = str(Decimal(fr.numerator) / Decimal(fr.denominator))
+    ms = ((bs.get("private") or {}).get("project") or {}).get("measures")
+    costs = [Decimal(str(m["cost_usd"])) for m in ms or [] if isinstance(m, dict) and m.get("cost_usd") is not None]
+    if ms is not None and costs:  # make the D14 antecedent hold: total project cost >= sum of measure costs
+        bs["private"].setdefault("project", {})["total_project_cost_usd"] = str(sum(costs) * (1 + Decimal(slack.numerator) / Decimal(slack.denominator)))
+    res = e.solver.solve(bs)
+    # T2-cons<=upside
+    assert _total(res, "conservative") <= _total(res, "upside")
+    for mode, r in (("conservative", res), ("upside", res["upside"])):
+        pay, nws = r["payouts"].get("CE-PAY-001"), r["payouts"].get("CE-NWS-001")
+        # T8-1 payouts >= 0
+        for amt in (pay, nws):
+            assert amt is None or Decimal(str(amt)) >= 0
+        # T2-NWS / T8-1 clause 3 under the D14 antecedent
+        tpc = ((bs.get("private") or {}).get("project") or {}).get("total_project_cost_usd")
+        if r["rules"].get("CE-NWS-001") == "TRUE" and nws is not None and tpc is not None and ms is not None \
+                and all(isinstance(m, dict) and m.get("cost_usd") is not None for m in ms):
+            ce = Decimal(str(pay)) if r["rules"].get("CE-PAY-001") == "TRUE" and pay is not None else Decimal(0)
+            assert ce + Decimal(str(nws)) <= Decimal(str(tpc)) + Decimal("1e-18"), (mode, ce, nws, tpc)
+
+
+def test_k10_generator_reaches_the_guards(gen10):
+    """The property tests above are only as good as how often their guards fire (uniform random states never fire
+    CE-PAY-001: measured 0/2000). The grown-golden generator must keep reaching them."""
+    e, _ = gen10
+    hit = {"pay": 0, "nws": 0, "beyond_K": 0, "mixed": 0}
+    n = 300
+    for seed in range(n):
+        rng = random.Random(seed)
+        bs = grown_state(e.solver, rng)
+        for holder, key in _shares(bs):
+            holder[key] = str(Decimal(rng.random()).quantize(Decimal("0.000001")))
+        r = e.solver.solve(bs)
+        hit["pay"] += r["rules"]["CE-PAY-001"] == "TRUE"
+        hit["nws"] += r["rules"]["CE-NWS-001"] == "TRUE"
+        hit["beyond_K"] += len(bs["private"]["project"]["measures"]) > K_DEFAULT["private.project.measures"]
+        hit["mixed"] += Decimal(str((bs["public"].get("pluto") or {}).get("res_area") or 0)) > 0
+    assert hit["pay"] >= 0.5 * n and hit["nws"] >= 0.15 * n and hit["beyond_K"] >= 0.4 * n and hit["mixed"] >= 0.15 * n, hit
