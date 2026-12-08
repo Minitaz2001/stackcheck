@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>stackcheck gate review</title>
-<meta name="claude:search" content="A review sheet for a citation-pinned model of NYC building incentives (LL97, NYSERDA FlexTech, Con Edison C&I, ICAP). It shows where the conservative and upside stacks differ on worked examples, then lists the open readings to accept, flip or turn into owner questions, with a copy button for the answers. Looks like a plan-review objection sheet in black, carmine and prussian ink.">
+<meta name="claude:search" content="A review sheet for a citation-pinned model of NYC building incentives (LL97, NYSERDA FlexTech, Con Edison C&I, ICAP), with the gate decisions recorded. It shows where the conservative and upside stacks differ on worked examples, then lists the open readings to accept, flip or turn into owner questions, with a copy button for the answers. Looks like a plan-review objection sheet in black, carmine and prussian ink.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
@@ -82,8 +82,9 @@ th{font-weight:600}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<h1>Two readings carry every gap between the conservative and upside stacks</h1>
+<h1>After the gate, one reading carries every gap: ConEd's Oct 15 completion date</h1>
 <p class="lede">Stage 1 of stackcheck (NYC lots over 25k sf, program year 2026) is done and gated: 58 rules, 169 citations matched word for word, 47 golden vectors. Nothing is built yet. Below are the eight decisions that move dollars or forfeiture edges. Pick one option each, add a note if you want, then copy the answers back into chat.</p>
+<p class="lede" style="border-left:3px solid var(--car);padding-left:12px"><b>Decided 2026-12-08:</b> item 2 flipped (a FlexTech study and the ConEd measures it recommends are distinct projects, so both count in conservative); items 1 and 3 to 7 accepted; P1 build started. The chart shows the stack after the flip.</p>
 <div class="chart" id="chart" aria-label="Conservative and upside totals for five worked lots"></div>
 <div class="key"><span><i style="background:var(--pru)"></i>conservative</span><span><i style="background:var(--car)"></i>upside, where it differs</span><span>ConEd + FlexTech + NWS; LL97 penalties shown separately, never netted</span></div>
 </div></header>
@@ -142,9 +143,9 @@ th{font-weight:600}
 <script>
 {
 const lots=[
- {id:"O1",name:"295 Madison",when:"as of 2026-03-01",c:305000,u:345000,why:"FlexTech $40k dropped by same-project reading",q:2},
+ {id:"O1",name:"295 Madison",when:"as of 2026-03-01",c:345000,u:345000,why:"",q:0},
  {id:"O4",name:"295 Madison",when:"as of today",c:40000,u:345000,why:"ConEd $305k pending: completion after Oct 15",q:1},
- {id:"O3",name:"310 Tiffany",when:"as of 2026-03-01",c:104000,u:128000,why:"FlexTech $24k dropped by same-project reading",q:2},
+ {id:"O3",name:"310 Tiffany",when:"as of 2026-03-01",c:128000,u:128000,why:"",q:0},
  {id:"O2",name:"89-30 161 St, Jamaica",when:"as of 2026-03-01",c:112100,u:112100,why:"",q:0},
  {id:"O5",name:"89-30 161 St, Jamaica",when:"as of today",c:0,u:112100,why:"ConEd + NWS $112.1k pending: completion after Oct 15",q:1}
 ];

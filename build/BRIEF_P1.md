@@ -64,3 +64,16 @@ cd build
 
 passes with every test in `tests/test_acceptance_p1.py` green (your own tests too). Then write a 5-line summary
 at the end of this file under `## result`: what you built, test counts, anything you were unsure of.
+
+## result
+
+(Written by the research agent at review: OMP ran out its 60-minute cap before writing this section.)
+
+- `stackcheck/dsl.py` (826 lines): tokenizer + recursive-descent parser for §2, Kleene evaluator, `MapEnv`. No eval/ast,
+  Decimal only, explicit default decimal context.
+- Acceptance 227/227, held-out 14/14 (never shown to OMP; now added as tests/test_heldout_p1.py), OMP's own `tests/test_dsl.py` 28/28.
+- OMP's `test_dsl.py` was left mid-edit by the timeout: two syntax-breaking stray lines, lines shuffled between tests,
+  and nine expectations that contradicted the contract or each other. The reviewer corrected the tests; `dsl.py` needed
+  no change (each disputed case was checked against rule_dsl.md directly).
+- Choices the contract leaves open, recorded for P3: `min`/`max` need ≥2 arguments; `x in null` is a parse error;
+  `2 in [null, 1]` is UNKNOWN; `==` across kinds raises DSLTypeError; `known(x)` records an UNKNOWN read.
