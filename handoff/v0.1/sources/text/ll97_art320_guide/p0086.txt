@@ -1,0 +1,44 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 85 of 141
+
+V. Deductions
+
+Code language
+
+        §28-320.1 Definitions.
+
+             (…)
+
+             CAPACITY RESOURCE. The term “capacity resource” means a facility that has the capability to generate and transmit electrical power
+             and sell capacity (i) by bilateral contracts, (ii) in the wholesale capacity market, or (iii) by indirect sales of capacity in the wholesale
+             market in accordance with the schedules of rates and charges of a utility in effect pursuant to section 66 of the New York state public
+             service law.
+
+             (…)
+
+             RENEWABLE ENERGY CREDIT. The term “renewable energy credit” means a certificate representing the environmental, social and
+             other non-power attributes of one megawatt-hour of electricity generated from a renewable energy resource, which certificate is
+             recognized and tradable or transferable within national renewable energy markets or the New York generation attribute tracking
+             system. This term also means the environmental, social, and other non-power attributes of one megawatt-hour of electricity generated
+             from a hydropower resource that does not trade or transfer renewable energy certificates for those hydropower resources in any
+             renewable energy market or via the New York generation attribute tracking system, provided that the hydropower resource owner
+             certifies the amount of energy produced in each reporting year and that it has not sold the non-power attributes equal to its energy
+             production more than once.
+
+             (…)
+
+        §28-320.3.6 Deductions from reported annual building emissions.
+
+             The department may authorize a deduction from the annual building emissions required to be reported…in accordance with this
+             section. For such sections that limit the dates of applicability of such deductions, the department may promulgate rules to extend such
+             deductions for each future compliance date.
+
+                  §28-320.3.6.1 Deductions from reported annual building emissions for renewable energy credits.
+
+                       A deduction from the reported annual building emissions resulting from the consumption of electricity may be authorized equal
+                       to the number of renewable energy credits purchased by or on behalf of a building owner, provided (i) the renewable energy
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,17 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 44 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+Campus systems – additional information
+1. LL97 campuses are not limited to those that are academic in nature – they can describe any use or occupancy where the
+energy distribution system fits LL97’s description of a campus-style energy distribution system. Typical campuses in NYC
+can include religious properties, hospital properties, residential properties, and other uses in addition to
+schools/universities. For example, a primarily residential campus-style system is shown below:
+Imagery ©Google. Imagery ©Airbus, Maxar Technologies. Map data ©Google
+Lot A:
+27-building campus
+Lot B:
+Central plant for electricity,
+steam, and chilled water
+

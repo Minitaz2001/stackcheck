@@ -1,0 +1,41 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                 Page 113 of 141
+
+V(C). Offsets
+
+Code language
+
+        §28-320.1 Definitions.
+
+             (…)
+
+             GREENHOUSE GAS OFFSET. The term “greenhouse gas offset” means a credit representing one metric ton of carbon dioxide
+             equivalent emissions reduced, avoided, or sequestered by a project from a measured baseline of emissions and which has been
+             verified by an independent, qualified third party in accordance with offset standards referenced by rules of the department.
+
+             (…)
+
+             §28-320.3.6 Deductions from reported annual building emissions.
+
+                  The department may authorize a deduction from the annual building emissions required to be reported by an owner pursuant to
+                  section 28-320.3 where the owner demonstrates the purchase of greenhouse gas offsets…in accordance with this section. For
+                  such sections that limit the dates of applicability of such deductions, the department may promulgate rules to extend such
+                  deductions for each future compliance date.
+
+                  (…)
+
+                       §28-320.3.6.2 Deductions from reported annual building emissions for purchased greenhouse gas offsets.
+
+                            For calendar years 2024 through 2029, a deduction shall be authorized for up to 10 percent of the annual building emissions
+                            limit. Such a deduction shall be authorized only where within the reporting calendar year, greenhouse gas offsets
+                            equivalent to the size of the deduction as measured in metric tons of carbon dioxide equivalent and generated within the
+                            reporting calendar year have been (i) purchased by or on behalf of the owner in accordance with an offset standard
+                            referenced by rules of the department, (ii) publicly registered in accordance with such offset standard, and (iii) retired or
+                            designated to the department for retirement. Such greenhouse gas offsets must exhibit environmental integrity principles,
+                            including additionality, in accordance with rules promulgated by the department…additionality means a requirement that
+                            an offset project is not already required by local, national or international regulations. (…)
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

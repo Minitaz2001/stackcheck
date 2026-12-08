@@ -1,0 +1,24 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 23 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+Buildings / BINs – additional information
+1. Every stand-alone building in New York City has its own seven-digit BIN.
+A. The first digit of the BIN is the borough code.
+▪ Manhattan = 1, Bronx = 2, Brooklyn = 3, Queens = 4, Staten Island = 5.
+B. The second digit of the BIN is used to indicate permanent vs. dummy status, as described in item 4 below. It can also
+indicate certain types of infrastructure (subway/rail stations, bridges, tunnels, skybridges) when it is a “7”.
+C. The last five digits of the BIN do not have any special significance, except that BINs are assigned by DCP sequentially
+so buildings on the same block will often have sequential BINs.
+2. BINs are assigned for a building’s lifetime and only retired when that building undergoes a signed-off full demo filing. Then, a
+new building going up in the same location is assigned a completely new BIN (which begins life as a Transitional BIN or T-
+BIN). A retired BIN should not be reused.
+3. For a list of all the BINs on a BBL, use search function “BL” in DCP’s Geographic Online Address Translator (“GOAT”). For a
+list of the address range(s) associated with a BIN, use GOAT function “BN”.
+• GOAT does not return dummy BINs, so there should only be as many BINs on a BBL as there are discrete buildings. If
+there are more BINs than buildings showing up in GOAT, it means that BINs have been assigned to stand-alone non-
+building structures (e.g. ceremonial archways, etc).
+• A less common situation is for there to be fewer BINs on a BBL than discrete buildings. In such cases, DCP’s
+Geographic Research (“GR”) Unit can assign the missing BIN(s) if contacted at gss_feedback@planning.nyc.gov.
+

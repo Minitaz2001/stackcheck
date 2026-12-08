@@ -1,0 +1,31 @@
+1      Class 2  Failure to Ye Yes  Penalt  Penalt  Pena   $10,000  Default  $10,000  – Max
+RCN    Class 2  file report s      y       y       lty             Penalty           Penalty
+Y               per 28-
+103-            321.3              $10,00  Yes     $10,0           $10,000           $10,000
+17(d)                              0               00
+(1)             Failure to Ye Yes
+                demonstr s         $10,00 Yes      $10,0 $10,000 $10,000 $10,000 $10,000
+1               ate                0               00
+RCN             complian
+Y               ce with
+103-            energy
+17(e)           complian
+(1)             t
+                buildings
+1      Class 2  requirem           $10,00 Yes      $10,0 $10,000 $10,000 $10,000 $10,000
+RCN             ents per           0               00
+Y               28-321.2
+103-            Failure to Ye Yes
+17(e)           demonstr s
+(2)             ate
+                complian
+                ce with
+                energy
+                conserva
+                tion
+                measure
+                s per 28-
+                321.2
+
+                                           14
+

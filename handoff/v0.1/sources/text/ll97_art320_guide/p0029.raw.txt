@@ -1,0 +1,36 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 28 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+b. Non-covered building on the same lot as a covered building
+If one building on a lot is larger than 25,000 GSF, then the entire lot will be pulled onto the CBL even when the aggregate GSF
+is less than or equal to 50,000 (the threshold at which every building on the lot must comply with LL97). In this case, the
+other buildings on the lot could be considered non-covered.
+Building 1
+(26,000 GSF.
+Covered)
+Building 2
+(10,000 GSF. Non-covered)
+Building 3
+(10,000 GSF.
+Non-covered)
+Total GSF on lot = 46,000.
+46,000 < 50,000
+Only buildings greater than
+25,000 GSF are covered.
+If the aggregate GSF increases above 50,000 (due to enlargements, extensions, additional structures), all buildings on the
+lot would then be considered covered buildings.
+Building 1
+(26,000 GSF.
+Covered)
+Building 2
+(15,000 GSF. Covered)
+Building 3
+(10,000 GSF.
+Covered)
+Total GSF on lot = 51,000.
+51,000 > 50,000
+All buildings on lot
+are covered.
+

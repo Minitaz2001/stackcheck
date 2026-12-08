@@ -1,0 +1,214 @@
+program: FLEXTECH
+description: >
+  NYSERDA Flexible Technical Assistance (FlexTech) Program, PON 4192: cost-share for third-party energy studies
+  (including LL97 decarbonization plans). Studies only; never implementation. Source: PON 4192 Program Summary
+  as retrieved 2026-12-08 (doc nyserda_pon4192_summary).
+params:
+  cap_per_project_usd: "500000"
+  cap_share_of_annual_energy_expenditure: "0.20"
+  entity_soft_cap_2yr_usd: "1000000"
+  rate_commercial: "0.50"
+  rate_commercial_max: "0.75"
+  rate_industrial: "0.50"
+  rate_industrial_dac_or_electrification: "0.75"
+  rate_mf_affordable: "0.75"
+  rate_mf_affordable_max: "1.00"
+  rate_mf_market: "0.50"
+  hospital_first_tier_rate: "0.75"
+  hospital_first_tier_cap_usd: "250000"
+param_citations:
+  cap_per_project_usd: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, cap column", quote: "up to $500,00010 or up to 20% Annual Energy Expenditure7, whichever is less"}
+  cap_share_of_annual_energy_expenditure: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, cap column", quote: "up to $500,00010 or up to 20% Annual Energy Expenditure7, whichever is less"}
+  entity_soft_cap_2yr_usd: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 10", quote: "may be limited to no more than $1,000,000 through the FlexTech Program over a two-year timeframe"}
+  rate_commercial: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, Commercial row (footnote 6)", quote: "Commercial6 50-75%"}
+  rate_commercial_max: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 6", quote: "Safety Net Hospitals and Hospitals located in a Disadvantaged Community that have not previously participated in the FlexTech Program (PON4192) are eligible for up to 75% cost-share"}
+  rate_industrial: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, Industrial row", quote: "Industrial5 50%-75%"}
+  rate_industrial_dac_or_electrification: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 5", quote: "Industrial customers investigating electrification opportunities are eligible for up to 75% funding, while funds are available"}
+  rate_mf_affordable: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, Multifamily - Affordable row", quote: "Multifamily - Affordable 75% - 100%"}
+  rate_mf_affordable_max: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, Multifamily - Affordable row", quote: "Multifamily - Affordable 75% - 100%"}
+  rate_mf_market: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, Multifamily - Market Rate row", quote: "Multifamily - Market Rate 50%"}
+  hospital_first_tier_rate: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 6", quote: "are eligible for up to 75% cost-share, up to $250,000, and up to 50% cost-share after that, capped at $500,000"}
+  hospital_first_tier_cap_usd: {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 6", quote: "are eligible for up to 75% cost-share, up to $250,000, and up to 50% cost-share after that, capped at $500,000"}
+
+rules:
+  - rule_id: FT-WIN-001
+    program: FLEXTECH
+    kind: window
+    title: "Application window open (first-come, first-served, subject to funds)"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["as_of <= date('2030-12-31')"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "until December 31, 2030 by 3:00 PM Eastern Time"
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 1, section: "cover", quote: "Applications accepted on a first-come, first-serve basis dependent on funding availability until December 31, 2030 by 3:00 PM Eastern Time."}
+    determinism_flag: DETERMINISTIC
+
+  - rule_id: FT-ELIG-001
+    program: FLEXTECH
+    kind: eligibility
+    title: "Eligible participant type and location"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["private.building.sector_for_flextech in ['commercial','industrial','institutional','multifamily_affordable','multifamily_market_rate','hospital','safety_net_hospital']"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 4, section: "III. Eligibility", quote: "Eligible participants include Commercial, Industrial, Institutional and Multifamily facilities located in New York State."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Which sector applies to this facility for FlexTech (commercial, industrial, institutional, affordable or market-rate multifamily, hospital)?"
+
+  - rule_id: FT-ELIG-002
+    program: FLEXTECH
+    kind: eligibility
+    title: "Pays the System Benefits Charge (SBC)"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["private.coned_account.sbc_paid == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 4, section: "III. Eligibility", quote: "Most eligible participants must also pay into the System Benefits Charge (SBC) through their facility's electric utility"}
+      - {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 3", quote: "Limited funds may be available for entities who do not pay into the SBC."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-FT-SBC]
+    missing_input_prompt: "Upload one recent Con Edison electric bill showing the System Benefits Charge line item."
+    notes: "sbc_paid == false does NOT make the building ineligible ('limited funds may be available'); it moves FlexTech from the conservative stack to upside-only."
+
+  - rule_id: FT-ELIG-003
+    program: FLEXTECH
+    kind: eligibility
+    title: "Existing facility in operation more than one year"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["private.building.in_operation_more_than_1yr == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "in operation for more than one year"
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "Facilities must be in operation for more than one year to be eligible for funding under this solicitation"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Has the facility been operating for more than one year?"
+
+  - rule_id: FT-EXCL-001
+    program: FLEXTECH
+    kind: exclusion
+    title: "Tenants without ownership/ability to retrofit HVAC are ineligible"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["private.building.customer_controls_hvac == false"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "V. ineligible for funding", quote: "Commercial tenants that do not have ownership of and/or the ability to retrofit HVAC equipment in their leased space"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Is the applicant the owner (or otherwise able to retrofit the HVAC equipment)?"
+
+  - rule_id: FT-EXCL-002
+    program: FLEXTECH
+    kind: exclusion
+    title: "Ineligible study types (lighting-only, detailed engineering design)"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["private.study.service_type in ['lighting_only','detailed_engineering_design']"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "V. ineligible for funding", quote: "Lighting only studies and analyses"}
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "V. ineligible for funding", quote: "Detailed engineering design"}
+    determinism_flag: DETERMINISTIC
+
+  - rule_id: FT-PAY-001
+    program: FLEXTECH
+    kind: payout
+    title: "NYSERDA cost-share of the study"
+    effective_window: {start: null, end: 2030-12-31}
+    let:
+      sector: "private.building.sector_for_flextech"
+      rate: "if(sector == 'multifamily_affordable', params.rate_mf_affordable, if(sector == 'multifamily_market_rate', params.rate_mf_market, if(sector == 'industrial', params.rate_industrial, params.rate_commercial)))"
+      hospital_tier: "if(sector == 'safety_net_hospital' and private.study.first_time_flextech_participant == true, min(private.study.study_cost_usd, params.hospital_first_tier_cap_usd) * params.hospital_first_tier_rate + max(0, private.study.study_cost_usd - params.hospital_first_tier_cap_usd) * params.rate_commercial, private.study.study_cost_usd * rate)"
+    preconditions: ["outputs.FT-WIN-001.fires == true", "outputs.FT-ELIG-001.fires == true", "outputs.FT-ELIG-002.fires == true", "outputs.FT-ELIG-003.fires == true"]
+    exceptions: ["outputs.FT-EXCL-001.fires == true", "outputs.FT-EXCL-002.fires == true"]
+    payout_formula: "hospital_tier"
+    caps:
+      - {expr: "params.cap_per_project_usd", basis: "NYSERDA cost-share cap per project: up to $500,000", citation_ref: 0}
+      - {expr: "params.cap_share_of_annual_energy_expenditure * private.building.annual_energy_expenditure_usd", basis: "or up to 20% of annual energy expenditure, whichever is less", citation_ref: 0}
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - {before: flextech_application_complete, after: flextech_study_work_start, relation: "<=", severity: FATAL, effect: "Study work completed before NYSERDA receives the complete application (application, Scope of Work, schedule and budget) is ineligible for cost-share."}
+      - {before: flextech_po_issued, after: flextech_study_work_start, relation: "<=", severity: RISK, effect: "Work begun before the Purchase Order is issued is at the customer's own risk; NYSERDA is not committed until the PO."}
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table", quote: "Multifamily - Market Rate 50%"}
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "V. ineligible for funding", quote: "Work completed prior to NYSERDA's receipt of a completed application (which includes the FlexTech application, Scope of Work, schedule and budget)"}
+      - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "The commencement of work covered by the FlexTech Program by the FlexTech Consultant, the Independent Service Provider or Customer prior to the issuance of a PO is at their own risk."}
+      - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "Funds may be used for technical assistance only and may not be used toward implementation, equipment purchase"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-FT-RATE-RANGE, A-FT-CAP-DISCRETION]
+    upside_assumptions:
+      rate_mf_affordable: {replace: "params.rate_mf_affordable", with: "params.rate_mf_affordable_max", basis: "Published range 75%-100%; the top of the range is upside only (A-FT-RATE-RANGE)."}
+      rate_industrial: {replace: "params.rate_industrial", with: "params.rate_industrial_dac_or_electrification", basis: "Up to 75% for industrial studies investigating electrification (footnote 5); upside only."}
+    missing_input_prompt: "Provide the study proposal (scope, schedule, budget) and the facility's annual energy spend."
+    notes: "Conservative rate = bottom of the published range for the sector. NYSERDA 'reserves the right to adjust the 20% cap' and 'may limit the cost share' -> the dossier shows this as an estimate."
+
+  - rule_id: FT-CAP-002
+    program: FLEXTECH
+    kind: cap
+    title: "Entity soft cap: $1,000,000 per two years for large owners/managers"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["known(private.study.entity_flextech_2yr_total_usd)", "private.study.entity_flextech_2yr_total_usd + outputs.FT-PAY-001.payout > params.entity_soft_cap_2yr_usd"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 3, section: "II. footnote 10", quote: "large commercial real estate owners/property managers and state agencies/authorities, may be limited to no more than"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-FT-CAP-DISCRETION]
+    notes: "'may be limited' — a warning, not an automatic cap."
+
+  - rule_id: FT-TIME-001
+    program: FLEXTECH
+    kind: sequence
+    title: "Study must be completed within two years of the PO"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["known(private.events.flextech_po_issued)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "completed within two (2) years of issuance of the PO"
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "all work funded under this program must be completed within two (2) years of issuance of the PO."}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      study_deadline: "add_days(private.events.flextech_po_issued, 730)"
+
+  - rule_id: FT-INFO-001
+    program: FLEXTECH
+    kind: info
+    title: "LL97 decarbonization plans are a cost-shareable study type"
+    effective_window: {start: null, end: 2030-12-31}
+    preconditions: ["outputs.LL97-COV-001.fires == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "IV. Program Parameters", quote: "Cost-sharing may be available to support the development of Local Law 97 decarbonization plans, until funds are exhausted."}
+    determinism_flag: DETERMINISTIC

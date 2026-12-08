@@ -1,0 +1,31 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                      Page 3 of 141
+
+Rule is 1 RCNY §103-14; Article 321’s corresponding rule is 1 RCNY §103-17. These and future Rules were informed by the
+yearslong research and discussions of the LL97 Advisory Board and its eight Working Groups.
+
+Articles 320 and 321 apply to certain structures categorized as covered buildings, described in Section I(A) below. Two groups
+of covered buildings are allowed to follow Article 321, both of which are addressed in the Department’s Article 321 Filing Guide:
+certain types of affordable housing and houses of worship. Other covered buildings must follow one of the Article 320
+compliance pathways, as described in Section II of this Guide.
+
+While some Article 321 compliance pathways do not require the assistance of a registered design professional (“RDP”),
+almost all Article 320 compliance pathways do. Specifically, an RDP must certify the various calculations that go into an
+emissions report, which can include detailed floor area measurements, comparisons of GHG emissions limits with GHG
+emissions generated, and equations to determine applicable deductions.
+
+I(A). Covered buildings
+
+       The size threshold for LL97 is over 25,000 gross square feet (“GSF”) for a single building or over 50,000 GSF for multiple
+       buildings that are either on a single lot or governed by the same board of managers; see chart on page 5 of this Guide.
+
+       The LL97 covered buildings list (“CBL”), compiled by the Department using Department of Finance (“DOF”) data, is
+       downloadable here. The CBL is intended as a preliminary reference only and is subject to change due to circumstances
+       unknown to the Department. The absence of a lot from the list cannot be construed to mean relief from LL97 or any other
+       applicable law; conversely, the presence of a lot on the list can be challenged, with DOF or the Department revising the list
+       upon evidence of more accurate/current information. Building owners should consult with legal representatives and RDPs if
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

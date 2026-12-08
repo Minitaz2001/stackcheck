@@ -1,0 +1,54 @@
+PARTIAL MANUAL CAPTURE — NOT THE FULL SECTION.
+Source: https://www.nysenate.gov/legislation/laws/RPT/489-BBBBBB
+Captured 2026-12-08 from the rendered page (document.querySelector('main').innerText) in a browser,
+because direct HTTP fetches of this page returned 403. Page banner: "Viewing most recent revision (from 2014-09-22)".
+Only the passages below were captured verbatim. Subdivision 3(d) (renovation areas) and later text were NOT captured.
+
+§ 489-bbbbbb. Power to enact local law; industrial and commercial real
+property tax abatement.
+
+2. Amount of abatement base. (a) Calculation of abatement base. Except
+as provided in paragraph (e) of subdivision three of this section, the
+abatement base used to determine the amount of the abatement provided
+under this title shall be the amount by which the post-completion tax on
+a building or structure exceeds one hundred fifteen percent of the
+initial tax levied on a building or structure.
+
+(b) Initial tax on building or structure. (i) Determination of initial
+tax. The initial tax shall be determined by multiplying the final
+taxable assessed value, without regard to any exemptions, shown on the
+assessment roll with a taxable status date immediately preceding the
+issuance of the first building permit by the initial tax rate.
+
+(e) Mixed-use property. For a mixed-use property, the initial tax and
+post-completion tax shall be apportioned between the residential and
+nonresidential portions. The department may promulgate rules to
+determine the method of apportionment.
+
+3. Industrial and commercial abatements. (a) Abatement for commercial
+construction work. Upon approval by the department of a final
+application for benefits, an applicant who has performed commercial
+construction work outside of a special commercial abatement area, as
+designated pursuant to subdivision two of section four hundred
+eighty-nine-gggggg of this title, or a renovation area, as defined by
+subdivision three of section four hundred eighty-nine-gggggg of this
+title, shall be eligible for an abatement of real property taxes, as
+follows:
+
+(i) Amount of abatement. The first year of the abatement shall be the
+tax year with the first taxable status date that follows the sooner of
+(A) completion of construction; or (B) four years from the date the
+first building permit was issued, or if no permit was required, the
+commencement of construction. For years one through eleven, the
+abatement shall be the amount of the abatement base. For years twelve
+through fifteen, the abatement shall decrease by twenty percent each
+year.
+
+(ii) Minimum required expenditure. For commercial construction work,
+the minimum required expenditure is thirty percent of the property's
+taxable assessed value in the tax year with a taxable status date
+immediately preceding the issuance of the first building permit, or if
+no permit was required, the commencement of construction. Expenditures
+for residential construction work or construction work on portions of
+property to be used for restricted activities shall not be included in
+the minimum required expenditure.

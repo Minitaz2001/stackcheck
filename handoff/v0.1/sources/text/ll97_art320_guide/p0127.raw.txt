@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 126 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+Mediated resolution – summary
+If a building exceeds its emissions limits but is taking concrete action towards compliance and has documentation of such
+action, the Department may offer a mediated resolution (“MR”) in lieu of levying a penalty. The MR process includes an
+agreement requiring robust commitments on the part of the building owner to reduce emissions; retroactive penalties can be
+levied by the Department when the terms of an agreement are not followed.
+When multiple buildings on one lot are filed under a single combined report that shows separate emissions / emissions limit
+calculations for each building, then all non-compliant buildings in the group must be broken out into a single sub-group to
+apply for MR together. In the case of multiple buildings that share energy service and choose to aggregate calculations, non-
+compliance applies to the entire group and so good faith efforts would need to be demonstrated at/for all the buildings in the
+group in order to apply for MR.
+An owner can request MR by providing documentation showing their good faith efforts, as described in Section VI(A) of this
+Guide, when submitting a building’s annual emissions report. Only one approved MR is required per compliance period. For
+buildings that share energy service, MR requires installation of missing meters and/or submeters. And while the deadlines for
+MR applications are the same as those for the associated emissions report (as described in Section III of this Guide), each
+approved MR compliance timeline is building-specific.
+Mediated resolution – additional information
+1. The schedule of full and mitigated amounts for other Department-levied penalties – including those pertaining to LL97’s
+Article 321 – are contained within 1 RCNY §102-01, based on the enforcement provisions outlined in Articles 201 through
+219 of Title 28 of the Administrative Code. However, Article 320 penalties are not included in 1 RCNY §102-01 because they
+have a unique set of calculations and processes.
+

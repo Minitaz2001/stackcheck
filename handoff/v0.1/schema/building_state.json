@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stackcheck/v0.1/building_state.json",
+  "title": "BuildingState v0.1",
+  "description": "One building (tax lot) at one evaluation date. `public` is auto-fetched from NYC open data and DOB/DOF records; `private` is owner-supplied. EVERY leaf may be null: null means UNKNOWN (three-valued logic, see rule_dsl.md) and is never coerced to false or 0. Money and rates are decimal strings, never floats.",
+  "type": "object",
+  "required": ["schema_version", "as_of", "public", "private"],
+  "additionalProperties": false,
+  "$defs": {
+    "money": {"type": ["string", "null"], "pattern": "^-?[0-9]+(\\.[0-9]{1,2})?$", "description": "USD as decimal string"},
+    "decimal": {"type": ["string", "null"], "pattern": "^-?[0-9]+(\\.[0-9]+)?$"},
+    "date": {"type": ["string", "null"], "format": "date"},
+    "tri": {"type": ["boolean", "null"], "description": "true / false / null=UNKNOWN"},
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "doc_id": {"type": "string", "description": "sources.lock.json doc_id of the dataset"},
+        "query": {"type": ["string", "null"]},
+        "retrieved_at": {"type": ["string", "null"]},
+        "fixture": {"type": ["string", "null"], "description": "path of the recorded response used in tests"}
+      },
+      "required": ["doc_id"]
+    }
+  },
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "as_of": {"type": "string", "format": "date", "description": "Evaluation date. An INPUT, pinned per run/test vector; never read from the system clock."},
+    "public": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bbl"],
+      "properties": {
+        "bbl": {"type": "string", "pattern": "^[1-5][0-9]{9}$"},
+        "address": {"type": ["string", "null"]},
+        "borough": {"enum": ["MN", "BX", "BK", "QN", "SI", null]},
+        "zipcode": {"type": ["string", "null"]},
+        "pluto": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "PLUTO tax-lot row (Socrata 64uk-42ks). Lot-level totals; PLUTO does NOT give per-building GSF.",
+          "properties": {
+            "bldgclass": {"type": ["string", "null"]},
+            "landuse": {"type": ["string", "null"]},
+            "gsf_total": {"$ref": "#/$defs/decimal", "description": "bldgarea"},
+            "res_area": {"$ref": "#/$defs/decimal"},
+            "com_area": {"$ref": "#/$defs/decimal"},
+            "office_area": {"$ref": "#/$defs/decimal"},
+            "retail_area": {"$ref": "#/$defs/decimal"},
+            "num_buildings": {"type": ["integer", "null"]},
+            "units_res": {"type": ["integer", "null"]},
+            "assessed_total_usd": {"$ref": "#/$defs/money", "description": "assesstot (DOF actual AV; NOT necessarily the taxable/transitional AV ICAP uses)"},
+            "exempt_total_usd": {"$ref": "#/$defs/money"},
+            "year_built": {"type": ["integer", "null"]},
+            "latitude": {"$ref": "#/$defs/decimal"},
+            "longitude": {"$ref": "#/$defs/decimal"},
+            "provenance": {"$ref": "#/$defs/provenance"}
+          }
+        },
+        "cbl": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "DOB LL97 Covered Buildings List, filing year 2026 (doc_id ll97_cbl26). Absence of the BBL from the list => on_ll97_cbl=false.",
+          "properties": {
+            "on_ll97_cbl": {"$ref": "#/$defs/tri"},
+            "compliance_pathways": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 0, "maximum": 4}, "description": "one entry per BIN row (CP0..CP4)"},
+            "bins": {"type": ["array", "null"], "items": {"type": "string"}},
+            "dof_gsf": {"$ref": "#/$defs/decimal"},
+            "dof_building_count": {"type": ["integer", "null"]},
+            "provenance": {"$ref": "#/$defs/provenance"}
+          }
+        },
+        "ll84": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "LL84 benchmarking (Socrata 5zyy-y8am). Row selection per policy.yaml POL-LL84-ROW.",
+          "properties": {
+            "report_year": {"type": ["integer", "null"]},
+            "calendar_year": {"type": ["integer", "null"], "description": "report_year - 1"},
+            "selection_status": {"enum": ["SINGLE", "MULTIPLE_CONSISTENT", "MULTIPLE_CONFLICT", "NONE", null]},
+            "primary_property_type": {"type": ["string", "null"]},
+            "property_uses": {
+              "type": ["array", "null"],
+              "items": {"type": "object", "required": ["espm_type", "gfa_sf"], "properties": {"espm_type": {"type": "string"}, "gfa_sf": {"$ref": "#/$defs/decimal"}}}
+            },
+            "property_gfa_sf": {"$ref": "#/$defs/decimal"},
+            "elec_grid_kwh": {"$ref": "#/$defs/decimal"},
+            "natural_gas_kbtu": {"$ref": "#/$defs/decimal"},
+            "fuel_oil_2_kbtu": {"$ref": "#/$defs/decimal"},
+            "fuel_oil_4_kbtu": {"$ref": "#/$defs/decimal"},
+            "district_steam_kbtu": {"$ref": "#/$defs/decimal"},
+            "annual_max_demand_kw": {"$ref": "#/$defs/decimal", "description": "usually 'Not Available' => null"},
+            "provenance": {"$ref": "#/$defs/provenance"}
+          }
+        },
+        "zones": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Spatial facts. v0.1 has NO verified polygons; these are derived from street-centerline rules or left UNKNOWN (see ambiguity_log A-SPATIAL-*).",
+          "properties": {
+            "mn_south_of_96th_centerline": {"$ref": "#/$defs/tri"},
+            "mn_south_of_59th_centerline": {"$ref": "#/$defs/tri"},
+            "icap_special_commercial_abatement_area": {"$ref": "#/$defs/tri"},
+            "coned_jamaica_network": {"$ref": "#/$defs/tri", "description": "ConEd publishes only a map image; UNKNOWN unless ConEd/owner confirms"},
+            "nys_disadvantaged_community": {"$ref": "#/$defs/tri"}
+          }
+        }
+      }
+    },
+    "private": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coned_account": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "account_class": {"enum": ["commercial", "industrial", "residential", "multifamily", null]},
+            "directly_metered": {"$ref": "#/$defs/tri"},
+            "rolling12_avg_peak_kw": {"$ref": "#/$defs/decimal", "description": "per ACCOUNT, from 12 months of ConEd bills"},
+            "gas_service_class": {"type": ["string", "null"], "description": "e.g. 'SC-14' or 'negotiated'"},
+            "sbc_paid": {"$ref": "#/$defs/tri", "description": "System Benefits Charge line item present on electric bill"}
+          }
+        },
+        "building": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "is_multifamily_per_coned": {"$ref": "#/$defs/tri", "description": "per ConEd Multifamily EE Program Manual definition (not in v0.1 corpus)"},
+            "commercial_share_of_mixed_use": {"$ref": "#/$defs/decimal", "description": "0..1, fraction of project scope serving the C&I portion"},
+            "in_operation_more_than_1yr": {"$ref": "#/$defs/tri"},
+            "customer_controls_hvac": {"$ref": "#/$defs/tri", "description": "false for tenants without ownership/ability to retrofit HVAC"},
+            "existing_equipment_fully_operational": {"$ref": "#/$defs/tri"},
+            "gut_renovation": {"$ref": "#/$defs/tri"},
+            "new_construction": {"$ref": "#/$defs/tri"},
+            "rentable_sf_total": {"$ref": "#/$defs/decimal"},
+            "rentable_sf_residential": {"$ref": "#/$defs/decimal"},
+            "taxable_assessed_value_usd": {"$ref": "#/$defs/money", "description": "taxable AV on the roll preceding first permit (ICAP basis). PLUTO assesstot is a proxy only."},
+            "sector_for_flextech": {"enum": ["commercial", "industrial", "institutional", "multifamily_affordable", "multifamily_market_rate", "hospital", "safety_net_hospital", null]},
+            "annual_energy_expenditure_usd": {"$ref": "#/$defs/money"}
+          }
+        },
+        "study": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "planned": {"$ref": "#/$defs/tri"},
+            "study_cost_usd": {"$ref": "#/$defs/money"},
+            "service_type": {"enum": ["energy_study", "rcx_study", "clean_heating_cooling_study", "ll97_decarbonization_plan", "energy_master_plan", "lighting_only", "detailed_engineering_design", null]},
+            "first_time_flextech_participant": {"$ref": "#/$defs/tri"},
+            "entity_flextech_2yr_total_usd": {"$ref": "#/$defs/money"}
+          }
+        },
+        "project": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "total_project_cost_usd": {"$ref": "#/$defs/money"},
+            "requires_dob_permit": {"$ref": "#/$defs/tri"},
+            "planned_capex_usd": {"$ref": "#/$defs/money"},
+            "measures": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["measure_id", "rate_id"],
+                "properties": {
+                  "measure_id": {"type": "string"},
+                  "rate_id": {"type": "string", "description": "key into rules/coned_rates.yaml"},
+                  "cost_usd": {"$ref": "#/$defs/money"},
+                  "quantity": {"$ref": "#/$defs/decimal", "description": "savings or units in the rate's unit (kWh, therm, MMBtu, Mlbs, gal, HP, LF, door)"},
+                  "peak_kw_saved": {"$ref": "#/$defs/decimal", "description": "summer coincident network peak kW (NWS bonus)"},
+                  "replaces_operational_equipment": {"$ref": "#/$defs/tri"},
+                  "scope_share": {"$ref": "#/$defs/decimal", "description": "share of this measure serving the commercial/industrial portion (mixed-use lots only; CE-ELIG-002). Ignored when PLUTO res_area is 0."}
+                }
+              }
+            }
+          }
+        },
+        "prior_incentives": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "applied_or_received_same_project": {"type": ["array", "null"], "items": {"enum": ["NYSERDA_FLEXTECH", "NYSERDA_OTHER", "CONED_CI", "CONED_OTHER", "OTHER_UTILITY"]}}
+          }
+        },
+        "events": {
+          "type": "object",
+          "description": "Milestone dates. Keys MUST be event ids from schema/events.yaml. A date = happened/scheduled on that date; null = not yet / unknown.",
+          "additionalProperties": {"$ref": "#/$defs/date"}
+        }
+      }
+    }
+  }
+}

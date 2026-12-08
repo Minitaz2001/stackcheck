@@ -1,0 +1,316 @@
+"""Build handoff/v0.1/test_vectors/golden_bbls.json.
+
+enrich_public(fixture, zones) is the REFERENCE for bbl_enrichment: fixture JSON (recorded PLUTO / LL84 / CBL26 rows)
+-> building_state.public, applying POL-LL84-ROW, POL-LL84-FUEL, POL-CBL-ABSENT. gates.py G7 re-runs it and diffs.
+Expectations come from tools/derive_expected.py (independent oracle) and are also re-derived by G7.
+"""
+import copy
+import json
+import re
+import sys
+from decimal import Decimal as D, InvalidOperation
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+H = ROOT / "handoff" / "v0.1"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import derive_expected as oracle  # noqa: E402
+
+NA = {None, "", "Not Available", "Insufficient access", "Not Applicable"}
+
+
+def num(x):
+    if x in NA:
+        return None
+    try:
+        d = D(str(x).replace(",", ""))
+    except InvalidOperation:
+        return None
+    return "0" if d == 0 else format(d.normalize(), "f")
+
+
+def money(x):
+    n = num(x)
+    if n is None:
+        return None
+    return format(D(n).quantize(D("0.01")).normalize(), "f") if "." in n else n
+
+
+def intval(x):
+    n = num(x)
+    return None if n is None else int(D(n))
+
+
+USE = re.compile(r"\s*([^,(][^(]*?)\s*\(([\d.]+)\)")
+ENERGY = [("elec_grid_kwh", "electricity_use_grid_purchase_1"), ("natural_gas_kbtu", "natural_gas_use_kbtu"),
+          ("fuel_oil_2_kbtu", "fuel_oil_2_use_kbtu"), ("fuel_oil_4_kbtu", "fuel_oil_4_use_kbtu"),
+          ("district_steam_kbtu", "district_steam_use_kbtu")]
+
+
+def ll84_one(r):
+    """POL-LL84-FUEL: kWh column; NA -> 0 when any energy field is numeric, else all UNKNOWN."""
+    vals = {k: num(r.get(src)) for k, src in ENERGY}
+    if any(v is not None for v in vals.values()):
+        vals = {k: (v if v is not None else "0") for k, v in vals.items()}
+    uses = [{"espm_type": m.group(1).strip(), "gfa_sf": num(m.group(2))} for m in USE.finditer(r.get("list_of_all_property_use") or "")]
+    return vals, (uses or None)
+
+
+def ll84_select(rows, fixture_rel):
+    """POL-LL84-ROW"""
+    blank = {"report_year": None, "calendar_year": None, "selection_status": "NONE", "primary_property_type": None,
+             "property_uses": None, "property_gfa_sf": None, **{k: None for k, _ in ENERGY}, "annual_max_demand_kw": None}
+    if not rows:
+        return blank
+    yr = max(int(r["report_year"]) for r in rows)
+    latest = [r for r in rows if int(r["report_year"]) == yr]
+
+    def close(a, b):
+        if a is None or b is None:
+            return a == b
+        a, b = D(a), D(b)
+        return abs(a - b) <= D("0.01") * max(abs(a), abs(b), D(1))
+
+    out = dict(blank, report_year=yr)
+    if len(latest) == 1:
+        status = "SINGLE"
+    else:
+        e0 = ll84_one(latest[0])[0]
+        consistent = all(close(num(r.get("property_gfa_calculated")), num(latest[0].get("property_gfa_calculated")))
+                         and all(close(ll84_one(r)[0][k], e0[k]) for k, _ in ENERGY) for r in latest[1:])
+        status = "MULTIPLE_CONSISTENT" if consistent else "MULTIPLE_CONFLICT"
+    out["selection_status"] = status
+    if status == "MULTIPLE_CONFLICT":
+        return out  # every LL97 emissions input UNKNOWN -> PEN rules PENDING
+    r = latest[0]
+    vals, uses = ll84_one(r)
+    out.update(vals)
+    out.update({"primary_property_type": r.get("primary_property_type") if r.get("primary_property_type") not in NA else None,
+                "property_uses": uses, "property_gfa_sf": num(r.get("property_gfa_calculated")),
+                "annual_max_demand_kw": num(r.get("annual_maximum_demand_kw"))})
+    return out
+
+
+def enrich_public(fx, zones, fixture_rel):
+    s = fx["sources"]
+    p = (s["pluto"]["rows"] or [{}])[0]
+    cbl = s["cbl26"]["rows"]
+    prov = lambda k: {"doc_id": s[k]["doc_id"], "query": s[k].get("query"), "retrieved_at": fx.get("captured_at"), "fixture": fixture_rel}
+    y = [r for r in cbl if r.get("On LL97 CBL (Y/N)") == "Y"]
+    return {
+        "bbl": fx["bbl"],
+        "address": p.get("address"),
+        "borough": p.get("borough"),
+        "zipcode": p.get("zipcode"),
+        "pluto": {"bldgclass": p.get("bldgclass"), "landuse": p.get("landuse"), "gsf_total": num(p.get("bldgarea")),
+                  "res_area": num(p.get("resarea")), "com_area": num(p.get("comarea")), "office_area": num(p.get("officearea")),
+                  "retail_area": num(p.get("retailarea")), "num_buildings": intval(p.get("numbldgs")),
+                  "units_res": intval(p.get("unitsres")), "assessed_total_usd": money(p.get("assesstot")),
+                  "exempt_total_usd": money(p.get("exempttot")), "year_built": intval(p.get("yearbuilt")),
+                  "latitude": num(p.get("latitude")), "longitude": num(p.get("longitude")), "provenance": prov("pluto")},
+        "cbl": {"on_ll97_cbl": bool(y), "compliance_pathways": [int(r["LL97 Compliance Pathway"]) for r in y if num(r.get("LL97 Compliance Pathway")) is not None],
+                "bins": [r["BIN"] for r in cbl], "dof_gsf": num(cbl[0]["DOF BBL Gross Square Footage (GSF)"]) if cbl else None,
+                "dof_building_count": intval(cbl[0]["DOF BBL Building Count"]) if cbl else None, "provenance": prov("cbl26")},
+        "ll84": {**ll84_select(s["ll84"]["rows"], fixture_rel), "provenance": prov("ll84")},
+        "zones": zones,
+    }
+
+
+def blank_private():
+    return {
+        "coned_account": {"account_class": None, "directly_metered": None, "rolling12_avg_peak_kw": None, "gas_service_class": None, "sbc_paid": None},
+        "building": {"is_multifamily_per_coned": None, "commercial_share_of_mixed_use": None, "in_operation_more_than_1yr": None,
+                     "customer_controls_hvac": None, "existing_equipment_fully_operational": None, "gut_renovation": None,
+                     "new_construction": None, "rentable_sf_total": None, "rentable_sf_residential": None,
+                     "taxable_assessed_value_usd": None, "sector_for_flextech": None, "annual_energy_expenditure_usd": None},
+        "study": {"planned": None, "study_cost_usd": None, "service_type": None, "first_time_flextech_participant": None, "entity_flextech_2yr_total_usd": None},
+        "project": {"total_project_cost_usd": None, "requires_dob_permit": None, "planned_capex_usd": None, "measures": None},
+        "prior_incentives": {"applied_or_received_same_project": None},
+        "events": {},
+    }
+
+
+def merge(base, over):
+    out = copy.deepcopy(base)
+    for k, v in (over or {}).items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) and k != "events" else v
+    return out
+
+
+def Z(s59=None, s96=None, jam=None, note=""):
+    return {"mn_south_of_96th_centerline": s96, "mn_south_of_59th_centerline": s59, "icap_special_commercial_abatement_area": None,
+            "coned_jamaica_network": jam, "nys_disadvantaged_community": None}
+
+
+# zones set by hand (POL-ZONES); evidence in ZONE_NOTE
+ZONES = {
+    "1012750050": (Z(True, True, jam=False), "295 Madison Ave at E 41st St: south of 59th"),
+    "1011660020": (Z(False, True, jam=False), "2121 Broadway at W 74th-75th: between 59th and 96th (ICAP exclusion area)"),
+    "1014840014": (Z(False, True, jam=False), "521 E 72nd St: between 59th and 96th"),
+    "1006370081": (Z(True, True, jam=False), "167 Perry St, West Village: south of 59th"),
+    "1002030002": (Z(True, True, jam=False), "38 Elizabeth St, Chinatown: south of 59th"),
+    "4097580041": (Z(False, False), "Queens: not Manhattan; Jamaica network UNKNOWN until ConEd confirms"),
+    "4101150045": (Z(False, False), "Queens: not Manhattan"),
+    "4003310008": (Z(False, False), "Queens: not Manhattan"),
+    "3059510008": (Z(False, False, jam=False), "Brooklyn: not Manhattan"),
+    "3011370019": (Z(False, False, jam=False), "Brooklyn: not Manhattan"),
+    "2027740152": (Z(False, False, jam=False), "Bronx: not Manhattan"),
+    "2033530005": (Z(False, False, jam=False), "Bronx: not Manhattan"),
+}
+REAL_NOTES = {
+    "1012750050": "295 Madison: large CP0 office, LL84 SINGLE; no 2024-29 or 2030-34 penalty on reported use (limit >> emissions).",
+    "1011660020": "2121 Broadway: two conflicting 2025 LL84 records (MULTIPLE_CONFLICT) -> LL97 PENDING; ICAP exclusion area.",
+    "1014840014": "521 E 72: 27.6% residential (PLUTO gross) -> ICAP residential bar (proxy); LL84 conflict.",
+    "1006370081": "167 Perry: CP0 multifamily; small 2030 excess (penalty from 2030 limits).",
+    "1002030002": "38 Elizabeth: 30,000 sf, 2 buildings, OFF the CBL; statutory test UNKNOWN (pair with 3119 Webster).",
+    "2033530005": "3119 Webster: 30,000 sf, PLUTO 2 buildings but CBL DOF count 1 -> covered; mixed uses; 2030 excess.",
+    "3011370019": "594 Dean: 25,012 sf (just over 25k), on CBL, LL84 only 2023, tiny load (avg ~13 kW).",
+    "3059510008": "7601 4th Ave: 24,000 sf -> not covered either way; no LL84.",
+    "4003310008": "3541-49 11 St: 40,000 sf single building OFF the CBL -> LL97-COV-003 disagreement flag.",
+    "4097580041": "89-30 161 St: fully tax-exempt office in Jamaica (ICAP moot); 2030 excess; ESPM GFA 34,974 vs DOF 30,000.",
+    "4101150045": "156-25 Liberty: CP4 (city-owned) -> no Article 320 penalty; fully exempt.",
+    "2027740152": "310 Tiffany: non-refrigerated warehouse; 2030 excess.",
+}
+
+ELIGIBLE = {  # synthetic owner answers that pass every ConEd/FlexTech gate
+    "coned_account": {"account_class": "commercial", "directly_metered": True, "rolling12_avg_peak_kw": "500", "gas_service_class": "SC-2", "sbc_paid": True},
+    "building": {"is_multifamily_per_coned": False, "existing_equipment_fully_operational": True, "gut_renovation": False,
+                 "new_construction": False, "in_operation_more_than_1yr": True, "customer_controls_hvac": True},
+    "prior_incentives": {"applied_or_received_same_project": []},
+}
+
+
+def M(mid, rate_id, qty, cost, kw=None, scope=None):
+    m = {"measure_id": mid, "rate_id": rate_id, "quantity": qty, "cost_usd": cost, "peak_kw_saved": kw, "replaces_operational_equipment": True}
+    if scope is not None:
+        m["scope_share"] = scope
+    return m
+
+
+def synthetic_public(over=None):
+    pub = {"bbl": "3999990001", "address": "SYNTHETIC (Brooklyn block 99999 does not exist)", "borough": "BK", "zipcode": None,
+           "pluto": {"bldgclass": "O5", "landuse": "5", "gsf_total": "40000", "res_area": "0", "com_area": "40000", "office_area": "40000",
+                     "retail_area": "0", "num_buildings": 1, "units_res": 0, "assessed_total_usd": "5000000", "exempt_total_usd": "0",
+                     "year_built": 1960, "latitude": None, "longitude": None, "provenance": {"doc_id": "synthetic"}},
+           "cbl": {"on_ll97_cbl": False, "compliance_pathways": [], "bins": [], "dof_gsf": None, "dof_building_count": None, "provenance": {"doc_id": "synthetic"}},
+           "ll84": {**ll84_select([], None), "provenance": {"doc_id": "synthetic"}},
+           "zones": Z(False, False, jam=False)}
+    return merge(pub, over or {})
+
+
+def vec(vid, kind, desc, as_of, public, private, fixture=None, zone_note=None, tags=()):
+    bs = {"schema_version": "0.1", "as_of": as_of, "public": public, "private": private}
+    exp = oracle.jsonable(oracle.expected(bs))
+    v = {"id": vid, "kind": kind, "description": desc, "fixture": fixture, "zone_evidence": zone_note, "tags": list(tags),
+         "building_state": bs, "expect": {k: exp[k] for k in ("rules", "outputs", "payouts", "edges", "totals")},
+         "provenance": exp["prov"]}
+    if kind == "real_public":
+        v["expect"]["missing_includes"] = ["private.coned_account.account_class", "private.coned_account.rolling12_avg_peak_kw",
+                                           "private.building.sector_for_flextech", "private.study.study_cost_usd"]
+    return v
+
+
+def build():
+    out = []
+    fx = {}
+    for bbl, (zones, note) in ZONES.items():
+        rel = f"fixtures/{bbl}.json"
+        fx[bbl] = json.loads((H / "test_vectors" / rel).read_text(encoding="utf-8"))
+        pub = enrich_public(fx[bbl], zones, rel)
+        out.append(vec(f"R-{bbl}", "real_public", REAL_NOTES[bbl], "2026-03-01", pub, blank_private(), rel, note, ["public_only"]))
+
+    def real(bbl):
+        z, note = ZONES[bbl]
+        rel = f"fixtures/{bbl}.json"
+        return enrich_public(fx[bbl], z, rel), rel, note
+
+    # O1: 295 Madison full stack; 50% cap binds; FlexTech + ConEd same-project exclusion
+    pub, rel, note = real("1012750050")
+    o1 = merge(merge(blank_private(), ELIGIBLE), {
+        "coned_account": {"rolling12_avg_peak_kw": "650"},
+        "building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "900000"},
+        "study": {"planned": True, "study_cost_usd": "80000", "service_type": "ll97_decarbonization_plan"},
+        "project": {"total_project_cost_usd": "610000", "requires_dob_permit": True, "planned_capex_usd": "610000",
+                    "measures": [M("bas", "bas_electric", "400000", "250000"), M("env", "envelope_steam", "900", "300000"), M("gas", "custom_gas", "20000", "60000")]},
+        "events": {"coned_application_submitted": "2026-02-15", "coned_piol_signed": "2026-04-01", "coned_pre_inspection_complete": "2026-04-10",
+                   "coned_ntp_issued": "2026-04-20", "equipment_install_start": "2026-05-01",
+                   "flextech_application_complete": "2026-03-15", "flextech_po_issued": "2026-03-25", "flextech_study_work_start": "2026-04-01"}})
+    out.append(vec("O1-295madison-stack", "real_owner", "295 Madison + synthetic owner answers: ConEd electric+steam+gas measures (50% cap binds), FlexTech study, same-project exclusion; ICAP min-expenditure trap armed, prelim not yet filed (OPEN PNR).",
+                   "2026-03-01", pub, o1, rel, note, ["cap_50pct", "stack_exclusion", "icap_open_pnr"]))
+    # O4: same owner, evaluated today (2026-12-08): completion-guarantee window closed, app not yet submitted
+    o4 = copy.deepcopy(o1)
+    o4["events"] = {}
+    out.append(vec("O4-295madison-asof-today", "expiry", "O1 inputs evaluated at as_of 2026-12-08 with no application filed: CE-TIME-001 window closed (rates 'may be reduced'), NWS application window still open to 12-31.",
+                   "2026-12-08", pub, o4, rel, note, ["expiry"]))
+    # O2: 89-30 161 St Jamaica: NWS bonus (custom >=15 kW + prescriptive); ICAP moot (exempt)
+    pub, rel, note = real("4097580041")
+    pub = merge(pub, {"zones": {"coned_jamaica_network": True}})
+    o2 = merge(merge(blank_private(), ELIGIBLE), {
+        "coned_account": {"rolling12_avg_peak_kw": "140"},
+        "project": {"total_project_cost_usd": "150000", "requires_dob_permit": False, "planned_capex_usd": "150000",
+                    "measures": [M("cust", "custom_electric", "150000", "120000", kw="20"), M("refr", "refrig_case_replace", "40000", "30000", kw="6")]},
+        "events": {"coned_application_submitted": "2026-02-20", "coned_piol_signed": "2026-03-10", "coned_pre_inspection_complete": "2026-03-20",
+                   "coned_nws_pre_mv_complete": "2026-04-01", "coned_ntp_issued": "2026-04-05", "equipment_install_start": "2026-04-15"}})
+    out.append(vec("O2-8930-161st-jamaica-nws", "real_owner", "89-30 161 St with Jamaica network CONFIRMED (synthetic): NWS custom + prescriptive bonus; fully exempt so ICAP moot.",
+                   "2026-03-01", pub, o2, rel, note + "; coned_jamaica_network set TRUE as if ConEd confirmed (synthetic)", ["nws"]))
+    # O3: 310 Tiffany: electric gate unknown -> only gas pays; FlexTech 20% cap binds; ICAP same-day prelim
+    pub, rel, note = real("2027740152")
+    o3 = merge(merge(blank_private(), ELIGIBLE), {
+        "coned_account": {"account_class": "industrial", "rolling12_avg_peak_kw": None},
+        "building": {"sector_for_flextech": "industrial", "annual_energy_expenditure_usd": "120000"},
+        "study": {"planned": True, "study_cost_usd": "60000", "service_type": "energy_study"},
+        "project": {"total_project_cost_usd": "298000", "requires_dob_permit": True, "planned_capex_usd": "298000",
+                    "measures": [M("g1", "custom_gas", "30000", "200000"), M("g2", "boiler_oar", "10000", "8000"), M("e1", "bas_electric", "100000", "90000")]},
+        "events": {"flextech_application_complete": "2026-03-10", "flextech_study_work_start": "2026-03-10", "flextech_po_issued": "2026-03-20",
+                   "icap_preliminary_filed": "2026-04-01", "dob_first_permit_issued": "2026-04-01"}})
+    out.append(vec("O3-310tiffany-gas-only", "real_owner", "310 Tiffany: peak kW unknown -> electric measures PENDING ($0), gas measures pay; FlexTech 20%-of-spend cap binds; FlexTech app same day as study start (<= satisfied) but PO after start (RISK); ICAP prelim same day as permit (FATAL <= satisfied, RISK < violated).",
+                   "2026-03-01", pub, o3, rel, note, ["pending_gate", "cap_ft_20pct", "same_day"]))
+
+    # ---- boundary + cap vectors on a synthetic lot ----
+    A = "2026-03-01"
+    elig = merge(blank_private(), ELIGIBLE)
+    def B(vid, desc, pub_over=None, priv_over=None, tags=(), as_of=A):
+        out.append(vec(vid, "boundary", desc, as_of, synthetic_public(pub_over), merge(elig, priv_over or {}), tags=tags))
+    one = {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000")]}}
+    B("B01-gsf-25000", "GSF exactly 25,000, one building: 'exceeds 25,000' -> not covered", {"pluto": {"gsf_total": "25000"}}, tags=["equality"])
+    B("B02-gsf-25001", "GSF 25,001, one building -> covered (statutory)", {"pluto": {"gsf_total": "25001"}})
+    B("B03-gsf-50000-2bldg", "Two buildings, lot 50,000 -> statutory UNKNOWN (one might exceed 25k)", {"pluto": {"gsf_total": "50000", "num_buildings": 2}}, tags=["equality"])
+    B("B04-gsf-50001-2bldg", "Two buildings, lot 50,001 -> covered", {"pluto": {"gsf_total": "50001", "num_buildings": 2}})
+    B("B05-peak-100", "Peak exactly 100 kW: 'over 100 kW' -> electric gate FALSE", None, merge(one, {"coned_account": {"rolling12_avg_peak_kw": "100"}}), tags=["equality"])
+    B("B06-peak-100.01", "Peak 100.01 kW -> electric gate TRUE", None, merge(one, {"coned_account": {"rolling12_avg_peak_kw": "100.01"}}))
+    B("B07-res-20.0pct", "Rentable residential exactly 20.0% -> ICAP barred ('twenty percent or more')", None, {"building": {"rentable_sf_total": "10000", "rentable_sf_residential": "2000"}}, tags=["equality"])
+    B("B08-res-19.99pct", "Rentable residential 19.99% -> not barred", None, {"building": {"rentable_sf_total": "10000", "rentable_sf_residential": "1999"}})
+    nws = {"zones": {"coned_jamaica_network": True}}
+    B("B09-nws-custom-15kw", "Custom NWS measure exactly 15 kW -> NWS-002 TRUE ('15 kW or greater')", nws,
+      {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="15")]}}, tags=["equality"])
+    B("B10-nws-custom-14.99kw", "Custom NWS measure 14.99 kW -> NWS-002 FALSE, custom bonus 0", nws,
+      {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="14.99")]}})
+    B("B11-icap-prelim-day-after", "ICAP prelim filed the day AFTER the first permit -> FATAL violated, trap SPRUNG", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2026-05-02", "dob_first_permit_issued": "2026-05-01"}})
+    B("B12-icap-prelim-day-before", "ICAP prelim the day before the permit -> both edges satisfied", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2026-04-30", "dob_first_permit_issued": "2026-05-01"}})
+    B("B13-coned-install-on-ntp-day", "Install starts the same day as NTP: 'installed after' -> FATAL violated, CE-PAY-001 FALSE", None,
+      merge(one, {"events": {"coned_piol_signed": "2026-04-01", "coned_pre_inspection_complete": "2026-04-10", "coned_ntp_issued": "2026-05-01", "equipment_install_start": "2026-05-01"}}), tags=["equality"])
+    B("B14-cap-1M", "$1M per account-year cap binds", None,
+      {"project": {"total_project_cost_usd": "3000000", "measures": [M("m", "custom_electric", "4000000", "3000000")]}}, tags=["cap"])
+    B("B15-cap-measure-cost", "Per-measure 100%-of-cost cap binds (envelope $0.85/kWh x 100k = $85k > $50k cost)", None,
+      {"project": {"total_project_cost_usd": "150000", "measures": [M("a", "envelope_electric", "100000", "50000"), M("b", "bas_electric", "10000", "100000")]}}, tags=["cap"])
+    B("B16-cap-ft-500k", "FlexTech $500k cap binds (study $1.2M commercial, 20% of $10M spend = $2M)", None,
+      {"building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "10000000"}, "study": {"study_cost_usd": "1200000", "service_type": "energy_study"}}, tags=["cap"])
+    B("B17-cap-nws-project-cost", "NWS bonus capped by 100% of total project cost incl. the C&I incentive", nws,
+      {"project": {"total_project_cost_usd": "40000", "measures": [M("m", "custom_electric", "50000", "40000", kw="30")]}}, tags=["cap"])
+    B("B18-mixed-use-scope", "Mixed-use lot: measure scope_share 0.6 applied before the 50% cap", {"pluto": {"res_area": "10000"}},
+      {"project": {"total_project_cost_usd": "60000", "measures": [M("m", "custom_electric", "100000", "60000", scope="0.6")]}})
+    B("B19-windows-closed-2031", "as_of 2031-01-15, nothing filed: ConEd PY2026 rules no longer govern a new application; FlexTech (2030-12-31) and ICAP (2029-03-01) windows closed", None,
+      merge(one, {"building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "500000"}, "study": {"study_cost_usd": "50000", "service_type": "energy_study"}, "project": {"requires_dob_permit": True}}),
+      as_of="2031-01-15")
+    return {"schema_version": "0.1", "generated_by": "tools/build_vectors.py", "oracle": "tools/derive_expected.py",
+            "comparison": "rules/edges: exact string; outputs/payouts/totals: Decimal equality (exact, no rounding); null = UNKNOWN",
+            "vectors": out}
+
+
+if __name__ == "__main__":
+    doc = build()
+    p = H / "test_vectors" / "golden_bbls.json"
+    p.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    print(len(doc["vectors"]), "vectors ->", p)

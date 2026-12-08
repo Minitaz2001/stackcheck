@@ -1,0 +1,60 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+
+systems
+
+VFD measures denoted with an asterisk may use the New York State Technical Reference manual, as
+applicable, to calculate savings. Alternatively, applicants may choose to submit these measures using a custom
+approach. All other VFD measures must use a custom approach to calculate savings. All custom savings
+analyses shall be accompanied by backup documentation, including pre/post system description, affinity law
+calculations, and other documentation list in the Custom Measure Guidelines reference document available on
+our website.
+
+Projects with existing VFDs may be eligible for VFD incentives if the project proposes installation of new
+hardware that will allow the existing VFD to operate at variable frequencies, where there was previously no
+capability to do so. Controls added to a VFD that is used as a soft starter are also eligible for VFD incentives.
+
+ The following applications (including custom installations) are not eligible:
+      • New VFDs replacing existing nonfunctioning VFDs
+      • Replacement of existing VFD capable of operating at variable frequencies as determined by its control
+           system.
+      • BMS or controls incentives may be considered in these cases if the project proposes to install new
+           control hardware to further optimize the system operation above the existing conditions.
+      • New VFDs installed in conjunction with HVAC upgrades and/or major alterations that trigger code.
+
+      Measure      Calculation Type            Eligibility Criteria          Incentive  Unit
+                       Prescriptive  New VFDs tied to control system           $0.19    Per
+ Building Exhaust        Custom      Operating at Variable Frequency                    kWh
+         Fans
+                         Custom      Uses NYSTRM VFD equations               $0.35      Per
+Make-up Air Fans                                                                        kWh
+                                     New VFDs tied to control system
+HVAC Supply and                      Operating at Variable Frequency                    Per
+ Return Air Fans                     Uses Custom Calculations                           kWh
+
+  Heating Water                      New VFDs tied to control system         $0.35
+       Pumps                         Operating at Variable Frequency
+
+Chilled/Condenser                    Uses Custom Calculations
+   Water Pumps
+
+   All other VFD
+    applications
+
+2.4 Other Efficiency Measures
+
+                   2.4.1 Pipe Insulation
+
+Installing new pipe insulation on existing bare piping is eligible for incentive at the rates indicated in this section.
+Repairing damaged insulation is not eligible for incentives.
+
+    • This measure is eligible when installed in the following applications:
+                o For Space Heating applications, piping must be only in unconditioned spaces
+                o For Domestic Hot Water applications, piping must be only for recirculating Hot Water systems
+
+2026 Version 1.1                                                                        Page 22 of 42
+
+                   Con Edison Commercial & Industrial Energy Efficiency and
+                                           Electrification Program
+
+                                         Commercial@coned.com
+

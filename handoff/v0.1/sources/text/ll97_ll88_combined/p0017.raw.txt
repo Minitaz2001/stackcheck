@@ -1,0 +1,38 @@
+12
+definition of beneficial electrification shall be as established herein. Such coefficient may
+be modified by the department as necessary.
+a. Equipment installed and operating between January 1, 2027, and December 31,
+2029, shall be -0.00065 tCO2
+e/kWh.
+b. Equipment installed and operating prior to January 1, 2027, shall be -0.0013
+tCO2
+e/kWh.
+§ 11. The title of the equation in subparagraph (i) of paragraph (4) of subdivision (d) of
+section 103-14 of Subchapter C of Chapter 100 of Title 1 of the Rules of the City of New York is
+amended to read as follows:
+������������ = ∑ ������������������������
+������������
+∙ ������������
+������������
+(Equation [103-14.11] 103-14.13)
+§ 12. Paragraph (4) of subdivision (d) of section 103-14 of Subchapter C of Chapter 100
+of Title 1 of the Rules of the City of New York is amended to add a new subparagraph (iii) to read
+as follows:
+(iii) GHG emissions generated under beneficial electrification. An owner may utilize the
+beneficial electrification coefficient in calculating GHG emissions resulting from the use of
+qualifying electric equipment as set forth in subparagraph (vii) of paragraph 3 of this
+subdivision. The annual electric energy use for beneficial electrification shall be
+determined based on either (a) Metered Electric Use or (b) Deemed Electric Use approach
+as described in this subparagraph. GHG emission savings accrued from beneficial
+electrification may be banked for future use for the covered building in which the qualifying
+equipment was installed as described herein.
+a. Metered electric use. An owner may calculate electricity emissions based on the
+measured annual electricity use of the qualifying installed electric equipment using
+the coefficients for beneficial electrification as established in paragraph (3) of this
+subdivision. Such owner must be able to document hourly records, monthly energy
+consumption, and total annual electricity consumption for such equipment. Such
+documentation may be requested by the Department. Records should be retained
+for a minimum of six years. The installation must meet at least one of the following
+to qualify for use of a beneficial electrification coefficient for metered electric use:
+i. must be separately metered by the utility; or
+

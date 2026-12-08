@@ -1,0 +1,30 @@
+# Event vocabulary for chronological prerequisites and the Action DAG.
+# Every event id used in rules/*.yaml `chronological_prerequisites` or BuildingState.private.events
+# must be listed here. `point_of_no_return: true` marks actions that, if taken too early, forfeit a benefit.
+events:
+  # --- FlexTech (NYSERDA PON 4192) ---
+  flextech_application_complete:   {program: FLEXTECH, desc: "NYSERDA receives the complete application (application + Scope of Work + schedule + budget)"}
+  flextech_po_issued:              {program: FLEXTECH, desc: "NYSERDA issues the Purchase Order"}
+  flextech_study_work_start:       {program: FLEXTECH, desc: "consultant/customer begins study work", point_of_no_return: true}
+  flextech_study_complete:         {program: FLEXTECH, desc: "final study report approved"}
+  # --- Con Edison C&I ---
+  coned_application_submitted:     {program: CONED_CI, desc: "complete C&I application package submitted"}
+  coned_piol_signed:               {program: CONED_CI, desc: "customer signs and returns the Preliminary Incentive Offer Letter"}
+  coned_piol_issued:               {program: CONED_CI, desc: "ConEd issues the PIOL (30-day return clock starts)"}
+  coned_pre_inspection_complete:   {program: CONED_CI, desc: "ConEd pre-installation inspection of existing conditions completed"}
+  coned_ntp_issued:                {program: CONED_CI, desc: "ConEd sends Notice to Proceed (90-day install clock starts)"}
+  coned_nws_agreement_signed:      {program: CONED_CI, desc: "NWS C&I Neighborhood Bonus Program Agreement signed (custom NWS pathway)"}
+  coned_nws_pre_mv_complete:       {program: CONED_CI, desc: "NWS pre-installation measurement activities completed or waived"}
+  equipment_install_start:         {program: SHARED, desc: "first incentivized equipment installed / installation work begins", point_of_no_return: true}
+  equipment_install_complete:      {program: SHARED, desc: "100% of incentivized measures installed and operational"}
+  coned_completion_submitted:      {program: CONED_CI, desc: "completion paperwork submitted; ready for post-inspection"}
+  # --- ICAP / DOB ---
+  icap_preliminary_filed:          {program: ICAP, desc: "ICAP preliminary application filed with DOF"}
+  dob_first_permit_issued:         {program: SHARED, desc: "first DOB building permit issued for the work", point_of_no_return: true}
+  construction_start:              {program: SHARED, desc: "construction commences (relevant when no permit is required)", point_of_no_return: true}
+  icap_no_permit_letter_filed:     {program: ICAP, desc: "notarized architect/engineer letter that no permit is required"}
+  icap_final_filed:                {program: ICAP, desc: "ICAP final application filed"}
+  icap_min_expenditure_met:        {program: ICAP, desc: "minimum required expenditure incurred"}
+  # --- LL97 ---
+  ll97_report_filed:               {program: LL97, desc: "annual building emissions report filed with DOB"}
+  ll97_report_due:                 {program: LL97, desc: "May 1 of the year after the reported calendar year"}

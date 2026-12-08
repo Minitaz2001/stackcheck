@@ -1,0 +1,28 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 93 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+year may be applied in whole to reporting for that calendar year or in whole to another future calendar year but
+may not be combined with accrued savings from other years. Such savings may be accrued as follows:
+[refer to Rule for table of how to apply yearly BE deduction]
+d. When submitting a building emissions report in which an owner applies the beneficial electrification coefficient
+to a portion of their annual energy consumption, such owner must document installation of the equipment with
+the letter of completion for such equipment along with the DOB job number.
+Beneficial electrification – summary
+Beneficial electrification (“BE”) is a term with a specific popular meaning. It refers to the replacement of combustion-based
+equipment with high-efficiency, electricity-using equipment in such a way that at least one of the following four goals is
+attained and none are made less attainable: reducing costs over time; reducing emissions; improving quality of life; and
+fostering a more robust grid. LL97’s definition of BE goes even further in that it also encourages the replacement of inefficient
+electricity-using equipment (such as certain electric resistance heaters) with more efficient heat pumps. Basically,
+electrification can be considered beneficial when it decreases emissions even if it increases energy use.
+Within the context of LL97, BE helps owners to reduce/avoid penalties by lowering reported emissions. Within the context of
+Citywide carbon initiatives, BE and electrification in general are designed to decarbonize existing buildings and advance the
+clean energy transition. Because there are many reasons why a building may need to phase their electrification (cost, occupant
+displacement, contractor/utility availability, older equipment having useful life of equipment, etc.) BE is designed to reward any
+degree of equipment upgrade, no matter how incremental. For example, individual dwelling units within a multifamily building
+can electrify while the combustion-based central boiler plant continues to operate.
+In LL97’s version of BE, high-efficiency electricity-using equipment (for heating, cooling, and service hot water; cooking and
+other process load equipment is excluded) that displaces existing fossil fuel or steam-using equipment is allowed to multiply
+its energy use by a negative emissions coefficient to generate a deduction against total emissions. Early action is encouraged
+

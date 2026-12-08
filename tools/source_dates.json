@@ -1,0 +1,13 @@
+{
+  "ll97_law_2019": {"effective_date": "2019-05-18", "expiration_date": null, "date_note": "as-enacted text; Article 320 has since been amended (see ll97_art320_guide v1.4 for current code language)"},
+  "ll97_rule_103_14": {"effective_date": "2023-01-19", "expiration_date": null, "date_note": "amended since; 2024-2029 and 2030-2034 factor tables"},
+  "ll97_art320_guide": {"effective_date": "2025-06-30", "expiration_date": null, "date_note": "Info Guide v1.4, 06/30/2025"},
+  "ll97_cbl26": {"effective_date": "2026-03-01", "expiration_date": null, "date_note": "CBL filing year 2026"},
+  "coned_ci_manual_2026": {"effective_date": "2026-07-01", "expiration_date": null, "date_note": "v1.1 issued/effective 2026-07-01; rates apply to first-time complete applications submitted on/after 2026-01-01 until a new version is published; 2026 rate guarantee requires completion by 2026-10-15"},
+  "coned_ci_factsheet_2026": {"effective_date": "2026-01-01", "expiration_date": null, "date_note": "footer: Effective 1/2026"},
+  "coned_neighborhood_summary": {"effective_date": null, "expiration_date": null, "date_note": "undated summary"},
+  "nyserda_pon4192_summary": {"effective_date": null, "expiration_date": "2030-12-31", "date_note": "applications accepted until 2030-12-31 3:00 PM ET, first-come first-served, subject to funds"},
+  "dof_icap_rules_2025": {"effective_date": "2025-09-18", "expiration_date": "2029-03-01", "date_note": "adopted rule dated 09/18/2025; preliminary application deadline 2029-03-01"},
+  "rptl_489_dddddd": {"effective_date": null, "expiration_date": "2029-03-01", "date_note": "applications until 2029-03-01; no benefits for work under permits issued after 2029-04-01"},
+  "dof_icap_page": {"effective_date": null, "expiration_date": "2029-03-01", "date_note": "web page, retrieved 2026-12-08"}
+}

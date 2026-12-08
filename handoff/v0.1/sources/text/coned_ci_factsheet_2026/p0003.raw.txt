@@ -1,0 +1,40 @@
+Commercial & Industrial Energy Efficiency and Electrification Program
+2026 Incentives Fact Sheet
+Page 3
+Effective 1/2026
+Other Efficiency Incentives
+Measure Name Commodity Base Incentive Rate
+Telecommunication Switch Modernization $0.15 / kWh
+Waste Heat Recovery
+Electric $0.56 / kWh
+Gas $10 / Therm
+Steam $100 / Mlbs
+Pipe Insulation Incentives
+Measure Name Base Incentive Rate
+Linear Pipe Insulation—Bare pipe with diameter up to 2" $7 / Linear Foot
+Linear Pipe Insulation—Bare pipe with diameter greater than 2", up to 8" $10 / Linear Foot
+Linear Pipe Insulation—Bare pipe with diameter greater than 8", up to 16" $2 / Therm
+Refrigeration Incentives4
+Measure Name Base Incentive Rate Neighborhood Bonus
+Anti-Sweat Heater Control—Reach-In Cooler or Freezer $25 / Door
+Evaporator Fan Control—Walk-In Cooler or Freezer $0.19 / kWh
+Refrigerated Case Replacement $0.19 / kWh NWS Eligible
+Compressor Rack System $0.35 / kWh
+* 	
+Envelope measures include window replacement, installation of secondary window systems, exterior wall and roof insulation, or other
+upgrades to existing building envelope that reduce energy waste.
+1 	
+To qualify for Secondary Fuel Oil incentives, a project must have an eligible Con Edison electric account and provide annual Fuel Oil (Fuel
+Oil No. 2 and 4 only) usage and proof of purchase for buildings looking to claim fuel oil savings.
+2 	
+Measures not eligible for fuel switching incentives include heat pumps, heat pump chillers, heat recovery chillers for space heating/cooling
+or hot water; Electrification of non-HVAC equipment, such as stoves, washers, and dryers; and removal of Cogeneration or Combined Heat
+and Power (CHP) Plants.
+3 	To be eligible for the NWS Neighborhood Program bonus incentives, air compressor measures must demonstrate peak demand savings
+by replacing the existing baseline air compressor with a new, energy-efficient air compressor. Single-compressor systems that are a 1:1
+replacement will follow the NWS prescriptive incentive pathway. Multi-compressor systems are too dynamic to accurately be characterized
+as a prescriptive measure, and will follow the NWS custom incentive pathway.
+4 	
+Custom refrigeration measures are incentivized at a rate of $0.19 per kWh saved, except for compressor rack system upgrades, which are
+eligible for the custom incentive rate of $0.35 per kWh.
+

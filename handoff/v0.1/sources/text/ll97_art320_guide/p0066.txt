@@ -1,0 +1,35 @@
+                                                                                                                                          Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                        Page 65 of 141
+
+7. As illustrated in the below graph, the only emissions coefficients that change between LL97 reporting periods are those for
+    electricity and district steam. This reflects the fact that electricity will increasingly be provided through renewable sources –
+    as mandated by the NYS Climate Leadership and Community Protection Act (“CLCPA”) – and that district steam is
+    proposed to decarbonize through various means.
+
+                                                 0.090
+
+                                                 0.080
+
+                                                 0.070
+
+                        Emissions Coefficient    0.060
+                            (tCO2e / MMBtu)
+                                                 0.050
+
+                                                 0.040
+
+                                                 0.030
+
+                                                 0.020
+
+                                                 0.010
+
+                                                 0.000                2026  2028              2030         2032                     2034
+                                                      2024                                  #2 fuel oil
+
+                                                 Utility electricity        Natural gas                    District steam
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power     IV. Emissions calculations      IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

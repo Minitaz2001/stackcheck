@@ -1,0 +1,157 @@
+# Rule DSL v0.1 — the contract between rules/*.yaml and the solver
+
+The Building Agent implements exactly this. Anything a rule needs that this grammar cannot express is
+a defect in the handoff, not something to improvise: stop and report it.
+
+## 1. Values
+
+| kind | literal form | notes |
+|---|---|---|
+| decimal | `25000`, `0.5`, `268` | exact `decimal.Decimal`, never float. Money is decimal USD. Round half-up to cents **only** when rendering. |
+| bool | `true`, `false` | |
+| UNKNOWN | `null` / a missing or null BuildingState leaf | three-valued; see §3 |
+| string | `'commercial'` | single quotes |
+| date | `date('2026-10-15')` | ISO; `as_of` is the BuildingState field, never the clock |
+| list | `['MN','BK']` | for `in` only; a list-valued BuildingState path also works (`0 in public.cbl.compliance_pathways`). `x in UNKNOWN` → UNKNOWN |
+
+## 2. Grammar (Python-expression subset; anything else is a parse error)
+
+```
+expr    := or
+or      := and ('or' and)*
+and     := not ('and' not)*
+not     := 'not' not | cmp
+cmp     := sum (('<'|'<='|'>'|'>='|'=='|'!=') sum)? | sum 'in' (list | path)   # path must be list-valued
+sum     := term (('+'|'-') term)*
+term    := unary (('*'|'/') unary)*
+unary   := '-' unary | atom
+atom    := literal | path | call | '(' expr ')'
+path    := ident ('.' ident)*          # rooted at BuildingState: public.*, private.*, as_of, or a
+                                        # name bound in the rule's `let:` block, or `params.<name>`
+call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' expr ',' expr ')'
+         | 'if(' expr ',' expr ',' expr ')' | 'is_true(' expr ')' | 'is_false(' expr ')'
+         | 'days_between(' expr ',' expr ')' | 'add_days(' expr ',' expr ')' | 'date(' string ')'
+         | 'sum_over(' path ',' ident ',' expr ')' | 'factor(' string ',' expr ')'
+         | 'rate(' expr ')' ('.' ident)?          # field of a coned_rates.yaml record
+# params paths may nest one level: params.coef_2024_2029.elec_kwh
+# string literals are allowed as values (e.g. an output that names a program); compare only with == / != / in
+```
+
+* `known(p)` → true iff p is not UNKNOWN (always two-valued). Use it, never `== null`: any comparison with UNKNOWN is UNKNOWN.
+* `if(c, a, b)` → a if c is TRUE, b if c is FALSE, UNKNOWN if c is UNKNOWN. **Lazy**: the branch not selected is not
+  evaluated, so an UNKNOWN in it does not leak (this is what lets `sum_over` skip measures of another commodity).
+* `is_true(x)` / `is_false(x)` → two-valued: TRUE iff x evaluates to TRUE (resp. FALSE); otherwise FALSE. Use these to
+  turn a three-valued outcome into a guard, e.g. `not is_false(outputs.X.fires)` = "possibly fires".
+* **Do not use `known()` as an eligibility test.** It is two-valued, so a missing input makes the rule FALSE (and kills
+  its edges) instead of PENDING. Use it only for relevance gates ("show this note once capex is known") and to compare
+  two sources only when both exist (LL97-COV-003).
+* `coalesce(a,b)` → a unless UNKNOWN, else b. Allowed only to fall back from one **data source** to another
+  (e.g. `coalesce(public.cbl.dof_gsf, public.pluto.gsf_total)`), never to supply a literal default for an
+  unknown fact. Literal defaults exist only in `upside_assumptions`.
+* `sum_over(list_path, var, expr)` → Σ expr for each element bound to `var`; UNKNOWN if any term is UNKNOWN; 0 for an
+  empty list; UNKNOWN if the list itself is UNKNOWN. `x in []` is FALSE.
+* `factor('2030_2034', espm_type)` → decimal from rules/ll97_factors.yaml; UNKNOWN if the type is not in the table.
+* `rate(rate_id)` → record from rules/coned_rates.yaml.
+* `days_between(a, b)` → b − a in days (UNKNOWN if either is UNKNOWN). `add_days(d, n)` → date.
+* `outputs.<rule_id>.<key>` → a named output of another rule; `outputs.<rule_id>.fires` → that rule's
+  three-valued outcome; `outputs.<rule_id>.payout` → its capped payout. Path segments may contain hyphens
+  only in this position. Rules are evaluated in dependency order; a cycle is a handoff defect.
+
+## 3. Three-valued (Kleene) semantics — mandatory
+
+* Any arithmetic or comparison with an UNKNOWN operand → UNKNOWN.
+* `false and X` → false; `true or X` → true; otherwise UNKNOWN propagates. `not UNKNOWN` → UNKNOWN.
+* A rule's **preconditions** are AND-ed. Outcome:
+  * TRUE → rule fires (eligible / applies / trap armed)
+  * FALSE → rule does not fire
+  * UNKNOWN → rule is `PENDING`; the solver must emit the UNKNOWN leaf paths as `missing_critical_inputs`
+    (with the rule's `missing_input_prompt`). A PENDING eligibility rule contributes **0** to the conservative
+    stack and its formula value to the upside stack only if every UNKNOWN leaf is covered by an `upside_assumption`.
+* `exceptions` are evaluated with the same logic; an exception that is TRUE disqualifies; UNKNOWN makes the rule PENDING.
+* The Python evaluator and the Z3 encoding MUST agree on every input (property test, see HANDOFF.md T7). In Z3,
+  encode each leaf as (value, is_known) and each boolean as a pair of Bools (is_true, is_false).
+
+## 3a. Rule evaluation, outputs, payouts and edges — mandatory
+
+* **effective_window** is when the rule's *text* is in force (for applications, filings, assessments), not the
+  compliance period it talks about. `as_of` outside [start, end] (null = open) → the rule is FALSE with reason
+  `WINDOW_CLOSED`, and the dossier says so. LL97 2030-34 rules are in force now and project forward.
+* **Unknown amounts.** A rule whose preconditions and exceptions resolve to fire, but whose `payout_formula` or any cap
+  evaluates UNKNOWN, is PENDING (its missing inputs are the UNKNOWN leaves of those expressions). TRUE always carries a
+  known payout.
+* **Outputs are pure.** Every `outputs:` expression is evaluated whether or not the rule fires (with `let:` bindings in
+  scope). Readers that only want an output when the rule fires must guard it with `is_true(outputs.X.fires)`.
+* **payout.** `outputs.X.payout` = min(payout_formula, every cap) when X is TRUE; `0` when X is FALSE; UNKNOWN when X is
+  PENDING. Stack totals (STK-TOT-001) only add payouts behind `is_true(...)` guards, so PENDING contributes $0.
+* **Modes.** Every rule is evaluated twice: CONSERVATIVE (as written) and UPSIDE (every `upside_assumptions` replacement
+  applied, §5a). Both results are reported; nothing else differs between the modes.
+* **fires polarity.** TRUE always means "the thing the title says is the case": eligibility/window/coverage = satisfied;
+  payout = money is due; penalty = exposure exists; **exclusion = the exclusion applies (disqualifies)**; trap = the
+  warning applies; info = the note is relevant; cap = the cap is relevant. Payout rules list disqualifying exclusions as
+  `exceptions: ["outputs.<EXCL>.fires == true"]`.
+* **Edge activation.** A rule's `chronological_prerequisites` are **live** when the rule is TRUE or PENDING, and dead
+  when it is FALSE. For a live edge:
+  * both dates known and the relation holds → `SATISFIED`;
+  * both dates known and the relation fails → `VIOLATED`. FATAL: the owning rule's outcome is forced to FALSE with
+    reason `EDGE_VIOLATED:<before>-><after>` (payout 0; for a trap rule, the trap is reported as `SPRUNG`). RISK: the
+    outcome is unchanged and the violation is reported;
+  * either date unknown → `OPEN`. Open FATAL edges are the points of no return the dossier puts on the timeline.
+  Edges with the same (before, after) pair but different severities (ICAP-SEQ-001) are evaluated independently.
+* **Dependency order.** Rules are evaluated in topological order of their `outputs.<rule>` references; a FATAL-forced
+  FALSE propagates to readers. A reference cycle is a handoff defect (gate G6/G8).
+
+## 4. Thresholds are written exactly as the source words them
+
+Each threshold rule carries `operator_text` (verbatim) and the operator it maps to:
+"exceeds 25,000" → `> 25000`; "over 100 kW" → `> 100`; "twenty percent or more" → `>= 0.20`;
+"15 kW or greater" → `>= 15`; "on or before the date of issuance" → `<=` on dates; "no later than" → `<=`;
+where two sources word one threshold differently, the rule encodes the statute/manual operator on the FATAL edge and
+the other source's operator on a RISK edge (or a `conflicts:` entry), and logs the difference;
+"after" → `>`; "prior to" → `<`. The equality point is always a test vector.
+
+## 5. Rule object (validated by schema/rule.schema.json)
+
+```yaml
+- rule_id: CE-ELIG-004                # PROGRAM-KIND-NNN, unique
+  program: CONED_CI                   # LL97 | FLEXTECH | CONED_CI | ICAP | STACK
+  kind: eligibility                   # eligibility | exclusion | payout | cap | sequence | penalty | coverage | window | info | trap (warning only; never contributes $)
+  title: short human title
+  effective_window: {start: 2026-01-01, end: null}    # dates the rule text is in force for applications/filings
+  preconditions: ["..."]              # DSL strings, AND-ed
+  exceptions: ["..."]                 # DSL strings; TRUE disqualifies
+  let: {name: "DSL expr"}             # optional named sub-expressions (evaluated in order)
+  payout_formula: "DSL expr" | null   # USD; for payout/penalty kinds
+  caps: [{expr: "DSL", basis: "text", citation_ref: 0}]   # each cap is min()-ed into the payout
+  mutual_exclusions: [rule_id | program]                  # cannot both be claimed in one stack
+  chronological_prerequisites:        # DAG edges; ONLY edges a source states
+    - {before: event_id, after: event_id, relation: "<" | "<=", severity: FATAL | RISK, effect: "text"}
+  operator_text: "verbatim threshold wording"             # required when a threshold appears
+  citation:                           # >=1; every entry verified by gates.py
+    - {doc_id: ..., page: 9, section: "1.5 Project Eligibility", quote: "verbatim text on that page"}
+  conflicts:                          # optional: a second source that says something different
+    - {doc_id: ..., page: 1, section: ..., quote: ..., resolution: "stricter reading applied; see A-ICAP-RES"}
+  determinism_flag: DETERMINISTIC | HUMAN_REVIEW_REQUIRED
+  ambiguity_refs: [A-...]             # ids in ambiguity_log.md (required when HUMAN_REVIEW_REQUIRED)
+  missing_input_prompt: "what to ask the owner for"
+  outputs: {key: "DSL expr"}          # named values the dossier may render
+```
+
+`page` is the 1-based PDF page index (= `sources/text/<doc_id>/pNNNN.txt`), **not** the printed page label.
+HTML/JSON/manual-text sources have a single page 1.
+
+## 5a. Upside assumptions
+
+```yaml
+upside_assumptions:
+  <name>: {replace: "<params.x | let-name | BuildingState leaf | outputs.<rule>.fires>", with: "<DSL expr or literal>", basis: "text"}
+```
+
+The CONSERVATIVE stack evaluates rules as written. The UPSIDE stack re-evaluates with every `replace` substituted by
+its `with`, and additionally treats a PENDING rule's UNKNOWN leaf as satisfied only when an upside assumption names
+that leaf. Each upside dollar in the dossier lists the assumption names it depends on. No other literal defaults exist.
+
+## 6. Policies
+
+Data-handling choices that are not law (LL84 row selection, proxies, conservative defaults) live in
+`rules/policy.yaml`. They cite an ambiguity_log id instead of a document, and the dossier must label any
+number that depends on one as "policy-dependent".

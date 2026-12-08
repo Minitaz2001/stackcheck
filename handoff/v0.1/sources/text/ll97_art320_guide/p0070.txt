@@ -1,0 +1,34 @@
+                                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                                 Page 69 of 141
+
+Selecting ESPM categories – summary
+
+        The original 2019 text of LL97 assigned emissions limits based on NYC Building Code (“BC”) occupancy groups, which are
+        familiar to owners and RDPs but tend to be organized around life safety rather than energy considerations. In anticipation of
+        future rulemaking, the original text also contained language pointing to eventual categorization based on the property types in
+        ESPM, an online benchmarking tool maintained by the EPA. LL97-ESPM categorization was finalized in 2023 via the charts in 1
+        RCNY §103-14(c)(3) and the Department’s associated reference guide, webinar, and service notice. ESPM property types are
+        grouped by energy use profiles, making them more suitable than BC occupancy groups for emissions limit projections.
+
+        ESPM’s official guidance recommends applying as few property types to a building as possible (within certain parameters), and
+        a building’s online ESPM profile should follow this guidance since streamlined categorization is required for Benchmarking
+        (LL84) and Energy Letter Grades (LL33). However, LL97 reporting does not necessarily use the same property type breakdown
+        as the online ESPM profile and in general can be more granular, with more ESPM property types listed in a building’s LL97 report
+        than in the building’s ESPM profile.
+
+        Under LL97, building property types should at a minimum be subdivided – where applicable – between residential, non-
+        residential (e.g. commercial), and parking. Within those broad categories, a single primary ESPM property type may be used to
+        subsume all other property types when that primary property type has the lowest emissions factor of the group. For example,
+        “Multifamily Housing” can cover accessory spaces that would otherwise be “Fitness Center” or “Social/Meeting Hall” because
+        “Multifamily Housing” has the lowest emissions factor.
+
+        An alternative to setting a blanket emissions limit using a single property type is to derive a higher emissions limit by giving
+        distinct uses within a building their own property type when their energy use pattern (e.g. room conditioning, lighting) diverges
+        from the primary property type. For example, a trading floor within a commercial high-rise can be broken out as “Financial
+        Office” since that property type has a higher emissions factor than “Office.” A lab floor within a university building can be
+        broken out as “Laboratory” since that property type has a higher emissions factor than “College/University”. Food-related uses
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,35 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 64 of 141
+
+Emissions calculations – additional information
+
+        1. The number (in units of tCO2e / sf) by which a space’s GFA is multiplied to obtain an emissions limit is called an “emissions
+            factor” under 1 RCNY §103-14 when it applies to ESPM property types but is called a “building emissions intensity limit”
+            under Article 320 when it applies to BC occupancy groups.
+
+        2. Future rulemaking will address emissions coefficients for CY2035 and beyond; this provides time to account for changing
+            technologies and grid conditions.
+
+3. A webinar describing various topics related to LL97 emissions calculations is available on ASHRAE NY’s YouTube channel
+    here, with presentation slides available here.
+
+4. A helpful feature of ESPM is that utility electricity use can be automatically uploaded by Con Ed and natural gas use can be
+    automatically uploaded by either Con Ed or National Grid (“Nat Grid”). Con Ed’s data is uploaded on a BBL basis while Nat
+    Grid’s is uploaded per (separately metered) building. Usage of other energy types must be manually entered, with the
+    amounts obtained through auditable measuring techniques.
+
+5. Article 320 requires an average buildings emissions intensity of “no more than 0.0014 tCO2e /sf/yr” starting in CY2050,
+    reflecting the “80 x 50” policy in effect at the time of LL97’s original enactment; this set a goal of reducing City emissions to
+    80% below 2005 levels by 2050. As both NYC and NYS regulations have gotten more stringent since 2019, 1 RCNY §103-14
+    now sets the allowable average buildings emissions intensity in CY2050 to zero.
+
+6. Proposing an emissions coefficient for a fuel type not listed in the rule can be done via a Construction Codes Determination
+    (“CCD1”) request to the Department that includes substantiating evidence. Established benchmarks may be referenced,
+    such as the GHG Emission Factors Hub published annually by the EPA. For example, a CCD1 for a hydrogen coefficient
+    could describe the origin of the hydrogen (grey, black, brown, blue, green, pink, yellow) and how the hydrogen is consumed.
+    NOTE: Biofuels are specifically addressed in the LL97 Biofuels Info Guide.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

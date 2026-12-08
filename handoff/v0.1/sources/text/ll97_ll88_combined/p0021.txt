@@ -1,0 +1,41 @@
+d. When submitting a building emissions report in which an owner applies the beneficial
+electrification coefficient to a portion of their annual energy consumption, such owner must
+document installation of the equipment with the letter of completion for such equipment
+along with the DOB job number.
+
+         § 13. The title of the equation in subparagraph (ii) of paragraph (2) of subdivision (e) of
+section 103-14 of Subchapter C of Chapter 100 of Title 1 of the Rules of the City of New York is
+amended to read as follows:
+
+ =  ∙ ������������ ∙ ������������������������  (Equation [103-14.12] 103-14.17)
+
+         § 14. Section 103-14 of Subchapter C of Chapter 100 of Title 1 of the Rules of the City of
+New York is amended to add new subdivisions (g), (h), (i), and (j) to read as follows:
+
+(g) Penalty for failing to file a building emissions report. An owner of a covered building shall be
+liable for a civil penalty for failing to file a building emissions report within 60 days of the reporting
+deadline or by the date of any extension deadline granted by the Department pursuant to this rule.
+
+(1) Calculation. Such penalty shall be an amount equal to the gross floor area of such
+building, multiplied by $0.50, for each month such report is not submitted within the 12
+months following May 1 of each year, including the 60 days following the deadline.
+
+(2) Extension of time to file. An owner who is unable to file the building emissions report
+by the reporting deadline despite such owner’s good faith efforts may apply for an
+extension in accordance with section 28-320.3.7.1 of the Administrative Code and this
+paragraph. An application for an extension must be filed with accompanying
+documentation no earlier than 30 days before and no later than 60 days after May 1 of
+each year. For purposes of this subdivision, an owner demonstrates good faith efforts for
+consideration of an extension where:
+
+(i) The registered design professional hired for purposes of
+completing the building emissions report could not complete such
+report by the reporting deadline. For purposes of this paragraph,
+acceptable documentation in support of such extension request
+includes a contract between the owner and the registered design
+professional executed no later than February 1 of the year such report
+is required to be filed and an affidavit signed by the owner and the
+registered design professional stating that such professional was
+
+16
+

@@ -1,0 +1,41 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 5 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+Definitions of "covered building"
+General exceptions
+(for more specific exceptions, see the law)
+Article 320 / 1 RCNY §103-14,
+Building Energy and
+Emissions Limits
+(Local Law 97)
+- Single building > 25,000 GSF;
+- Multiple buildings, either on the same tax lot or governed by
+the same board of managers, which are in aggregate > 50,000
+GSF (even if individual buildings are < 25,000 GSF).
+Not covered until CY2026:
+- Buildings with at least one, but no more than 35%, rent-
+regulated dwelling units.
+Not covered until CY2035:
+- Certain types of affordable housing not subject to Article 321,
+as per the rightmost (green) column in this flowchart.
+Annual CBL here.
+- Certain utilities;
+- Certain garden-style apartments;
+- City buildings, except for the eleven CUNY
+senior (4-year) colleges;
+- Buildings covered under Article 321.
+Article 321 / 1 RCNY §103-17,
+Energy Conservation
+Measure Requirements for
+Certain Buildings
+(Local Law 97)
+Buildings meeting the same size thresholds as Article 320 that:
+- Are certain types of affordable housing; or
+- Have verified more than 50% of the space is used for the
+purpose of worship (as explained here).
+Annual CBL here.
+- Certain utilities;
+- Certain garden-style apartments.
+

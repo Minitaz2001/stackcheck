@@ -1,0 +1,38 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 77 of 141
+
+IV(B). Gross floor area
+
+Code language
+
+        1 RCNY §103-14
+        (a) Definitions. (…)
+
+                  Gross floor area. Gross floor area is the total area in square feet of all floors and spaces in a covered building, as
+                  measured between the exterior surfaces of the enclosing fixed walls. Gross floor area includes vent shafts, elevator
+                  shafts, flues, pipe shafts, vertical ducts, stairwells, light wells, basement space, cellar space, mechanical/electrical
+                  rooms, and interior parking. Gross floor area does not include unroofed courtyards or unroofed light wells. For atria,
+                  gross floor area only includes the area of atrium floors. For the purposes of calculating gross floor area in tenant
+                  spaces, interior demising walls should be measured to the centerline of the wall.
+                  (…)
+        (c) Occupancy groups and emissions factors. (…)
+                  (1) For each covered building, the owner must submit the following information: (…)
+
+                            (ii) The total floor area of each such occupancy group or property type in such building.
+                                 (…)
+
+        (d) Calculations. An annual building emissions report submitted pursuant to subdivision (b) of this section must be prepared using the
+             calculation methodologies set forth in this subdivision.
+                  (1) Gross floor area. The owner must calculate and report the gross floor area of a covered building, and the floor area of each
+                       occupancy group or property type in a covered building. The floor area of each occupancy group or property type reported must
+                       add up to the covered building’s gross floor area.
+                       (…)
+
+        (g) Penalty for failing to file a building emissions report. (…)
+                  (1) Calculation. Such penalty shall be an amount equal to the gross floor area of such building, multiplied by $0.50, for each month
+                       such report is not submitted within the 12 months following May 1 of each year, including the 60 days following the deadline.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,31 @@
+3
+§ 103-17 Energy Conservation Measure Requirements for Certain Buildings.
+(a) Definitions. Terms defined in Article 321 of Title 28 of the Administrative Code of the City of
+New York have the same meanings in this section. For the purposes of this section, the following
+terms have the following meanings:
+Energy service. Energy service is the delivery of energy from the energy supply or energy
+distribution system to or throughout a building, including any equipment used for such delivery.
+Two or more buildings may share energy service. Two or more buildings share energy service if
+such buildings share a meter or other point of connection to the energy supply or energy
+distribution system.
+Qualified retro-commissioning (RCx) agent. A qualified RCx agent is a retro-commissioning
+agent who is not on the staff of the building being inspected and who holds one of the following
+credentials in good standing:
+(1) Certified Commissioning Professional certified by the Building Commissioning
+Association;
+(2) Certified Building Commissioning Professional certified by the Association of Energy
+Engineers (AEE);
+(3) Existing Building Commissioning Professional as certified by the AEE;
+(4) Commissioning Process Management Professional certified by American Society of
+Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE);
+(5) Accredited Commissioning Process Authority Professional approved by the University
+of Wisconsin;
+(6) Certified Commissioning Authority certified by the Associated Air Balance Council
+Commissioning Group;
+(7) Building Commissioning Professional certified by ASHRAE;
+(8) Commissioning Process Professional certified by National Environmental Balancing
+Bureau (NEBB);
+(9) Technical Retro-Commissioning Certified Professional certified by NEBB;
+(10) Building Systems Commissioning Professional certified by NEBB; or
+(11) Registered Design Professional.
+

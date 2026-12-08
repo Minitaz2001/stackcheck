@@ -1,0 +1,10 @@
+ARTICLE 320 PENALTIES
+▪Penalty for Failure to File Annual Emissions Report
+▪“Such penalty shall be an amount equal to the gross floor area of such
+building, multiplied by $0.50, for each month such report is not submitted
+within the 12 months following May 1 of each year, including the 60 days
+following the deadline.”
+32
+Gross Floor Area [sf] Multiplier ($) Penalty / month
+25,000 .5 $12,500.00
+

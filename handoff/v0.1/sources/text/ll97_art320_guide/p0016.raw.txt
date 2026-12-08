@@ -1,0 +1,30 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 15 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+III. Reporting and extension requests
+Code language
+§28-320.3.7 Reports required to be filed by owner. By May 1, 2025, and by May first of every year thereafter, the owner of a covered
+building shall file with the department a report, certified by a registered design professional…that for the previous calendar year such
+building is either:
+1. In compliance with the applicable building emissions limit established pursuant to section 28-320.3; or
+2. Not in compliance with such applicable building emissions limit, along with the amount by which such building exceeds
+such limit.
+(…)
+§28-320.3.7.1 Extension of time to file report.
+An owner may apply for an extension of time to file an annual report required by section 28-320.3.7 in accordance with this
+section and the rules of the department…An extension granted pursuant to this section shall not modify the owner’s obligation
+to comply with the applicable emission limits for such calendar year.
+1 RCNY §103-14
+(b) Reporting. By May 1, 2025, a building emissions report for calendar year 2024, and by May 1 of every year thereafter…a building
+emissions report for the previous calendar year is required to be submitted to the Department by the owner of a covered building and
+must be submitted in accordance with the requirements of this section.
+(1) Reporting tool. Energy use and emissions information for a covered building must be submitted in a form and manner as
+determined by the Department. Owners must maintain all documentation and information used in preparing the building
+emissions report for a minimum of six (6) years. Such documentation and information shall be submitted to the Department
+upon request.
+(2) Condominium buildings. Building emissions for a covered building held in the condominium form of ownership must be
+submitted in a single report that includes the emissions for all condominium units in such building. Such report shall be
+submitted to the Department by the board of managers of such covered building.
+

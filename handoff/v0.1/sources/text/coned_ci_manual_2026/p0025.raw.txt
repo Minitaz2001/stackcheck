@@ -1,0 +1,44 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+2026 Version 1.1
+Page 25 of 42
+Con Edison Commercial & Industrial Energy Efficiency and
+Electrification Program
+Commercial@coned.com
+• Align with the Strategic Framework established in the 2025 EE/BE Orders5
+• Include detailed engineering calculations to determine projected energy savings and incentive
+amounts
+Eligibility for Custom projects is determined by Con Edison on a case-by-case basis.
+Energy Conservation Measures not eligible for Program incentives under the Custom pathway include, but
+are not limited to:
+• Measures with an Effective Useful Life (EUL) of six years or less
+• Gas combustion technologies
+• Plug-in devices or appliances, including Demand Response enabled equipment
+• Operations & Maintenance (O&M) measures
+2.6.1 Performance-Based Incentives
+Other energy efficiency upgrades not listed in this document may be eligible for performance-based Custom
+incentives at the rates listed below. Measures listed in the TRM with complex technologies, unique facility
+types and processes installed in large facilities are also eligible to receive a custom rate. Final custom
+measure eligibility, savings and incentives are determined at the sole discretion of Con Edison. All custom
+projects must submit the following information:
+• List of all proposed measures with related technical specifications and estimated savings
+• An unlocked spreadsheet (PDFs not accepted) with all equations, parameters and assumption values
+used to calculate savings
+o All calculations must be clear and transparent utilizing standard engineering methodologies
+o Must list source of values
+• Complex energy modeling, including where trade-offs among disciplines are calculated, should use the
+following software including updates: DOE2.1E, DOE2.2, eQuest, Trane TRACE 3D Plus, OpenStudio,
+TREAT, NEO, IESVE, and Carrier Hap.
+• Annual Consumption data for all fuel types that are saving energy for your submitted project.
+• All other applicable data and supporting documentation used to calculate savings and/or assumptions
+The full list of guidelines for custom measure submission can be found in the Custom Measure Guidelines
+reference documents at www.coned.com/largecommercial.
+Measure Incentive Unit
+Custom Electric Measures $0.35 Per kWh
+Boiler Outside Air Reset Controls $1
+Per Therm
+TRM measures with an EUL Greater than 6 Years not listed
+in this manual
+$2
+5 Case 18-M-0084, In the Matter of a Comprehensive Energy Efficiency Initiative (“EE/BE Proceeding”), Order Authorizing Non-Low- to Moderate-Income Energy Efficiency
+and Building Electrification Portfolios for 2026-2030 (“2025 Non-LMI EE/BE Order”) (issued May 15, 2025)
+

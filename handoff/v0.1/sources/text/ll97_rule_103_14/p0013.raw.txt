@@ -1,0 +1,66 @@
+������������������������ = (������������������
+− ������������������������
+) + ������������������ (Equation 103-14.2)
+Where:
+TOUn
+= the hourly time of use electricity coefficient in tCO2
+e per kWh, for n,
+a given hour on a given day in the calendar year being reported.
+HMn
+= the hourly marginal emissions coefficient in tCO2
+e per kWh (see
+Equation 103-14.3).
+RAMn
+= the hourly rolling average marginal emissions coefficient in tCO2
+e
+per kWh (see Equation 103-14.6).
+gue
+= the GHG coefficient for utility electricity for the calendar year being
+reported, in tCO2
+e per kWh, as provided pursuant to Article 320 of
+Chapter 3 of Title 28 of the Administrative Code or this paragraph.
+If TOUn
+< 0, then TOUn
+= 0.
+2. The hourly marginal emissions coefficient must be calculated as follows:
+������������������
+= ������������������������
+× 1������������������������/������������ℎ
+������������������������������/������������ℎ
+× ������������������ (Equation 103-14.3)
+Where:
+IHRn
+= the implied heat rate in MMBtu per MWh, for n every hour of the
+calendar year, see Equation 103-14.4.
+MFn
+= the marginal fuel emissions coefficient, in tCO2
+e per kBtu, for the
+fuel that is the marginal fuel for n during the calendar year being
+reported, provided pursuant to Article 320 of Chapter 3 of Title 28
+of the Administrative Code or this paragraph.
+3. The hourly implied heat rate must be calculated as follows:
+������������������������
+= ������������������������������−������������������
+������������������+������������������������
+(Equation 103-14.4)
+Where:
+LBMPn
+= hourly location based marginal price,
+in dollars per MWh, as
+defined in subdivision (a) of this section.
+VOM = $3 per MWh (the variable operating and maintenance cost, as
+defined in subdivision (a) of this section.
+REn
+= Regional greenhouse gas initiative (RGGI) emissions cost, in
+dollars per MMBtu (see Equation 103-14.5).
+MSPn
+= Hourly marginal fuel spot price, in dollars per MMBtu.
+If IHRn
+< 5 MMBtu/MWh for a given hour n, then IHRn
+= 0 Btu per MWh for that
+hour n.
+If IHRn
+> 17 MMBtu/MWh for a given hour n, then IHRn
+= 17 MMBtu per MWh for
+that hour n.
+

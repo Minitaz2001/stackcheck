@@ -1,0 +1,91 @@
+# stackcheck v0.1 — handoff to the Building Agent
+
+Program year **2026**. NYC commercial / mixed-use lots over 25k GSF. Four programs: **LL97** (penalty exposure),
+**NYSERDA FlexTech PON 4192** (study cost-share), **Con Edison C&I EE&E 2026** (+ NWS Jamaica bonus), **NYC ICAP**
+(trap/warning layer only, by scope decision). Out of scope: 467-m, 485-x, federal credits, ConEd Small Biz,
+ICAP abatement amounts.
+
+Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schema/building_state.json` →
+`schema/events.yaml` → `rules/*.yaml` → `ambiguity_log.md` → `test_vectors/golden_bbls.json`.
+
+## closed world — non-negotiable
+
+1. Implement `schema/rule_dsl.md` exactly. Do not add rules, edges, defaults, thresholds or "obvious" logic. If a rule
+   needs something the grammar can't express, **stop and report**; that's a handoff defect, not a design choice.
+2. `rules/`, `schema/`, `sources/`, `test_vectors/`, `gates.py`, `dsl_lint.py`, `../../tools/` are **read-only** for the
+   Building Agent. Changes go through the human gate.
+3. `python gates.py` (run from this directory) must pass before and after every phase.
+4. If the solver disagrees with a golden vector: **do not edit the vector or the oracle.** Append to
+   `../../build/DISAGREEMENTS.md`: vector id, field, solver value, golden value, the rule + source sentence each side
+   relies on. Then stop the phase. The oracle (`tools/derive_expected.py`) was written from the source documents
+   independently of the rule files; a disagreement means one of the two misreads a source.
+5. Money and tonnes are `decimal.Decimal`, context precision ≥ 28, never float, never rounded before rendering.
+6. `as_of` is an input. Nothing reads the clock. Tests use recorded fixtures only; no network in tests.
+
+## what is here
+
+| path | what |
+|---|---|
+| `sources.lock.json`, `sources/raw`, `sources/text` | 31 documents, sha256-pinned; per-page text (`pNNNN.txt` layout, `pNNNN.raw.txt` reading order) |
+| `rules/ll97.yaml`, `ll97_factors.yaml` | coverage, pathway, limits (60 ESPM types × 4 periods), emissions, penalties |
+| `rules/flextech.yaml` | eligibility, exclusions, cost-share with caps, entity soft cap |
+| `rules/coned_ci.yaml`, `coned_rates.yaml` | gates per account/commodity, per-measure payout, 50% / $1M caps, NWS bonus, sequence edges |
+| `rules/icap.yaml` | traps only: preliminary-before-permit, residential bar, Manhattan areas, min expenditure, 115% base, exempt lots |
+| `rules/stacking.yaml` | same-project exclusion (ConEd vs NYSERDA), NWS stack cap, shared-PNR timeline, stack total |
+| `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
+| `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
+| `test_vectors/` | 12 recorded fixtures + 35 golden vectors (12 real public-only, 4 real + synthetic owner answers, 19 boundary/cap) |
+
+Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (166) ·
+G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
+HUMAN_REVIEW rule and policy points at a logged ambiguity · G6/G8 every DSL string parses and every path resolves (169)
+· G7 vectors validate, `public` re-derives from the fixture, `expect` re-derives from the oracle.
+
+## build phases (each ends with a runnable check)
+
+Work in `../../build/` (git repo, package `stackcheck`, pytest). One phase per OMP run.
+
+**P1 — DSL core** (`stackcheck/dsl.py`): parser for the §2 grammar + Kleene evaluator (§3, §3a). Check:
+`pytest tests/test_dsl.py` covering truth tables for and/or/not/if/is_true/is_false/known/coalesce/in (incl. `x in []`,
+`x in UNKNOWN`), lazy `if`, `sum_over` empty/UNKNOWN, date ops; and every expression in `rules/` parses.
+
+**P2 — bbl_enrichment** (`stackcheck/enrich.py`): fixture JSON → `building_state.public` per POL-LL84-ROW,
+POL-LL84-FUEL (kWh column `electricity_use_grid_purchase_1`, never the kBtu column), POL-CBL-ABSENT, POL-ZONES. Check:
+output equals `tools/build_vectors.enrich_public` for all 12 fixtures (golden), plus a live-fetch path that records a
+new fixture (Socrata 64uk-42ks, 5zyy-y8am; CBL from `sources/raw/ll97_cbl26.xlsx`), not used in tests.
+
+**P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, both modes (CONSERVATIVE,
+UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
+`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all 35 vectors,
+`expect.rules`, `edges` (key `RULE:before<rel>after:SEV`), `outputs`, `payouts`, `totals` match exactly;
+`missing_includes` ⊆ missing inputs.
+
+**P4 — Z3 + verifier_suite** (`stackcheck/z3enc.py`, `tests/test_theorems.py`): encode each rule with leaves as
+(value, is_known) and outcomes as (is_true, is_false) Bool pairs. Prove or property-test:
+
+- **T1 sequencing:** for every event assignment, a rule reported TRUE has no live FATAL edge VIOLATED.
+- **T2 caps:** every TRUE payout ≤ each of its caps; CE-PAY-001 + CE-NWS-001 ≤ total_project_cost; STK total ≤ sum of
+  program payouts; conservative total ≤ upside total.
+- **T3 consistency:** each rule has exactly one outcome; an exclusion that is TRUE forces its dependent payout FALSE;
+  no TRUE rule has an UNKNOWN payout.
+- **T4 traceability:** every dossier line maps to a rule_id (with ≥1 G2-verified citation) or a policy_id.
+- **T5 information monotonicity:** for rules whose expressions avoid `known`, `is_true`, `is_false`, `coalesce`,
+  filling an UNKNOWN leaf never flips TRUE↔FALSE. The verifier lists the exempt rules it skipped.
+- **T6 boundaries:** for every `operator_text` threshold, fuzz equality and ±ε (and ±1 day for date edges); outcomes
+  follow §4.
+- **T7 equivalence:** Python evaluator ≡ Z3 encoding on ≥ 10k random states + all golden and boundary states.
+
+**P5 — dossier_generator** (`stackcheck/dossier.py`): per lot, a markdown/HTML dossier: conservative and upside stack
+(labelled with the upside assumptions each dollar rides on), LL97 exposure beside (never netted), a timeline of OPEN
+FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), traps, owner questions from
+`missing_input_prompt`, each line citing doc/page/section; any number depending on a policy is labelled
+"policy-dependent". Check: render all 35 vectors; T4 test passes on the output.
+
+## known limits (say these in any demo)
+
+- LL97 numbers use LL84 as reported (NA fuels read as 0, see A-LL84-NA-ZERO) and ESPM per-use GFA; 2030 figures assume
+  today's energy use persists. Penalties are upper bounds ("not more than").
+- ConEd's 100 kW test is per account; public data can only hint (POL-PEAK-HINT). Electric measures stay PENDING
+  without bills.
+- Zones are hand-set or UNKNOWN (no centerline / network polygons in the corpus).
+- ICAP is warnings only; renovation-area schedule (489-bbbbbb(3)(d)) not captured.

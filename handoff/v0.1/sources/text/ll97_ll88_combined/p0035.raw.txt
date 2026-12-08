@@ -1,0 +1,31 @@
+7
+(B) Hydronic systems. For hydronic distribution systems, the RCx agent
+must confirm that temperature controls are functioning on radiators where
+present. If controls are found to not be functioning properly, such controls
+must be repaired or replaced.
+(C) Electric-resistance systems. For buildings served by electric resistance
+radiators, the RCx agent must confirm that each dwelling unit has at least
+one thermostat to control the radiators in the unit.
+(ii) Documentation: For each covered building in a report, the RCx agent must
+provide one of the following completed on or after November 15, 2019:
+(A) Proof of a completed utility TRV or orifice plate incentive program; or
+(B) The results of a TRV/radiator enclosure or other temperature control
+survey by a qualified RCx agent as described herein.
+(5) Piping insulation.
+(i) Inspection: The RCx agent must verify that all exposed and readily accessible
+piping that is part of the heating and service hot water system supply is insulated
+to the extent possible in accordance with section C403.11.3 of the New York City
+Energy Conservation Code. Where existing insulation is degraded, such insulation
+must be replaced.
+(ii) Documentation: An attestation to the Department certifying completion of such
+PECM.
+(6) Steam and hot water tank insulation.
+(i) Inspection: The RCx agent must inspect hot water tanks to confirm that they are
+insulated. Exception: Vacuum units are not required to be inspected.
+(ii) Documentation: An attestation to the Department certifying completion of such
+PECM.
+(7) Indoor/outdoor temperature sensors.
+(i) Inspection: The RCx agent must inspect and confirm the presence of
+indoor/outdoor temperature systems in accordance with section C403.4.1.5 of the
+New York City Energy Conservation Code. Where such sensors or controls are
+

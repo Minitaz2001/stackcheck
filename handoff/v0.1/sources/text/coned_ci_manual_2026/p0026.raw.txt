@@ -1,0 +1,41 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+2026 Version 1.1
+Page 26 of 42
+Con Edison Commercial & Industrial Energy Efficiency and
+Electrification Program
+Commercial@coned.com
+Custom insulation for piping, pipe fittings, equipment
+jackets, and similar equipment. $2
+Other Custom Gas measures $5
+2.6.2 Secondary Steam and Fuel Oil Incentives - Custom
+The Program offers incentives to projects that reduce both electricity and district steam provided by Con Edison
+or both electricity provided by Con Edison and fuel oil. Such projects may receive incentives for the reduction
+of Secondary Steam or Fuel Oil. Secondary Steam or Fuel Oil savings are defined as secondary savings
+achieved by a measure that also reduces electric energy use.
+To qualify for Secondary Steam incentives, a project must:
+1. Have an eligible Con Edison electric account
+2. Have active Con Edison steam service
+3. Install one of the eligible measures as follows:
+a. Measure must save both Con Edison electric energy and Con Edison steam energy
+To qualify for Secondary Fuel Oil incentives, a project must:
+1. Have an eligible Con Edison electric account
+2. Provide annual Fuel Oil (Fuel Oil No. 2 and 4 only) usage and proof of purchase for buildings looking to
+claim fuel oil savings
+3. Install one of the eligible measures as follows:
+a. Measure must save both Con Edison electric energy and fuel oil
+The following measures are eligible for secondary steam and fuel oil incentives:
+1. Envelope upgrades to existing buildings that reduce the building cooling and heating loads. See section
+Building Envelope for secondary steam and fuel oil incentives associated with envelope upgrades.
+2. Building Automation Systems (BAS) that reduce both Con Edison electricity and Con Edison steam or
+fuel oil consumption. See section Building Automation Systems (BAS) for secondary steam and
+secondary fuel oil incentives associated with BAS measures.
+The following measures are eligible for secondary steam incentives:
+1. Waste heat recovery technologies include but are not limited to heat recovery ventilators, energy
+recovery ventilators, as well as other non-heat pump HVAC measures. Systems that beneficially reuse
+waste heat for the purposes of providing space conditioning or domestic hot water heating in a building.
+Measures that save only fuel oil or only Con Edison district steam are not eligible for this incentive. Projects
+that install space heating and domestic hot water equipment that consume gas, steam or other delivered are
+not eligible.
+2.6.3 Early Replacement-Custom
+Energy efficiency upgrades for equipment that has not yet reached its Effective Useful Life (EUL) are able to
+

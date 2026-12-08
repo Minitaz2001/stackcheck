@@ -1,0 +1,55 @@
+Non-Refrigerated Warehouse                  0.00426
+Office                                      0.00758
+Other - Education                           0.00846
+Other - Entertainment/Public Assembly       0.00987
+Other - Lodging/Residential                 0.00758
+Other - Mall                                0.01074
+Other - Public Services                     0.00758
+Other - Recreation                          0.00987
+Other - Restaurant/Bar                      0.02381
+Other - Services                            0.01074
+Other - Specialty Hospital                  0.02381
+Other - Technology/Science                  0.02381
+Outpatient Rehabilitation/Physical Therapy  0.01181
+Parking                                     0.00426
+Performing Arts                             0.00846
+Personal Services (Health/Beauty, Dry
+Cleaning, etc.)                             0.00574
+Pre-school/Daycare                          0.00675
+Refrigerated Warehouse                      0.00987
+Repair Services (Vehicle, Shoe, Locksmith,
+etc.)                                       0.00426
+Residence Hall/Dormitory                    0.00758
+Residential Care Facility                   0.01138
+Restaurant                                  0.01181
+Retail Store                                0.00758
+Self-Storage Facility                       0.00426
+Senior Care Community                       0.01138
+Social/Meeting Hall                         0.00987
+Strip Mall                                  0.01181
+Supermarket/Grocery Store                   0.02381
+Transportation Terminal/Station             0.00426
+Urgent Care/Clinic/Other Outpatient         0.01181
+Vocational School                           0.00574
+Wholesale Club/Supercenter                  0.01138
+Worship Facility                            0.00574
+
+(ii) For purposes of reporting for calendar years 2024 and 2025, an owner may utilize a building emissions
+     intensity limit for an occupancy group set forth in section 28-320.3.1 of the Administrative Code,
+     provided such building emissions intensity limit is greater than the emissions factor assigned pursuant
+     to subparagraph (i) for the ESPM property type that most accurately describes the use of the building
+     or space, as determined in accordance with paragraph (2) of this subdivision. Building emissions must
+     be calculated in accordance with either this subparagraph or subparagraph (i) of this paragraph, and
+     may not be calculated by using a combination of such provisions.
+
+(iii) For the purposes of reporting for calendar years 2030 – 2034, the following emissions factors apply to
+     the following Energy Star Portfolio Manager property types:
+
+ESPM Property Type                          2030 – 2034 Emissions Factor in
+                                                        tCO2e per sf
+Adult Education                                         0.003565528
+Ambulatory Surgical Center                              0.008980612
+Automobile Dealership                                   0.002824097
+Bank Branch                                             0.004036172
+Bowling Alley                                           0.003103815
+

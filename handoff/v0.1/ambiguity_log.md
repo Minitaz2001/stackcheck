@@ -1,0 +1,203 @@
+# ambiguity log — v0.1 (program year 2026)
+
+Every `HUMAN_REVIEW_REQUIRED` rule and every policy points here. Each entry: what the sources leave open, the
+default encoded right now, and what flipping it would change. **Triage = accept the default, flip it, or turn it into
+an owner question.** Entries marked RESOLVED need no decision; they record why something that looked open isn't.
+
+Default philosophy: the conservative stack never counts a dollar an ambiguity could take away, and the trap layer
+always warns when an ambiguity could take one away later. Upside is shown separately and labelled with the
+assumption it rides on.
+
+---
+
+## high stakes — these move dollars or arm FATAL traps
+
+### A-STACK-FLEXTECH-CONED
+ConEd manual p8: the customer "must not have applied for or received an incentive from … NYSERDA … for the same
+project". FlexTech is a NYSERDA incentive. Is a FlexTech **study** the "same project" as the ConEd **installed
+measures** it recommends? PON 4192 p5 cuts the other way: FlexTech funds are "technical assistance only and may not be
+used toward implementation". Neither source defines "project".
+**default:** conservative stack keeps the larger of the two and drops the other; upside keeps both
+(`flextech_and_coned_distinct_projects`). The dossier tells the owner to get ConEd's answer in writing *before* the
+FlexTech application, because the clause says "applied for", so filing FlexTech first is what creates the risk.
+**flip →** both in conservative: typical study cost-share ($25–150k) moves from upside to conservative.
+
+### A-ICAP-PRELIM-SAMEDAY
+Statute 489-cccccc(5)(a)(i)(A): preliminary application "on or before the date of issuance of the first building
+permit". DOF's ICAP page: "prior to obtaining a building permit".
+**default (revised after review):** the FATAL edge follows the statute (`<=`); a separate RISK edge follows DOF (`<`).
+Filing on the permit date reads as "warning: DOF's page says file before", not "ICAP forfeited". The boundary vector
+pins both edges.
+**flip →** FATAL `<`: same-day filing becomes a forfeiture in the dossier.
+
+### A-CE-SAMEDAY
+ConEd p9: equipment "must be installed **after**" the signed PIOL, the pre-inspection and the NTP. p6: work "may not
+begin until" pre-inspection and NTP.
+**default:** strict `<` for all three FATAL edges. Install on the NTP date = violation.
+**flip →** `<=` ("not begin until" reads as allowing same day).
+
+### A-ICAP-RES
+Statute 489-cccccc(3)(a): no benefits where "twenty percent or more of the total rentable square footage" is
+residential (<5% ignored). DOF page: "No more than 20% … If so, apportionment is required", which reads as apportioning
+rather than barring. (I told you the opposite earlier; your brief was right and the statute agrees with you.)
+**default:** statute; residential share ≥ 20.0% → ICAP barred trap. 5–20% → mixed-use apportionment per
+489-bbbbbb(2)(e) (mentioned only; ICAP is trap-only).
+**flip →** apportionment above 20%: no effect on dollars in v0.1, only on the trap wording.
+
+### A-LL84-NA-ZERO
+LL84 marks every fuel a building doesn't buy as "Not Available": #4 oil is NA on every golden lot, #2 oil on almost
+all. Read literally as UNKNOWN, no golden lot gets an emissions number.
+**default:** POL-LL84-FUEL. NA reads as 0 when the row has at least one numeric energy field; a fully NA row
+(38 Elizabeth 2023) is UNKNOWN. Risk: a building that burns oil but left it unreported gets understated emissions. The
+dossier labels LL97 numbers "from LL84 as reported".
+**flip →** NA = UNKNOWN always. Every LL97 penalty goes PENDING until the owner confirms fuels.
+
+### A-CE-PEAK-ACCOUNT
+The ConEd >100 kW test is per **account** (rolling 12-month average peak). Public data is per lot: LL84 annual kWh ÷
+8760 is the lot's average load, a lower bound on its peak, but large buildings split load across many tenant
+accounts. LL84 `annual_max_demand_kw` is empty for every golden lot.
+**default:** CE-ELIG-003 stays PENDING (conservative $0 for electric measures) until 12 bills are supplied; POL-PEAK-HINT
+prints the hint. Gas measures (CE-ELIG-004) are not affected.
+**flip →** treat hint > 100 kW as TRUE: puts electric-measure dollars into conservative on public data alone. Not
+recommended.
+
+### A-CE-MF-DEF
+ConEd p8 excludes "Multifamily buildings, as defined in the Con Edison Multifamily Energy Efficiency Program Manual".
+That manual is not in the v0.1 corpus.
+**default:** `is_multifamily_per_coned` is an owner question; PENDING until answered. 167 Perry (D4) and 521 E 72
+(27.6% residential mixed-use) exercise it.
+**flip →** add the MF manual to the corpus (v0.2) and derive it from PLUTO bldgclass/units.
+
+## medium — change wording or edge cases, rarely the headline number
+
+### A-LL97-MULTIBLDG
+§28-320.1 (ii): two or more buildings on one lot are covered if *together* they exceed 50,000 sf; but any single
+building over 25,000 sf is covered by (i) on its own. PLUTO gives the lot total and a building count, not the
+per-building split.
+**default:** lot ≤ 25k → not covered; one building > 25k → covered; several buildings with lot > 50k → covered;
+several buildings with lot in (25k, 50k] → UNKNOWN (one of them might be > 25k). The CBL is the oracle: 38 Elizabeth
+(off CBL) vs 3119 Webster (on CBL), both 30,000 sf / 2 buildings, are exactly this case.
+**flip →** none sensible without per-building GSF; v0.2 could join DOB BIS/PLUTO building footprints.
+
+### A-LL97-CBL-VS-PLUTO
+3541-49 11 St (E2, 40,000 sf, 1 building) is not on the 2026 CBL although the statutory test says covered. The CBL is
+"for reference only"; DOB enforces against its own list.
+**default:** the CBL is operative: penalties are computed only for lots on the CBL (pathway CP0/CP1, or CP2 from
+2035). An off-CBL lot that passes the statutory test gets LL97-COV-003 ("DOB's list and the floor-area test disagree;
+confirm with DOB") and no penalty number. The reverse case (on the CBL, statutory test says not covered) still gets
+penalties plus the same flag.
+**flip →** compute an upper-bound penalty whenever either source says covered.
+
+### A-LL97-CONDO
+Condo towers appear under a billing BBL (75xx lot) on the CBL, while PLUTO splits them across unit lots. v0.1 has no
+condo vector.
+**default:** coverage taken from the CBL row on the billing BBL; statutory test HUMAN_REVIEW for any lot with condo
+flag. Revisit if you want a condo golden vector.
+
+### A-LL97-GFA-BASIS
+Limits use ESPM per-use GFA (LL84); coverage uses DOF GSF. They differ: 2121 Broadway's LL84 rows claim 56k/86k GFA
+against PLUTO's 42,864.
+**default:** POL-LL84-GFA. Flag > 10% gaps; never substitute.
+
+### A-LL84-MULTIROW
+Several 2025 LL84 records for one BBL that disagree (2121 Broadway, 521 E 72).
+**default:** POL-LL84-ROW → MULTIPLE_CONFLICT → LL97 emissions PENDING + HUMAN_REVIEW. Coverage unaffected.
+
+### A-LL97-OCC-MAP
+For CY2024–2025, §28-320.3.1 permits limits by occupancy group; DOB's ESPM→occupancy mapping isn't in the corpus.
+**default:** LL97-LIM-003 disabled; ESPM path only. That can only overstate 2024–25 penalties, so the stated numbers
+are upper bounds.
+
+### A-FT-RATE-RANGE
+PON 4192 cost-share table gives ranges (Commercial 50–75%, Industrial 50–75%, MF Affordable 75–100%). The tops apply
+to specific cases (hospitals in DACs, industrial electrification) or are discretionary.
+**default:** bottom of the range; tops only as upside (`rate_mf_affordable`, `rate_industrial`). Commercial 75% is
+hospital-only (fn 6), so it is never an upside for an office.
+
+### A-FT-CAP-DISCRETION
+NYSERDA "may limit the cost share associated with a study" and may cap an entity at $1M per two years (fn 10).
+**default:** shown as an estimate; FT-CAP-002 fires a warning (not a reduction) when the entity's 2-yr total crosses $1M.
+
+### A-FT-SBC
+FlexTech requires the site to pay the System Benefits Charge through its electric utility. NYPA-served buildings
+(most city-owned, e.g. 156-25 Liberty) don't.
+**default:** owner question; PENDING until answered. Not inferred from ConEd account class.
+
+### A-CE-MIXED-USE
+Mixed-use: "only the commercial or industrial portion of the building is eligible". Shared systems (central plant)
+are unaddressed.
+**default:** shared-system measures scaled by `commercial_share_of_mixed_use` (owner-supplied); PENDING without it.
+
+### A-CE-AFTER-OCT15
+Completion after 2026-10-15: incentives "may be reduced", no formula.
+**default:** no reduction applied; RISK flag. Matters for the as-of-2026-12-08 vector: every new ConEd project is past
+the guarantee date.
+
+### A-CE-NWS-MEASURES
+Which measures earn the $2,000/kW NWS bonus: the fact sheet marks "NWS Eligible" per row; I mapped each encoded
+rate to none / prescriptive / custom. kW saved is the owner's or ConEd's estimate, and the bonus is
+performance-based (final may differ from the PIOL).
+**default:** mapping as encoded in coned_rates.yaml; bonus always labelled "estimate, performance-based".
+
+### A-ICAP-RENOV-AREA
+Manhattan south of the 59th St centerline is a *renovation area* (489-gggggg(3)): renovation work can qualify, but
+under the 489-bbbbbb(3)(d) schedule, which I couldn't capture (nysenate 403s; the browser capture stopped at 3(a)).
+**default:** trap says "renovation-area schedule applies; amount not modelled". Eligibility and location bars are
+fully cited from gggggg. Only matters if ICAP leaves trap-only mode.
+
+### A-ICAP-AV
+Minimum expenditure = 30% of *taxable* AV (the tax year before the first permit). PLUTO gives actual AV
+(`assesstot`), which is ≥ taxable for class 4.
+**default:** POL-ICAP-AV: PLUTO can arm the "spend too small" warning, never clear it. 295 Madison: 30% × $44.38M
+≈ $13.3M, which is why ICAP is a trap for retrofits.
+
+### A-ICAP-RES-PROXY
+Residential share needs *rentable* SF; PLUTO only has gross res_area/bldgarea.
+**default:** POL-ICAP-RES-PROXY; 15–25% band → HUMAN_REVIEW. 521 E 72 (27.6% gross) sits just above the band.
+
+### A-ICAP-EXEMPT
+A fully exempt lot has no tax to abate, unless the exempt owner sells or leases to a taxable party who co-applies
+(489-cccccc(5)(b)(ii)).
+**default:** trap "ICAP moot unless a taxable lessee/purchaser applies". 89-30 161 St and 156-25 Liberty.
+
+### A-SPATIAL-MN
+No street-centerline geometry in the corpus, so "south of the 59th / 96th St centerline" can't be computed.
+**default:** set by hand per golden vector with the reason recorded (e.g. 295 Madison at E 41st St → south of 59th);
+UNKNOWN for anything else. v0.2: add LION centerlines.
+
+### A-SPATIAL-JAMAICA
+ConEd's NWS bonus is limited to the "Jamaica network"; no public boundary. A Jamaica address (89-30 161 St) is
+suggestive, not proof.
+**default:** UNKNOWN unless ConEd confirms; NWS bonus upside-only until then.
+
+### A-CE-PY-END
+The 2026 manual governs applications "as of January 1, 2026" with "rates and conditions in effect on the date of
+application". It doesn't say when it stops; a 2027 manual will supersede it for new applications.
+**default:** CE-WIN-001 requires the application date (or as_of if none) to fall in 2026. Later → FALSE, "2026 terms
+no longer apply; re-run against the 2027 manual".
+**flip →** no upper bound (2026 rates projected forward). Not recommended.
+
+### A-CE-SMALLBIZ
+100–300 kW commercial accounts may choose the Small Biz program instead. Its terms aren't in the corpus.
+**default:** mention only.
+
+### A-ASOF
+Which evaluation date the golden vectors use.
+**default:** primary vectors at `as_of = 2026-03-01` (all 2026 windows open; matches CBL26 date); one expiration
+variant at `as_of = 2026-12-08` (today: ConEd completion guarantee passed, NWS application window closes 2026-12-31).
+
+## low / housekeeping
+
+### A-CE-PIPE-RATE
+Pipe insulation >2"–8" ($10/LF) and >8"–16" ($2/Therm) rows extract cleanly in raw mode but scramble in layout mode.
+Only the ≤2" rate is encoded. **default:** leave out until a vector needs them.
+
+### A-LL97-AMENDED — RESOLVED
+The 2024–29 coefficients and the $268 price are cited to as-enacted LL97/2019. Corroborated against current sources:
+1 RCNY 103-14(c)(3)(i) adopts the §28-320.3.1.1 coefficients, and Info Guide v1.4 (2025) p118 restates $268/tCO2e.
+Both are now cited alongside.
+
+### A-ICAP-DEADLINE — RESOLVED
+A secondary summary seen during research said 2030. Statute 489-dddddd(1)(a) (rev. 2025-05-16) and DOF's 2025 rule
+amendment both say preliminary applications until **2029-03-01**, permits issued after **2029-04-01** excluded.
+Encoded as 2029; the secondary source isn't in the corpus.

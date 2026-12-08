@@ -1,0 +1,23 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 72 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+o “If a facility is designed to provide nursing and assistance to seniors only, then the Senior Care Community
+property type should be used [instead of Residential Care Facility].”
+4. A detailed report on the Department’s methodology for converting from the BC occupancy group-based emissions limits in
+Article 320 to the ESPM property type-based emissions limits in 1 RCNY §103-14 may be found here.
+5. A chart showing the relationship between ESPM property types and BC occupancy groups is on the next page.
+• RED text means that there was not enough existing NYC benchmarking data to create an emissions factor for that
+property type. In such cases, the emissions factors for another type within the same ESPM category may be used;
+“Suggested Property Type” offers one option, but any chosen substitute can be evaluated by an RDP for equivalency.
+Additional guidance on how to choose emissions limits for property types that are not listed in 1 RCNY §103-14 are in
+the Department’s 103-14 FAQ.
+• ESPM publishes an online table of national median source and site energy use intensity (“EUI”) for the various
+property types. However, this table may not be helpful in selecting equivalent property types for LL97 purposes as it
+does not necessarily reflect EUI patterns in NYC.
+• The asterisk (*) denotes that a Group A space with an occupant load of 74 persons or fewer shall be classified as a
+Group B occupancy.
+• Certain ESPM property types are left off the table because they are unlikely to be LL97 “covered buildings” in NYC.
+These include zoos, single-family homes, wastewater treatment plants, and power stations.
+

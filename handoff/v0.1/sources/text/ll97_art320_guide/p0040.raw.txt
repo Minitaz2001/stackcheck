@@ -1,0 +1,23 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 39 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+5. Buildings are considered to share service even if only one energy type (out of several) is shared. In the example below, the
+two buildings share energy service because of the shared gas, even though incoming electricity is separately metered:
+M
+Building 1 Building 2
+Utility Natural Gas
+Utility Electricity
+M M
+6. Shared service does not apply when a single building in a group (of any size) lacks a meter or submeter, since that building’s
+energy use can be determined through simple subtraction:
+M
+Building 1 Building 2
+Utility Natural Gas
+m
+5 therms
+3 therms
+5 -3 =
+2 therms
+

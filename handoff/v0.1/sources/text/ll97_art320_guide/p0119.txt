@@ -1,0 +1,32 @@
+                                                                                                                                                                                                 Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                              Page 118 of 141
+
+c. REAL AND QUANTIFIABLE
+          Real means that an offsetting action has a net positive impact and does not result in new emissions somewhere else
+          (aka “leakage”). Quantifiable means that the underlying methodology is measurable and replicable.
+              o AHRF building retrofit projects replace, rather than displace, combustion equipment, leading to a net
+                   decrease in fuel combustion. Emissions resulting from the production, transportation, and installation of
+                   materials and equipment used in a retrofit project are comparable to the life-cycle emissions of the “business
+                   as usual” (“BAU”) scenario so do not represent a net increase.
+              o The AHRF methodology developed by HPD is replicable because it uses the past performance of ECMs in
+                   other comparable buildings to predict the incremental energy savings in the building at hand. Real-time
+                   performance is then quantified through metered energy data, collected through the benchmarking process.
+
+d. VALIDATION AND VERIFICATION
+          Validation means that the offsetting activity’s methodology is approved by a third party; verification means that the
+          offsetting activity’s results are confirmed by a third party.
+              o NYSERDA is the third party conducting validation and verification on AHRF. NYSERDA has been testing the
+                   methodology since the time of the Retrofit Electrification Pilot, and they are also the entity that pre-qualifies
+                   and pre-approves the Technical Assistance Providers (“TAPs”) who oversee a REDi project. After a TAP
+                   collects emissions outcomes on a given retrofit project, NYSERDA will review and confirm the data.
+
+e. PERMANENCE OF GREENHOUSE GAS BENEFITS
+          Permanence means that the offsetting action’s carbon impact cannot be reversed for at least 1,000 years, which is
+          about as long as CO2 remains in the atmosphere before being absorbed by the Earth’s natural carbon cycle.
+              o AHRF-seeded REDi projects replace fossil fuel-burning equipment with high-efficiency electric equipment,
+                   resulting in tangible emissions reductions that could not plausibly be reversed.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,26 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 56 of 141
+
+5. Required documentation for any CHP system that uses the “qualified generation facility” methodology of 1 RCNY §103-
+    14(d)(3)(vi)(e) can include the following:
+
+         a. Analysis verifying the system’s average annual efficiency, including measured data for:
+                  o Fuel input(s) to the CHP system;
+                  o Energy outputs of the CHP system;
+                  o Useful heat recovery, as described in item 3 above;
+                  o Parasitic power consumption, as described in item 4 above.
+
+         b. Determination of a system’s NOx emissions, based on the manufacturer’s guarantee or via an approved
+             measurement methodology (e.g. stack test).
+
+         c. Data on equipment type, equipment quantity, peak capacity, peak electrical efficiency, date of installation,
+             combustion process (e.g. dry low NOx, diffusion, flue gas recirculation), post-combustion controls (e.g. selective
+             catalytic reduction), and building end uses.
+
+6. A CHP system that does not count as a “qualified generation facility” may still use the TOU approach allowed for DERs, as
+    outlined in 1 RCNY §103-14(d)(3)(vi)(a).
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

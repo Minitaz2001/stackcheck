@@ -1,0 +1,61 @@
+Critical facility. A critical facility means a facility the operation of which is critical to human life or safety, such as
+a hospital, dialysis clinic, or a facility that manufactures vaccines.
+Emissions factor. An emissions factor is the building emissions intensity limit for an occupancy group or property
+type as determined in accordance with section 28-320.3 of the Administrative Code.
+Energy audit. An energy audit is a systematic process of identifying and developing modifications and improvements
+of the base building systems, including but not limited to alterations of such systems and the installation of new
+equipment, insulation, or other generally recognized energy efficiency technologies to optimize energy performance
+of the building and achieve energy savings.
+For buildings 50,000 square feet and greater, such process shall not be less stringent than the Level 2 energy
+audit in accordance with ANSI/ASHRAE/ACCA Standard 211-2018 – Standard for Commercial Building
+Energy Audits.
+For buildings below 50,000 square feet, such process shall not be less stringent than the Level 1 energy audit
+in accordance with ANSI/ASHRAE/ACCA Standard 211-2018 – Standard for Commercial Building Energy
+Audits.
+Energy service. Energy service is the delivery of energy from the energy supply or energy distribution system to or
+throughout a building, including any equipment used for such delivery. Two or more buildings may share energy
+service. Two or more buildings share energy service if such buildings share a meter or other point of connection to
+the energy supply or energy distribution system.
+Fund Administrator. The fund administrator is a third party retained to administer the Affordable Housing
+Reinvestment Fund pursuant to a contract with the City.
+Gross floor area. Gross floor area is the total area in square feet of all floors and spaces in a covered building, as
+measured between the exterior surfaces of the enclosing fixed walls. Gross floor area includes vent shafts, elevator
+shafts, flues, pipe shafts, vertical ducts, stairwells, light wells, basement space, cellar space, mechanical/electrical
+rooms, and interior parking. Gross floor area does not include unroofed courtyards or unroofed light wells. For atria,
+gross floor area only includes the area of atrium floors. For the purposes of calculating gross floor area in tenant
+spaces, interior demising walls should be measured to the centerline of the wall.
+Location based marginal price. A location based marginal price (LBMP) is the value, expressed in dollars per
+megawatt hour (MWh), of a particular type of fuel for a particular hour on the day preceding the day of use, as
+published by the New York Independent System Operator (NYISO) for Zone J.
+Marginal fuel. The marginal fuel is natural gas or fuel oil, whichever has the lower marginal fuel spot price on a
+particular day and time.
+Marginal fuel spot price. The marginal fuel spot price on a given day and time is the price of natural gas or fuel oil,
+expressed in dollars per Million British thermal units (MMBtu), for the day preceding the day of use, as determined
+as follows utilizing spot prices published by the United States Energy Information Administration:
+Marginal Fuel Spot Price for Natural Gas
+Calendar Day Mon* Tue* Wed* Thu* Fri* Sat Sun
+Marginal Fuel Spot Price
+publication date for calendar
+day hours before 10 AM EST
+Fri
+Spot
+Price
+Fri
+Spot
+Price
+Mon
+Spot
+Price
+Tues
+Spot
+Price
+Wed
+Spot
+Price
+Thu
+Spot
+Price
+Fri
+Spot
+Price
+

@@ -1,0 +1,10 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 36 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+2. For covered buildings on the same lot or directly adjacent lots (meaning the lots share a portion of a boundary line),
+• Individual reports, and
+• Individually calculated emissions (and emissions limits)
+are required when owners or compliance pathways are different, even if the buildings share energy service.
+

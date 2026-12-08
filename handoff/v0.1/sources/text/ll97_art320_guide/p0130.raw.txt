@@ -1,0 +1,28 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 129 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+VI(A). Good faith efforts
+This section is about good faith efforts (“GFE”) related to penalty mitigation. GFE related to deadline extensions are outlined in
+§28-320.3.7.1 and 1 RCNY §103-14(g)(2) and are not covered in this Guide.
+Code language
+§28-320.6 Penalties. (…)
+§28-320.6.1 Determination of penalty. In considering the amount of the civil penalty to be imposed pursuant to this article, a court
+or administrative tribunal shall give due regard to aggravating or mitigating factors including:
+1. The respondent’s good faith efforts to comply with the requirements of this article…
+1 RCNY §103-14
+(i) Mitigating factors during the 2024-2029 compliance period. Notwithstanding any other provision of the Department’s rules, an owner
+not in compliance with such emissions limits may be eligible for a mitigated penalty based on mitigating factors as specified in this
+subdivision. Any such mitigating factors must be filed with the building emissions report and must be documented in a form and
+manner established by the Department.
+(1) Unexpected or unforeseeable event. (…)
+(2) Good faith efforts. An owner may demonstrate they made good faith efforts to comply with Article 320 of Chapter 3 of Title 28 of
+the Administrative Code and rules promulgated thereunder. Demonstration of good faith efforts may result in a mitigated
+penalty for the calendar year for which such demonstration is claimed. An owner may demonstrate good faith efforts by
+meeting all of the following criteria:
+i. Such owner submits the annual building emissions report for the previous calendar year pursuant to Article 320 of
+Chapter 3 of Title 28 of the Administrative Code and rules promulgated thereunder, and is in compliance with any
+adjustment granted…and
+ii. Such owner uploads benchmarking information for the previous calendar year…and
+

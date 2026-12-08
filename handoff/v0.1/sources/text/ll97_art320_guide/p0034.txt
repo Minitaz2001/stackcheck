@@ -1,0 +1,36 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 33 of 141
+
+III(C). Shared energy service
+
+Code language
+
+        1 RCNY §103-14
+        (a) Definitions. (…)
+
+             Energy service. Energy service is the delivery of energy from the energy supply or energy distribution system to or throughout a
+             building, including any equipment used for such delivery. Two or more buildings may share energy service. Two or more buildings share
+             energy service if such buildings share a meter or other point of connection to the energy supply or energy distribution system.
+             (…)
+        (b) Reporting. (…)
+
+                  (4) Multiple buildings that share energy service. For building emissions reports for calendar years 2024 -2029, emissions for two or
+                       more covered buildings, regardless of whether such buildings are on the same tax lot, may be included in an aggregated
+                       building emissions calculation in a single building emissions report, provided all such covered buildings share energy service.
+
+Shared energy service – summary
+
+        Each energy type – as defined in Section I(B) – serving a building should be able to be tracked back to a meter that tracks how
+        much of that energy type passes through. When one meter covers energy type distribution for multiple buildings, then all
+        buildings under the meter are considered to share energy service (or “share an energy system” per 1 RCNY §103-17(b) for
+        Article 321 covered buildings).
+
+As noted in the previous section of this Guide, covered buildings that have the same owner, are on the same lot or adjacent
+lots, and follow the same LL97 compliance pathway may combine their reports under a single LL97 submission and filing fee
+during the initial compliance period (CY2024-29). Once they are in a combined report, whether the buildings share energy
+service affects how their emissions may be calculated:
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

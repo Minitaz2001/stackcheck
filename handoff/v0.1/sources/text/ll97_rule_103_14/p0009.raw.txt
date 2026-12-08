@@ -1,0 +1,53 @@
+Personal Services (Health/Beauty, Dry
+Cleaning, etc.) 0.003632278
+Pre-school/Daycare 0.001772155
+Refrigerated Warehouse 0.002139098
+Repair Services (Vehicle, Shoe,
+Locksmith, etc.) 0.001658024
+Residence Hall/Dormitory 0.001332459
+Residential Care Facility 0.004027812
+Restaurant 0.003028780
+Retail Store 0.001216050
+Self-Storage Facility 0.000404901
+Senior Care Community 0.003336443
+Social/Meeting Hall 0.002874831
+Strip Mall 0.000600493
+Supermarket/Grocery Store 0.004256103
+Transportation Terminal/Station 0.000428752
+Urgent Care/Clinic/Other Outpatient 0.004329281
+Vocational School 0.003459842
+Wholesale Club/Supercenter 0.003198721
+Worship Facility 0.000866921
+(v) For the purposes of reporting for calendar years 2040 – 2049, the following emissions factors apply
+to the following Energy Star Portfolio Manager property types:
+ESPM Property Type 2040 – 2049 Emissions Factor in
+tCO2
+e per sf
+Adult Education 0.001782764
+Ambulatory Surgical Center 0.004490306
+Automobile Dealership 0.001412048
+Bank Branch 0.002018086
+Bowling Alley 0.001551907
+College/University 0.000180818
+Convenience Store without Gas Station 0.001770016
+Courthouse 0.000740266
+Data Center 0.007395565
+Distribution Center 0.000123568
+Enclosed Mall 0.001991901
+Financial Office 0.001848502
+Fitness Center/Health Club/Gym 0.001973364
+Food Sales 0.002604440
+Food Service 0.003874707
+Hospital (General Medical & Surgical) 0.002997851
+Hotel 0.001465772
+K-12 School 0.000809607
+Laboratory 0.013014934
+Library 0.001109206
+Lifestyle Center 0.002352925
+Mailing Center/Post Office 0.000990220
+Manufacturing/Industrial Plant 0.000508346
+Medical Office 0.000407851
+Movie Theater 0.002697634
+Multifamily Housing 0.002052731
+Museum 0.002697900
+

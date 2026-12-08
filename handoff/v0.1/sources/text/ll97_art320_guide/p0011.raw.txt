@@ -1,0 +1,23 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 10 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+A. Non-covered building
+If an RDP’s floor area analysis finds that GFA is less than or equal to 25,000, then it may be that DOF’s recorded GSF numbers
+need to be updated and the building does not belong on the CBL. In this case, a dispute can be filed with DOF via the process
+described in the CBL FAQ under My building should not be subject to LL97 - how do I remove it from the CBL?
+• If DOF agrees with the dispute, then the lot is taken off the CBL and no LL97 reporting is required. If DOF disapproves
+the dispute, then the first annual LL97 report is due within 120 days of the date of disapproval.
+• A building that is delayed in submitting a report due to an open DOF dispute must request an extension before the
+annual LL97 report due date.
+• If the building is enlarged above 25,000 GSF at any point, then it will become a LL97 covered building beginning with
+the first full calendar year following completion of the alteration.
+B. Exception
+Certain utilities and garden-style apartments are excepted from both Article 320 and 321, as noted in the table in Section I(A) of
+this Guide. Excepted from Article 320 are “city buildings” (as defined in §28-320.1) and buildings on NYC Housing Authority
+(“NYCHA”) property. However, an excepted building may still inadvertently end up on a CBL; the process for challenging such
+inclusion is described in the CBL FAQ.
+• If a building is altered such that the exception no longer applies, then it will become a LL97 covered building
+beginning with the first full calendar year following completion of the alteration.
+

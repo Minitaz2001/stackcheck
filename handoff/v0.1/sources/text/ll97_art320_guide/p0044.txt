@@ -1,0 +1,33 @@
+                                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                                 Page 43 of 141
+
+Campus systems – summary
+
+        Campus-style systems are when a central plant, not managed by a utility, produces electricity and/or energy for one or more
+        buildings on the same lot or nearby lots. Because energy types produced by a central plant are different from energy types
+        whose GHG coefficients are published in LL97 (e.g. utility electricity and district steam), custom campus GHG coefficients
+        must be determined for LL97 reporting purposes.
+
+        In 1 RCNY §103-14, the fuels consumed by the central plant are called plant input energy and the energy types produced –
+        which can include “electricity, chilled water, condenser water, steam, [and] high…medium…low temperature hot water” – are
+        called campus energy resources, in other words plant output energy. Plant input energy can either be sourced from a utility
+        (electricity, natural gas, steam) or delivered in bulk (fuel oil).
+
+        Transmission and distribution (“T&D”) losses throughout the system do not have to be accounted for when determining the
+        campus GHG coefficient; similarly, buildings served by the central plant that are not LL97 covered buildings do not have to be
+        accounted for. This is because deducting the proportional amount of plant input energy / campus energy resources assignable
+        to such exclusions results in a coefficient that is equal to simply looking at totals.
+
+        For example, a central boiler on a university campus uses utility-provided natural gas to generate steam, then the steam is sent
+        out to campus buildings to supply radiators and hot water heaters. A campus steam coefficient is determined by dividing the
+        boiler’s emissions (the product of the LL97 natural gas GHG coefficient and the boiler’s metered natural gas consumption in
+        kBtu) by the boiler’s metered steam output in kBtu. Then, each building served would determine its own emissions attributable
+        to campus steam through multiplying their metered steam consumption by the campus steam coefficient.
+
+        NOTE: Electricity and/or steam produced at central plants using cogeneration (“cogen”) equipment may be able to use the CHP
+        methodology described in Section III(E) of this Guide instead of taking a custom campus GHG coefficient.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

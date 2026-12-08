@@ -1,0 +1,49 @@
+(c) Occupancy groups and emissions factors. For purposes of reporting annual greenhouse gas emissions pursuant
+to subdivision (b) of this section, occupancy groups and emissions factors are to be identified in accordance
+with the provisions of this subdivision.
+(1) For each covered building, the owner must submit the following information:
+(i) Each occupancy group or property type within the building during the calendar year for which building
+emissions are reported; and
+(ii) The total floor area of each such occupancy group or property type in such building.
+(2) The occupancy group for each space in a covered building must be determined according to the Energy Star
+Portfolio Manager (ESPM) property type as set out in this rule, or any successor ESPM name for such
+property type, that most accurately describes the use of such space during the year for which building
+emissions are reported, provided that the ESPM property types “Other” and “Mixed Use” may not be
+assigned to any portion of a covered building. Such determination must be made by the registered design
+professional preparing the building emissions report.
+(3) Annual emission factors. For purposes of reporting annual greenhouse gas emissions pursuant to this
+section, emissions factors shall be determined in accordance with this paragraph.
+(i) Except as provided in subparagraph (ii) of this paragraph, for the purposes of reporting for calendar
+years 2024 – 2029, the following emissions factors apply to the following Energy Star Portfolio
+Manager (ESPM) property types:
+ESPM Property Type 2024 – 2029 Emissions Factor in
+tCO2
+e per sf
+Adult Education 0.00758
+Ambulatory Surgical Center 0.01181
+Automobile Dealership 0.00675
+Bank Branch 0.00987
+Bowling Alley 0.00574
+College/University 0.00987
+Convenience Store without Gas Station 0.00675
+Courthouse 0.00426
+Data Center 0.02381
+Distribution Center 0.00574
+Enclosed Mall 0.01074
+Financial Office 0.00846
+Fitness Center/Health Club/Gym 0.00987
+Food Sales 0.01181
+Food Service 0.01181
+Hospital (General Medical & Surgical) 0.02381
+Hotel 0.00987
+K-12 School 0.00675
+Laboratory 0.02381
+Library 0.00675
+Lifestyle Center 0.00846
+Mailing Center/Post Office 0.00426
+Manufacturing/Industrial Plant 0.00758
+Medical Office 0.01074
+Movie Theater 0.01181
+Multifamily Housing 0.00675
+Museum 0.01181
+
