@@ -4379,7 +4379,7 @@
      "CE-PAY-001": "PENDING",
      "CE-NWS-004": "TRUE",
      "CE-NWS-002": "TRUE",
-     "CE-NWS-001": "PENDING",
+     "CE-NWS-001": "TRUE",
      "FT-WIN-001": "TRUE",
      "FT-ELIG-001": "PENDING",
      "FT-ELIG-002": "TRUE",
@@ -4415,7 +4415,7 @@
      "ICAP-SEQ-004": "FALSE",
      "ICAP-EXCL-004": "TRUE",
      "ICAP-INFO-001": "TRUE",
-     "STK-CAP-001": "PENDING",
+     "STK-CAP-001": "TRUE",
      "STK-SEQ-001": "FALSE",
      "STK-INFO-001": "TRUE",
      "STK-TOT-001": "TRUE"
@@ -4446,15 +4446,16 @@
      "ICAP-MIN-001.shortfall_usd": "621390",
      "ICAP-MIN-001.min_expenditure_deadline": null,
      "STK-CAP-001.coned_total": null,
-     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.coned_usd": "52000",
      "STK-TOT-001.flextech_usd": "0",
      "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "9827.574483256",
+     "CE-NWS-001": "52000",
      "LL97-PEN-002": "15000",
-     "STK-TOT-001": "0"
+     "STK-TOT-001": "52000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -4476,7 +4477,7 @@
      "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "DEAD"
     },
     "totals": {
-     "conservative": "0",
+     "conservative": "52000",
      "upside": "112100"
     },
     "missing_inputs": [
@@ -25518,6 +25519,1308 @@
    }
   },
   {
+   "id": "B85-measure-replaces-failed-equipment",
+   "kind": "boundary",
+   "description": "Building equipment operational, but one measure replaces a failed chiller -> that measure gets no C&I incentive",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": false,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": null,
+      "annual_energy_expenditure_usd": null
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": null,
+      "service_type": null,
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": "140000",
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": [
+       {
+        "measure_id": "e",
+        "rate_id": "custom_electric",
+        "quantity": "100000",
+        "cost_usd": "100000",
+        "peak_kw_saved": null,
+        "replaces_operational_equipment": true
+       },
+       {
+        "measure_id": "dead",
+        "rate_id": "custom_electric",
+        "quantity": "50000",
+        "cost_usd": "40000",
+        "peak_kw_saved": null,
+        "replaces_operational_equipment": false
+       }
+      ]
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "TRUE",
+     "CE-PAYG-001": "TRUE",
+     "CE-PAY-001": "TRUE",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "PENDING",
+     "CE-NWS-001": "FALSE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "PENDING",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "PENDING",
+     "FT-PAY-001": "PENDING",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "35000",
+     "STK-TOT-001.coned_usd": "35000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "CE-PAY-001": "35000",
+     "STK-TOT-001": "35000"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "DEAD",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "35000",
+     "upside": "35000"
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.service_type"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B86-failed-equipment-gut-renovation",
+   "kind": "boundary",
+   "description": "B85 in a gut renovation -> the failed-equipment measure is paid",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": false,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": true,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": null,
+      "annual_energy_expenditure_usd": null
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": null,
+      "service_type": null,
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": "140000",
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": [
+       {
+        "measure_id": "e",
+        "rate_id": "custom_electric",
+        "quantity": "100000",
+        "cost_usd": "100000",
+        "peak_kw_saved": null,
+        "replaces_operational_equipment": true
+       },
+       {
+        "measure_id": "dead",
+        "rate_id": "custom_electric",
+        "quantity": "50000",
+        "cost_usd": "40000",
+        "peak_kw_saved": null,
+        "replaces_operational_equipment": false
+       }
+      ]
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "TRUE",
+     "CE-PAYG-001": "TRUE",
+     "CE-PAY-001": "TRUE",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "PENDING",
+     "CE-NWS-001": "FALSE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "PENDING",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "PENDING",
+     "FT-PAY-001": "PENDING",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "140000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "52500",
+     "STK-TOT-001.coned_usd": "52500",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "CE-PAY-001": "52500",
+     "STK-TOT-001": "52500"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "DEAD",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "52500",
+     "upside": "52500"
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.measures[1].peak_kw_saved",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.service_type"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B87-addon-measure-null-flag",
+   "kind": "boundary",
+   "description": "Add-on measure (replaces nothing, flag null) falls back to the building answer -> paid",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": false,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": null,
+      "annual_energy_expenditure_usd": null
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": null,
+      "service_type": null,
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": "140000",
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": [
+       {
+        "measure_id": "e",
+        "rate_id": "custom_electric",
+        "quantity": "100000",
+        "cost_usd": "100000",
+        "peak_kw_saved": null,
+        "replaces_operational_equipment": true
+       },
+       {
+        "measure_id": "bas",
+        "rate_id": "bas_electric",
+        "quantity": "100000",
+        "cost_usd": "40000",
+        "peak_kw_saved": null,
+        "replaces_operational_equipment": null
+       }
+      ]
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "TRUE",
+     "CE-PAYG-001": "TRUE",
+     "CE-PAY-001": "TRUE",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "PENDING",
+     "CE-NWS-001": "FALSE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "PENDING",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "PENDING",
+     "FT-PAY-001": "PENDING",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "FALSE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "FALSE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "140000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "70000",
+     "STK-TOT-001.coned_usd": "70000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "CE-PAY-001": "70000",
+     "STK-TOT-001": "70000"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "DEAD",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "DEAD",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "70000",
+     "upside": "70000"
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.measures[0].peak_kw_saved",
+     "private.project.measures[1].peak_kw_saved",
+     "private.project.measures[1].replaces_operational_equipment",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.service_type"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B88-jamaica-failed-custom-kw",
+   "kind": "boundary",
+   "description": "Jamaica: custom 10 kW on failed equipment + custom 10 kW replacing operational equipment -> only 10 kW counts, under 15",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-03-01",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": true,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": null,
+      "annual_energy_expenditure_usd": null
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": null,
+      "service_type": null,
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": "500000",
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": [
+       {
+        "measure_id": "c",
+        "rate_id": "custom_electric",
+        "quantity": "100000",
+        "cost_usd": "100000",
+        "peak_kw_saved": "10",
+        "replaces_operational_equipment": true
+       },
+       {
+        "measure_id": "dead",
+        "rate_id": "custom_electric",
+        "quantity": "100000",
+        "cost_usd": "100000",
+        "peak_kw_saved": "10",
+        "replaces_operational_equipment": false
+       }
+      ]
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "TRUE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "TRUE",
+     "CE-PAYG-001": "TRUE",
+     "CE-PAY-001": "TRUE",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "FALSE",
+     "CE-NWS-001": "TRUE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "PENDING",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "PENDING",
+     "FT-PAY-001": "PENDING",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "TRUE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": "35000",
+     "STK-TOT-001.coned_usd": "35000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "CE-PAY-001": "35000",
+     "CE-NWS-001": "0",
+     "STK-TOT-001": "35000"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "35000",
+     "upside": "35000"
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.service_type"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
+   "id": "B89-jamaica-completion-after-oct15",
+   "kind": "boundary",
+   "description": "Jamaica, completion 2026-11-15: C&I rate no longer guaranteed (PENDING), NWS bonus on its own clock still TRUE (gate D8)",
+   "fixture": null,
+   "zone_evidence": null,
+   "tags": [],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-12-08",
+    "public": {
+     "bbl": "3999990001",
+     "address": "SYNTHETIC (Brooklyn block 99999 does not exist)",
+     "borough": "BK",
+     "zipcode": null,
+     "pluto": {
+      "bldgclass": "O5",
+      "landuse": "5",
+      "gsf_total": "40000",
+      "res_area": "0",
+      "com_area": "40000",
+      "office_area": "40000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "5000000",
+      "exempt_total_usd": "0",
+      "year_built": 1960,
+      "latitude": null,
+      "longitude": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": false,
+      "compliance_pathways": [],
+      "bins": [],
+      "dof_gsf": null,
+      "dof_building_count": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "ll84": {
+      "report_year": null,
+      "calendar_year": null,
+      "selection_status": "NONE",
+      "primary_property_type": null,
+      "property_uses": null,
+      "property_gfa_sf": null,
+      "elec_grid_kwh": null,
+      "natural_gas_kbtu": null,
+      "fuel_oil_2_kbtu": null,
+      "fuel_oil_4_kbtu": null,
+      "district_steam_kbtu": null,
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "synthetic"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": true,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "500",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": null,
+      "annual_energy_expenditure_usd": null
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": null,
+      "service_type": null,
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": "500000",
+      "requires_dob_permit": null,
+      "planned_capex_usd": null,
+      "measures": [
+       {
+        "measure_id": "c",
+        "rate_id": "custom_electric",
+        "quantity": "100000",
+        "cost_usd": "100000",
+        "peak_kw_saved": "20",
+        "replaces_operational_equipment": true
+       }
+      ]
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {
+      "coned_application_submitted": "2026-05-01",
+      "coned_completion_submitted": "2026-11-15"
+     }
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "FALSE",
+     "LL97-COV-003": "TRUE",
+     "LL97-PEN-001": "FALSE",
+     "LL97-PEN-003": "FALSE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "FALSE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "TRUE",
+     "CE-PAYG-001": "TRUE",
+     "CE-PAY-001": "PENDING",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "TRUE",
+     "CE-NWS-001": "TRUE",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "PENDING",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "PENDING",
+     "FT-PAY-001": "PENDING",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "PENDING",
+     "ICAP-INFO-002": "FALSE",
+     "ICAP-SEQ-001": "PENDING",
+     "STK-EXCL-001": "PENDING",
+     "LL97-COV-002": "TRUE",
+     "LL97-PATH-001": "FALSE",
+     "LL97-ESPM-001": "FALSE",
+     "LL97-LIM-001": "FALSE",
+     "LL97-LIM-002": "FALSE",
+     "LL97-LIM-003": "FALSE",
+     "LL97-EMI-001": "FALSE",
+     "LL97-EMI-002": "FALSE",
+     "LL97-PEN-002": "FALSE",
+     "FT-CAP-002": "FALSE",
+     "FT-TIME-001": "FALSE",
+     "FT-INFO-001": "FALSE",
+     "CE-ELIG-002": "FALSE",
+     "CE-INFO-001": "FALSE",
+     "CE-NWS-003": "TRUE",
+     "ICAP-SEQ-002": "PENDING",
+     "ICAP-SEQ-003": "PENDING",
+     "ICAP-SEQ-004": "PENDING",
+     "ICAP-EXCL-004": "FALSE",
+     "ICAP-INFO-001": "FALSE",
+     "STK-CAP-001": "TRUE",
+     "STK-SEQ-001": "TRUE",
+     "STK-INFO-001": "FALSE",
+     "STK-TOT-001": "TRUE"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": false,
+     "LL97-LIM-001.limit_tco2e": null,
+     "LL97-EMI-001.emissions_tco2e": null,
+     "LL97-LIM-002.limit_tco2e": null,
+     "LL97-EMI-002.emissions_tco2e": null,
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "1500000",
+     "LL97-COV-001.pathways": [],
+     "LL97-PATH-001.first_penalty_year": null,
+     "LL97-PATH-001.mixed_pathways": false,
+     "FT-TIME-001.study_deadline": null,
+     "CE-ELIG-002.eligible_scope_share": null,
+     "CE-NWS-004.install_deadline": "2027-05-01",
+     "CE-PAYE-001.eligible_cost": "100000",
+     "CE-PAYG-001.eligible_cost": "0",
+     "ICAP-SEQ-002.letter_deadline": null,
+     "ICAP-SEQ-003.final_application_target": null,
+     "ICAP-EXCL-001.deminimis": true,
+     "ICAP-EXCL-003.new_construction_barred": false,
+     "ICAP-MIN-001.shortfall_usd": null,
+     "ICAP-MIN-001.min_expenditure_deadline": null,
+     "STK-CAP-001.coned_total": null,
+     "STK-TOT-001.coned_usd": "40000",
+     "STK-TOT-001.flextech_usd": "0",
+     "STK-TOT-001.icap_usd": "0"
+    },
+    "payouts": {
+     "CE-NWS-001": "40000",
+     "STK-TOT-001": "40000"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN",
+     "LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK": "DEAD",
+     "CE-PAY-001:coned_application_submitted<coned_piol_issued:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_issued<=coned_piol_signed:RISK": "OPEN",
+     "CE-PAY-001:coned_piol_signed<=coned_pre_inspection_complete:RISK": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<=coned_ntp_issued:RISK": "OPEN",
+     "CE-PAY-001:equipment_install_complete<=coned_completion_submitted:RISK": "OPEN",
+     "CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK": "OPEN",
+     "ICAP-SEQ-002:construction_start<=icap_no_permit_letter_filed:RISK": "OPEN",
+     "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
+    },
+    "totals": {
+     "conservative": "40000",
+     "upside": "75000"
+    },
+    "missing_inputs": [
+     "private.building.annual_energy_expenditure_usd",
+     "private.building.sector_for_flextech",
+     "private.building.taxable_assessed_value_usd",
+     "private.project.planned_capex_usd",
+     "private.project.requires_dob_permit",
+     "private.study.service_type"
+    ]
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
+   }
+  },
+  {
    "id": "W01-asof-2023-12-31",
    "kind": "boundary",
    "description": "Window boundary: every program live, run on 2023-12-31",
@@ -27514,7 +28817,7 @@
      "CE-PAY-001": "PENDING",
      "CE-NWS-004": "TRUE",
      "CE-NWS-002": "TRUE",
-     "CE-NWS-001": "PENDING",
+     "CE-NWS-001": "TRUE",
      "FT-WIN-001": "TRUE",
      "FT-ELIG-001": "TRUE",
      "FT-ELIG-002": "TRUE",
@@ -27550,7 +28853,7 @@
      "ICAP-SEQ-004": "TRUE",
      "ICAP-EXCL-004": "FALSE",
      "ICAP-INFO-001": "FALSE",
-     "STK-CAP-001": "PENDING",
+     "STK-CAP-001": "TRUE",
      "STK-SEQ-001": "TRUE",
      "STK-INFO-001": "TRUE",
      "STK-TOT-001": "TRUE"
@@ -27581,16 +28884,17 @@
      "ICAP-MIN-001.shortfall_usd": null,
      "ICAP-MIN-001.min_expenditure_deadline": null,
      "STK-CAP-001.coned_total": null,
-     "STK-TOT-001.coned_usd": "0",
+     "STK-TOT-001.coned_usd": "40000",
      "STK-TOT-001.flextech_usd": "25000",
      "STK-TOT-001.icap_usd": "0"
     },
     "payouts": {
      "LL97-PEN-001": "0",
      "LL97-PEN-003": "11701.26056",
+     "CE-NWS-001": "40000",
      "FT-PAY-001": "25000",
      "LL97-PEN-002": "20000",
-     "STK-TOT-001": "25000"
+     "STK-TOT-001": "65000"
     },
     "edges": {
      "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
@@ -27612,7 +28916,7 @@
      "ICAP-SEQ-003:icap_preliminary_filed<icap_final_filed:RISK": "OPEN"
     },
     "totals": {
-     "conservative": "25000",
+     "conservative": "65000",
      "upside": "100000"
     },
     "missing_inputs": [

@@ -104,6 +104,10 @@ cleared on B56, B57, W02-W07.
 - **Research agent's pick:** blind's reading. The Oct-15 rule speaks to the C&I rate, and 1.9.4 gives NWS its own
   clock. Residual doubt: whether "incentives ... may be reduced" also covers the NWS bonus; nothing says so.
 
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** blind's reading, taken from `build/variants/d8_blind/coned_ci.yaml` (already run through every theorem,
+identical results). The oracle matches. O5 conservative $0 -> $52,000; B89 (completion 2026-11-15) pins it. Read with
+D11: once outcome deadlines wait for their dates, the bonus also needs CE-NWS-004's install-ready leg evidenced.
+
 ## D9 — deadlines encoded as `as_of` windows (found in CE-NWS by the blind encoding, class confirmed by probes, 2026-12-08) — OPEN, research agent says rules defect
 
 - **Probe:** Jamaica lot, application 2026-11-01, completion 2027-01-20, as_of 2027-02-01. Mine: CE-NWS-001 FALSE in
@@ -228,6 +232,11 @@ cleared on B56, B57, W02-W07.
   vectors (one measure on failed equipment with the building flag true; the same with gut renovation). **Moves
   conservative dollars, down**, for every measure with the flag false. On the adversarial witness that is $999,999.69
   vs $0. On a real lot it is that measure's whole incentive.
+
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** adopted as picked: the definition is in `building_state.json`, the gate in CE-PAYE-001, CE-PAYG-001, CE-NWS-001
+and CE-NWS-002 and in the oracle. Not adopted from the blind encoding: its `coalesce(scope_share, eligible_scope_share)`
+and its per-measure NWS netting. Vectors B85 (failed-equipment measure excluded), B86 (gut renovation pays it), B87
+(add-on with null flag falls back), B88 (failed-equipment kW do not count toward 15 kW).
 
 ## D13 — `applied_or_received_same_project` containing CONED_CI (blind Z3 diff, 2026-12-08) — OPEN, schema question
 

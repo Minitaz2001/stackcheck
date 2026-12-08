@@ -89,6 +89,13 @@ def coalesce(a, b):
     return a if a is not None else b
 
 
+def replaces_ok(m, b):
+    """Gate D12 (manual p9): the measure replaces fully operational equipment, or the project is a gut renovation.
+    Per-measure answer first; null falls back to the building-level answer."""
+    return OR(CMP(coalesce(m.get("replaces_operational_equipment"), b.get("existing_equipment_fully_operational")), "==", True),
+              CMP(b.get("gut_renovation"), "==", True))
+
+
 def tri(x):
     return {True: "TRUE", False: "FALSE", None: "PENDING"}[x]
 
@@ -194,6 +201,11 @@ def coned(bs, x, upside=False):
             rate, grp, _ = RATES[m["rate_id"]]
             if grp != g:
                 continue
+            gate = replaces_ok(m, b)
+            if gate is None:
+                return None, None
+            if gate is False:
+                continue
             if res is None:
                 return None, None
             scope = dec(m.get("scope_share")) if res > 0 else D(1)
@@ -231,8 +243,9 @@ def coned(bs, x, upside=False):
     # NWS
     nws = (pub["zones"] or {}).get("coned_jamaica_network")
     R["CE-NWS-004"] = outcome(as_of, ("2026-01-01", "2027-05-01"), CMP(coalesce(app, as_of), "<=", date(2026, 12, 31)))
-    ckw = None if ms is None else (None if any(RATES[m["rate_id"]][2] == "custom" and m.get("peak_kw_saved") is None for m in ms)
-                                   else sum((dec(m["peak_kw_saved"]) for m in ms if RATES[m["rate_id"]][2] == "custom"), D(0)))
+    cm = None if ms is None else [m for m in ms if RATES[m["rate_id"]][2] == "custom"]
+    cg = None if cm is None else [replaces_ok(m, b) for m in cm]
+    ckw = None if (cm is None or any(gt is None or (gt and m.get("peak_kw_saved") is None) for m, gt in zip(cm, cg)))         else sum((dec(m["peak_kw_saved"]) for m, gt in zip(cm, cg) if gt), D(0))
     R["CE-NWS-002"] = outcome(as_of, ("2026-01-01", "2026-12-31"), CMP(ckw, ">=", D(15)))
     bonus = None
     if ms is not None:
@@ -241,14 +254,23 @@ def coned(bs, x, upside=False):
             flag = RATES[m["rate_id"]][2]
             if flag == "none" or (flag == "custom" and R["CE-NWS-002"] != "TRUE"):
                 continue
+            gate = replaces_ok(m, b)
+            if gate is None:
+                bonus = None
+                break
+            if gate is False:
+                continue
             kw, c = dec(m.get("peak_kw_saved")), dec(m.get("cost_usd"))
             if kw is None or c is None:
                 bonus = None
                 break
             bonus += min(kw * 2000, c)
     tpc = dec(pr.get("total_project_cost_usd"))
-    amt = None if (bonus is None or tpc is None) else min(bonus, max(D(0), tpc - ce_pay))  # D2: clamped (gate decision 11)
-    pre = AND(fires(R["CE-PAYE-001"]), fires(R["CE-PAY-001"]), CMP(nws, "==", True), fires(R["CE-NWS-004"]))
+    # D2: clamped (gate decision 11). D8: the cap counts the C&I incentive at its full 2026 rate (an upper bound on a
+    # reduced rate), and the bonus needs C&I to be possible, not paid at the guaranteed rate (own clock, p15).
+    ce_full = min(raw, D("0.5") * cost, D(1000000))
+    amt = None if (bonus is None or tpc is None) else min(bonus, max(D(0), tpc - ce_full))
+    pre = AND(fires(R["CE-PAYE-001"]), fires(R["CE-PAY-001"]) is not False, CMP(nws, "==", True), fires(R["CE-NWS-004"]))
     o = outcome(as_of, ("2026-01-01", "2026-12-31"), pre, False, amt)
     x["_nws_live"] = o != "FALSE"
     st = edge_status(o != "FALSE", ev, "coned_nws_pre_mv_complete", "equipment_install_start", "<")
@@ -536,6 +558,16 @@ def missing(bs, x, pays):
     F = {k: fires(v) for k, v in S.items()}
     MEAS = "private.project.measures"
 
+    def gate_reads(r, i, m):  # D12 replacement gate, read left to right with lazy or
+        v = r.el(MEAS, i, m, "replaces_operational_equipment")
+        if v is None:
+            v = r.g("private.building.existing_equipment_fully_operational")
+        a = CMP(v, "==", True)
+        if a is True:
+            return True
+        b_ = CMP(r.g("private.building.gut_renovation"), "==", True)
+        return OR(a, b_)
+
     def reads_of(rid, r):
         g = r.g
         if rid == "LL97-COV-001":
@@ -611,6 +643,8 @@ def missing(bs, x, pays):
                             continue
                         if RATES[rid_][1] != grp:
                             continue
+                        if gate_reads(r, i, m) is not True:  # lazy if: FALSE -> 0, UNKNOWN -> branch not read
+                            continue
                         if _let == "raw":
                             r.el(MEAS, i, m, "quantity")
                         r.el(MEAS, i, m, "cost_usd")
@@ -627,7 +661,7 @@ def missing(bs, x, pays):
             if ms is not None:
                 for i, m in enumerate(ms):
                     rid_ = r.el(MEAS, i, m, "rate_id")
-                    if rid_ is not None and RATES[rid_][2] == "custom":
+                    if rid_ is not None and RATES[rid_][2] == "custom" and gate_reads(r, i, m) is True:
                         r.el(MEAS, i, m, "peak_kw_saved")
         elif rid == "CE-NWS-001":
             ms = g(MEAS)
@@ -640,10 +674,12 @@ def missing(bs, x, pays):
                         r.ref("CE-NWS-002", None)
                         if S["CE-NWS-002"] != "TRUE":
                             continue
+                    if gate_reads(r, i, m) is not True:
+                        continue
                     r.el(MEAS, i, m, "peak_kw_saved"); r.el(MEAS, i, m, "cost_usd")
-            _pre_list(lambda: r.ref("CE-PAYE-001", F["CE-PAYE-001"]), lambda: r.ref("CE-PAY-001", F["CE-PAY-001"]),
+            _pre_list(lambda: r.ref("CE-PAYE-001", F["CE-PAYE-001"]), lambda: r.ref("CE-PAY-001", F["CE-PAY-001"] is not False),
                       lambda: CMP(g("public.zones.coned_jamaica_network"), "==", True), lambda: r.ref("CE-NWS-004", F["CE-NWS-004"]))
-            g("private.project.total_project_cost_usd"); r.ref("CE-PAY-001", None)
+            g("private.project.total_project_cost_usd"); r.ref("CE-PAYE-001", None); r.ref("CE-PAYG-001", None)  # D8 cap
         elif rid == "CE-NWS-003":
             g("public.zones.coned_jamaica_network")
         elif rid in ("ICAP-SEQ-001", "ICAP-SEQ-002"):

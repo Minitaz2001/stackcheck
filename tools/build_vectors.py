@@ -421,6 +421,24 @@ def build():
       merge(hosp, {"building": {"sector_for_flextech": "safety_net_hospital"}, "study": {"study_cost_usd": "400000"}}))
     B("B84-ft-safety-net-kink-333334", "First-time safety-net hospital, study $333,334: just past the $250,000 cost-share point -> $250,000.33...", None,
       merge(hosp, {"building": {"sector_for_flextech": "safety_net_hospital"}, "study": {"study_cost_usd": "333334", "first_time_flextech_participant": True}}), tags=["equality"])
+    # ---- B85+ (2026-12-08, gate D12): per-measure replacement gate; D8: NWS bonus on its own clock ----
+    dead = M("dead", "custom_electric", "50000", "40000")
+    dead["replaces_operational_equipment"] = False
+    pair = {"project": {"total_project_cost_usd": "140000", "measures": [M("e", "custom_electric", "100000", "100000"), dead]}}
+    B("B85-measure-replaces-failed-equipment", "Building equipment operational, but one measure replaces a failed chiller -> that measure gets no C&I incentive", None, pair)
+    B("B86-failed-equipment-gut-renovation", "B85 in a gut renovation -> the failed-equipment measure is paid", None,
+      merge(pair, {"building": {"gut_renovation": True}}))
+    addon = M("bas", "bas_electric", "100000", "40000")
+    addon["replaces_operational_equipment"] = None
+    B("B87-addon-measure-null-flag", "Add-on measure (replaces nothing, flag null) falls back to the building answer -> paid", None,
+      {"project": {"total_project_cost_usd": "140000", "measures": [M("e", "custom_electric", "100000", "100000"), addon]}})
+    deadkw = M("dead", "custom_electric", "100000", "100000", kw="10")
+    deadkw["replaces_operational_equipment"] = False
+    B("B88-jamaica-failed-custom-kw", "Jamaica: custom 10 kW on failed equipment + custom 10 kW replacing operational equipment -> only 10 kW counts, under 15", nws,
+      {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="10"), deadkw]}})
+    B("B89-jamaica-completion-after-oct15", "Jamaica, completion 2026-11-15: C&I rate no longer guaranteed (PENDING), NWS bonus on its own clock still TRUE (gate D8)", nws,
+      {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="20")]},
+       "events": {"coned_application_submitted": "2026-05-01", "coned_completion_submitted": "2026-11-15"}}, as_of="2026-12-08")
     # window boundaries: one lot where every program is live, run on the day before / of each effective_window start
     # and the day of / after each end (mutation r2: 114 of 148 survivors were window +-1d mutants)
     wpub = merge(merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84), nws)

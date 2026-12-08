@@ -193,7 +193,7 @@ rules:
       - {doc_id: coned_ci_manual_2026, page: 9, section: "1.5 Project Eligibility", quote: "Incentives do not cover maintenance, repairs, or replacement of existing non-functional equipment unless explicitly state herein."}
     determinism_flag: DETERMINISTIC
     missing_input_prompt: "Is the equipment being replaced currently fully operational? (Failed equipment replaced on breakdown does not qualify.)"
-    notes: "Sequence trap: if the existing system fails BEFORE the pre-inspection, replacing it is a repair, not an eligible replacement. Per-measure flag: project.measures[].replaces_operational_equipment."
+    notes: "Sequence trap: if the existing system fails BEFORE the pre-inspection, replacing it is a repair, not an eligible replacement. The per-measure flag project.measures[].replaces_operational_equipment is read by the payout rules (gate D12); this rule stays the building-level test."
 
   - rule_id: CE-EXCL-002
     program: CONED_CI
@@ -218,8 +218,8 @@ rules:
     title: "C&I base incentive for electric-account measures (electric, secondary steam/oil, electrification)"
     effective_window: {start: 2026-01-01, end: null}
     let:
-      raw: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric','steam','oil','electrification'], min(rate(m.rate_id).usd_per_unit * m.quantity, m.cost_usd) * if(public.pluto.res_area > 0, m.scope_share, 1), 0))"
-      cost: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric','steam','oil','electrification'], m.cost_usd * if(public.pluto.res_area > 0, m.scope_share, 1), 0))"
+      raw: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric','steam','oil','electrification'], if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), min(rate(m.rate_id).usd_per_unit * m.quantity, m.cost_usd) * if(public.pluto.res_area > 0, m.scope_share, 1), 0), 0))"
+      cost: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric','steam','oil','electrification'], if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), m.cost_usd * if(public.pluto.res_area > 0, m.scope_share, 1), 0), 0))"
     preconditions: ["outputs.CE-WIN-001.fires == true", "outputs.CE-ELIG-001.fires == true", "outputs.CE-ELIG-005.fires == true", "outputs.CE-ELIG-006.fires == true", "outputs.CE-ELIG-003.fires == true"]
     exceptions: ["outputs.CE-EXCL-001.fires == true", "outputs.CE-EXCL-002.fires == true"]
     payout_formula: "raw"
@@ -235,7 +235,7 @@ rules:
     determinism_flag: DETERMINISTIC
     outputs:
       eligible_cost: "cost"
-    notes: "Per measure: min(rate x quantity, measure cost) x scope_share (1 unless the lot has residential area). The 50% and $1M caps apply to the union of eligible measures in CE-PAY-001."
+    notes: "Per measure: min(rate x quantity, measure cost) x scope_share (1 unless the lot has residential area). The 50% and $1M caps apply to the union of eligible measures in CE-PAY-001. Replacement gate (D12, 2026-12-08, manual p9 'replacement of existing fully operational systems unless the project is a gut renovation'): a measure whose replaced equipment was not fully operational (replaces_operational_equipment false) is excluded unless gut renovation; null (add-ons that replace nothing, or not answered) falls back to the building-level answer. Same gate in CE-PAYG-001, CE-NWS-001, CE-NWS-002."
 
   - rule_id: CE-PAYG-001
     program: CONED_CI
@@ -243,8 +243,8 @@ rules:
     title: "C&I base incentive for gas-account measures"
     effective_window: {start: 2026-01-01, end: null}
     let:
-      raw: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', min(rate(m.rate_id).usd_per_unit * m.quantity, m.cost_usd) * if(public.pluto.res_area > 0, m.scope_share, 1), 0))"
-      cost: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', m.cost_usd * if(public.pluto.res_area > 0, m.scope_share, 1), 0))"
+      raw: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), min(rate(m.rate_id).usd_per_unit * m.quantity, m.cost_usd) * if(public.pluto.res_area > 0, m.scope_share, 1), 0), 0))"
+      cost: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), m.cost_usd * if(public.pluto.res_area > 0, m.scope_share, 1), 0), 0))"
     preconditions: ["outputs.CE-WIN-001.fires == true", "outputs.CE-ELIG-001.fires == true", "outputs.CE-ELIG-005.fires == true", "outputs.CE-ELIG-006.fires == true", "outputs.CE-ELIG-004.fires == true"]
     exceptions: ["outputs.CE-EXCL-001.fires == true", "outputs.CE-EXCL-002.fires == true"]
     payout_formula: "raw"
@@ -307,12 +307,12 @@ rules:
     title: "NWS Neighborhood Program bonus: $2,000 per kW of summer coincident peak saved"
     effective_window: {start: 2026-01-01, end: 2026-12-31}
     let:
-      raw_bonus: "sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'none', 0, if(rate(m.rate_id).nws == 'custom' and not is_true(outputs.CE-NWS-002.fires), 0, min(m.peak_kw_saved * params.nws_bonus_usd_per_kw, m.cost_usd))))"
-    preconditions: ["outputs.CE-PAYE-001.fires == true", "outputs.CE-PAY-001.fires == true", "public.zones.coned_jamaica_network == true", "outputs.CE-NWS-004.fires == true"]
+      raw_bonus: "sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'none', 0, if(rate(m.rate_id).nws == 'custom' and not is_true(outputs.CE-NWS-002.fires), 0, if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), min(m.peak_kw_saved * params.nws_bonus_usd_per_kw, m.cost_usd), 0))))"
+    preconditions: ["outputs.CE-PAYE-001.fires == true", "not is_false(outputs.CE-PAY-001.fires)", "public.zones.coned_jamaica_network == true", "outputs.CE-NWS-004.fires == true"]
     exceptions: []
     payout_formula: "raw_bonus"
     caps:
-      - {expr: "max(0, private.project.total_project_cost_usd - outputs.CE-PAY-001.payout)", basis: "up to 100% of the total project cost, including all offers through the C&I program", citation_ref: 0}
+      - {expr: "max(0, private.project.total_project_cost_usd - min(if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.payout, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.payout, 0), params.cap_share_of_project_cost * (if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.eligible_cost, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.eligible_cost, 0)), params.cap_per_account_year_usd))", basis: "up to 100% of the total project cost, including all offers through the C&I program (C&I counted at its full 2026 rate)", citation_ref: 0}
     mutual_exclusions: []
     chronological_prerequisites:
       - {before: coned_nws_pre_mv_complete, after: equipment_install_start, relation: "<", severity: FATAL, effect: "Custom NWS pathway: installation may not start before NWS pre-installation measurement is completed or waived (bonus is lost, base C&I incentive unaffected)."}
@@ -323,6 +323,12 @@ rules:
       - {doc_id: coned_ci_manual_2026, page: 13, section: "1.9.2 Performance-Based Bonus", quote: "As the bonus incentive is based on actual savings performance, the final bonus incentive amount may differ from the PIOL."}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-SPATIAL-JAMAICA, A-CE-NWS-MEASURES]
+    notes: >
+      Own clock (gate D8, 2026-12-08): the bonus needs the C&I incentive to be possible (not FALSE), not paid at the
+      guaranteed rate. The 2026-10-15 completion line guarantees C&I rates (p9); NWS has its own deadlines (p15, CE-NWS-004).
+      So a C&I incentive PENDING after 10-15 leaves the bonus TRUE. The project-cost cap counts the C&I incentive at its
+      full 2026 rate (CE-PAY-001's own formula before the completion test), an upper bound on any reduced rate, so the
+      bonus is never overstated. Per-measure replacement gate (D12): see CE-PAYE-001.
     missing_input_prompt: "Confirm with Con Edison (Energy Advisor or commercial@coned.com) that the site is inside the Jamaica network area."
 
   - rule_id: CE-NWS-002
@@ -330,7 +336,7 @@ rules:
     kind: eligibility
     title: "Custom NWS measures need >= 15 kW peak demand savings"
     effective_window: {start: 2026-01-01, end: 2026-12-31}
-    preconditions: ["sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'custom', m.peak_kw_saved, 0)) >= params.nws_custom_min_kw"]
+    preconditions: ["sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'custom', if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), m.peak_kw_saved, 0), 0)) >= params.nws_custom_min_kw"]
     exceptions: []
     payout_formula: null
     caps: []
