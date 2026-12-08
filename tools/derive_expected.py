@@ -335,13 +335,14 @@ def expected(bs):
     ce, nws = coned(bs, x)
     ft, fto = flextech(bs, x)
     icap(bs, x)
+    # gate decision 2026-12-08: FlexTech study and ConEd measures are distinct projects; STK-EXCL-001 is a warning only
     both = x["rules"]["CE-PAY-001"] == "TRUE" and fto == "TRUE"
     x["rules"]["STK-EXCL-001"] = "TRUE" if both else ("FALSE" if (x["rules"]["CE-PAY-001"] == "FALSE" or fto == "FALSE") else "PENDING")
-    cons = max(ce + nws, ft) if both else ce + nws + ft
+    cons = ce + nws + ft
     ft_up, _ = flextech(bs, x, upside=True)
     ce_up, nws_up = coned(bs, x, upside=True)
     x["totals"] = {"conservative": cons, "upside": ce_up + nws_up + ft_up}
-    x["prov"]["STACK"] = "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    x["prov"]["STACK"] = "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
     return x
 
 

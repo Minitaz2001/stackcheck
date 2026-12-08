@@ -10,28 +10,29 @@ param_citations: {}
 rules:
   - rule_id: STK-EXCL-001
     program: STACK
-    kind: exclusion
-    title: "ConEd C&I bars any NYSERDA incentive 'for the same project': conservative stack drops the FlexTech cost-share when ConEd C&I is claimed"
+    kind: trap
+    title: "Same-project clause: FlexTech study and ConEd C&I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech"
     effective_window: {start: 2026-01-01, end: null}
     preconditions: ["outputs.FT-PAY-001.fires == true", "outputs.CE-PAY-001.fires == true"]
     exceptions: []
     payout_formula: null
     caps: []
-    mutual_exclusions: [FT-PAY-001, CE-PAY-001]
+    mutual_exclusions: []
     chronological_prerequisites: []
     citation:
       - {doc_id: coned_ci_manual_2026, page: 8, section: "1.4 Customer Eligibility, General Requirements", quote: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility for the same project."}
       - {doc_id: nyserda_pon4192_summary, page: 5, section: "Cost-share terms", quote: "Funds may be used for technical assistance only and may not be used toward implementation"}
+      - {doc_id: nyserda_pon4192_summary, page: 1, section: "I. Program Summary", quote: "Implementation of these recommendations may lead to lower annual utility costs"}
+      - {doc_id: coned_ci_manual_2026, page: 8, section: "1.4 Customer Eligibility, Incentive caps", quote: "Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s)"}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-STACK-FLEXTECH-CONED]
-    upside_assumptions:
-      flextech_and_coned_distinct_projects: {replace: "outputs.STK-EXCL-001.fires", with: "false", basis: "FlexTech funds technical assistance only, never implementation (PON 4192 p5), so a study and the later installed measures are arguably different projects."}
-    outputs:
-      kept_program: "if(outputs.CE-PAY-001.payout >= outputs.FT-PAY-001.payout, 'CONED_CI', 'FLEXTECH')"
     notes: >
-      Conservative: keep the larger of the two, drop the other, and tell the owner to ask ConEd in writing before
-      signing the FlexTech PO. Upside: both. Ordering matters for the CONSERVATIVE case: the ConEd clause says "applied
-      for", so even a FlexTech application filed first could taint the later ConEd application.
+      Gate decision 2026-12-08 (A-STACK-FLEXTECH-CONED flipped): a FlexTech study (technical assistance, never
+      implementation) and the ConEd measures it recommends are distinct projects, so both count in CONSERVATIVE and
+      UPSIDE (STK-TOT-001). This trap keeps the residual risk visible: the clause says "applied for", so the owner should
+      get ConEd's written confirmation before filing FlexTech. Guardrail: FlexTech-reimbursed study fees never enter
+      ConEd's 50% cap base, which is "project cost for eligible measure(s)"; CE-PAY-001.eligible_cost sums measure costs
+      only. NYSERDA capital (implementation) incentives remain excluded by CE-EXCL-002.
 
   - rule_id: STK-CAP-001
     program: STACK
@@ -97,10 +98,9 @@ rules:
     let:
       ce: "if(is_true(outputs.CE-PAY-001.fires), outputs.CE-PAY-001.payout, 0) + if(is_true(outputs.CE-NWS-001.fires), outputs.CE-NWS-001.payout, 0)"
       ft: "if(is_true(outputs.FT-PAY-001.fires), outputs.FT-PAY-001.payout, 0)"
-      excluded: "not is_false(outputs.STK-EXCL-001.fires) and is_true(outputs.CE-PAY-001.fires) and is_true(outputs.FT-PAY-001.fires)"
     preconditions: ["as_of >= date('2026-01-01')"]
     exceptions: []
-    payout_formula: "if(excluded, max(ce, ft), ce + ft)"
+    payout_formula: "ce + ft"
     caps: []
     mutual_exclusions: []
     chronological_prerequisites: []
@@ -112,5 +112,6 @@ rules:
       flextech_usd: "ft"
       icap_usd: "0"
     notes: >
-      ICAP contributes $0 by scope decision (trap-only). LL97 penalties are never netted (STK-INFO-001). In UPSIDE mode
-      STK-EXCL-001.fires is replaced by false (flextech_and_coned_distinct_projects), so the total is ce + ft.
+      ICAP contributes $0 by scope decision (trap-only). LL97 penalties are never netted (STK-INFO-001). FlexTech and
+      ConEd C&I both count in both modes (gate decision on A-STACK-FLEXTECH-CONED; residual risk is the STK-EXCL-001
+      trap).

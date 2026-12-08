@@ -8,6 +8,19 @@ Default philosophy: the conservative stack never counts a dollar an ambiguity co
 always warns when an ambiguity could take one away later. Upside is shown separately and labelled with the
 assumption it rides on.
 
+## gate decisions (travis, 2026-12-08)
+
+| entry | call | encoded as |
+|---|---|---|
+| A-CE-AFTER-OCT15 | accept | CE-PAY-001 PENDING after 10-15: conservative $0, upside full. Q4 2026 is closeout-only per ConEd's 2027 launch deck (reported at gate, not in corpus); PY2027 manual queued for v0.2 |
+| A-STACK-FLEXTECH-CONED | **flip** | study and measures are distinct projects; both count in both modes; STK-EXCL-001 is now a warning trap. Guardrail: study fees never enter ConEd's 50% cap base (measure costs only) |
+| A-CE-SAMEDAY | accept | strict `<`; date-only inputs can't order install vs NTP within a day |
+| A-ICAP-PRELIM-SAMEDAY | accept | FATAL `<=` (statute) + RISK `<` (DOF) |
+| A-LL84-NA-ZERO | accept | NA → 0 when any numeric energy field; dossier asks the owner to confirm no unmetered oil deliveries |
+| A-CE-PEAK-ACCOUNT | accept | electric PENDING until 12 bills; dossier prints the bill-upload prompt |
+| A-CE-MF-DEF | accept | owner question; even with the MF manual, PLUTO only clears 0-unit lots (mixed-use is ConEd's case-by-case dominant use) |
+| all medium / low | accept | as encoded; v0.2 notes in `../../BACKLOG.md` |
+
 ---
 
 ## high stakes — these move dollars or arm FATAL traps
@@ -17,10 +30,10 @@ ConEd manual p8: the customer "must not have applied for or received an incentiv
 project". FlexTech is a NYSERDA incentive. Is a FlexTech **study** the "same project" as the ConEd **installed
 measures** it recommends? PON 4192 p5 cuts the other way: FlexTech funds are "technical assistance only and may not be
 used toward implementation". Neither source defines "project".
-**default:** conservative stack keeps the larger of the two and drops the other; upside keeps both
-(`flextech_and_coned_distinct_projects`). The dossier tells the owner to get ConEd's answer in writing *before* the
+**decided (flip, 2026-12-08):** distinct projects; both count in conservative and upside. The earlier default
+(conservative keeps the larger) is retired. The dossier tells the owner to get ConEd's answer in writing *before* the
 FlexTech application, because the clause says "applied for", so filing FlexTech first is what creates the risk.
-**flip →** both in conservative: typical study cost-share ($25–150k) moves from upside to conservative.
+**effect:** O1 conservative $305k → $345k, O3 $104k → $128k. STK-EXCL-001 stays as a warning trap.
 
 ### A-ICAP-PRELIM-SAMEDAY
 Statute 489-cccccc(5)(a)(i)(A): preliminary application "on or before the date of issuance of the first building

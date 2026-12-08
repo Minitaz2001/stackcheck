@@ -211,7 +211,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -413,7 +413,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -615,7 +615,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -825,7 +825,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -1028,7 +1028,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -1238,7 +1238,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -1445,7 +1445,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -1643,7 +1643,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -1841,7 +1841,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -2055,7 +2055,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -2265,7 +2265,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -2485,18 +2485,18 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
    "id": "O1-295madison-stack",
    "kind": "real_owner",
-   "description": "295 Madison + synthetic owner answers: ConEd electric+steam+gas measures (50% cap binds), FlexTech study, same-project exclusion; ICAP min-expenditure trap armed, prelim not yet filed (OPEN PNR).",
+   "description": "295 Madison + synthetic owner answers: ConEd electric+steam+gas measures (50% cap binds), FlexTech study, same-project warning (distinct projects per gate decision); ICAP min-expenditure trap armed, prelim not yet filed (OPEN PNR).",
    "fixture": "fixtures/1012750050.json",
    "zone_evidence": "295 Madison Ave at E 41st St: south of 59th",
    "tags": [
     "cap_50pct",
-    "stack_exclusion",
+    "stack_warning",
     "icap_open_pnr"
    ],
    "building_state": {
@@ -2718,7 +2718,7 @@
      "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "OPEN"
     },
     "totals": {
-     "conservative": "305000",
+     "conservative": "345000",
      "upside": "345000"
     }
    },
@@ -2727,7 +2727,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -2957,7 +2957,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -3187,7 +3187,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -3409,7 +3409,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -3639,7 +3639,7 @@
      "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "VIOLATED"
     },
     "totals": {
-     "conservative": "104000",
+     "conservative": "128000",
      "upside": "128000"
     }
    },
@@ -3648,7 +3648,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -3831,7 +3831,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -4012,7 +4012,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -4195,7 +4195,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -4376,7 +4376,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -4570,7 +4570,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -4762,7 +4762,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -4945,7 +4945,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -5126,7 +5126,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -5321,7 +5321,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -5514,7 +5514,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -5698,7 +5698,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -5882,7 +5882,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -6079,7 +6079,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -6273,7 +6273,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -6475,7 +6475,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -6660,7 +6660,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -6855,7 +6855,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -7048,7 +7048,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -7238,7 +7238,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -7431,7 +7431,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -7621,7 +7621,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -7802,7 +7802,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -7992,7 +7992,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -8184,7 +8184,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -8365,7 +8365,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -8546,7 +8546,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -8730,7 +8730,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -8922,7 +8922,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -9114,7 +9114,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   },
   {
@@ -9309,7 +9309,7 @@
     "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
     "FLEXTECH": "source_reading (PON 4192 pp3-6)",
     "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
-    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+    "STACK": "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
    }
   }
  ]

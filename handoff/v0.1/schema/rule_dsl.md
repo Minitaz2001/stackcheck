@@ -104,7 +104,7 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
 * **Arithmetic.** `decimal` context = Python's default (precision 28, ROUND_HALF_EVEN), set explicitly; never round
   before rendering. Division by zero → UNKNOWN (so `coalesce` falls back to the next source).
 * **mutual_exclusions** is documentation of which claims conflict; it has no evaluation semantics of its own.
-  Enforcement lives only in `exceptions` and in STK-TOT-001 (conservative keeps the larger; upside keeps both).
+  Enforcement lives only in `exceptions`; STK-TOT-001 sums ConEd and FlexTech in both modes (gate decision 2026-12-08).
 * **Dependency order.** Rules are evaluated in topological order of their `outputs.<rule>` references; a FATAL-forced
   FALSE propagates to readers. A reference cycle is a handoff defect (gate G6/G8).
 

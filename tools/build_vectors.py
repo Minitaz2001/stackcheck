@@ -235,8 +235,8 @@ def build():
         "events": {"coned_application_submitted": "2026-02-15", "coned_piol_signed": "2026-04-01", "coned_pre_inspection_complete": "2026-04-10",
                    "coned_ntp_issued": "2026-04-20", "equipment_install_start": "2026-05-01",
                    "flextech_application_complete": "2026-03-15", "flextech_po_issued": "2026-03-25", "flextech_study_work_start": "2026-04-01"}})
-    out.append(vec("O1-295madison-stack", "real_owner", "295 Madison + synthetic owner answers: ConEd electric+steam+gas measures (50% cap binds), FlexTech study, same-project exclusion; ICAP min-expenditure trap armed, prelim not yet filed (OPEN PNR).",
-                   "2026-03-01", pub, o1, rel, note, ["cap_50pct", "stack_exclusion", "icap_open_pnr"]))
+    out.append(vec("O1-295madison-stack", "real_owner", "295 Madison + synthetic owner answers: ConEd electric+steam+gas measures (50% cap binds), FlexTech study, same-project warning (distinct projects per gate decision); ICAP min-expenditure trap armed, prelim not yet filed (OPEN PNR).",
+                   "2026-03-01", pub, o1, rel, note, ["cap_50pct", "stack_warning", "icap_open_pnr"]))
     # O4: same owner, evaluated today (2026-12-08): completion-guarantee window closed, app not yet submitted
     o4 = copy.deepcopy(o1)
     o4["events"] = {}

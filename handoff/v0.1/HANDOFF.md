@@ -85,12 +85,22 @@ FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), tr
 `missing_input_prompt`, each line citing doc/page/section; any number depending on a policy is labelled
 "policy-dependent". Check: render all 47 vectors; T4 test passes on the output.
 
+Dossier wording required by the gate (2026-12-08):
+- STK-EXCL-001 TRUE or PENDING → "Get ConEd's written confirmation that the FlexTech study is a separate project before
+  filing the FlexTech application" (ConEd's clause says "applied for").
+- Any LL97 number → "from LL84 as reported; confirm the building has no unmetered fuel-oil deliveries" (A-LL84-NA-ZERO).
+- CE-ELIG-003 PENDING → "Send 12 months of ConEd bills to unlock the electric-measure estimate" (A-CE-PEAK-ACCOUNT).
+- CE-ELIG-003 FALSE or PENDING → name ConEd's Small and Medium Business program as an alternative this tool does not
+  model, so a $0 C&I electric line never reads as $0 utility eligibility. No SMB figures until its source is pinned.
+
 ## known limits (say these in any demo)
 
 - LL97 numbers use LL84 as reported (NA fuels read as 0, see A-LL84-NA-ZERO) and ESPM per-use GFA; 2030 figures assume
   today's energy use persists. Penalties are upper bounds ("not more than").
 - ConEd's 100 kW test is per account; public data can only hint (POL-PEAK-HINT). Electric measures stay PENDING
   without bills.
+- PY2026 only. ConEd's PY2027 manual (reported due 2026-12-15) changes the completion deadline and account cap; v0.1
+  stays a strict PY2026 engine test and v0.2 swaps the corpus (`../../BACKLOG.md`).
 - Zones are hand-set or UNKNOWN (no centerline / network polygons in the corpus).
 - ICAP is warnings only; renovation-area schedule (489-bbbbbb(3)(d)) not captured. The no-permit path (preliminary
   application within 30 days of work start, DOF letter) is a RISK edge only: the grammar has no deadline-offset edge.
