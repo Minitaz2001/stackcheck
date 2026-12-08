@@ -6,7 +6,7 @@
   "table_rows_checked": 262,
   "dag_edges": 17,
   "ambiguity_entries": 32,
-  "golden_vectors": 47,
+  "golden_vectors": 116,
   "dsl_expressions": 168
  },
  "errors": {

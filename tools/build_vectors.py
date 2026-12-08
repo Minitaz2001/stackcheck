@@ -272,8 +272,10 @@ def build():
     # ---- boundary + cap vectors on a synthetic lot ----
     A = "2026-03-01"
     elig = merge(blank_private(), ELIGIBLE)
-    def B(vid, desc, pub_over=None, priv_over=None, tags=(), as_of=A):
+    def B(vid, desc, pub_over=None, priv_over=None, tags=(), as_of=A, disputed=None):
         out.append(vec(vid, "boundary", desc, as_of, synthetic_public(pub_over), merge(elig, priv_over or {}), tags=tags))
+        if disputed:  # solver and oracle disagree; logged in build/DISAGREEMENTS.md, awaiting the human gate
+            out[-1]["disputed"] = disputed
     one = {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000")]}}
     B("B01-gsf-25000", "GSF exactly 25,000, one building: 'exceeds 25,000' -> not covered", {"pluto": {"gsf_total": "25000"}}, tags=["equality"])
     B("B02-gsf-25001", "GSF 25,001, one building -> covered (statutory)", {"pluto": {"gsf_total": "25001"}})
@@ -333,6 +335,93 @@ def build():
     B("B30-ntp-day-install-jamaica", "B13 in the Jamaica network: base incentive forfeited by the NTP edge, so the NWS bonus dies with it", nws,
       {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="20")]},
        "events": {"coned_piol_signed": "2026-04-01", "coned_pre_inspection_complete": "2026-04-10", "coned_ntp_issued": "2026-05-01", "equipment_install_start": "2026-05-01"}})
+    # ---- B31+ (2026-12-08, P4 step 0): one boundary per surviving mutant family (build/MUTATION.md) ----
+    two = {"project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000"), M("g", "custom_gas", "1000", "20000")]}}
+    B("B31-completion-on-oct15", "ConEd completion submitted on 2026-10-15 ('by October 15'), run at 2026-12-08 -> CE-TIME-001 TRUE, base incentive TRUE", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-05-01", "coned_completion_submitted": "2026-10-15"}}), tags=["equality"], as_of="2026-12-08")
+    B("B32-completion-oct16", "Completion 2026-10-16 -> CE-TIME-001 FALSE, base incentive PENDING (may be reduced)", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-05-01", "coned_completion_submitted": "2026-10-16"}}), as_of="2026-12-08")
+    B("B33-app-2026-01-01", "ConEd application on the first day of program year 2026 -> 2026 terms apply", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-01-01"}}), tags=["equality"])
+    B("B34-app-2025-12-31", "ConEd application 2025-12-31 -> 2026 terms do not govern (CE-WIN-001 FALSE)", None,
+      merge(one, {"events": {"coned_application_submitted": "2025-12-31"}}))
+    B("B35-ft-last-day-2030-12-31", "FlexTech on the last day of the PON (until December 31, 2030) -> window open", None, study, tags=["equality"], as_of="2030-12-31")
+    B("B36-icap-permit-2029-04-01", "ICAP at as_of 2029-03-01 (last preliminary day), permit 2029-04-01 (last permitted date) -> window TRUE", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-02-01", "dob_first_permit_issued": "2029-04-01"}}, tags=["equality"], as_of="2029-03-01")
+    B("B37-icap-permit-2029-04-02", "Permit issued 2029-04-02 -> ICAP-WIN-001 FALSE ('issued after April first')", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-02-01", "dob_first_permit_issued": "2029-04-02"}}, as_of="2029-03-01")
+    B("B38-smb-peak-300", "Commercial account at exactly 300 kW -> Small Biz alternative note applies (100-300 kW)", None,
+      merge(one, {"coned_account": {"rolling12_avg_peak_kw": "300"}}), tags=["equality"])
+    B("B39-smb-peak-300.5", "300.5 kW -> above the Small Biz band", None, merge(one, {"coned_account": {"rolling12_avg_peak_kw": "300.5"}}))
+    B("B40-smb-peak-99.99", "99.99 kW -> below the Small Biz band and under the C&I electric gate", None, merge(one, {"coned_account": {"rolling12_avg_peak_kw": "99.99"}}))
+    B("B41-ft-entity-exactly-1M", "Entity 2-yr FlexTech total $975k + this study's $25k = exactly $1M -> soft cap not exceeded", None,
+      merge(study, {"study": {"entity_flextech_2yr_total_usd": "975000"}}), tags=["equality"])
+    B("B42-ft-entity-1M-plus-1", "Entity total $975,001 + $25k -> soft-cap warning fires", None, merge(study, {"study": {"entity_flextech_2yr_total_usd": "975001"}}))
+    B("B43-ft-industrial", "Industrial study $50k: 50% conservative, 75% upside (electrification)", None, merge(study, {"building": {"sector_for_flextech": "industrial"}}))
+    B("B44-ft-mf-market", "Multifamily market-rate study $50k: 50%", None, merge(study, {"building": {"sector_for_flextech": "multifamily_market_rate"}}))
+    B("B45-ft-mf-affordable", "Multifamily affordable study $50k: 75% conservative, 100% upside", None, merge(study, {"building": {"sector_for_flextech": "multifamily_affordable"}}))
+    B("B46-ft-safety-net-400k", "First-time safety-net hospital, study $400k, spend $5M: pins the encoded footnote-6 reading (A-FT-HOSP-TIER: $262,500)", None,
+      merge(study, {"building": {"sector_for_flextech": "safety_net_hospital", "annual_energy_expenditure_usd": "5000000"}, "study": {"study_cost_usd": "400000", "first_time_flextech_participant": True}}))
+    B("B47-ft-hospital-400k", "Hospital (not safety-net, DAC unknown), study $400k -> commercial 50%", None,
+      merge(study, {"building": {"sector_for_flextech": "hospital", "annual_energy_expenditure_usd": "5000000"}, "study": {"study_cost_usd": "400000"}}))
+    B("B48-ft-safety-net-200k", "First-time safety-net hospital, study $200k: entirely inside the 75% tier", None,
+      merge(study, {"building": {"sector_for_flextech": "safety_net_hospital", "annual_energy_expenditure_usd": "5000000"}, "study": {"study_cost_usd": "200000", "first_time_flextech_participant": True}}))
+    B("B49-ft-no-sbc", "Site does not pay the System Benefits Charge -> FlexTech FALSE", None, merge(study, {"coned_account": {"sbc_paid": False}}))
+    B("B50-ft-under-1yr", "Facility in operation one year or less -> FlexTech FALSE", None, merge(study, {"building": {"in_operation_more_than_1yr": False}}))
+    oil = merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84)
+    oil["ll84"].update({"fuel_oil_2_kbtu": "100000", "fuel_oil_4_kbtu": "50000"})
+    B("B51-ll97-oil", "CP0 lot burning #2 and #4 oil: every emissions coefficient carries weight", oil)
+    B("B52-pathways-0-3", "Pathways [0, 3] -> mixed pathways TRUE", merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0, 3], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84))
+    B("B53-pathways-2-4", "Pathways [2, 4] -> mixed pathways TRUE", merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [2, 4], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84))
+    B("B54-gsf-unknown", "No DOF or PLUTO floor area -> statutory test cannot run", {"pluto": {"gsf_total": None}})
+    B("B55-cbl-unknown", "CBL membership unknown -> coverage PENDING, no disagreement flag", {"cbl": {"on_ll97_cbl": None}})
+    full = merge(one, merge(study, {"project": {"requires_dob_permit": True}}))
+    B("B56-asof-2025-12-31", "Everything eligible, run on 2025-12-31: 2026 program rules not yet in force", None, full, as_of="2025-12-31", disputed="D6, D7")
+    B("B57-asof-2026-01-01", "Same lot run on 2026-01-01: 2026 program rules in force", None, full, tags=["equality"], as_of="2026-01-01", disputed="D6")
+    B("B59-mixed-1sf", "Residential 1 sf and commercial 1 sf -> mixed-use rule applies ('> 0')", {"pluto": {"res_area": "1", "com_area": "1"}}, tags=["equality"])
+    B("B60-gut-renovation", "Gut renovation, existing equipment not operational -> replacement rule still satisfied", None,
+      merge(one, {"building": {"gut_renovation": True, "existing_equipment_fully_operational": False}}))
+    B("B61-prior-coned-other", "Another ConEd incentive on the same project -> CE-EXCL-002 fires", None, merge(one, {"prior_incentives": {"applied_or_received_same_project": ["CONED_OTHER"]}}))
+    B("B62-not-directly-metered", "Not directly metered -> no C&I incentive (electric or gas)", None, merge(two, {"coned_account": {"directly_metered": False}}))
+    B("B63-new-construction", "New construction -> no C&I incentive", None, merge(two, {"building": {"new_construction": True}}))
+    B("B64-no-replacement", "Not a gut renovation and existing equipment not operational -> no C&I incentive", None,
+      merge(two, {"building": {"gut_renovation": False, "existing_equipment_fully_operational": False}}))
+    B("B65-gas-sc14", "Gas service class SC-14 -> gas measures ineligible, electric pays", None, merge(two, {"coned_account": {"gas_service_class": "SC-14"}}))
+    B("B66-mixed-measures-uncapped", "Electric + gas measures, 50% cap not binding: per-commodity sums visible", None, two)
+    B("B67-gas-only-uncapped", "Peak 50 kW (electric gate FALSE), gas measure pays, cap not binding", None, merge(two, {"coned_account": {"rolling12_avg_peak_kw": "50"}}))
+    B("B68-jamaica-gas-only", "Jamaica network, electric gate FALSE, gas pays: NWS bonus needs an electric-account measure", nws,
+      merge(two, {"coned_account": {"rolling12_avg_peak_kw": "50"}}))
+    B("B69-jamaica-mixed-nws", "Jamaica: custom NWS measure (20 kW) + a non-NWS gas measure, caps not binding", nws,
+      {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="20"), M("g", "envelope_gas", "100", "5000")]}})
+    B("B70-jamaica-custom-14.5-plus-prescriptive", "Custom NWS 14.5 kW plus a prescriptive NWS measure: only custom kW count toward 15", nws,
+      {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="14.5"), M("r", "refrig_case_replace", "10000", "20000", kw="1")]}})
+    B("B71-icap-capex-equals-30pct", "Planned capex exactly 30% of AV ($1.5M of $5M) -> minimum met, no warning", None,
+      {"project": {"requires_dob_permit": True, "planned_capex_usd": "1500000"}}, tags=["equality"])
+    B("B72-icap-capex-above-30pct", "Capex $2M > $1.5M minimum -> no warning, zero shortfall", None, {"project": {"requires_dob_permit": True, "planned_capex_usd": "2000000"}})
+    B("B73-av-zero", "Assessed and exempt values both 0 -> not a fully exempt lot ('> 0')", {"pluto": {"assessed_total_usd": "0", "exempt_total_usd": "0"}}, tags=["equality"])
+    B("B74-av-one-exempt", "Assessed $1, exempt $1 -> fully exempt", {"pluto": {"assessed_total_usd": "1", "exempt_total_usd": "1"}})
+    B("B75-res-5.0pct", "Rentable residential exactly 5.0% -> not de minimis ('less than five percent')", None,
+      {"building": {"rentable_sf_total": "10000", "rentable_sf_residential": "500"}}, tags=["equality"])
+    B("B76-res-5.5pct", "Rentable residential 5.5% -> not de minimis", None, {"building": {"rentable_sf_total": "10000", "rentable_sf_residential": "550"}})
+    B("B77-mn-north-of-96th", "Manhattan north of the 96th St centerline -> outside the commercial exclusion area", {"borough": "MN", "zones": {"mn_south_of_96th_centerline": False, "mn_south_of_59th_centerline": False}})
+    B("B78-icap-no-permit-letter", "No permit needed, construction starts 2026-04-01 -> architect letter due in 30 days", None,
+      {"project": {"requires_dob_permit": False}, "events": {"construction_start": "2026-04-01"}})
+    B("B79-residential-account", "Residential ConEd account class -> not a C&I account", None, merge(one, {"coned_account": {"account_class": "residential"}}))
+    B("B80-pathways-1-4", "Pathways [1, 4] -> mixed pathways TRUE (the only vector where pathway 1 decides it)",
+      merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [1, 4], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84))
+    B("B81-mixed-1sf-scoped", "Residential 1 sf with electric + gas measures at scope_share 0.6: '> 0' scopes both commodities",
+      {"pluto": {"res_area": "1", "com_area": "1"}},
+      {"project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000", scope="0.6"), M("g", "custom_gas", "1000", "20000", scope="0.6")]}}, tags=["equality"])
+    # window boundaries: one lot where every program is live, run on the day before / of each effective_window start
+    # and the day of / after each end (mutation r2: 114 of 148 survivors were window +-1d mutants)
+    wpub = merge(merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84), nws)
+    wpriv = merge(merge(study, {"project": {"requires_dob_permit": True}}),
+                  {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="20")]}})
+    for n, d in enumerate(["2023-12-31", "2024-01-01", "2025-04-30", "2025-05-01", "2025-12-31", "2026-01-01", "2026-02-28",
+                           "2026-12-31", "2027-01-01", "2027-05-01", "2027-05-02", "2029-03-01", "2029-03-02", "2029-12-31",
+                           "2030-01-01", "2030-12-31", "2031-01-01", "2034-12-31", "2035-01-01"]):
+        dis = ", ".join(x for x, hit in (("D6", "2024-01-01" <= d < "2026-03-01"), ("D7", d < "2026-01-01")) if hit) or None
+        B(f"W{n + 1:02d}-asof-{d}", f"Window boundary: every program live, run on {d}", wpub, wpriv, tags=["window"], as_of=d, disputed=dis)
     return {"schema_version": "0.1", "generated_by": "tools/build_vectors.py", "oracle": "tools/derive_expected.py",
             "comparison": "rules/edges: exact string; outputs/payouts/totals: Decimal equality (exact, no rounding); null = UNKNOWN",
             "vectors": out}

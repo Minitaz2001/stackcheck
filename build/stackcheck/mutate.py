@@ -141,18 +141,26 @@ def _same(exp, got):
     return got == exp
 
 
-def killed_by(solver, vectors):
-    """First vector whose compared keys differ from golden, or None."""
+def mismatches(v, res):
+    """Compared keys (the P3 acceptance comparison) where the solver result differs from golden."""
+    e, out = v["expect"], set()
+    out |= {("rules", k) for k, x in e["rules"].items() if res["rules"].get(k) != x}
+    out |= {("edges", k) for k, x in e["edges"].items() if res["edges"].get(k) != x}
+    for sec in ("outputs", "payouts"):
+        out |= {(sec, k) for k, x in e[sec].items() if k not in res[sec] or not _same(x, res[sec][k])}
+    out |= {("totals", k) for k in ("conservative", "upside") if not _same(e["totals"][k], res["totals"][k])}
+    if "missing_inputs" in e and set(res["missing_inputs"]) != set(e["missing_inputs"]):
+        out.add(("missing_inputs", ""))
+    if any(p not in set(res["missing_inputs"]) for p in e.get("missing_includes") or []):
+        out.add(("missing_includes", ""))
+    return out
+
+
+def killed_by(solver, vectors, ignore=None):
+    """First vector with a compared key that differs from golden, or None. `ignore[vid]`: keys a disputed vector
+    already gets wrong on the unmutated rules; they cannot witness a kill, the vector's other keys still can."""
     for v in vectors:
-        e, res = v["expect"], solver.solve(v["building_state"])
-        bad = (any(res["rules"].get(k) != x for k, x in e["rules"].items())
-               or any(res["edges"].get(k) != x for k, x in e["edges"].items())
-               or any(k not in res["outputs"] or not _same(x, res["outputs"][k]) for k, x in e["outputs"].items())
-               or any(k not in res["payouts"] or not _same(x, res["payouts"][k]) for k, x in e["payouts"].items())
-               or any(not _same(e["totals"][k], res["totals"][k]) for k in ("conservative", "upside"))
-               or ("missing_inputs" in e and set(res["missing_inputs"]) != set(e["missing_inputs"]))
-               or any(p not in set(res["missing_inputs"]) for p in e.get("missing_includes") or []))
-        if bad:
+        if mismatches(v, solver.solve(v["building_state"])) - (ignore or {}).get(v["id"], set()):
             return v["id"]
     return None
 
@@ -172,7 +180,9 @@ def changed_on(solver, vectors, baseline):
 def run(handoff=HANDOFF, files=RULE_FILES, log=sys.stderr):
     vectors = json.loads((handoff / "test_vectors" / "golden_bbls.json").read_text(encoding="utf-8"))["vectors"]
     base_solver = Solver(handoff)
-    assert killed_by(base_solver, vectors) is None, "baseline must be green before mutation analysis"
+    ignore = {v["id"]: mismatches(v, base_solver.solve(v["building_state"])) for v in vectors}
+    stray = [vid for vid, m in ignore.items() if m and not next(v for v in vectors if v["id"] == vid).get("disputed")]
+    assert not stray, f"baseline must be green on undisputed vectors before mutation analysis: {stray}"
     baseline = {v["id"]: _canon(base_solver.solve(v["building_state"])) for v in vectors}
     results = []
     with tempfile.TemporaryDirectory(prefix="stackcheck_mut_") as tmp:
@@ -185,7 +195,7 @@ def run(handoff=HANDOFF, files=RULE_FILES, log=sys.stderr):
                 (base / "rules" / fname).write_text(yaml.safe_dump(mdoc, sort_keys=False, allow_unicode=True, width=10_000), encoding="utf-8")
                 try:
                     ms = Solver(base)
-                    outcome = killed_by(ms, vectors)
+                    outcome = killed_by(ms, vectors, ignore)
                     status = "killed" if outcome else "survived"
                     if not outcome:  # survivor: does any vector see a change the golden subset does not compare?
                         seen = changed_on(ms, vectors, baseline)

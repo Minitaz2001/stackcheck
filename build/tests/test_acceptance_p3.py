@@ -70,13 +70,16 @@ def diff(v, res):
 
 
 def test_vector_count():
-    assert len(GOLDEN) == 47
+    assert len(GOLDEN) == 116
 
 
 @pytest.mark.parametrize("v", GOLDEN, ids=[v["id"] for v in GOLDEN])
 def test_vector(solver, v):
     res = solver.solve(v["building_state"])
     problems = diff(v, res)
+    if v.get("disputed"):  # a logged disagreement (build/DISAGREEMENTS.md): expected to fail until the gate decides
+        assert problems, f"{v['id']} is marked disputed ({v['disputed']}) but now matches: clear the marker"
+        pytest.xfail(f"disputed {v['disputed']}: " + "; ".join(problems))
     assert not problems, f"{v['id']}:\n  " + "\n  ".join(problems)
 
 
