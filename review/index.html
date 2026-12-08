@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stackcheck gate review</title>
+<meta name="claude:search" content="A review sheet for a citation-pinned model of NYC building incentives (LL97, NYSERDA FlexTech, Con Edison C&I, ICAP). It shows where the conservative and upside stacks differ on worked examples, then lists the open readings to accept, flip or turn into owner questions, with a copy button for the answers. Looks like a plan-review objection sheet in black, carmine and prussian ink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision sheet for one reviewer, dense and exact
+   IDEA a plan examiner's objection sheet: each open reading is an item to accept or redline
+   PICTURE conservative vs upside bars for the five worked owner lots, gap coloured by the decision that carries it
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for defaults, carmine #c1121f for flips and gaps
+   TYPE Literata display + Literata text
+   LAYOUT title and finding across the top, chart full width beneath; items in one column; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5a6070,#9aa1b2);--rule:light-dark(#d9dce3,#2a2f3a);--pane:light-dark(#f4f6fa,#161a22);--pru:light-dark(#0b4f8a,#6fb0ee);--car:light-dark(#c1121f,#ff6b74);--pruf:light-dark(#dbe7f3,#13263a);--carf:light-dark(#f8dcde,#3a1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px}
+.mute{color:var(--mute)}
+small,.sm{font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+.top{border-bottom:1px solid var(--rule)}
+.chart{margin-top:22px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:12px;align-items:center}
+.row .lab{font-size:14px;line-height:1.3}
+.row .lab b{display:block;font-size:15px}
+.track{position:relative;height:30px}
+.bar{position:absolute;left:0;height:13px;border-radius:2px}
+.bar.c{top:0;background:var(--pru)}
+.bar.u{top:16px;background:var(--car);opacity:.85}
+.bar.u.same{background:var(--pru);opacity:.45}
+.val{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
+.val .u{color:var(--car)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:6px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:3px;background:var(--carf);color:var(--car);white-space:nowrap;margin-left:4px}
+.items{display:grid;gap:18px}
+.item{border:1px solid var(--rule);border-radius:6px;padding:18px clamp(14px,2.4vw,24px);background:var(--bg)}
+.item.done{border-color:var(--pru)}
+.ih{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.num{font-size:28px;font-weight:700;color:var(--pru);line-height:1}
+.item h3{margin:0;font-size:19px;line-height:1.3;font-weight:600}
+.aid{font-size:13px;color:var(--mute);font-family:ui-monospace,Consolas,monospace}
+.src{margin:12px 0;padding:10px 14px;border-left:3px solid var(--rule);background:var(--pane);font-size:15px}
+.src p{margin:0 0 6px}.src p:last-child{margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin:14px 0 10px}
+.opt{position:relative;display:block;border:1px solid var(--rule);border-radius:5px;padding:10px 12px 10px 40px;cursor:pointer;font-size:15px;line-height:1.4;min-height:44px}
+.opt input{position:absolute;left:12px;top:12px;width:18px;height:18px;margin:0;accent-color:var(--pru)}
+.opt b{display:block;font-size:15px}
+.opt.def b{color:var(--pru)}
+.opt.flip b{color:var(--car)}
+.opt:has(input:checked){border-color:var(--pru);background:var(--pruf)}
+.opt.flip:has(input:checked){border-color:var(--car);background:var(--carf)}
+.opt:has(input:focus-visible){outline:2px solid var(--pru);outline-offset:2px}
+textarea{width:100%;font:16px/1.4 Literata,Georgia,serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:8px 10px;min-height:44px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.moves{font-size:14px;color:var(--mute);margin:0}
+.bar2{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--rule);padding:10px max(5vw,16px);z-index:2}
+.bar2 .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+button{font:600 15px/1 Literata,Georgia,serif;min-height:44px;padding:0 18px;border-radius:5px;border:1px solid var(--pru);background:var(--pru);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--pru)}
+.prog{font-size:15px}
+pre{overflow-x:auto;background:var(--pane);border:1px solid var(--rule);border-radius:5px;padding:12px;font:14px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:20px 36px}
+.cols ul{margin:0;padding-left:1.1em}.cols li{margin-bottom:8px}
+details{border-top:1px solid var(--rule);padding-top:12px;margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 6.5em}.row .lab{grid-column:1/-1}.track{grid-column:1}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Two readings carry every gap between the conservative and upside stacks</h1>
+<p class="lede">Stage 1 of stackcheck (NYC lots over 25k sf, program year 2026) is done and gated: 58 rules, 169 citations matched word for word, 47 golden vectors. Nothing is built yet. Below are the eight decisions that move dollars or forfeiture edges. Pick one option each, add a note if you want, then copy the answers back into chat.</p>
+<div class="chart" id="chart" aria-label="Conservative and upside totals for five worked lots"></div>
+<div class="key"><span><i style="background:var(--pru)"></i>conservative</span><span><i style="background:var(--car)"></i>upside, where it differs</span><span>ConEd + FlexTech + NWS; LL97 penalties shown separately, never netted</span></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<h2>Decisions</h2>
+<p class="mute sm">Default = what is encoded now. Flip = the alternative reading. Notes go into the copied answers as written.</p>
+<div class="items" id="items"></div>
+</div></main>
+
+<section class="band" style="background:var(--pane)"><div class="wrap cols">
+<div>
+<h2>What "all gates pass" proves</h2>
+<ul>
+<li>Every quote appears word for word on its cited page of a sha256-pinned source; every LL97 factor row and ConEd rate is on its page.</li>
+<li>Every DSL expression parses and every path resolves against the schema; every human-review rule points at a logged ambiguity.</li>
+<li>Every vector's <code>public</code> re-derives from its recorded fixture, and its <code>expect</code> re-derives from the oracle.</li>
+</ul>
+<h2 style="margin-top:20px">What it doesn't</h2>
+<ul>
+<li>Nothing has evaluated the YAML rules yet. That's the Building Agent's P3.</li>
+<li>The oracle was written from the source documents with no rule-file imports, but by the same agent in the same session as the rules. Agreement is corroboration, not independence; the first real test is the solver's first disagreement.</li>
+</ul>
+</div>
+<div>
+<h2>Caught in review</h2>
+<ul>
+<li>A stacking rule cited a FlexTech sentence from the list of things NYSERDA <em>won't</em> fund: the citation said the opposite of the rule.</li>
+<li>The LL97 factor parser glued header text onto the first row ("tCO2 e per sf Adult Education"); the old check only looked at one word.</li>
+<li>Several preconditions turned a missing input into FALSE instead of PENDING, silently zeroing money.</li>
+<li>The LL97 late-report 12-month cap pointed at no citation.</li>
+</ul>
+<h2 style="margin-top:20px">Limits to say in any demo</h2>
+<ul>
+<li>ICAP's no-permit path (preliminary application within 30 days of work start) is a warning only: the grammar has no "within N days of" edge.</li>
+<li>LL97 uses LL84 as reported; 2030 figures assume today's energy use; penalties are ceilings ("not more than").</li>
+<li>Zones (Manhattan ICAP areas, Jamaica network) are hand-set or unknown; no polygons in the corpus.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Medium and low entries</h2>
+<p>These have encoded defaults and rarely move the headline number. Override any of them in a note on item 8, or leave them.</p>
+<details><summary>23 entries in <code>ambiguity_log.md</code></summary>
+<div class="scroll"><table><thead><tr><th>id</th><th>default in one line</th></tr></thead><tbody id="med"></tbody></table></div>
+</details>
+<p class="sm mute" style="margin-top:16px">Source: <code>stackcheck/handoff/v0.1</code>, commit 71c5d53, 2026-12-08. Owner lots O1–O5 are real public data with synthetic owner answers.</p>
+</div></section>
+
+<div class="bar2"><div class="wrap">
+<span class="prog" id="prog">0 of 8 answered</span>
+<span style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="reset" type="button">Clear</button><button id="copy" type="button">Copy answers</button></span>
+</div><div class="wrap"><pre id="out" hidden></pre></div></div>
+
+<script>
+{
+const lots=[
+ {id:"O1",name:"295 Madison",when:"as of 2026-03-01",c:305000,u:345000,why:"FlexTech $40k dropped by same-project reading",q:2},
+ {id:"O4",name:"295 Madison",when:"as of today",c:40000,u:345000,why:"ConEd $305k pending: completion after Oct 15",q:1},
+ {id:"O3",name:"310 Tiffany",when:"as of 2026-03-01",c:104000,u:128000,why:"FlexTech $24k dropped by same-project reading",q:2},
+ {id:"O2",name:"89-30 161 St, Jamaica",when:"as of 2026-03-01",c:112100,u:112100,why:"",q:0},
+ {id:"O5",name:"89-30 161 St, Jamaica",when:"as of today",c:0,u:112100,why:"ConEd + NWS $112.1k pending: completion after Oct 15",q:1}
+];
+const items=[
+ {aid:"A-CE-AFTER-OCT15",t:"ConEd completion after 2026-10-15",src:["ConEd manual p9: incentives for projects completed after the deadline “may be reduced”. No formula is published.","Every run dated today lands here for a new project."],def:["Conservative $0, upside full","CE-PAY-001 goes PENDING; point-of-no-return edges stay live."],flip:["Full rate in conservative","Counted with a risk flag (the earlier default)."],moves:"O4: conservative $40k → $345k. O5: $0 → $112.1k."},
+ {aid:"A-STACK-FLEXTECH-CONED",t:"Is a FlexTech study the “same project” as the ConEd measures it recommends?",src:["ConEd p8: the customer “must not have applied for or received an incentive from … NYSERDA … for the same project”.","PON 4192 p5: FlexTech is “technical assistance only”. Neither defines project."],def:["Conservative keeps the larger","Upside keeps both. Dossier says get ConEd's answer in writing before filing FlexTech."],flip:["Both in conservative","Study cost-share moves from upside into conservative."],moves:"O1: $305k → $345k. O3: $104k → $128k."},
+ {aid:"A-CE-SAMEDAY",t:"ConEd: may equipment go in on the NTP date?",src:["p9: equipment “must be installed after” the signed PIOL, pre-inspection and NTP.","p6: work “may not begin until” pre-inspection and NTP."],def:["Strict: same day forfeits","FATAL edges use <. Install on the NTP date = violation."],flip:["Same day allowed","Edges use <=."],moves:"Boundary vector B13 (and B30, Jamaica) flip from forfeited to paid."},
+ {aid:"A-ICAP-PRELIM-SAMEDAY",t:"ICAP preliminary application filed on the permit date",src:["Statute 489-cccccc(5)(a)(i)(A): “on or before the date of issuance of the first building permit”.","DOF page: “prior to obtaining a building permit”."],def:["Statute is the forfeiture, DOF a warning","FATAL <= plus a separate RISK <."],flip:["DOF is the forfeiture","FATAL <: same-day filing forfeits ICAP in the dossier."],moves:"O3 (same-day prelim) goes from warned to sprung. Trap-only, no dollars in v0.1."},
+ {aid:"A-LL84-NA-ZERO",t:"LL84 fuels marked “Not Available”",src:["#4 oil is NA on every golden lot, #2 oil on almost all. Read literally, no lot gets an emissions number.","Risk: a building that burns oil but didn't report it gets understated emissions."],def:["NA reads as 0","When the row has any numeric energy figure; a fully NA row stays unknown."],flip:["NA is always unknown","Every LL97 penalty goes PENDING until the owner confirms fuels."],moves:"Every real lot's LL97 emissions and penalties go PENDING until the owner confirms fuels."},
+ {aid:"A-CE-PEAK-ACCOUNT",t:"ConEd's 100 kW test is per account; public data only hints",src:["Rolling 12-month average peak, per account. LL84 kWh ÷ 8760 is a lower bound for the lot, and big buildings split load across tenant accounts.","LL84 max demand is empty on every golden lot."],def:["Electric measures PENDING until bills","Conservative $0 for electric; the hint is printed. Gas unaffected."],flip:["Hint over 100 kW counts","Electric dollars enter conservative on public data alone. I don't recommend it."],moves:"O3's electric measure would start counting wherever the public hint clears 100 kW."},
+ {aid:"A-CE-MF-DEF",t:"ConEd's multifamily exclusion",src:["p8 excludes multifamily buildings “as defined in the Con Edison Multifamily Energy Efficiency Program Manual”.","That manual is not in the v0.1 corpus."],def:["Owner question, PENDING until answered","167 Perry and 521 E 72 exercise it."],flip:["Add the MF manual in v0.2","Derive the answer from PLUTO building class and units."],moves:"No current dollars; removes an owner question on mixed-use lots."},
+ {aid:"GO",t:"Start the OMP build?",src:["P1 is the DSL core: parser plus Kleene evaluator, checked by truth-table tests and by parsing every expression in rules/.","One phase per run; the rig is torn down after each (VRAM back to idle). OMP cannot edit rules or vectors; disagreements go to build/DISAGREEMENTS.md."],def:["Yes, start P1 after these answers","Then report back at the P1 boundary."],flip:["Not yet","Hold at the gate."],moves:"Use the note for any medium-entry overrides."}
+];
+const med=[
+["A-LL97-MULTIBLDG","Lot ≤ 25k sf not covered; one building over 25k covered; several buildings on a lot over 50k covered"],
+["A-LL97-CBL-VS-PLUTO","DOF's covered-buildings list is operative: penalties only for lots on it; PLUTO coverage only flags a mismatch"],
+["A-LL97-CONDO","Coverage from the list row on the billing BBL; statutory test goes to human review for condo lots"],
+["A-LL97-GFA-BASIS","LL84 floor area used; gaps over 10% flagged, never substituted"],
+["A-LL84-MULTIROW","Conflicting LL84 rows: LL97 emissions PENDING plus human review; coverage unaffected"],
+["A-LL97-OCC-MAP","Occupancy-group limit path disabled, ESPM path only; can only overstate 2024–25 penalties"],
+["A-FT-RATE-RANGE","FlexTech share at the bottom of each published range; the tops only as upside"],
+["A-FT-CAP-DISCRETION","Shown as an estimate; a warning (not a reduction) when the entity's 2-year total crosses $1M"],
+["A-FT-SBC","SBC-paying customer: owner question, not inferred from the ConEd account class"],
+["A-CE-MIXED-USE","Shared-system measures scaled by the owner-supplied commercial share; PENDING without it"],
+["A-CE-NWS-MEASURES","NWS eligibility as mapped in coned_rates.yaml; bonus labelled an estimate, performance-based"],
+["A-ICAP-RENOV-AREA","Trap says the renovation-area schedule applies; amount not modelled"],
+["A-ICAP-AV","PLUTO assessed value can arm the spend-too-small warning, never clear it"],
+["A-ICAP-RES-PROXY","Residential share proxy; 15–25% band goes to human review"],
+["A-ICAP-EXEMPT","Exempt lots: ICAP moot unless a taxable lessee or purchaser applies"],
+["A-SPATIAL-MN","Manhattan areas set by hand per vector, reason recorded"],
+["A-SPATIAL-JAMAICA","Unknown unless ConEd confirms (FALSE outside Queens); NWS bonus upside-only until then"],
+["A-CE-PY-END","2026 terms need the application date (or as_of) in 2026; later is FALSE"],
+["A-CE-SMALLBIZ","Small Business program mentioned only"],
+["A-ASOF","Primary vectors at as_of 2026-03-01 (all 2026 windows open); expiry vectors at today"],
+["A-CE-PIPE-RATE","Only the ≤ 2 in pipe-insulation rate encoded; others left out until a vector needs them"],
+["A-LL97-AMENDED","Resolved: 2024–29 coefficients and $268 corroborated against the current rule and guide"],
+["A-ICAP-DEADLINE","Resolved: statute and DOF rule say preliminary applications until 2029-03-01"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=n=>n>=1000?"$"+(n/1000).toLocaleString("en-US",{maximumFractionDigits:1})+"k":"$"+n;
+const max=Math.max(...lots.map(l=>l.u));
+document.getElementById("chart").innerHTML=lots.map(l=>`<div class="row"><div class="lab"><b>${esc(l.id)} ${esc(l.name)}</b>${esc(l.when)}${l.q?`<span class="tag">item ${l.q}</span>`:""}</div><div class="track" title="${esc(l.why)}"><div class="bar c" style="width:${Math.max(l.c/max*100,.6)}%"></div><div class="bar u${l.u===l.c?" same":""}" style="width:${l.u/max*100}%"></div></div><div class="val">${usd(l.c)}<br><span class="${l.u===l.c?"":"u"}">${usd(l.u)}</span></div></div>`).join("");
+document.getElementById("med").innerHTML=med.map(m=>`<tr><td><code>${esc(m[0])}</code></td><td>${esc(m[1])}</td></tr>`).join("");
+const KEY="stackcheck-review-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const box=document.getElementById("items");
+box.innerHTML=items.map((it,i)=>{const n=i+1,k="q"+n;const o=(v,cls,h)=>`<label class="opt ${cls}"><input type="radio" name="${k}" id="${k}-${v}" value="${v}"><b>${esc(h[0])}</b>${esc(h[1])}</label>`;
+return `<article class="item" id="item-${n}"><div class="ih"><span class="num">${n}</span><div><h3>${esc(it.t)}</h3><span class="aid">${esc(it.aid)}</span></div></div>
+<div class="src">${it.src.map(s=>`<p>${esc(s)}</p>`).join("")}</div>
+<div class="opts">${o("default","def",["Accept: "+it.def[0],it.def[1]])}${o("flip","flip",["Flip: "+it.flip[0],it.flip[1]])}${n<8?o("owner","",["Owner question","Leave PENDING and ask the owner in the dossier."]):""}</div>
+<p class="moves">${esc(it.moves)}</p>
+<textarea id="${k}-note" rows="1" placeholder="Note (optional)" aria-label="Note for item ${n}"></textarea></article>`}).join("");
+const sync=()=>{let done=0;items.forEach((it,i)=>{const k="q"+(i+1),a=st[k]||{};const el=document.getElementById("item-"+(i+1));if(a.v)done++;el.classList.toggle("done",!!a.v)});document.getElementById("prog").textContent=`${done} of ${items.length} answered`};
+items.forEach((it,i)=>{const k="q"+(i+1),a=st[k]||{};if(a.v){const r=document.getElementById(k+"-"+a.v);if(r)r.checked=true}document.getElementById(k+"-note").value=a.n||""});
+box.addEventListener("change",e=>{const m=e.target.name&&e.target.name.match(/^q\d+$/);if(m){st[e.target.name]={...(st[e.target.name]||{}),v:e.target.value};save();sync()}});
+box.addEventListener("input",e=>{const m=e.target.id.match(/^(q\d+)-note$/);if(m){st[m[1]]={...(st[m[1]]||{}),n:e.target.value};save()}});
+const label={default:"accept default",flip:"flip",owner:"owner question"};
+const text=()=>items.map((it,i)=>{const a=st["q"+(i+1)]||{};const v=it.aid==="GO"?(a.v==="default"?"yes, start P1":a.v==="flip"?"not yet":"unanswered"):(label[a.v]||"unanswered");return `${i+1}. ${it.aid}: ${v}${a.n?" — "+a.n.trim():""}`}).join("\n");
+const out=document.getElementById("out");
+document.getElementById("copy").addEventListener("click",async()=>{const t=text();out.textContent=t;out.hidden=false;const b=document.getElementById("copy");try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Select the text below"}setTimeout(()=>b.textContent="Copy answers",1800)});
+document.getElementById("reset").addEventListener("click",()=>{st={};save();box.querySelectorAll("input").forEach(r=>r.checked=false);box.querySelectorAll("textarea").forEach(t=>t.value="");out.hidden=true;sync()});
+sync();
+}
+</script>
+</body>
+</html>
