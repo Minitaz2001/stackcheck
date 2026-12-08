@@ -105,6 +105,13 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
   before rendering. Division by zero → UNKNOWN (so `coalesce` falls back to the next source).
 * **mutual_exclusions** is documentation of which claims conflict; it has no evaluation semantics of its own.
   Enforcement lives only in `exceptions`; STK-TOT-001 sums ConEd and FlexTech in both modes (gate decision 2026-12-08).
+* **Typed leaves.** The evaluator works on typed values only (Decimal, bool, str, date, list, UNKNOWN). BuildingState
+  and params carry decimals and dates as JSON strings; converting them is the resolver's job, driven by
+  `building_state.json` (leaves that `$ref` `#/$defs/money`, `decimal` or `date`; `as_of` is a date) and, for `params`, by
+  their being decimal strings in the YAML, never by pattern-matching strings (BBLs and BINs are digit strings, not numbers). Numeric literals in expressions parse straight to Decimal.
+* **Read order.** `and` / `or` evaluate left to right and stop once the result is decided (`false and X` and
+  `true or X` never read X); `if` reads only the selected branch. An UNKNOWN leaf counts as "read" for
+  missing_critical_inputs only if evaluation actually reached it.
 * **Dependency order.** Rules are evaluated in topological order of their `outputs.<rule>` references; a FATAL-forced
   FALSE propagates to readers. A reference cycle is a handoff defect (gate G6/G8).
 

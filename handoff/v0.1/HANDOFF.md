@@ -33,19 +33,19 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 | `rules/flextech.yaml` | eligibility, exclusions, cost-share with caps, entity soft cap |
 | `rules/coned_ci.yaml`, `coned_rates.yaml` | gates per account/commodity, per-measure payout, 50% / $1M caps, NWS bonus, sequence edges |
 | `rules/icap.yaml` | traps only: preliminary-before-permit, residential bar, Manhattan areas, min expenditure, 115% base, exempt lots |
-| `rules/stacking.yaml` | same-project exclusion (ConEd vs NYSERDA), NWS stack cap, shared-PNR timeline, stack total |
+| `rules/stacking.yaml` | same-project warning (FlexTech study vs ConEd measures, distinct projects by gate decision), NWS stack cap, shared-PNR timeline, stack total |
 | `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
 | `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
 | `test_vectors/` | 12 recorded fixtures + 47 golden vectors (12 real public-only, 5 real + synthetic owner answers, 30 boundary/cap/exclusion) |
 
-Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (169) ·
+Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (171) ·
 G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
-HUMAN_REVIEW rule and policy points at a logged ambiguity · G6/G8 every DSL string parses and every path resolves (172)
+HUMAN_REVIEW rule and policy points at a logged ambiguity · G6/G8 every DSL string parses and every path resolves (168)
 · G7 vectors validate, `public` re-derives from the fixture, `expect` re-derives from the oracle.
 
 ## build phases (each ends with a runnable check)
 
-Work in `../../build/` (git repo, package `stackcheck`, pytest). One phase per OMP run.
+Work in `../../build/` (a subfolder of the stackcheck git repo; package `stackcheck`, pytest). One phase per OMP run.
 
 **P1 — DSL core** (`stackcheck/dsl.py`): parser for the §2 grammar + Kleene evaluator (§3, §3a). Check:
 `pytest tests/test_dsl.py` covering truth tables for and/or/not/if/is_true/is_false/known/coalesce/in (incl. `x in []`,
