@@ -34,7 +34,7 @@ but it means each window is tested as the AND of two encodings, never alone.
 
 **Equivalent through the DAG (≈28 window mutants).** The rule's own window is never the binding constraint because
 every path to it runs through a parent with the same or narrower window: CE-PAYE/PAYG/PAY/NWS-001 start (gated by
-CE-WIN-001), FT-PAY-001 end, ICAP-SEQ-001/002 end, STK-EXCL/CAP/SEQ (gated by CE/FT/ICAP payouts), CE-NWS-001 drop
+CE-WIN-001; CE-NWS-001's end is NOT in this class, see D9), FT-PAY-001 end, ICAP-SEQ-001/002 end, STK-EXCL/CAP/SEQ (gated by CE/FT/ICAP payouts), CE-NWS-001 drop
 `CE-NWS-004 fires` (same window). **LL97-PEN-001/002/003, PATH-001 and STK-INFO-001 start windows are dead code under
 the rules' D6 reading:** they open in 2024/2025 but sit behind COV-001, which the rules open only on 2026-03-01. That
 is evidence for D6 independent of the vectors (see DISAGREEMENTS.md).
@@ -56,6 +56,10 @@ fires, and the W lot fires none: LL97-LIM-003 (2024–25 limit, no qualifying pr
 FT-CAP-002, FT-TIME-001, CE-EXCL-001/002, CE-ELIG-002, CE-INFO-001, CE-NWS-004 windows; CE-PAY-001 `eligible_cost`
 0→1 (needs the 50% cap binding with exactly one commodity firing). Each wants one boundary vector on a lot where the
 trap fires. Left for P4: the Z3 window lemmas (T1) cover them symbolically, which is the better instrument here.
+
+**Correction after the blind encoding (D9).** CE-NWS-001/002/003 window `end` ±1d survivors are a defect, not
+equivalents: the oracle shares the wrong window, so no vector could kill them. A mutant can survive because the
+suite agrees with a wrong rule; mutation analysis cannot see that, by construction.
 
 ## what this does and does not show
 
