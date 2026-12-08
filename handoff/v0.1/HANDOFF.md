@@ -36,7 +36,7 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 | `rules/stacking.yaml` | same-project exclusion (ConEd vs NYSERDA), NWS stack cap, shared-PNR timeline, stack total |
 | `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
 | `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
-| `test_vectors/` | 12 recorded fixtures + 46 golden vectors (12 real public-only, 4 real + synthetic owner answers, 30 boundary/cap/exclusion) |
+| `test_vectors/` | 12 recorded fixtures + 47 golden vectors (12 real public-only, 5 real + synthetic owner answers, 30 boundary/cap/exclusion) |
 
 Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (169) ·
 G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
@@ -58,9 +58,11 @@ new fixture (Socrata 64uk-42ks, 5zyy-y8am; CBL from `sources/raw/ll97_cbl26.xlsx
 
 **P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, both modes (CONSERVATIVE,
 UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
-`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all 46 vectors,
-`expect.rules`, `edges` (key `RULE:before<rel>after:SEV`), `outputs`, `payouts`, `totals` match exactly;
-`missing_includes` ⊆ missing inputs.
+`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all 47 vectors,
+every key present in `expect.rules`, `edges` (key `RULE:before<rel>after:SEV`), `outputs`, `payouts` and `totals`
+matches exactly; `missing_includes` ⊆ missing inputs. `expect` is a subset: the oracle omits output-only rules
+(LL97-PATH-001, LL97-COV-002 report through `outputs`) and lists payouts only for TRUE rules. A solver key absent from
+`expect` is not a disagreement.
 
 **P4 — Z3 + verifier_suite** (`stackcheck/z3enc.py`, `tests/test_theorems.py`): encode each rule with leaves as
 (value, is_known) and outcomes as (is_true, is_false) Bool pairs. Prove or property-test:
@@ -81,7 +83,7 @@ UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and
 (labelled with the upside assumptions each dollar rides on), LL97 exposure beside (never netted), a timeline of OPEN
 FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), traps, owner questions from
 `missing_input_prompt`, each line citing doc/page/section; any number depending on a policy is labelled
-"policy-dependent". Check: render all 46 vectors; T4 test passes on the output.
+"policy-dependent". Check: render all 47 vectors; T4 test passes on the output.
 
 ## known limits (say these in any demo)
 
@@ -90,4 +92,7 @@ FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), tr
 - ConEd's 100 kW test is per account; public data can only hint (POL-PEAK-HINT). Electric measures stay PENDING
   without bills.
 - Zones are hand-set or UNKNOWN (no centerline / network polygons in the corpus).
-- ICAP is warnings only; renovation-area schedule (489-bbbbbb(3)(d)) not captured.
+- ICAP is warnings only; renovation-area schedule (489-bbbbbb(3)(d)) not captured. The no-permit path (preliminary
+  application within 30 days of work start, DOF letter) is a RISK edge only: the grammar has no deadline-offset edge.
+- Any run dated after 2026-10-15 shows ConEd at $0 in the conservative stack (completion "may be reduced", unpublished
+  amount, A-CE-AFTER-OCT15); the upside stack carries the full rate. For an as-of-today run that is most of the gap.

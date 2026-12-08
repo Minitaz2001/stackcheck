@@ -3191,6 +3191,228 @@
    }
   },
   {
+   "id": "O5-8930-161st-jamaica-asof-today",
+   "kind": "expiry",
+   "description": "O2 inputs evaluated at as_of 2026-12-08 with nothing filed: base incentive PENDING (completion after 10-15), so the NWS bonus is PENDING too; upside counts both, with the NWS cap reading the upside base payout.",
+   "fixture": "fixtures/4097580041.json",
+   "zone_evidence": "Queens: not Manhattan; Jamaica network UNKNOWN until ConEd confirms; coned_jamaica_network set TRUE as if ConEd confirmed (synthetic)",
+   "tags": [
+    "expiry",
+    "nws"
+   ],
+   "building_state": {
+    "schema_version": "0.1",
+    "as_of": "2026-12-08",
+    "public": {
+     "bbl": "4097580041",
+     "address": "89-30 161 STREET",
+     "borough": "QN",
+     "zipcode": "11432",
+     "pluto": {
+      "bldgclass": "O2",
+      "landuse": "5",
+      "gsf_total": "30000",
+      "res_area": "0",
+      "com_area": "30000",
+      "office_area": "30000",
+      "retail_area": "0",
+      "num_buildings": 1,
+      "units_res": 0,
+      "assessed_total_usd": "2571300",
+      "exempt_total_usd": "2571300",
+      "year_built": 1949,
+      "latitude": "40.7054627",
+      "longitude": "-73.7998145",
+      "provenance": {
+       "doc_id": "opendata_pluto_meta",
+       "query": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=4097580041.00000000",
+       "retrieved_at": "2026-12-08T13:14:10+00:00",
+       "fixture": "fixtures/4097580041.json"
+      }
+     },
+     "cbl": {
+      "on_ll97_cbl": true,
+      "compliance_pathways": [
+       0
+      ],
+      "bins": [
+       "4208866"
+      ],
+      "dof_gsf": "30000",
+      "dof_building_count": 1,
+      "provenance": {
+       "doc_id": "ll97_cbl26",
+       "query": null,
+       "retrieved_at": "2026-12-08T13:14:10+00:00",
+       "fixture": "fixtures/4097580041.json"
+      }
+     },
+     "ll84": {
+      "report_year": 2025,
+      "calendar_year": null,
+      "selection_status": "SINGLE",
+      "primary_property_type": "Office",
+      "property_uses": [
+       {
+        "espm_type": "Office",
+        "gfa_sf": "34974"
+       }
+      ],
+      "property_gfa_sf": "34974",
+      "elec_grid_kwh": "356234.7",
+      "natural_gas_kbtu": "1489849",
+      "fuel_oil_2_kbtu": "0",
+      "fuel_oil_4_kbtu": "0",
+      "district_steam_kbtu": "0",
+      "annual_max_demand_kw": null,
+      "provenance": {
+       "doc_id": "opendata_ll84_meta",
+       "query": "https://data.cityofnewyork.us/resource/5zyy-y8am.json?%24select=report_year%2Cproperty_id%2Cproperty_name%2Cnyc_borough_block_and_lot%2Cnyc_building_identification%2Cprimary_property_type%2Clist_of_all_property_use%2Clargest_property_use_type%2Clargest_property_use_type_1%2C_2nd_largest_property_use%2C_2nd_largest_property_use_1%2C_3rd_largest_property_use%2C_3rd_largest_property_use_1%2Cproperty_gfa_self_reported%2Cproperty_gfa_calculated%2Cnumber_of_buildings%2Celectricity_use_grid_purchase%2Celectricity_use_grid_purchase_1%2Cnatural_gas_use_kbtu%2Cfuel_oil_2_use_kbtu%2Cfuel_oil_4_use_kbtu%2Cdistrict_steam_use_kbtu%2Cannual_maximum_demand_kw%2Cannual_maximum_demand_mm%2Celectric_distribution_utility%2Ctotal_location_based_ghg%2Csite_eui_kbtu_ft&%24where=nyc_borough_block_and_lot+like+%27%254097580041%25%27&%24order=report_year+DESC&%24limit=10",
+       "retrieved_at": "2026-12-08T13:14:10+00:00",
+       "fixture": "fixtures/4097580041.json"
+      }
+     },
+     "zones": {
+      "mn_south_of_96th_centerline": false,
+      "mn_south_of_59th_centerline": false,
+      "icap_special_commercial_abatement_area": null,
+      "coned_jamaica_network": true,
+      "nys_disadvantaged_community": null
+     }
+    },
+    "private": {
+     "coned_account": {
+      "account_class": "commercial",
+      "directly_metered": true,
+      "rolling12_avg_peak_kw": "140",
+      "gas_service_class": "SC-2",
+      "sbc_paid": true
+     },
+     "building": {
+      "is_multifamily_per_coned": false,
+      "commercial_share_of_mixed_use": null,
+      "in_operation_more_than_1yr": true,
+      "customer_controls_hvac": true,
+      "existing_equipment_fully_operational": true,
+      "gut_renovation": false,
+      "new_construction": false,
+      "rentable_sf_total": null,
+      "rentable_sf_residential": null,
+      "taxable_assessed_value_usd": null,
+      "sector_for_flextech": null,
+      "annual_energy_expenditure_usd": null
+     },
+     "study": {
+      "planned": null,
+      "study_cost_usd": null,
+      "service_type": null,
+      "first_time_flextech_participant": null,
+      "entity_flextech_2yr_total_usd": null
+     },
+     "project": {
+      "total_project_cost_usd": "150000",
+      "requires_dob_permit": false,
+      "planned_capex_usd": "150000",
+      "measures": [
+       {
+        "measure_id": "cust",
+        "rate_id": "custom_electric",
+        "quantity": "150000",
+        "cost_usd": "120000",
+        "peak_kw_saved": "20",
+        "replaces_operational_equipment": true
+       },
+       {
+        "measure_id": "refr",
+        "rate_id": "refrig_case_replace",
+        "quantity": "40000",
+        "cost_usd": "30000",
+        "peak_kw_saved": "6",
+        "replaces_operational_equipment": true
+       }
+      ]
+     },
+     "prior_incentives": {
+      "applied_or_received_same_project": []
+     },
+     "events": {}
+    }
+   },
+   "expect": {
+    "rules": {
+     "LL97-COV-001": "TRUE",
+     "LL97-COV-003": "FALSE",
+     "LL97-PEN-001": "TRUE",
+     "LL97-PEN-003": "TRUE",
+     "CE-WIN-001": "TRUE",
+     "CE-TIME-001": "FALSE",
+     "CE-ELIG-001": "TRUE",
+     "CE-EXCL-001": "FALSE",
+     "CE-ELIG-003": "TRUE",
+     "CE-ELIG-004": "TRUE",
+     "CE-ELIG-005": "TRUE",
+     "CE-ELIG-006": "TRUE",
+     "CE-EXCL-002": "FALSE",
+     "CE-PAYE-001": "TRUE",
+     "CE-PAYG-001": "TRUE",
+     "CE-PAY-001": "PENDING",
+     "CE-NWS-004": "TRUE",
+     "CE-NWS-002": "TRUE",
+     "CE-NWS-001": "PENDING",
+     "FT-WIN-001": "TRUE",
+     "FT-ELIG-001": "PENDING",
+     "FT-ELIG-002": "TRUE",
+     "FT-ELIG-003": "TRUE",
+     "FT-EXCL-001": "FALSE",
+     "FT-EXCL-002": "PENDING",
+     "FT-PAY-001": "PENDING",
+     "ICAP-WIN-001": "TRUE",
+     "ICAP-EXCL-001": "FALSE",
+     "ICAP-EXCL-002": "FALSE",
+     "ICAP-EXCL-003": "FALSE",
+     "ICAP-MIN-001": "TRUE",
+     "ICAP-INFO-002": "TRUE",
+     "ICAP-SEQ-001": "FALSE",
+     "STK-EXCL-001": "PENDING"
+    },
+    "outputs": {
+     "LL97-COV-002.covered_statutory": true,
+     "LL97-PATH-001.article_320": true,
+     "LL97-LIM-001.limit_tco2e": "265.10292",
+     "LL97-EMI-001.emissions_tco2e": "182.0641717714",
+     "LL97-LIM-002.limit_tco2e": "94.109857848",
+     "LL97-EMI-002.emissions_tco2e": "130.77991189",
+     "ICAP-EXCL-001.residential_share": "0",
+     "ICAP-MIN-001.min_expenditure_usd": "771390"
+    },
+    "payouts": {
+     "LL97-PEN-001": "0",
+     "LL97-PEN-003": "9827.574483256"
+    },
+    "edges": {
+     "CE-PAY-001:coned_piol_signed<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_pre_inspection_complete<equipment_install_start:FATAL": "OPEN",
+     "CE-PAY-001:coned_ntp_issued<equipment_install_start:FATAL": "OPEN",
+     "CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL": "OPEN",
+     "FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK": "OPEN",
+     "ICAP-SEQ-001:icap_preliminary_filed<=dob_first_permit_issued:FATAL": "DEAD",
+     "ICAP-SEQ-001:icap_preliminary_filed<dob_first_permit_issued:RISK": "DEAD"
+    },
+    "totals": {
+     "conservative": "0",
+     "upside": "112100"
+    }
+   },
+   "provenance": {
+    "LL97": "statute_arithmetic (103-14 factors + \u00a728-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle",
+    "CONED": "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)",
+    "FLEXTECH": "source_reading (PON 4192 pp3-6)",
+    "ICAP": "source_reading (RPTL 489-bbbbbb/cccccc/dddddd/gggggg; DOF page)",
+    "STACK": "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
+   }
+  },
+  {
    "id": "O3-310tiffany-gas-only",
    "kind": "real_owner",
    "description": "310 Tiffany: peak kW unknown -> electric measures PENDING ($0), gas measures pay; FlexTech 20%-of-spend cap binds; FlexTech app same day as study start (<= satisfied) but PO after start (RISK); ICAP prelim same day as permit (FATAL <= satisfied, RISK < violated).",

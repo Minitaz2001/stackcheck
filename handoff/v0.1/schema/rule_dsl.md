@@ -158,6 +158,11 @@ The CONSERVATIVE stack evaluates rules as written. The UPSIDE stack re-evaluates
 its `with`, and additionally treats a PENDING rule's UNKNOWN leaf as satisfied only when an upside assumption names
 that leaf. Each upside dollar in the dossier lists the assumption names it depends on. No other literal defaults exist.
 
+UPSIDE is a whole-stack evaluation: a `replace` applies only inside the rule that declares it (other rules reading the
+same reference see its normal value), and every `outputs.<rule>` reference read during the UPSIDE pass returns that
+rule's UPSIDE result. So CE-NWS-001's precondition and cap read CE-PAY-001's upside outcome and payout, and STK-TOT-001
+reads the upside payouts it sums.
+
 ## 6. Policies
 
 Data-handling choices that are not law (LL84 row selection, proxies, conservative defaults) live in

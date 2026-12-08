@@ -253,6 +253,11 @@ def build():
                    "coned_nws_pre_mv_complete": "2026-04-01", "coned_ntp_issued": "2026-04-05", "equipment_install_start": "2026-04-15"}})
     out.append(vec("O2-8930-161st-jamaica-nws", "real_owner", "89-30 161 St with Jamaica network CONFIRMED (synthetic): NWS custom + prescriptive bonus; fully exempt so ICAP moot.",
                    "2026-03-01", pub, o2, rel, note + "; coned_jamaica_network set TRUE as if ConEd confirmed (synthetic)", ["nws"]))
+    # O5: O2 evaluated today, nothing filed: CE-PAY-001 PENDING (after 10-15) -> NWS PENDING; upside reads CE-PAY-001's upside payout
+    o5 = copy.deepcopy(o2)
+    o5["events"] = {}
+    out.append(vec("O5-8930-161st-jamaica-asof-today", "expiry", "O2 inputs evaluated at as_of 2026-12-08 with nothing filed: base incentive PENDING (completion after 10-15), so the NWS bonus is PENDING too; upside counts both, with the NWS cap reading the upside base payout.",
+                   "2026-12-08", pub, o5, rel, note + "; coned_jamaica_network set TRUE as if ConEd confirmed (synthetic)", ["expiry", "nws"]))
     # O3: 310 Tiffany: electric gate unknown -> only gas pays; FlexTech 20% cap binds; ICAP same-day prelim
     pub, rel, note = real("2027740152")
     o3 = merge(merge(blank_private(), ELIGIBLE), {
