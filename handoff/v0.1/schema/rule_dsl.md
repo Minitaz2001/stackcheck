@@ -98,7 +98,8 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
   * either date unknown → `OPEN`. Open FATAL edges are the points of no return the dossier puts on the timeline.
   Edges with the same (before, after) pair but different severities (ICAP-SEQ-001) are evaluated independently.
 * **missing_critical_inputs** of a PENDING rule = every UNKNOWN BuildingState leaf read while evaluating its
-  preconditions, exceptions, `let`, payout_formula and caps (respecting lazy `if`), plus, transitively, the missing
+  preconditions, exceptions, `let`, payout_formula and caps (payout and caps are evaluated whenever the rule is
+  not FALSE, so a PENDING rule's amount inputs are asked for too; respecting lazy `if`), plus, transitively, the missing
   inputs of every PENDING rule it references through `outputs.<rule>`. Each is reported once with the rule's
   `missing_input_prompt`.
 * **Arithmetic.** `decimal` context = Python's default (precision 28, ROUND_HALF_EVEN), set explicitly; never round
