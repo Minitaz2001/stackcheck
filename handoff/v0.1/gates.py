@@ -83,6 +83,9 @@ def g1_schema(files):
             if r.get("rule_id") in ids:
                 errs.append(f"{name}: duplicate rule_id {r['rule_id']} (also in {ids[r['rule_id']]})")
             ids[r.get("rule_id")] = name
+            for i, c in enumerate(r.get("caps") or []):
+                if not 0 <= c.get("citation_ref", -1) < len(r.get("citation") or []):
+                    errs.append(f"{r['rule_id']}.caps[{i}]: citation_ref {c.get('citation_ref')} out of range")
     return errs, ids
 
 

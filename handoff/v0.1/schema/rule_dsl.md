@@ -97,6 +97,14 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
     outcome is unchanged and the violation is reported;
   * either date unknown → `OPEN`. Open FATAL edges are the points of no return the dossier puts on the timeline.
   Edges with the same (before, after) pair but different severities (ICAP-SEQ-001) are evaluated independently.
+* **missing_critical_inputs** of a PENDING rule = every UNKNOWN BuildingState leaf read while evaluating its
+  preconditions, exceptions, `let`, payout_formula and caps (respecting lazy `if`), plus, transitively, the missing
+  inputs of every PENDING rule it references through `outputs.<rule>`. Each is reported once with the rule's
+  `missing_input_prompt`.
+* **Arithmetic.** `decimal` context = Python's default (precision 28, ROUND_HALF_EVEN), set explicitly; never round
+  before rendering. Division by zero → UNKNOWN (so `coalesce` falls back to the next source).
+* **mutual_exclusions** is documentation of which claims conflict; it has no evaluation semantics of its own.
+  Enforcement lives only in `exceptions` and in STK-TOT-001 (conservative keeps the larger; upside keeps both).
 * **Dependency order.** Rules are evaluated in topological order of their `outputs.<rule>` references; a FATAL-forced
   FALSE propagates to readers. A reference cycle is a handoff defect (gate G6/G8).
 

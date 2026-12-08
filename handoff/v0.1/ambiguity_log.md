@@ -68,6 +68,14 @@ That manual is not in the v0.1 corpus.
 (27.6% residential mixed-use) exercise it.
 **flip →** add the MF manual to the corpus (v0.2) and derive it from PLUTO bldgclass/units.
 
+### A-CE-AFTER-OCT15
+Completion after 2026-10-15: incentives "may be reduced", with no published formula. Every as-of-today run
+(2026-12-08) lands here for a new project.
+**default (revised after review):** CE-PAY-001 goes PENDING: $0 in the conservative stack, full rate in upside
+(`completion_reduction_not_applied`). Point-of-no-return edges stay live. O4 shows it: conservative $40,000 (FlexTech
+only) vs upside $345,000.
+**flip →** count the full rate in conservative with a RISK flag (the earlier default).
+
 ## medium — change wording or edge cases, rarely the headline number
 
 ### A-LL97-MULTIBLDG
@@ -127,11 +135,6 @@ FlexTech requires the site to pay the System Benefits Charge through its electri
 Mixed-use: "only the commercial or industrial portion of the building is eligible". Shared systems (central plant)
 are unaddressed.
 **default:** shared-system measures scaled by `commercial_share_of_mixed_use` (owner-supplied); PENDING without it.
-
-### A-CE-AFTER-OCT15
-Completion after 2026-10-15: incentives "may be reduced", no formula.
-**default:** no reduction applied; RISK flag. Matters for the as-of-2026-12-08 vector: every new ConEd project is past
-the guarantee date.
 
 ### A-CE-NWS-MEASURES
 Which measures earn the $2,000/kW NWS bonus: the fact sheet marks "NWS Eligible" per row; I mapped each encoded

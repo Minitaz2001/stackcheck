@@ -248,13 +248,14 @@ rules:
     preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true"]
     exceptions: []
     payout_formula: "coalesce(public.cbl.dof_gsf, public.pluto.gsf_total) * params.late_report_usd_per_sf_month"
-    caps: [{expr: "coalesce(public.cbl.dof_gsf, public.pluto.gsf_total) * params.late_report_usd_per_sf_month * 12", basis: "accrues for each month within the 12 months following May 1"}]
+    caps: [{expr: "coalesce(public.cbl.dof_gsf, public.pluto.gsf_total) * params.late_report_usd_per_sf_month * 12", basis: "accrues for each month within the 12 months following May 1", citation_ref: 2}]
     mutual_exclusions: []
     chronological_prerequisites:
       - {before: ll97_report_filed, after: ll97_report_due, relation: "<=", severity: RISK, effect: "Filing more than 60 days after May 1 (i.e. after June 30) accrues $0.50/sf for each month since May 1; non-compliant late reports incur both penalties."}
     citation:
       - {doc_id: ll97_art320_guide, page: 17, section: "1 RCNY 103-14(g)", quote: "shall be liable for a civil penalty for failing to file a building emissions report within 60 days of the reporting deadline"}
       - {doc_id: ll97_art320_guide, page: 18, section: "Reporting and extension requests - summary", quote: "reports submitted after June 30th will incur a $0.50/sf penalty for each month that has passed since May 1st"}
+      - {doc_id: ll97_art320_guide, page: 17, section: "1 RCNY 103-14(g)(1) Calculation", quote: "multiplied by $0.50, for each month such report is not submitted within the 12 months following May 1 of each year"}
     determinism_flag: DETERMINISTIC
     notes: "payout_formula is per month late; render as '$X per month late, up to $12X'. Not a cost of doing nothing if the owner files on time."
 

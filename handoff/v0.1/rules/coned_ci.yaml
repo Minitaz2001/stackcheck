@@ -43,7 +43,7 @@ rules:
     program: CONED_CI
     kind: window
     title: "Completion by 2026-10-15 to guarantee 2026 incentive rates"
-    effective_window: {start: 2026-01-01, end: 2026-10-15}
+    effective_window: {start: 2026-01-01, end: null}
     preconditions: ["coalesce(private.events.coned_completion_submitted, as_of) <= date('2026-10-15')"]
     exceptions: []
     payout_formula: null
@@ -55,7 +55,7 @@ rules:
       - {doc_id: coned_ci_manual_2026, page: 9, section: "1.5 Completion Deadlines", quote: "All projects must be completed (all documents received, and project is ready for post inspection) by October 15, 2026, to be guaranteed for 2026 incentive rates. Incentives for projects completed after this date may be reduced."}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-CE-AFTER-OCT15]
-    notes: "FALSE does not void the incentive ('may be reduced'). Conservative stack applies no reduction factor because none is published; it flags the risk. Window/door projects can request a guarantee through 2027-10-15 via a Project Installation Plan."
+    notes: "FALSE does not void the incentive ('may be reduced', by an unpublished amount). CE-PAY-001 therefore goes PENDING when this is FALSE: $0 in the conservative stack, full rate in upside (upside assumption completion_reduction_not_applied). Window/door projects can request a guarantee through 2027-10-15 via a Project Installation Plan (not modelled)."
 
   - rule_id: CE-ELIG-001
     program: CONED_CI
@@ -268,9 +268,11 @@ rules:
     let:
       raw: "if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.payout, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.payout, 0)"
       eligible_cost: "if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.eligible_cost, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.eligible_cost, 0)"
-    preconditions: ["outputs.CE-PAYE-001.fires or outputs.CE-PAYG-001.fires"]
+    preconditions: ["outputs.CE-PAYE-001.fires or outputs.CE-PAYG-001.fires", "if(is_true(outputs.CE-TIME-001.fires), true, null)"]
     exceptions: []
     payout_formula: "raw"
+    upside_assumptions:
+      completion_reduction_not_applied: {replace: "outputs.CE-TIME-001.fires", with: "true", basis: "Manual p9: incentives for projects completed after 2026-10-15 'may be reduced' (no published amount); upside assumes no reduction."}
     caps:
       - {expr: "params.cap_share_of_project_cost * eligible_cost", basis: "cannot exceed 50% of the customer's project cost for eligible measure(s)", citation_ref: 0}
       - {expr: "params.cap_per_account_year_usd", basis: "capped at $1,000,000 for all projects, per account per year", citation_ref: 1}
@@ -293,6 +295,7 @@ rules:
     determinism_flag: DETERMINISTIC
     missing_input_prompt: "Provide the contractor proposal with per-measure cost (material + labor) and the ConEd measure tool / savings estimate."
     notes: >
+      Completion after 2026-10-15 (CE-TIME-001 FALSE) makes this PENDING: amount unknown, edges still live.
       TRUE when at least one commodity sub-rule is TRUE; PENDING when none is FALSE-for-sure and one is PENDING (edges
       stay live). Only TRUE sub-rules contribute dollars (is_true guards), so a PENDING electric gate yields $0 electric
       in both stacks unless an upside assumption resolves it. 'Same day' NTP and install is a violation (strict

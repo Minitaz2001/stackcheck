@@ -163,14 +163,17 @@ def ll97(bs, x):
     x["prov"]["LL97"] = "statute_arithmetic (103-14 factors + §28-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle"
 
 
-def coned(bs, x):
+def coned(bs, x, upside=False):
     pub, pv, as_of = bs["public"], bs["private"], dd(bs["as_of"])
+    if upside:  # write into a scratch copy; upside replaces CE-TIME-001.fires with true
+        x = {"rules": {}, "outputs": {}, "payouts": {}, "edges": {}, "prov": {}}
     ca, b, pr, ev = pv["coned_account"], pv["building"], pv["project"], pv.get("events") or {}
     app = dd(ev.get("coned_application_submitted"))
     R = x["rules"]
     R["CE-WIN-001"] = outcome(as_of, ("2026-01-01", None), AND(CMP(coalesce(app, as_of), ">=", date(2026, 1, 1)), CMP(coalesce(app, as_of), "<=", date(2026, 12, 31))))
     comp = dd(ev.get("coned_completion_submitted"))
-    R["CE-TIME-001"] = outcome(as_of, ("2026-01-01", "2026-10-15"), CMP(coalesce(comp, as_of), "<=", date(2026, 10, 15)))
+    R["CE-TIME-001"] = outcome(as_of, ("2026-01-01", None), CMP(coalesce(comp, as_of), "<=", date(2026, 10, 15)))
+    time_ok = True if (upside or R["CE-TIME-001"] == "TRUE") else None
     R["CE-ELIG-001"] = outcome(as_of, ("2026-01-01", None), AND(IN(ca.get("account_class"), ["commercial", "industrial"]), CMP(ca.get("directly_metered"), "==", True)))
     R["CE-EXCL-001"] = outcome(as_of, ("2026-01-01", None), CMP(b.get("is_multifamily_per_coned"), "==", True))
     R["CE-ELIG-003"] = outcome(as_of, ("2026-01-01", None), CMP(dec(ca.get("rolling12_avg_peak_kw")), ">", D(100)))
@@ -207,7 +210,7 @@ def coned(bs, x):
         raw, cost = group_sum(g)
         R[rid] = outcome(as_of, ("2026-01-01", None), AND(*base, fires(R[gate])), exc, raw)
         sub[rid] = (raw, cost)
-    pre = OR(fires(R["CE-PAYE-001"]), fires(R["CE-PAYG-001"]))
+    pre = AND(OR(fires(R["CE-PAYE-001"]), fires(R["CE-PAYG-001"])), time_ok)
     raw = sum((sub[k][0] for k in sub if R[k] == "TRUE"), D(0))
     cost = sum((sub[k][1] for k in sub if R[k] == "TRUE"), D(0))
     o = outcome(as_of, ("2026-01-01", None), pre, False, raw)
@@ -299,7 +302,9 @@ def icap(bs, x):
     permit = dd(ev.get("dob_first_permit_issued"))
     R["ICAP-WIN-001"] = outcome(as_of, (None, "2029-03-01"), AND(as_of <= date(2029, 3, 1), CMP(coalesce(permit, as_of), "<=", date(2029, 4, 1))))
     rr, rt = dec(b.get("rentable_sf_residential")), dec(b.get("rentable_sf_total"))
-    share = rr / rt if (rr is not None and rt) else (dec(pl.get("res_area")) / dec(pl.get("gsf_total")) if pl.get("res_area") is not None and pl.get("gsf_total") else None)
+    def div(a, b):
+        return None if (a is None or b is None or b == 0) else a / b
+    share = coalesce(div(rr, rt), div(dec(pl.get("res_area")), dec(pl.get("gsf_total"))))
     R["ICAP-EXCL-001"] = outcome(as_of, (None, None), CMP(share, ">=", D("0.20")))
     x["outputs"]["ICAP-EXCL-001.residential_share"] = share
     mn = CMP(pub.get("borough"), "==", "MN")
@@ -334,7 +339,8 @@ def expected(bs):
     x["rules"]["STK-EXCL-001"] = "TRUE" if both else ("FALSE" if (x["rules"]["CE-PAY-001"] == "FALSE" or fto == "FALSE") else "PENDING")
     cons = max(ce + nws, ft) if both else ce + nws + ft
     ft_up, _ = flextech(bs, x, upside=True)
-    x["totals"] = {"conservative": cons, "upside": ce + nws + ft_up}
+    ce_up, nws_up = coned(bs, x, upside=True)
+    x["totals"] = {"conservative": cons, "upside": ce_up + nws_up + ft_up}
     x["prov"]["STACK"] = "source_reading (ConEd p8 same-project clause; conservative keeps the larger)"
     return x
 

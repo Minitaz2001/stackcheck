@@ -304,6 +304,32 @@ def build():
     B("B19-windows-closed-2031", "as_of 2031-01-15, nothing filed: ConEd PY2026 rules no longer govern a new application; FlexTech (2030-12-31) and ICAP (2029-03-01) windows closed", None,
       merge(one, {"building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "500000"}, "study": {"study_cost_usd": "50000", "service_type": "energy_study"}, "project": {"requires_dob_permit": True}}),
       as_of="2031-01-15")
+    l84 = {"ll84": {"report_year": 2025, "selection_status": "SINGLE", "property_uses": [{"espm_type": "Office", "gfa_sf": "40000"}],
+                    "property_gfa_sf": "40000", "elec_grid_kwh": "600000", "natural_gas_kbtu": "1000000", "fuel_oil_2_kbtu": "0",
+                    "fuel_oil_4_kbtu": "0", "district_steam_kbtu": "0"}}
+    B("B20-cp1-lot", "On CBL, pathway CP1 (first year 2026): 2024-29 penalty rule applies (0 here), 2030 excess priced",
+      merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [1], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84))
+    B("B21-cp2-lot", "On CBL, pathway CP2 (first year 2035): no 2024-29 or 2030-34 exposure",
+      merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [2], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84))
+    B("B22-gsf-60000-count-unknown", "Lot 60,000 sf, building count unknown -> covered either way (statute (i) or (ii))",
+      {"pluto": {"gsf_total": "60000", "num_buildings": None}})
+    B("B23-excl-multifamily", "Owner says multifamily per ConEd -> CE-EXCL-001 fires, no C&I incentive", None,
+      merge(one, {"building": {"is_multifamily_per_coned": True}}))
+    B("B24-excl-prior-nyserda", "Another NYSERDA incentive already applied for on this project -> CE-EXCL-002 fires", None,
+      merge(one, {"prior_incentives": {"applied_or_received_same_project": ["NYSERDA_OTHER"]}}))
+    study = {"building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "500000"}, "study": {"study_cost_usd": "50000", "service_type": "energy_study"}}
+    B("B25-ft-tenant-no-hvac", "Applicant cannot retrofit HVAC (tenant) -> FT-EXCL-001 fires, FlexTech FALSE", None,
+      merge(study, {"building": {"customer_controls_hvac": False}}))
+    B("B26-ft-lighting-only", "Lighting-only study -> FT-EXCL-002 fires", None, merge(study, {"study": {"service_type": "lighting_only"}}))
+    B("B27-ft-study-before-application", "Study work starts before NYSERDA has the complete application -> FATAL violated, FlexTech FALSE", None,
+      merge(study, {"events": {"flextech_study_work_start": "2026-03-01", "flextech_application_complete": "2026-03-05"}}))
+    B("B28-app-2026-12-31", "ConEd application on the last day of program year 2026 -> 2026 terms apply", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-12-31"}}), as_of="2027-01-10")
+    B("B29-app-2027-01-01", "ConEd application on 2027-01-01 -> 2026 terms no longer govern (CE-WIN-001 FALSE)", None,
+      merge(one, {"events": {"coned_application_submitted": "2027-01-01"}}), as_of="2027-01-10")
+    B("B30-ntp-day-install-jamaica", "B13 in the Jamaica network: base incentive forfeited by the NTP edge, so the NWS bonus dies with it", nws,
+      {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="20")]},
+       "events": {"coned_piol_signed": "2026-04-01", "coned_pre_inspection_complete": "2026-04-10", "coned_ntp_issued": "2026-05-01", "equipment_install_start": "2026-05-01"}})
     return {"schema_version": "0.1", "generated_by": "tools/build_vectors.py", "oracle": "tools/derive_expected.py",
             "comparison": "rules/edges: exact string; outputs/payouts/totals: Decimal equality (exact, no rounding); null = UNKNOWN",
             "vectors": out}

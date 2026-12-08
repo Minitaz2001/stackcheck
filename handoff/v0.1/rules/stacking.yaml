@@ -84,9 +84,10 @@ rules:
     mutual_exclusions: []
     chronological_prerequisites: []
     citation:
-      - {doc_id: nyserda_pon4192_summary, page: 6, section: "Eligible services", quote: "this includes any local law compliance"}
+      - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6 Penalties", quote: "shall be liable for a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year"}
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "IV. Program Parameters", quote: "Cost-sharing may be available to support the development of Local Law 97 decarbonization plans, until funds are exhausted."}
     determinism_flag: DETERMINISTIC
-    notes: "FlexTech can cost-share an LL97 compliance plan (FT-INFO-001). Penalty avoided is a consequence the owner reads next to the stack; adding it would double-count against uncertain emissions."
+    notes: "The penalty is a ceiling ('not more than'), so netting it against incentives would present a maximum as a certainty. FlexTech can cost-share an LL97 decarbonization plan (FT-INFO-001)."
 
   - rule_id: STK-TOT-001
     program: STACK

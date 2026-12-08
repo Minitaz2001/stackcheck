@@ -144,8 +144,8 @@ rules:
     exceptions: ["outputs.FT-EXCL-001.fires == true", "outputs.FT-EXCL-002.fires == true"]
     payout_formula: "hospital_tier"
     caps:
-      - {expr: "params.cap_per_project_usd", basis: "NYSERDA cost-share cap per project: up to $500,000", citation_ref: 0}
-      - {expr: "params.cap_share_of_annual_energy_expenditure * private.building.annual_energy_expenditure_usd", basis: "or up to 20% of annual energy expenditure, whichever is less", citation_ref: 0}
+      - {expr: "params.cap_per_project_usd", basis: "NYSERDA cost-share cap per project: up to $500,000", citation_ref: 4}
+      - {expr: "params.cap_share_of_annual_energy_expenditure * private.building.annual_energy_expenditure_usd", basis: "or up to 20% of annual energy expenditure, whichever is less", citation_ref: 4}
     mutual_exclusions: []
     chronological_prerequisites:
       - {before: flextech_application_complete, after: flextech_study_work_start, relation: "<=", severity: FATAL, effect: "Study work completed before NYSERDA receives the complete application (application, Scope of Work, schedule and budget) is ineligible for cost-share."}
@@ -155,6 +155,7 @@ rules:
       - {doc_id: nyserda_pon4192_summary, page: 6, section: "V. ineligible for funding", quote: "Work completed prior to NYSERDA's receipt of a completed application (which includes the FlexTech application, Scope of Work, schedule and budget)"}
       - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "The commencement of work covered by the FlexTech Program by the FlexTech Consultant, the Independent Service Provider or Customer prior to the issuance of a PO is at their own risk."}
       - {doc_id: nyserda_pon4192_summary, page: 5, section: "IV. Program Parameters", quote: "Funds may be used for technical assistance only and may not be used toward implementation, equipment purchase"}
+      - {doc_id: nyserda_pon4192_summary, page: 3, section: "II. Program Cost-Share table, cap column", quote: "up to $500,00010 or up to 20% Annual Energy Expenditure7, whichever is less"}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-FT-RATE-RANGE, A-FT-CAP-DISCRETION]
     upside_assumptions:

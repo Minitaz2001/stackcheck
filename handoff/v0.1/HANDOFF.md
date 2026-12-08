@@ -17,9 +17,11 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 3. `python gates.py` (run from this directory) must pass before and after every phase.
 4. If the solver disagrees with a golden vector: **do not edit the vector or the oracle.** Append to
    `../../build/DISAGREEMENTS.md`: vector id, field, solver value, golden value, the rule + source sentence each side
-   relies on. Then stop the phase. The oracle (`tools/derive_expected.py`) was written from the source documents
-   independently of the rule files; a disagreement means one of the two misreads a source.
-5. Money and tonnes are `decimal.Decimal`, context precision ≥ 28, never float, never rounded before rendering.
+   relies on. Then stop the phase. The oracle (`tools/derive_expected.py`) is a second implementation written from
+   the source documents (hand-transcribed constants, no rule-file imports), but by the same agent in the same session
+   as the rules. A disagreement means the oracle, the rules, or the DSL semantics are wrong; it is evidence, not a verdict.
+5. Money and tonnes are `decimal.Decimal` under Python's default context (precision 28, ROUND_HALF_EVEN) set
+   explicitly; never float, never rounded before rendering; division by zero → UNKNOWN.
 6. `as_of` is an input. Nothing reads the clock. Tests use recorded fixtures only; no network in tests.
 
 ## what is here
@@ -34,11 +36,11 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 | `rules/stacking.yaml` | same-project exclusion (ConEd vs NYSERDA), NWS stack cap, shared-PNR timeline, stack total |
 | `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
 | `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
-| `test_vectors/` | 12 recorded fixtures + 35 golden vectors (12 real public-only, 4 real + synthetic owner answers, 19 boundary/cap) |
+| `test_vectors/` | 12 recorded fixtures + 46 golden vectors (12 real public-only, 4 real + synthetic owner answers, 30 boundary/cap/exclusion) |
 
-Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (166) ·
+Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (169) ·
 G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
-HUMAN_REVIEW rule and policy points at a logged ambiguity · G6/G8 every DSL string parses and every path resolves (169)
+HUMAN_REVIEW rule and policy points at a logged ambiguity · G6/G8 every DSL string parses and every path resolves (172)
 · G7 vectors validate, `public` re-derives from the fixture, `expect` re-derives from the oracle.
 
 ## build phases (each ends with a runnable check)
@@ -56,7 +58,7 @@ new fixture (Socrata 64uk-42ks, 5zyy-y8am; CBL from `sources/raw/ll97_cbl26.xlsx
 
 **P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, both modes (CONSERVATIVE,
 UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
-`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all 35 vectors,
+`missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all 46 vectors,
 `expect.rules`, `edges` (key `RULE:before<rel>after:SEV`), `outputs`, `payouts`, `totals` match exactly;
 `missing_includes` ⊆ missing inputs.
 
@@ -79,7 +81,7 @@ UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and
 (labelled with the upside assumptions each dollar rides on), LL97 exposure beside (never netted), a timeline of OPEN
 FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), traps, owner questions from
 `missing_input_prompt`, each line citing doc/page/section; any number depending on a policy is labelled
-"policy-dependent". Check: render all 35 vectors; T4 test passes on the output.
+"policy-dependent". Check: render all 46 vectors; T4 test passes on the output.
 
 ## known limits (say these in any demo)
 
