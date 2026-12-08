@@ -93,7 +93,7 @@ already matched on all 58 rules after the oracle was widened to cover them.
 - **Research agent's pick:** blind's reading. The Oct-15 rule speaks to the C&I rate, and 1.9.4 gives NWS its own
   clock. Residual doubt: whether "incentives ... may be reduced" also covers the NWS bonus; nothing says so.
 
-## D9 — CE-NWS-001/002/003 and STK-CAP-001 end on 2026-12-31 by `as_of` (blind cross-family encoding, 2026-12-08) — OPEN, research agent says rules defect
+## D9 — deadlines encoded as `as_of` windows (found in CE-NWS by the blind encoding, class confirmed by probes, 2026-12-08) — OPEN, research agent says rules defect
 
 - **Probe:** Jamaica lot, application 2026-11-01, completion 2027-01-20, as_of 2027-02-01. Mine: CE-NWS-001 FALSE in
   **both** modes, upside total $77,500 → $37,500. Blind: TRUE $40,000.
@@ -103,4 +103,21 @@ already matched on all 58 rules after the oracle was widened to cover them.
 - **Shared blind spot:** the oracle has the same windows and W09–W19 golden says FALSE, so rules, oracle and vectors
   agreed on the wrong answer. Mutation r4 listed CE-NWS-001 `window.end+1d` as DAG-equivalent; it is not, it is a
   defect masked by an oracle that shares it.
-- **Fix (proposed):** end → null on CE-NWS-001/002/003 and STK-CAP-001 in rules and oracle; add the probe as a vector.
+- **It is a class, not an instance** (advisor's prompt; probed 2026-12-08, every rule with a non-null `end`). Each
+  source deadline sits on an event date or a reporting year; every encoding puts it on `as_of`. Filed on time,
+  evaluated after:
+
+  | probe | source deadline is on | mine, both modes |
+  |---|---|---|
+  | FlexTech app 2030-11-01, PO 2030-12-01, as_of 2031-02-01 | application ("accepted ... until December 31, 2030") | FT-WIN/PAY/TIME FALSE, $25,000 study cost-share gone |
+  | ICAP prelim 2029-02-01, permit 2029-02-15, as_of 2029-06-01 | preliminary filing ("deadline ... March 1, 2029") | ICAP-WIN, ICAP-SEQ-001 FALSE: the trap rule vanishes |
+  | Jamaica app 2026-11-01, ready 2027-04-15, as_of 2027-06-01 | application / install-ready dates | CE-NWS-004, CE-NWS-001 FALSE |
+  | LL84 report_year 2025, as_of 2030-03-01 | the reporting calendar year ("for calendar years 2024-2029") | LIM-001, EMI-001, PEN-001 FALSE |
+
+  Rules affected: FT-* (10), ICAP-WIN/SEQ-001/002, STK-SEQ-001, CE-NWS-001..004, STK-CAP-001, LL97-LIM-001/002/003,
+  EMI-001/002, PEN-001/003. All inside PY2026 they behave; the defect bites only when as_of passes the deadline.
+- **Fix (proposed, needs the gate because it touches ~25 rules and the oracle):** `effective_window` keeps meaning
+  "the edition of the rule that is law" and loses every deadline. Each deadline becomes a precondition on its event
+  date with `coalesce(event, as_of)`, as CE-WIN-001 already does; LL97 year ranges key on `ll84.report_year`, not
+  as_of. Add the four probes as vectors. The blind encoding found the ConEd instance only because it was the only
+  program re-encoded.

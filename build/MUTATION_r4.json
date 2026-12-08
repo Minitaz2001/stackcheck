@@ -186,7 +186,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "unobserved",
-   "by": "W07-asof-2026-02-28"
+   "by": "W07-asof-2026-02-28",
+   "survivor_class": "shadowed by a dispute",
+   "survivor_reason": "moves only keys W07-asof-2026-02-28 already disputes (D6)"
   },
   {
    "file": "ll97.yaml",
@@ -314,7 +316,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "ll97.yaml",
@@ -346,7 +350,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -642,7 +648,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "ll97.yaml",
@@ -650,7 +658,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "ll97.yaml",
@@ -658,7 +668,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "ll97.yaml",
@@ -666,7 +678,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "ll97.yaml",
@@ -754,7 +768,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "unobserved",
-   "by": "W02-asof-2024-01-01"
+   "by": "W02-asof-2024-01-01",
+   "survivor_class": "shadowed by a dispute",
+   "survivor_reason": "moves only keys W02-asof-2024-01-01 already disputes (D6, D7)"
   },
   {
    "file": "ll97.yaml",
@@ -778,7 +794,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -786,7 +804,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -826,7 +846,9 @@
    "class": "rel",
    "mutant": "preconditions.2: rel <=->< @41",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "equivalent (unproven)",
+   "survivor_reason": "first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three"
   },
   {
    "file": "ll97.yaml",
@@ -834,7 +856,9 @@
    "class": "num",
    "mutant": "preconditions.2: num 2029->2030",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "equivalent (unproven)",
+   "survivor_reason": "first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three"
   },
   {
    "file": "ll97.yaml",
@@ -850,7 +874,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "unobserved",
-   "by": "W04-asof-2025-05-01"
+   "by": "W04-asof-2025-05-01",
+   "survivor_class": "shadowed by a dispute",
+   "survivor_reason": "moves only keys W04-asof-2025-05-01 already disputes (D6, D7)"
   },
   {
    "file": "ll97.yaml",
@@ -866,7 +892,9 @@
    "class": "drop_cap",
    "mutant": "drop caps[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "encoding oddity",
+   "survivor_reason": "12-month cap is unreachable: the payout is one month"
   },
   {
    "file": "ll97.yaml",
@@ -890,7 +918,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -898,7 +928,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -922,7 +954,9 @@
    "class": "num",
    "mutant": "caps.0.expr: num 12->13",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "encoding oddity",
+   "survivor_reason": "same unreachable cap"
   },
   {
    "file": "ll97.yaml",
@@ -930,7 +964,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "unobserved",
-   "by": "W02-asof-2024-01-01"
+   "by": "W02-asof-2024-01-01",
+   "survivor_class": "shadowed by a dispute",
+   "survivor_reason": "moves only keys W02-asof-2024-01-01 already disputes (D6, D7)"
   },
   {
    "file": "ll97.yaml",
@@ -954,7 +990,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -962,7 +1000,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "ll97.yaml",
@@ -1002,7 +1042,9 @@
    "class": "rel",
    "mutant": "preconditions.2: rel <=->< @41",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "equivalent (unproven)",
+   "survivor_reason": "same first_penalty_year domain"
   },
   {
    "file": "ll97.yaml",
@@ -1058,7 +1100,9 @@
    "class": "param",
    "mutant": "params.rate_commercial_max +1ulp",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
   },
   {
    "file": "flextech.yaml",
@@ -1122,7 +1166,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
   },
   {
    "file": "flextech.yaml",
@@ -1138,7 +1184,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
   },
   {
    "file": "flextech.yaml",
@@ -1162,7 +1210,9 @@
    "class": "date",
    "mutant": "preconditions.0: date 2030-12-31+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
   },
   {
    "file": "flextech.yaml",
@@ -1266,7 +1316,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1274,7 +1326,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1298,7 +1352,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1306,7 +1362,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1314,7 +1372,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "FT-WIN gate; FT-PAY-001's own window is the same"
   },
   {
    "file": "flextech.yaml",
@@ -1322,7 +1382,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[1]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "no vector with a FlexTech sector outside the eligible list"
   },
   {
    "file": "flextech.yaml",
@@ -1418,7 +1480,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by FT-ELIG-001, whose window end 2030-12-31 binds first"
   },
   {
    "file": "flextech.yaml",
@@ -1546,7 +1610,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1554,7 +1620,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1578,7 +1646,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1586,7 +1656,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "flextech.yaml",
@@ -1674,7 +1746,9 @@
    "class": "param",
    "mutant": "params.piol_return_days +1ulp",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
   },
   {
    "file": "coned_ci.yaml",
@@ -1682,7 +1756,9 @@
    "class": "param",
    "mutant": "params.ntp_install_days +1ulp",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
   },
   {
    "file": "coned_ci.yaml",
@@ -1706,7 +1782,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window start duplicated by a date literal in a precondition"
   },
   {
    "file": "coned_ci.yaml",
@@ -1866,7 +1944,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -1874,7 +1954,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -1906,7 +1988,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -1914,7 +1998,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -2010,7 +2096,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -2018,7 +2106,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -2178,7 +2268,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -2186,7 +2278,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -2266,7 +2360,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-ELIG-001, whose window start 2026-01-01 binds first"
   },
   {
    "file": "coned_ci.yaml",
@@ -2458,7 +2554,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-ELIG-001, whose window start 2026-01-01 binds first"
   },
   {
    "file": "coned_ci.yaml",
@@ -2770,7 +2868,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-PAYE-001, whose window start 2026-01-01 binds first"
   },
   {
    "file": "coned_ci.yaml",
@@ -2818,7 +2918,9 @@
    "class": "num",
    "mutant": "let.eligible_cost: num 0->1",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "needs the 50% cap binding with exactly one commodity firing"
   },
   {
    "file": "coned_ci.yaml",
@@ -2850,7 +2952,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[3]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "masked by D9",
+   "survivor_reason": "CE-NWS-004's dates cannot bind while CE-NWS-001's own window ends 2026-12-31"
   },
   {
    "file": "coned_ci.yaml",
@@ -2898,7 +3002,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-NWS-004, whose window start 2026-01-01 binds first"
   },
   {
    "file": "coned_ci.yaml",
@@ -2922,7 +3028,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "defect (D9)",
+   "survivor_reason": "window ends by as_of; source deadline is on the application/install dates"
   },
   {
    "file": "coned_ci.yaml",
@@ -3138,7 +3246,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -3146,7 +3256,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
   },
   {
    "file": "coned_ci.yaml",
@@ -3218,7 +3330,9 @@
    "class": "param",
    "mutant": "params.abatement_base_multiplier +1ulp",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
   },
   {
    "file": "icap.yaml",
@@ -3226,7 +3340,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
   },
   {
    "file": "icap.yaml",
@@ -3250,7 +3366,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
   },
   {
    "file": "icap.yaml",
@@ -3274,7 +3392,9 @@
    "class": "date",
    "mutant": "preconditions.0: date 2029-03-01+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
   },
   {
    "file": "icap.yaml",
@@ -3378,7 +3498,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by ICAP-WIN-001, whose window end 2029-03-01 binds first"
   },
   {
    "file": "icap.yaml",
@@ -3402,7 +3524,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "ICAP-WIN gate; ICAP-SEQ-002's own window is the same"
   },
   {
    "file": "icap.yaml",
@@ -3434,7 +3558,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by ICAP-WIN-001, whose window end 2029-03-01 binds first"
   },
   {
    "file": "icap.yaml",
@@ -3442,7 +3568,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by ICAP-WIN-001, whose window end 2029-03-01 binds first"
   },
   {
    "file": "icap.yaml",
@@ -3538,7 +3666,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "valid_state only",
+   "survivor_reason": "south-of-96th flag implies borough MN"
   },
   {
    "file": "icap.yaml",
@@ -3586,7 +3716,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "valid_state only",
+   "survivor_reason": "south-of-59th flag implies borough MN"
   },
   {
    "file": "icap.yaml",
@@ -3746,7 +3878,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-PAY-001, whose window start 2026-01-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3786,7 +3920,9 @@
    "class": "drop_cap",
    "mutant": "drop caps[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "encoding oddity",
+   "survivor_reason": "rule has no payout_formula, so its cap is never applied"
   },
   {
    "file": "stacking.yaml",
@@ -3794,7 +3930,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-NWS-001, whose window start 2026-01-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3818,7 +3956,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "defect (D9)",
+   "survivor_reason": "mirrors the CE-NWS-001 window"
   },
   {
    "file": "stacking.yaml",
@@ -3850,7 +3990,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-PAY-001, whose window start 2026-01-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3866,7 +4008,9 @@
    "class": "window",
    "mutant": "window.end-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by ICAP-SEQ-001, whose window end 2029-03-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3874,7 +4018,9 @@
    "class": "window",
    "mutant": "window.end+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by ICAP-SEQ-001, whose window end 2029-03-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3890,7 +4036,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3898,7 +4046,9 @@
    "class": "window",
    "mutant": "window.start+1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2026-03-01 binds first"
   },
   {
    "file": "stacking.yaml",
@@ -3906,7 +4056,9 @@
    "class": "drop_precondition",
    "mutant": "drop preconditions[0]",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window start duplicated by the as_of precondition"
   },
   {
    "file": "stacking.yaml",
@@ -3914,7 +4066,9 @@
    "class": "window",
    "mutant": "window.start-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window start duplicated by the as_of precondition"
   },
   {
    "file": "stacking.yaml",
@@ -3938,7 +4092,9 @@
    "class": "date",
    "mutant": "preconditions.0: date 2026-01-01-1d",
    "status": "survived",
-   "by": null
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window start duplicated by the as_of precondition"
   },
   {
    "file": "stacking.yaml",

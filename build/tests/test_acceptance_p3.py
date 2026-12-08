@@ -69,6 +69,14 @@ def diff(v, res):
     return out
 
 
+# keys each logged disagreement may move (bracketed key prefix in diff()); anything else on a disputed vector still fails
+DISPUTE_SCOPE = {
+    "D6": ("LL97-COV-001", "LL97-COV-003", "LL97-PATH-001", "LL97-PEN-001", "LL97-PEN-002", "LL97-PEN-003",
+           "FT-INFO-001", "STK-INFO-001"),
+    "D7": ("conservative", "upside"),
+}
+
+
 def test_vector_count():
     assert len(GOLDEN) == 116
 
@@ -79,6 +87,9 @@ def test_vector(solver, v):
     problems = diff(v, res)
     if v.get("disputed"):  # a logged disagreement (build/DISAGREEMENTS.md): expected to fail until the gate decides
         assert problems, f"{v['id']} is marked disputed ({v['disputed']}) but now matches: clear the marker"
+        scope = tuple(k for d in v["disputed"].split(", ") for k in DISPUTE_SCOPE[d])
+        stray = [p for p in problems if not p.split("[", 1)[1].startswith(scope)]
+        assert not stray, f"{v['id']}: failures outside the scope of {v['disputed']}: " + "; ".join(stray)
         pytest.xfail(f"disputed {v['disputed']}: " + "; ".join(problems))
     assert not problems, f"{v['id']}:\n  " + "\n  ".join(problems)
 
