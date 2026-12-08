@@ -1,0 +1,81 @@
+ll97.yaml: 122 mutants
+flextech.yaml: 62 mutants
+coned_ci.yaml: 233 mutants
+icap.yaml: 69 mutants
+stacking.yaml: 23 mutants
+{
+ "total": {
+  "killed": 466,
+  "unobserved": 0,
+  "survived": 43,
+  "error": 0
+ },
+ "by_class": {
+  "param": {
+   "killed": 31,
+   "unobserved": 0,
+   "survived": 4,
+   "error": 0
+  },
+  "drop_precondition": {
+   "killed": 96,
+   "unobserved": 0,
+   "survived": 7,
+   "error": 0
+  },
+  "window": {
+   "killed": 49,
+   "unobserved": 0,
+   "survived": 21,
+   "error": 0
+  },
+  "rel": {
+   "killed": 124,
+   "unobserved": 0,
+   "survived": 2,
+   "error": 0
+  },
+  "bool": {
+   "killed": 24,
+   "unobserved": 0,
+   "survived": 0,
+   "error": 0
+  },
+  "num": {
+   "killed": 65,
+   "unobserved": 0,
+   "survived": 7,
+   "error": 0
+  },
+  "drop_cap": {
+   "killed": 5,
+   "unobserved": 0,
+   "survived": 2,
+   "error": 0
+  },
+  "edge_rel": {
+   "killed": 17,
+   "unobserved": 0,
+   "survived": 0,
+   "error": 0
+  },
+  "edge_sev": {
+   "killed": 17,
+   "unobserved": 0,
+   "survived": 0,
+   "error": 0
+  },
+  "date": {
+   "killed": 32,
+   "unobserved": 0,
+   "survived": 0,
+   "error": 0
+  },
+  "drop_exception": {
+   "killed": 6,
+   "unobserved": 0,
+   "survived": 0,
+   "error": 0
+  }
+ }
+}

@@ -36,7 +36,11 @@ rules:
     kind: window
     title: "Application window open (first-come, first-served, subject to funds)"
     effective_window: {start: null, end: null}
-    preconditions: ["coalesce(private.events.flextech_application_complete <= date('2030-12-31'), if(as_of <= date('2030-12-31'), true, null))"]
+    let:
+      applied_in_time: "coalesce(private.events.flextech_application_complete <= date('2030-12-31'), if(as_of <= date('2030-12-31'), true, null))"
+    preconditions: ["applied_in_time"]
+    floor_assumptions:
+      undated_application_not_counted: {replace: "applied_in_time", with: "private.events.flextech_application_complete <= date('2030-12-31')", basis: "Strict floor: only a dated filing counts; 'you can still file' is a planning reading (D9/D11)."}
     exceptions: []
     payout_formula: null
     caps: []

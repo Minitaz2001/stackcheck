@@ -1,0 +1,146 @@
+{
+ "schema_version": "0.1",
+ "as_of": "2026-12-08",
+ "public": {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "borough": "MN",
+  "zipcode": "10017",
+  "pluto": {
+   "bldgclass": "O4",
+   "landuse": "5",
+   "gsf_total": "301128",
+   "res_area": "0",
+   "com_area": "301128",
+   "office_area": "288708",
+   "retail_area": "12420",
+   "num_buildings": 1,
+   "units_res": 0,
+   "assessed_total_usd": "44379450",
+   "exempt_total_usd": "0",
+   "year_built": 1929,
+   "latitude": "40.7517826",
+   "longitude": "-73.9794417",
+   "provenance": {
+    "doc_id": "opendata_pluto_meta",
+    "query": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=1012750050.00000000",
+    "retrieved_at": "2026-12-08T13:12:59+00:00",
+    "fixture": "fixtures/1012750050.json"
+   }
+  },
+  "cbl": {
+   "on_ll97_cbl": true,
+   "compliance_pathways": [
+    0
+   ],
+   "bins": [
+    "1035321"
+   ],
+   "dof_gsf": "301128",
+   "dof_building_count": 1,
+   "provenance": {
+    "doc_id": "ll97_cbl26",
+    "query": null,
+    "retrieved_at": "2026-12-08T13:12:59+00:00",
+    "fixture": "fixtures/1012750050.json"
+   }
+  },
+  "ll84": {
+   "report_year": 2025,
+   "calendar_year": null,
+   "selection_status": "SINGLE",
+   "primary_property_type": "Office",
+   "property_uses": [
+    {
+     "espm_type": "Office",
+     "gfa_sf": "301128"
+    }
+   ],
+   "property_gfa_sf": "301128",
+   "elec_grid_kwh": "2088109.4",
+   "natural_gas_kbtu": "177405",
+   "fuel_oil_2_kbtu": "0",
+   "fuel_oil_4_kbtu": "0",
+   "district_steam_kbtu": "3849993.7",
+   "annual_max_demand_kw": null,
+   "provenance": {
+    "doc_id": "opendata_ll84_meta",
+    "query": "https://data.cityofnewyork.us/resource/5zyy-y8am.json?%24select=report_year%2Cproperty_id%2Cproperty_name%2Cnyc_borough_block_and_lot%2Cnyc_building_identification%2Cprimary_property_type%2Clist_of_all_property_use%2Clargest_property_use_type%2Clargest_property_use_type_1%2C_2nd_largest_property_use%2C_2nd_largest_property_use_1%2C_3rd_largest_property_use%2C_3rd_largest_property_use_1%2Cproperty_gfa_self_reported%2Cproperty_gfa_calculated%2Cnumber_of_buildings%2Celectricity_use_grid_purchase%2Celectricity_use_grid_purchase_1%2Cnatural_gas_use_kbtu%2Cfuel_oil_2_use_kbtu%2Cfuel_oil_4_use_kbtu%2Cdistrict_steam_use_kbtu%2Cannual_maximum_demand_kw%2Cannual_maximum_demand_mm%2Celectric_distribution_utility%2Ctotal_location_based_ghg%2Csite_eui_kbtu_ft&%24where=nyc_borough_block_and_lot+like+%27%251012750050%25%27&%24order=report_year+DESC&%24limit=10",
+    "retrieved_at": "2026-12-08T13:12:59+00:00",
+    "fixture": "fixtures/1012750050.json"
+   }
+  },
+  "zones": {
+   "mn_south_of_96th_centerline": true,
+   "mn_south_of_59th_centerline": true,
+   "icap_special_commercial_abatement_area": null,
+   "coned_jamaica_network": false,
+   "nys_disadvantaged_community": null
+  }
+ },
+ "private": {
+  "coned_account": {
+   "account_class": "commercial",
+   "directly_metered": true,
+   "rolling12_avg_peak_kw": "650",
+   "gas_service_class": "SC-2",
+   "sbc_paid": true
+  },
+  "building": {
+   "is_multifamily_per_coned": false,
+   "commercial_share_of_mixed_use": null,
+   "in_operation_more_than_1yr": true,
+   "customer_controls_hvac": true,
+   "existing_equipment_fully_operational": true,
+   "gut_renovation": false,
+   "new_construction": false,
+   "rentable_sf_total": null,
+   "rentable_sf_residential": null,
+   "taxable_assessed_value_usd": null,
+   "sector_for_flextech": "commercial",
+   "annual_energy_expenditure_usd": "900000"
+  },
+  "study": {
+   "planned": true,
+   "study_cost_usd": "80000",
+   "service_type": "ll97_decarbonization_plan",
+   "first_time_flextech_participant": null,
+   "entity_flextech_2yr_total_usd": null
+  },
+  "project": {
+   "total_project_cost_usd": "610000",
+   "requires_dob_permit": true,
+   "planned_capex_usd": "610000",
+   "measures": [
+    {
+     "measure_id": "bas",
+     "rate_id": "bas_electric",
+     "quantity": "400000",
+     "cost_usd": "250000",
+     "peak_kw_saved": null,
+     "replaces": "operational"
+    },
+    {
+     "measure_id": "env",
+     "rate_id": "envelope_steam",
+     "quantity": "900",
+     "cost_usd": "300000",
+     "peak_kw_saved": null,
+     "replaces": "operational"
+    },
+    {
+     "measure_id": "gas",
+     "rate_id": "custom_gas",
+     "quantity": "20000",
+     "cost_usd": "60000",
+     "peak_kw_saved": null,
+     "replaces": "operational"
+    }
+   ]
+  },
+  "prior_incentives": {
+   "applied_or_received_same_project": []
+  },
+  "events": {}
+ }
+}

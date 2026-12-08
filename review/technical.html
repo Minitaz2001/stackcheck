@@ -4,265 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>stackcheck technical state</title>
-<meta name="claude:search" content="A text-only technical memo on a formal-verification build for stacked building incentive programs: the rule semantics as implemented, the test vectors, what agreement between solver and oracle does and does not prove, one open disagreement, the design of the Z3 phase, proposed experiments, and a numbered list of design questions. Black on white, set like a well-typeset engineering memo with tables and code.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<meta name="claude:search" content="Retired pre-P4 design memo for stackcheck; points to the stackcheck docs, which now hold everything it said.">
 <style>
-/* VOICE: a peer's engineering memo, plain and exact
-   IDEA: a typeset design review, text only
-   PICTURE: none by request; tables carry the structure
-   COLOUR and TYPE: black on white (night inverted), one ink-blue for links; Plex Sans + Plex Mono
-   LAYOUT: single 720px column, sticky section row above 900px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#e9e9e6);--mute:light-dark(#5b5b5b,#a3a3a0);--rule:light-dark(#dcdcd8,#2c2d30);--code:light-dark(#f4f4f1,#1b1c1f);--link:light-dark(#1546a8,#8fb1ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 96px}
-h1{font-size:clamp(30px,5vw,42px);line-height:1.08;font-weight:500;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
-h2{font-size:23px;line-height:1.2;font-weight:600;margin:56px 0 12px;text-wrap:balance}
-h3{font-size:17px;font-weight:600;margin:30px 0 6px}
-p,li{max-width:70ch}
-.lede{font-size:18px;color:var(--ink)}
-.meta{color:var(--mute);font-size:14px;margin-bottom:26px}
-a{color:var(--link)}
-code{font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
-pre{font:13.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:14px 16px;border-radius:4px;overflow-x:auto;margin:12px 0 18px}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;margin:12px 0 22px;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
-th{font-weight:600;border-bottom:1.5px solid var(--ink)}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto}
-nav.scroll{display:flex;gap:18px;flex-wrap:nowrap;padding:10px 0;border-block:1px solid var(--rule);margin:0 0 8px;font-size:14px;background:var(--bg)}
-nav.scroll a{flex:none;text-decoration:none}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
-.note{border-left:2px solid var(--ink);padding:2px 0 2px 14px;margin:16px 0}
-ol.asks li{margin:6px 0}
-ul li,ol li{margin:4px 0}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+  :root { --ink:#1d1f21; --mute:#6b6f76; --rule:#e3e3e0; --bg:#fbfbf9; --mark:#f3d34a; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6e6e3; --mute:#9a9ea5; --rule:#33363b; --bg:#16181b; --mark:#8a7420; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 ui-serif, Georgia, serif; }
+  main { max-width:720px; margin:0 auto; padding:56px 24px 80px; }
+  h1 { font:600 24px/1.25 ui-sans-serif, system-ui, sans-serif; margin:0 0 6px; }
+  .tag { display:inline-block; font:600 12px ui-sans-serif, system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase;
+         background:var(--mark); color:#1d1f21; padding:2px 8px; margin-bottom:18px; }
+  p { margin:10px 0; }
+  a { color:inherit; }
+  table { border-collapse:collapse; width:100%; margin:18px 0; font:14px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
+  th { color:var(--mute); font-weight:600; }
+  .mute { color:var(--mute); font-size:14px; }
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <main>
-<h1>stackcheck: where the verification stands, and what to decide before P4</h1>
-<div class="meta">2026-12-08 · repo <code>stackcheck</code> at f6f512b · program year 2026 · technical only, no logistics</div>
-
-<p class="lede">the solver reproduces the oracle exactly on all 47 vectors: every rule status, edge, output, payout and total. that agreement is real, but it's agreement between two encodings by the same author, so it tests the DSL and the plumbing more than the reading of the law. the most useful part of P4 isn't the theorems in the handoff, half of which hold by construction. it's using Z3 to diff independent encodings rule by rule, plus a mutation run to measure how much the 47 vectors can actually detect.</p>
-
-<nav class="scroll" aria-label="sections">
-<a href="#state">state</a><a href="#semantics">semantics</a><a href="#ir">rules</a><a href="#vectors">vectors</a><a href="#proves">what it proves</a><a href="#d1">D1</a><a href="#p4">P4 design</a><a href="#experiments">experiments</a><a href="#notes">contract notes</a><a href="#refs">reference</a><a href="#asks">questions</a>
-</nav>
-
-<h2 id="state">state by phase</h2>
-<div class="scroll">
-<table class="stack">
-<thead><tr><th>phase</th><th>module</th><th>result</th><th>what the pass actually shows</th></tr></thead>
-<tbody>
-<tr><td>P1</td><td><code>dsl.py</code> (826 lines)</td><td>227/227 acceptance, 14/14 held-out, 28/28 own</td><td>parser and Kleene evaluator match the contract on hand-written truth tables. the 14 held-out tests were never shown to the builder.</td></tr>
-<tr><td>P2</td><td><code>enrich.py</code> (153)</td><td>24/24, 17 vectors over 12 fixtures exact</td><td>a port of the reference enrichment in <code>tools/build_vectors.py</code>, same author. proves the port, nothing independent. acceptable because enrichment is data policy, not law.</td></tr>
-<tr><td>P3</td><td><code>solve.py</code> (361)</td><td>39/51 vector tests; 12 fail, all D1</td><td>a generic interpreter of rule_dsl.md §3/§3a/§5a, written without opening the oracle. it agrees with the hand-coded oracle on every compared key.</td></tr>
-<tr><td>P4</td><td><code>z3enc.py</code>, T1–T7</td><td>not started</td><td>design questions below</td></tr>
-<tr><td>P5</td><td><code>dossier.py</code></td><td>not started</td><td>wording fixed by the gate (HANDOFF.md)</td></tr>
-</tbody>
-</table>
-</div>
-<p>suite: 338 passed, 12 failed (D1). gates G0–G8 pass: 58 rules, 171 citations verified verbatim on their page, 262 factor and rate rows verified, 17 DAG edges, 31 ambiguity entries, 47 vectors, 168 DSL expressions parse and resolve.</p>
-
-<h2 id="semantics">semantics as implemented</h2>
-<p>values are typed before evaluation: <code>Decimal</code> (default context, precision 28, ROUND_HALF_EVEN, set explicitly), bool, str, date, list, and a singleton <code>UNKNOWN</code>. the resolver converts by walking <code>building_state.json</code> (leaves that <code>$ref</code> money, decimal or date; integer and number become Decimal), never by pattern-matching, so BBLs and BINs stay strings. params are decimal strings in the YAML and convert one level deep.</p>
-<p>logic is strong Kleene: <code>false and X</code> is false and <code>true or X</code> is true without reading X, otherwise UNKNOWN propagates. any comparison or arithmetic involving UNKNOWN is UNKNOWN, and division by zero is UNKNOWN. <code>if</code> is lazy and reads only the selected branch; an UNKNOWN condition returns UNKNOWN and reads neither branch. <code>known</code>, <code>is_true</code> and <code>is_false</code> are two-valued. <code>coalesce</code> falls back between data sources only.</p>
-<h3>one rule, one mode</h3>
-<pre><code>1. lets, in order (visible to everything after)
-2. effective_window: as_of outside [start, end] → FALSE (WINDOW_CLOSED)
-3. preconditions: Kleene AND, left to right, stop at the first FALSE
-4. exceptions: any TRUE → FALSE; else any UNKNOWN → PENDING
-5. if not FALSE: evaluate payout_formula and every cap
-     any UNKNOWN → PENDING   (§3a "unknown amounts")
-     TRUE → amount = min(formula, caps…)
-6. edges: FALSE → all DEAD; else per edge from private.events.*
-     both dates known: SATISFIED or VIOLATED; either unknown: OPEN
-     any FATAL VIOLATED → outcome forced FALSE
-7. payout = amount if TRUE, 0 if FALSE, UNKNOWN if PENDING
-8. outputs: always evaluated (pure), lets in scope</code></pre>
-<p>rules run in topological order of their <code>outputs.&lt;RULE&gt;.</code> references, so a FATAL-forced FALSE is what downstream readers see. each vector is evaluated twice. CONSERVATIVE uses the rules as written. UPSIDE substitutes each <code>upside_assumptions.replace</code>, only inside the rule that declares it, and every <code>outputs.*</code> read returns the upside result (§5a). the totals are STK-TOT-001's payout in each mode.</p>
-<p>missing inputs are the UNKNOWN state-root leaves the evaluator actually reached while evaluating a PENDING rule, plus, transitively, the missing inputs of each PENDING rule it references. because step 5 runs for PENDING rules too, their amount inputs count as missing. this was the one fix P3 needed; it follows the contract text, which I tightened to say so.</p>
-
-<h2 id="ir">the rules</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>file</th><th class="n">rules</th><th>content</th></tr></thead>
-<tbody>
-<tr><td><code>ll97.yaml</code> + <code>ll97_factors.yaml</code></td><td class="n">13</td><td>coverage (CBL operative, statutory test as cross-check), pathway, limits for 60 ESPM types × 4 periods, emissions with 2024–29 and 2030–34 coefficients, excess and late-report penalties</td></tr>
-<tr><td><code>flextech.yaml</code></td><td class="n">10</td><td>window, eligibility, SBC, exclusions (tenant without HVAC control, lighting-only), cost-share with a cap of min($500k, 20% of energy spend), $1M entity warning, FATAL application-before-work edge</td></tr>
-<tr><td><code>coned_ci.yaml</code> + <code>coned_rates.yaml</code></td><td class="n">18</td><td>PY2026 window, 10-15 completion, account gates (100 kW electric, gas), multifamily and same-project exclusions, per-measure payout, 50% and $1M caps, 3 FATAL install edges, NWS Jamaica bonus</td></tr>
-<tr><td><code>icap.yaml</code></td><td class="n">12</td><td>traps only: preliminary filing vs permit (FATAL <code>&lt;=</code> statute, RISK <code>&lt;</code> DOF), residential bar at ≥20%, Manhattan areas, 30% AV minimum, 115% base, exempt lots</td></tr>
-<tr><td><code>stacking.yaml</code></td><td class="n">5</td><td>same-project warning (FlexTech study and ConEd measures, distinct projects per the gate), NWS project-cost cap, shared point of no return, LL97 shown beside rather than netted, stack total</td></tr>
-<tr><td><code>policy.yaml</code></td><td class="n">9 policies</td><td>LL84 row choice and NA handling, absent from CBL, GFA basis, peak hint, ICAP AV and residential proxies, zones, as_of</td></tr>
-</tbody>
-</table>
-</div>
-<p>the gate decisions that matter for the math: A-STACK-FLEXTECH-CONED was flipped, so STK-TOT-001 is <code>ce + ft</code> in both modes, which takes O1 from $305k to $345k and O3 from $104k to $128k. A-CE-AFTER-OCT15 was accepted: CE-PAY-001 carries the precondition <code>if(is_true(outputs.CE-TIME-001.fires), true, null)</code>, so after 10-15 it is PENDING, never FALSE, and upside replaces <code>CE-TIME-001.fires</code> with <code>true</code>. A-CE-SAMEDAY is strict <code>&lt;</code>. A-LL84-NA-ZERO reads NA as 0 when any energy field on the row is numeric.</p>
-
-<h2 id="vectors">the 47 vectors</h2>
-<p>there are 12 real public-only lots (as_of 2026-03-01, all $0 because no owner answers), 5 real lots with synthetic owner answers, and 30 boundary, cap and exclusion vectors. the comparison is a subset match: exact strings for statuses and edges, exact Decimal equality for outputs, payouts and totals, and <code>missing_includes ⊆ missing_inputs</code>. a key the solver reports that isn't in <code>expect</code> doesn't count against it.</p>
-<div class="scroll">
-<table class="stack">
-<thead><tr><th>id</th><th>pins</th><th class="n">cons</th><th class="n">upside</th></tr></thead>
-<tbody>
-<tr><td>O1</td><td>295 Madison stack: 50% cap binds, same-project warning, ICAP open point of no return</td><td class="n">345,000</td><td class="n">345,000</td></tr>
-<tr><td>O4</td><td>O1 at 2026-12-08: completion after 10-15 → ConEd PENDING</td><td class="n">40,000</td><td class="n">345,000</td></tr>
-<tr><td>O2</td><td>89-30 161 St, Jamaica confirmed: NWS custom + prescriptive</td><td class="n">112,100</td><td class="n">112,100</td></tr>
-<tr><td>O5</td><td>O2 at 2026-12-08</td><td class="n">0</td><td class="n">112,100</td></tr>
-<tr><td>O3</td><td>310 Tiffany: peak unknown → electric PENDING, gas pays, FT 20% cap</td><td class="n">128,000</td><td class="n">128,000</td></tr>
-<tr><td>B01–B04, B22</td><td>LL97 coverage equality points: 25,000 / 25,001; two buildings at 50,000 / 50,001; count unknown at 60k</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B05 / B06</td><td>peak 100 vs 100.01 kW ("over 100 kW")</td><td class="n">0 / 35,000</td><td class="n">0 / 35,000</td></tr>
-<tr><td>B07 / B08</td><td>residential 20.0% vs 19.99% ("twenty percent or more")</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B09 / B10</td><td>custom NWS 15 vs 14.99 kW ("15 kW or greater")</td><td class="n">65,000 / 35,000</td><td class="n">same</td></tr>
-<tr><td>B11 / B12</td><td>ICAP preliminary the day after vs before the permit</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B13, B30</td><td>install on NTP day → FATAL; in Jamaica the NWS bonus dies with the base</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B14–B17</td><td>caps: $1M account-year, measure cost, FT $500k, NWS project cost</td><td class="n">1M / 53.5k / 500k / 40k</td><td class="n">same</td></tr>
-<tr><td>B18</td><td>mixed-use scope_share 0.6 applied before the 50% cap</td><td class="n">18,000</td><td class="n">18,000</td></tr>
-<tr><td>B19</td><td>as_of 2031: PY2026 windows closed</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B20 / B21</td><td>pathways CP1, CP2</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B23–B27</td><td>exclusions: multifamily, prior NYSERDA, tenant w/o HVAC, lighting-only, study before application</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>B28 / B29</td><td>ConEd application 2026-12-31 vs 2027-01-01 (as_of 2027-01-10)</td><td class="n">0 / 0</td><td class="n">35,000 / 0</td></tr>
-</tbody>
-</table>
-</div>
-<p>the R-* lots exercise coverage, LL84 row policy, pathways, ICAP traps and the CBL-vs-statute flag, all at $0 in both stacks. the expected missing inputs for them are hand-written, which is where D1 comes from.</p>
-
-<h2 id="proves">what the agreement does and doesn't prove</h2>
-<p>it shows that the YAML rules plus the DSL semantics reproduce a second, hand-coded implementation of the same reading. the two share an author, a session and a mental model of the sources. so agreement rules out errors of mechanics: typing, Kleene propagation, edge activation, upside scope, cap order, topological propagation. it does not rule out errors of reading, like a wrong operator copied faithfully into both, a misread clause, or a missing exception. the G2/G3 gates narrow this a little, since every citation quote and every factor row is verified verbatim on its page. but a verified quote can still be encoded wrong.</p>
-<p class="note">to put it sharply: right now the only independent check on the reading is your review. everything in P4 as specified tests internal consistency. the blind re-encoding experiment below is the one thing that would test the reading without you.</p>
-
-<h2 id="d1">D1: study cost absent from missing inputs</h2>
-<p>on all 12 R-* vectors, <code>missing_inputs</code> lacks <code>private.study.study_cost_usd</code>. FT-PAY-001's payout is:</p>
-<pre><code>sector       = private.building.sector_for_flextech
-rate         = if(sector == 'multifamily_affordable', …, if(… 'industrial', …, params.rate_commercial))
-hospital_tier = if(sector == 'safety_net_hospital'
-                     and private.study.first_time_flextech_participant == true,
-                   min(study_cost, cap1)*rate1 + max(0, study_cost - cap1)*rate_commercial,
-                   study_cost * rate)
-payout_formula: hospital_tier
-caps: params.cap_per_project_usd,
-      params.cap_share_of_annual_energy_expenditure * private.building.annual_energy_expenditure_usd</code></pre>
-<p>with sector UNKNOWN the condition is UNKNOWN, and the lazy <code>if</code> returns UNKNOWN without reading either branch. study cost appears only in the branches, so it's never reached. the caps are read, which is why annual energy expenditure does show up. the expected value isn't the oracle's: <code>derive_expected.py</code> computes no missing inputs at all, and <code>build_vectors.py</code> hand-sets <code>missing_includes</code> for real public vectors from the product intuition that an owner with nothing filled in should be asked for the study cost. no status, payout or total differs. it affects owner questions only.</p>
-<div class="scroll">
-<table class="stack">
-<thead><tr><th>option</th><th>change</th><th>cost</th></tr></thead>
-<tbody>
-<tr><td>1. both-branch reads</td><td>contract: an UNKNOWN <code>if</code> condition also walks both branches <em>for reads only</em>; the value stays UNKNOWN</td><td>more questions, and sometimes irrelevant ones: the hospital-tier inputs would be asked of offices. values unchanged; Z3 unaffected (reads aren't encoded).</td></tr>
-<tr><td>2. fix the expectation</td><td>keep the contract; drop study cost from the hand-written list</td><td>the owner learns about study cost only after answering sector. the dossier interview becomes staged implicitly.</td></tr>
-<tr><td>3. staged interview, explicit</td><td>keep the contract; P5 renders missing inputs as rounds (answer these, re-solve, next round)</td><td>the most faithful to lazy semantics; costs a re-solve loop in the dossier.</td></tr>
-</tbody>
-</table>
-</div>
-<p>my pick shifted while I wrote this up. option 1 asks everything any branch could need, including branches that can't apply. option 3 asks only what is actually blocking right now, and the solver already computes exactly that. I'd take 2+3: fix the hand-written expectation and stage the interview in P5. the deeper fix is to make missing inputs oracle-derived instead of hand-written, so this field gets the same independence as the others.</p>
-
-<h2 id="p4">P4 design: Z3 encoding and the theorems</h2>
-<h3>encoding</h3>
-<p>each leaf is a pair (value, known) and each boolean a pair (is_true, is_false) with <code>¬(t ∧ f)</code>. enumerated fields (ESPM type, rate_id, sector, pathway) become finite sorts, so <code>factor()</code> and <code>rate()</code> turn into if-chains over table rows. <code>sum_over</code> needs a bound: lists become fixed-length arrays plus a length variable, unrolled to K. I'd propose K = 4 measures and K = 6 property uses for proofs, with random property tests beyond K. bounded proofs are proofs about bounded lists only, and the report should say so.</p>
-<h3>arithmetic is almost linear, not quite</h3>
-<p>I checked every multiplication in the rules. almost every product is variable × constant (kWh × coefficient, quantity × rate, GFA × factor once the type is fixed), and everything is piecewise-linear through <code>if</code>/<code>min</code>/<code>max</code>, so linear real arithmetic decides it. the exceptions are in CE-PAYE-001 and CE-PAYG-001: <code>min(usd_per_unit × quantity, cost) × scope_share</code>, which is bilinear because <code>scope_share</code> is a variable. the ICAP residential share is a division (<code>res/total ≥ 0.20</code>); it linearizes as <code>res ≥ 0.20·total</code> given <code>total &gt; 0</code>, with division by zero as UNKNOWN. for scope_share there are three routes:</p>
-<ul>
-<li>discretize it to a grid such as {0, 0.25, 0.5, 0.6, 0.75, 1} for proofs, and property-test continuous values (my pick: decidable, fast, and the grid includes B18's 0.6)</li>
-<li>let nlsat handle the bilinear terms with a timeout and report any unknowns</li>
-<li>prove per fixed share value, which is the grid with extra steps</li>
-</ul>
-<h3>Decimal vs rationals for T7</h3>
-<p>Z3 Reals are exact rationals; the evaluator rounds at 28 significant digits. the only operation that rounds is division, used today only in the residential share. a <em>comparison</em> can't diverge: with integer square feet below 10⁹, <code>|res/total − 0.2| ≥ 1/(5·total) &gt; 10⁻¹⁰</code> whenever it is nonzero, far above the 28-digit rounding error. <em>output values</em> can differ in the 28th digit, so T7 should compare Z3's rational rounded half-even to 28 significant digits against the Decimal. that makes it exact equality under a stated mapping, not a tolerance.</p>
-<h3>audit of T1–T7 as written in HANDOFF.md</h3>
-<div class="scroll">
-<table class="stack">
-<thead><tr><th>theorem</th><th>status</th><th>what it can find</th></tr></thead>
-<tbody>
-<tr><td>T1 sequencing</td><td>true by construction (step 6 forces FALSE)</td><td>bugs in the implementation or the encoding, not in the rules</td></tr>
-<tr><td>T2 payout ≤ caps</td><td>true by construction (min)</td><td>same</td></tr>
-<tr><td>T2 CE + NWS ≤ project cost</td><td>follows from CE-NWS-001's cap <code>total_project_cost − CE-PAY-001.payout</code> when that's ≥ 0. if the base exceeds project cost the cap goes negative and the bonus is negative, which the theorem would catch.</td><td>a real check: worth keeping, and probably worth a <code>max(0, …)</code> question</td></tr>
-<tr><td>T2 STK total ≤ program sum</td><td>it's an equality by construction (<code>ce + ft</code>)</td><td>nothing</td></tr>
-<tr><td>T2 cons ≤ upside</td><td><em>not</em> by construction: an upside replace could lower a value</td><td>a real check, cheap in Z3 (two copies of the state)</td></tr>
-<tr><td>T3 one outcome; exclusion forces FALSE; no TRUE with UNKNOWN payout</td><td>encoding well-formedness plus step 4/5 by construction</td><td>implementation bugs</td></tr>
-<tr><td>T4 traceability</td><td>structural, on dossier output</td><td>unsourced dossier lines</td></tr>
-<tr><td>T5 information monotonicity</td><td><strong>as specified it fails, and its exemption list empties it</strong> (below)</td><td>needs restating</td></tr>
-<tr><td>T6 boundaries</td><td>fuzz equality, ±ε, ±1 day at each <code>operator_text</code></td><td>operator copy errors only where the vector and the rule were written apart. here they weren't, so it is regression.</td></tr>
-<tr><td>T7 equivalence</td><td>Python ≡ Z3 on ≥10k random states plus all golden and boundary states</td><td>encoder or evaluator bugs; necessary to trust any Z3 proof</td></tr>
-</tbody>
-</table>
-</div>
-<h3>T5 needs restating</h3>
-<p>two problems, both checked against the rule files. first, filling an UNKNOWN <em>event date</em> can legitimately flip TRUE→FALSE: CE-PAY-001 is TRUE with an OPEN FATAL edge, the owner supplies an install date equal to the NTP date, the edge goes VIOLATED and the rule is forced FALSE. that is the designed behaviour, and it breaks T5 as written for every rule with a FATAL edge (CE-PAY-001, CE-NWS-001, FT-PAY-001, ICAP-SEQ-001). second, the syntactic exemption ("skip rules that use <code>known</code>, <code>is_true</code>, <code>is_false</code>, <code>coalesce</code>") removes 24 of 58 rules directly and 33 transitively through <code>outputs</code> references. of the 9 payout rules, only FT-PAY-001 survives the transitive cut, and it has a FATAL edge. so the specified T5 tests no money rule at all.</p>
-<p>proposed restatement, proved semantically in Z3 rather than skipped syntactically:</p>
-<ul>
-<li><strong>T5a, pre-edge monotonicity:</strong> for states s ⊑ s′ (s′ fills some UNKNOWN leaves of s), the outcome before edges never flips TRUE↔FALSE. this is checked per rule with two state copies and the refinement constraint. rules that fail get a counterexample, not a skip, and each failure is either intended (like the CE-TIME idiom) or a finding.</li>
-<li><strong>T5b, edges are a one-way door:</strong> filling event dates can only move TRUE/PENDING→FALSE through a FATAL VIOLATED edge, never FALSE→TRUE. that's exactly the "point of no return" the dossier promises, stated as a theorem.</li>
-</ul>
-
-<h2 id="experiments">proposed experiments</h2>
-<h3>mutation analysis: how much can the 47 vectors detect?</h3>
-<p>generate mutants of the rules mechanically and count how many the vector suite kills (any compared key changes):</p>
-<ul>
-<li>operator swaps (<code>&lt;</code>↔<code>&lt;=</code>, <code>&gt;</code>↔<code>&gt;=</code>)</li>
-<li>dropping one precondition or exception</li>
-<li>dropping one cap</li>
-<li>FATAL↔RISK</li>
-<li>each param nudged by one unit in its last digit</li>
-<li><code>and</code>↔<code>or</code></li>
-</ul>
-<p>survivors are either equivalent mutants or holes in coverage, and each hole becomes a vector. cheap: about a few hundred mutants × 47 vectors × 2 ms. the kill rate is the honest number behind "47 vectors", and right now nobody knows it. my forecast: overall kill rate ≥ 80% at p ≈ 0.5. operator swaps on <em>every</em> threshold all killed at p ≈ 0.35, because of the 16 rules carrying <code>operator_text</code>, about half have no equality vector and their swaps should survive: CE-TIME-001's 10-15 completion date, CE-NWS-004's deadlines, FT-ELIG-003's "more than one year", FT-TIME-001's two years, ICAP-SEQ-002's 30 days, and ICAP-MIN-001's four years.</p>
-<h3>blind re-encoding plus a Z3 rule diff: the test of the reading</h3>
-<p>give a fresh-context model only the pinned source text, <code>rule_dsl.md</code>, the schema, and the rule ids, titles and citations (no expressions, params or notes), and have it write the expressions. then use Z3 to check, rule by rule, whether its encoding and mine are equivalent over all states. each counterexample is a concrete building state where the two readings disagree, and you adjudicate it against the quote. that's a rule-level semantic diff, which no amount of vector agreement gives.</p>
-<p>who should re-encode is a tradeoff. a fresh Opus context is competent but shares my priors, so its errors correlate with mine. a different-family local model is independent but noisy, so triage cost goes up. I'd start with a fresh frontier context on ConEd only, its 18 rules, because it carries most of the dollars and all the FATAL install edges. correlated misreadings are the residual risk, and the triage stays small enough to finish. forecast: at least one ConEd rule disagreement that survives triage as a genuine misreading on my side, p ≈ 0.55.</p>
-<h3>T8: invariants from you</h3>
-<p>three to five properties you believe from the program documents, written before you look at my rules. for example: "no ConEd payout when install precedes NTP", or "FlexTech never pays more than half a commercial study". Z3 checks each against the encoding. they're the cheapest independent oracle available, because you hold the only reading I didn't write.</p>
-
-<h2 id="notes">smaller notes on the contract</h2>
-<ul>
-<li>§5a says upside "treats a PENDING rule's UNKNOWN leaf as satisfied only when an upside assumption names that leaf". the solver implements upside purely by substitution, and since every <code>with</code> is a known expression, the clause is implied. no vector separates the two readings. I'd delete the clause or add a vector that shows it doing work.</li>
-<li>CE-PAY-001's <code>if(is_true(outputs.CE-TIME-001.fires), true, null)</code> is a deliberate FALSE→UNKNOWN collapse, encoding A-CE-AFTER-OCT15. it's the only idiom of its kind, and it's why that rule never goes FALSE on timing alone.</li>
-<li>CE-NWS-001's cap <code>total_project_cost − CE-PAY-001.payout</code> has no <code>max(0, …)</code>. if bad inputs ever make the base exceed project cost, the bonus goes negative. T2 would find this; whether to clamp is a rules decision.</li>
-<li>P1 made choices the contract leaves open, now load-bearing: <code>min</code>/<code>max</code> need ≥2 args; a literal <code>x in null</code> is a parse error, while a null-valued list path yields UNKNOWN; <code>2 in [null, 1]</code> is UNKNOWN; <code>==</code> across kinds raises; <code>known(x)</code> records an UNKNOWN read. the last one matters for missing inputs: a <code>known()</code> relevance gate in a PENDING rule will ask the owner for that leaf.</li>
-<li>missing inputs depend on precondition order only through short-circuiting, and only for FALSE rules, which report none. so for PENDING rules the set is order-independent within the preconditions, and order-dependent only through lazy <code>if</code> (D1).</li>
-</ul>
-
-<h2 id="refs">reference</h2>
-<h3>files</h3>
-<div class="scroll">
-<table>
-<thead><tr><th>path</th><th>role</th></tr></thead>
-<tbody>
-<tr><td><code>handoff/v0.1/schema/rule_dsl.md</code></td><td>the contract (§3 Kleene, §3a evaluation, §4 thresholds, §5a upside)</td></tr>
-<tr><td><code>handoff/v0.1/HANDOFF.md</code></td><td>phases, T1–T7 as originally specified, dossier wording, known limits</td></tr>
-<tr><td><code>handoff/v0.1/ambiguity_log.md</code></td><td>31 entries, gate decision table at top</td></tr>
-<tr><td><code>handoff/v0.1/rules/*.yaml</code></td><td>58 rules, 9 policies, factor and rate tables</td></tr>
-<tr><td><code>handoff/v0.1/test_vectors/golden_bbls.json</code></td><td>47 vectors; <code>expect</code> from <code>tools/derive_expected.py</code>, <code>missing_includes</code> hand-set in <code>tools/build_vectors.py</code></td></tr>
-<tr><td><code>build/stackcheck/{dsl,enrich,solve}.py</code></td><td>P1–P3</td></tr>
-<tr><td><code>build/DISAGREEMENTS.md</code></td><td>D1</td></tr>
-<tr><td><code>BACKLOG.md</code></td><td>v0.2 corpus swap (PY2027 ConEd), SMB source, full PON text</td></tr>
-</tbody>
-</table>
-</div>
-<h3>pinned sources (31, sha256-locked)</h3>
-<p>LL97: Local Law 97/2019 as enacted; 1 RCNY 103-14 and 103-18; DOB Article 320 Info Guide; CBL filing year 2026 (xlsx) and matrix; DOB enforcement guide and LL97 page. ConEd: C&I EE&E Program Manual 2026 (40 pp), 2026 Incentive Fact Sheet, application, Neighborhood Program summary, C&I page. NYSERDA: PON 4192 summary (12 pp), revisions, Attachments B-2 and B-3, FlexTech eligibility, timeline and fact sheets. ICAP: DOF rules adopted 2025-09-18, DOF page, RPTL 489-aaaaaa through -gggggg (489-bbbbbb partial). data: PLUTO (Socrata 64uk-42ks) and LL84 2022+ (5zyy-y8am) metadata.</p>
-<h3>known limits carried into P4</h3>
-<p>PY2026 only. LL97 from LL84 as reported. ConEd's 100 kW test is per account and unknowable from public data. zones are hand-set. ICAP is warnings only, and the no-permit path is RISK only because the grammar has no deadline-offset edge. any run after 2026-10-15 shows ConEd at $0 conservative.</p>
-
-<h2 id="asks">questions</h2>
-<ol class="asks">
-<li>D1: option 1 (both-branch reads), 2 (fix the expectation), 3 (staged interview), or my 2+3?</li>
-<li>should the oracle also compute missing inputs, so <code>missing_includes</code> stops being hand-set?</li>
-<li>replace T5 with T5a (pre-edge monotonicity, proved per rule) plus T5b (edges as a one-way door)?</li>
-<li>are bounds of K = 4 measures and K = 6 property uses acceptable for the bounded proofs?</li>
-<li>scope_share: discretize to a grid for proofs, or leave the bilinear terms to nlsat with timeouts?</li>
-<li>T7 equality as Z3 rational rounded half-even to 28 significant digits vs Decimal: agreed?</li>
-<li>report T1, T2-caps, T2-STK and T3 as implementation checks, separate from evidence about the rules?</li>
-<li>run the mutation analysis on the 47 vectors before or alongside P4?</li>
-<li>run the blind ConEd re-encoding with a Z3 rule diff, and with which re-encoder: a fresh frontier context or a local model?</li>
-<li>will you write 3–5 domain invariants (T8) from your own reading, before looking at the rules?</li>
-<li>CE-NWS-001's cap: clamp it with <code>max(0, …)</code>, or leave it as written and let T2 flag it?</li>
-<li>§5a's "names that leaf" clause: delete it as implied by substitution, or add a vector where it does work?</li>
-</ol>
+  <span class="tag">retired 2026-12-08</span>
+  <h1>stackcheck technical state</h1>
+  <p>This was the design memo written before phase P4: where verification stood, what Z3 should prove, and the
+  questions to decide first. Every question in it has since been decided, and every proposal built and run, so the
+  memo is retired rather than kept in step.</p>
+  <p><strong><a href="https://claude.ai/artifact/EszJFvgZcgUqzkNRug9LJM">Open the stackcheck docs →</a></strong> It
+  covers the tool (CLI, dossier, worked examples), theorem results, mutation, the blind diff, every disagreement and its
+  decision, and the DSL spec.</p>
+  <table>
+    <thead><tr><th>memo section</th><th>where it lives now</th></tr></thead>
+    <tbody>
+      <tr><td>state by phase</td><td>README (tool) and HANDOFF, build phases</td></tr>
+      <tr><td>semantics as implemented, one rule one mode</td><td>rule_dsl §3, §3a (now three modes: floor, planning, upside)</td></tr>
+      <tr><td>D1, missing inputs</td><td>DISAGREEMENTS D1 (resolved)</td></tr>
+      <tr><td>P4 design: encoding, linear vs bilinear arithmetic, Decimal vs rationals</td><td>BRIEF_P4, THEOREMS (T7 exactness)</td></tr>
+      <tr><td>audit of T1–T7, restating T5</td><td>THEOREMS (T5a / T5b as adopted; T8, T9 added)</td></tr>
+      <tr><td>proposed experiments: mutation, blind re-encoding, T8</td><td>MUTATION, BLIND_DIFF, THEOREMS</td></tr>
+      <tr><td>smaller notes on the contract</td><td>DISAGREEMENTS D2, D8, D11 and the gate picks</td></tr>
+      <tr><td>pinned sources, known limits</td><td>README, known limits; HANDOFF, known limits</td></tr>
+      <tr><td>questions</td><td>DISAGREEMENTS: every one decided at the 2026-12-08 gate</td></tr>
+    </tbody>
+  </table>
+  <p class="mute">The full memo text is in the repository history (review/technical.html before 2026-12-08).</p>
 </main>
 </body>
 </html>

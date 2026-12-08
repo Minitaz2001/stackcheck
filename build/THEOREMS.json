@@ -11,29 +11,29 @@
   {
    "theorem": "T1",
    "name": "CE-PAY-001",
-   "mode": "CONSERVATIVE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.31,
    "tier": "schema"
   },
   {
    "theorem": "T1",
    "name": "CE-NWS-001",
-   "mode": "CONSERVATIVE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.37,
+   "seconds": 0.19,
    "tier": "schema"
   },
   {
    "theorem": "T1",
    "name": "FT-PAY-001",
-   "mode": "CONSERVATIVE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -44,7 +44,7 @@
   {
    "theorem": "T1",
    "name": "ICAP-SEQ-001",
-   "mode": "CONSERVATIVE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -55,6 +55,61 @@
   {
    "theorem": "T1",
    "name": "CE-PAY-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.31,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "CE-NWS-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "FT-PAY-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "ICAP-SEQ-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "CE-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.31,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "CE-NWS-001",
    "mode": "UPSIDE",
    "status": "PROVED",
    "method": "exact",
@@ -65,24 +120,13 @@
   },
   {
    "theorem": "T1",
-   "name": "CE-NWS-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.37,
-   "tier": "schema"
-  },
-  {
-   "theorem": "T1",
    "name": "FT-PAY-001",
    "mode": "UPSIDE",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -93,6 +137,50 @@
    "method": "exact",
    "detail": "",
    "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "CE-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.32,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "CE-NWS-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.4,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "FT-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "LL97-PEN-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
    "seconds": 0.01,
    "tier": "schema"
   },
@@ -104,7 +192,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.41,
    "tier": "schema"
   },
   {
@@ -115,13 +203,299 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.37,
+   "seconds": 0.38,
    "tier": "schema"
   },
   {
    "theorem": "T2-caps",
    "name": "FT-PAY-001",
    "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "LL97-PEN-002",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "CE-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.32,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "CE-NWS-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.36,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "FT-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "LL97-PEN-002",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-STK",
+   "name": "STK-TOT-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.19,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-STK",
+   "name": "STK-TOT-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.19,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-STK",
+   "name": "STK-TOT-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.19,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-TIME-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-ELIG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-ELIG-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-ELIG-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-INFO-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-ELIG-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-ELIG-005",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-ELIG-006",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-EXCL-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-PAYE-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-known-payout",
+   "name": "CE-PAYE-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.07,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-exclusion",
+   "name": "CE-EXCL-001 => not CE-PAYE-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-exclusion",
+   "name": "CE-EXCL-002 => not CE-PAYE-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-PAYG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-known-payout",
+   "name": "CE-PAYG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-exclusion",
+   "name": "CE-EXCL-001 => not CE-PAYG-001",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -130,42 +504,163 @@
    "tier": "schema"
   },
   {
-   "theorem": "T2-caps",
-   "name": "LL97-PEN-002",
-   "mode": "CONSERVATIVE",
+   "theorem": "T3-exclusion",
+   "name": "CE-EXCL-002 => not CE-PAYG-001",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
-   "theorem": "T2-caps",
+   "theorem": "T3-one-outcome",
    "name": "CE-PAY-001",
-   "mode": "UPSIDE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.17,
    "tier": "schema"
   },
   {
-   "theorem": "T2-caps",
+   "theorem": "T3-known-payout",
+   "name": "CE-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.16,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-NWS-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-NWS-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
    "name": "CE-NWS-001",
-   "mode": "UPSIDE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.37,
+   "seconds": 0.19,
    "tier": "schema"
   },
   {
-   "theorem": "T2-caps",
+   "theorem": "T3-known-payout",
+   "name": "CE-NWS-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "CE-NWS-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-ELIG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-ELIG-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-ELIG-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-EXCL-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
    "name": "FT-PAY-001",
-   "mode": "UPSIDE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -174,9 +669,339 @@
    "tier": "schema"
   },
   {
-   "theorem": "T2-caps",
+   "theorem": "T3-known-payout",
+   "name": "FT-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-exclusion",
+   "name": "FT-EXCL-001 => not FT-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-exclusion",
+   "name": "FT-EXCL-002 => not FT-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-CAP-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-TIME-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-COV-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "FT-INFO-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-EXCL-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-SEQ-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-SEQ-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-SEQ-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-EXCL-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-EXCL-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-MIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-INFO-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-INFO-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "ICAP-SEQ-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-COV-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-COV-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-PATH-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-ESPM-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-LIM-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-LIM-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-LIM-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-EMI-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-EMI-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-PEN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-known-payout",
+   "name": "LL97-PEN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
    "name": "LL97-PEN-002",
-   "mode": "UPSIDE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -185,9 +1010,42 @@
    "tier": "schema"
   },
   {
-   "theorem": "T2-STK",
-   "name": "STK-TOT-001",
-   "mode": "CONSERVATIVE",
+   "theorem": "T3-known-payout",
+   "name": "LL97-PEN-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "LL97-PEN-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-known-payout",
+   "name": "LL97-PEN-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "STK-EXCL-001",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -196,14 +1054,58 @@
    "tier": "schema"
   },
   {
-   "theorem": "T2-STK",
-   "name": "STK-TOT-001",
-   "mode": "UPSIDE",
+   "theorem": "T3-one-outcome",
+   "name": "STK-CAP-001",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.18,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "STK-SEQ-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "STK-INFO-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-one-outcome",
+   "name": "STK-TOT-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.06,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T3-known-payout",
+   "name": "STK-TOT-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.21,
    "tier": "schema"
   },
   {
@@ -214,7 +1116,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -236,7 +1138,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -280,7 +1182,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -313,7 +1215,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -335,7 +1237,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -379,7 +1281,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -401,7 +1303,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -412,7 +1314,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -423,7 +1325,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.17,
+   "seconds": 0.16,
    "tier": "schema"
   },
   {
@@ -434,7 +1336,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.17,
    "tier": "schema"
   },
   {
@@ -456,7 +1358,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -467,7 +1369,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.22,
+   "seconds": 0.2,
    "tier": "schema"
   },
   {
@@ -478,7 +1380,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.38,
+   "seconds": 0.35,
    "tier": "schema"
   },
   {
@@ -511,7 +1413,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -522,7 +1424,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -555,7 +1457,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -566,7 +1468,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -577,7 +1479,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -599,7 +1501,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -610,7 +1512,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -654,7 +1556,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -698,7 +1600,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -709,7 +1611,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -775,7 +1677,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -786,7 +1688,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -863,7 +1765,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -918,7 +1820,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -929,7 +1831,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -951,7 +1853,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.19,
+   "seconds": 0.2,
    "tier": "schema"
   },
   {
@@ -962,7 +1864,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.24,
    "tier": "schema"
   },
   {
@@ -1127,7 +2029,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1171,7 +2073,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1248,7 +2150,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1270,7 +2172,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.19,
    "tier": "schema"
   },
   {
@@ -1281,7 +2183,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.37,
+   "seconds": 0.36,
    "tier": "schema"
   },
   {
@@ -1292,7 +2194,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1314,7 +2216,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1391,7 +2293,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1402,7 +2304,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1413,7 +2315,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1457,7 +2359,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1479,7 +2381,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1490,7 +2392,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1501,7 +2403,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1512,7 +2414,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1578,7 +2480,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1622,7 +2524,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1666,7 +2568,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1688,7 +2590,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1721,7 +2623,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1732,7 +2634,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1765,7 +2667,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.23,
    "tier": "schema"
   },
   {
@@ -1776,7 +2678,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -1787,7 +2689,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1798,7 +2700,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.05,
+   "seconds": 0.04,
    "tier": "schema"
   },
   {
@@ -1809,208 +2711,88 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.23,
+   "seconds": 0.2,
    "tier": "schema"
   },
   {
    "theorem": "T2-NWS",
    "name": "CE-NWS-001 (as written)",
-   "mode": "CONSERVATIVE",
+   "mode": "FLOOR",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
    "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
    "cex": {
-    "as_of": "2026-01-01",
+    "as_of": "UNKNOWN",
     "private.building.existing_equipment_fully_operational": true,
     "private.building.gut_renovation": "UNKNOWN",
     "private.building.is_multifamily_per_coned": false,
     "private.building.new_construction": false,
     "private.coned_account.account_class": "commercial",
     "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "Adult Education",
+    "private.coned_account.gas_service_class": "negotiated",
     "private.coned_account.rolling12_avg_peak_kw": "101",
     "private.events.coned_application_submitted": "2026-01-01",
     "private.events.coned_completion_submitted": "1970-01-01",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.coned_ntp_issued": "1969-12-31",
+    "private.events.coned_nws_pre_mv_complete": "1969-12-31",
+    "private.events.coned_piol_signed": "1969-12-31",
+    "private.events.coned_pre_inspection_complete": "1969-12-31",
     "private.events.equipment_install_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
+    "private.events.equipment_install_start": "1970-01-01",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
     "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "2",
-    "private.project.measures[0].cost_usd": "1.5",
+    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "UNKNOWN",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "0.142857?",
-    "private.project.measures[0].rate_id": "pipe_insul_le2in",
-    "private.project.measures[0].replaces_operational_equipment": true,
+    "private.project.measures[0].quantity": "UNKNOWN",
+    "private.project.measures[0].rate_id": "envelope_gas",
+    "private.project.measures[0].replaces": "UNKNOWN",
     "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "0.5",
-    "private.project.measures[1].peak_kw_saved": "0.00075",
-    "private.project.measures[1].quantity": "0",
-    "private.project.measures[1].rate_id": "anti_sweat_control",
-    "private.project.measures[1].replaces_operational_equipment": true,
+    "private.project.measures[1].cost_usd": "UNKNOWN",
+    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[1].quantity": "UNKNOWN",
+    "private.project.measures[1].rate_id": "pipe_insul_le2in",
+    "private.project.measures[1].replaces": "UNKNOWN",
     "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
+    "private.project.measures[2].cost_usd": "2.666666?",
     "private.project.measures[2].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "UNKNOWN",
-    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[3].scope_share": "UNKNOWN",
+    "private.project.measures[2].quantity": "0.882352?",
+    "private.project.measures[2].rate_id": "envelope_electric",
+    "private.project.measures[2].replaces": "operational",
+    "private.project.measures[2].scope_share": "0.75",
+    "private.project.measures[3].cost_usd": "3",
+    "private.project.measures[3].peak_kw_saved": "0",
+    "private.project.measures[3].quantity": "0.008",
+    "private.project.measures[3].rate_id": "air_compressor",
+    "private.project.measures[3].replaces": "nothing",
+    "private.project.measures[3].scope_share": "0.75",
     "private.project.total_project_cost_usd": "0",
-    "public.pluto.res_area": "0",
+    "public.pluto.res_area": "1",
     "public.zones.coned_jamaica_network": true,
-    "=> CE-PAY-001.payout": "1",
+    "=> CE-PAY-001.payout": "33/16",
     "=> CE-NWS-001.payout": "0"
    },
-   "seconds": 0.4,
+   "seconds": 0.36,
    "tier": "domain"
   },
   {
    "theorem": "T2-NWS",
    "name": "CE-NWS-001 given sum(measure cost) <= total project cost",
-   "mode": "CONSERVATIVE",
+   "mode": "FLOOR",
    "status": "PROVED (grid)",
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 142.38,
+   "seconds": 142.96,
    "tier": "domain"
   },
   {
    "theorem": "T2-NWS",
    "name": "CE-NWS-001 (as written)",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
-   "cex": {
-    "as_of": "2026-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": false,
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "UNKNOWN",
-    "private.coned_account.rolling12_avg_peak_kw": "101",
-    "private.events.coned_application_submitted": "2026-01-01",
-    "private.events.coned_completion_submitted": "UNKNOWN",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.equipment_install_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
-    "private.project.measures (length)": "4",
-    "private.project.measures[0].cost_usd": "3",
-    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "0.059375",
-    "private.project.measures[0].rate_id": "envelope_oil",
-    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[0].scope_share": "0.6875",
-    "private.project.measures[1].cost_usd": "0",
-    "private.project.measures[1].peak_kw_saved": "16",
-    "private.project.measures[1].quantity": "1",
-    "private.project.measures[1].rate_id": "envelope_electric",
-    "private.project.measures[1].replaces_operational_equipment": true,
-    "private.project.measures[1].scope_share": "0",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "anti_sweat_control",
-    "private.project.measures[2].replaces_operational_equipment": false,
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "0.9375",
-    "private.project.measures[3].peak_kw_saved": "0",
-    "private.project.measures[3].quantity": "1.047794?",
-    "private.project.measures[3].rate_id": "envelope_electric",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[3].scope_share": "0.9375",
-    "private.project.total_project_cost_usd": "0",
-    "public.pluto.res_area": "1",
-    "public.zones.coned_jamaica_network": true,
-    "=> CE-PAY-001.payout": "741/512",
-    "=> CE-NWS-001.payout": "0"
-   },
-   "seconds": 0.47,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T2-NWS",
-   "name": "CE-NWS-001 given sum(measure cost) <= total project cost",
-   "mode": "UPSIDE",
-   "status": "PROVED (grid)",
-   "method": "grid",
-   "detail": "",
-   "cex": {},
-   "seconds": 136.65,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T2-cons<=upside",
-   "name": "STK-TOT-001",
-   "mode": "both",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 1.4,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "CE-PAY-001 payout >= 0",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED (grid)",
-   "method": "grid",
-   "detail": "",
-   "cex": {},
-   "seconds": 40.58,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "CE-NWS-001 payout >= 0",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.38,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "CE-PAY-001 <= min(1M, 0.5 x eligible cost)",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.36,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "NWS fires => CE + NWS <= total project cost (as written)",
    "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
@@ -2034,92 +2816,59 @@
     "private.events.equipment_install_complete": "UNKNOWN",
     "private.events.equipment_install_start": "UNKNOWN",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
     "private.project.measures (length)": "2",
-    "private.project.measures[0].cost_usd": "2000000",
+    "private.project.measures[0].cost_usd": "0.875",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "142857.428571?",
-    "private.project.measures[0].rate_id": "pipe_insul_le2in",
-    "private.project.measures[0].replaces_operational_equipment": true,
-    "private.project.measures[0].scope_share": "1",
-    "private.project.measures[1].cost_usd": "1",
+    "private.project.measures[0].quantity": "0.035",
+    "private.project.measures[0].rate_id": "envelope_gas",
+    "private.project.measures[0].replaces": "operational",
+    "private.project.measures[0].scope_share": "0.875",
+    "private.project.measures[1].cost_usd": "0.75",
     "private.project.measures[1].peak_kw_saved": "0",
     "private.project.measures[1].quantity": "0",
-    "private.project.measures[1].rate_id": "refrig_case_replace",
-    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[1].scope_share": "1",
+    "private.project.measures[1].rate_id": "anti_sweat_control",
+    "private.project.measures[1].replaces": "nothing",
+    "private.project.measures[1].scope_share": "0.875",
     "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].peak_kw_saved": "UNKNOWN",
     "private.project.measures[2].quantity": "UNKNOWN",
     "private.project.measures[2].rate_id": "UNKNOWN",
-    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[2].replaces": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
     "private.project.measures[3].cost_usd": "UNKNOWN",
     "private.project.measures[3].peak_kw_saved": "UNKNOWN",
     "private.project.measures[3].quantity": "UNKNOWN",
     "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].replaces": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
     "private.project.total_project_cost_usd": "0",
     "public.pluto.res_area": "1",
     "public.zones.coned_jamaica_network": true,
-    "=> CE-PAY-001.payout": "1000000",
+    "=> CE-PAY-001.payout": "91/128",
     "=> CE-NWS-001.payout": "0"
    },
    "seconds": 0.4,
    "tier": "domain"
   },
   {
-   "theorem": "T8-1",
-   "name": "NWS fires => CE + NWS <= total project cost, given sum(measure cost) <= total project cost",
+   "theorem": "T2-NWS",
+   "name": "CE-NWS-001 given sum(measure cost) <= total project cost",
    "mode": "CONSERVATIVE",
    "status": "PROVED (grid)",
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 136.81,
+   "seconds": 132.32,
    "tier": "domain"
   },
   {
-   "theorem": "T8-1",
-   "name": "CE-PAY-001 payout >= 0",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 1.46,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "CE-NWS-001 payout >= 0",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.4,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "CE-PAY-001 <= min(1M, 0.5 x eligible cost)",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.34,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-1",
-   "name": "NWS fires => CE + NWS <= total project cost (as written)",
+   "theorem": "T2-NWS",
+   "name": "CE-NWS-001 (as written)",
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
@@ -2144,42 +2893,578 @@
     "private.events.equipment_install_start": "UNKNOWN",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
     "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
+    "private.project.measures (length)": "3",
+    "private.project.measures[0].cost_usd": "UNKNOWN",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].quantity": "UNKNOWN",
+    "private.project.measures[0].rate_id": "envelope_gas",
+    "private.project.measures[0].replaces": "UNKNOWN",
+    "private.project.measures[0].scope_share": "UNKNOWN",
+    "private.project.measures[1].cost_usd": "2000000",
+    "private.project.measures[1].peak_kw_saved": "1",
+    "private.project.measures[1].quantity": "1176472.325691?",
+    "private.project.measures[1].rate_id": "envelope_electric",
+    "private.project.measures[1].replaces": "UNKNOWN",
+    "private.project.measures[1].scope_share": "0.999999?",
+    "private.project.measures[2].cost_usd": "1",
+    "private.project.measures[2].peak_kw_saved": "15",
+    "private.project.measures[2].quantity": "2",
+    "private.project.measures[2].rate_id": "envelope_steam",
+    "private.project.measures[2].replaces": "UNKNOWN",
+    "private.project.measures[2].scope_share": "1",
+    "private.project.measures[3].cost_usd": "UNKNOWN",
+    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[3].quantity": "UNKNOWN",
+    "private.project.measures[3].rate_id": "UNKNOWN",
+    "private.project.measures[3].replaces": "UNKNOWN",
+    "private.project.measures[3].scope_share": "UNKNOWN",
+    "private.project.total_project_cost_usd": "0",
+    "public.pluto.res_area": "1",
+    "public.zones.coned_jamaica_network": true,
+    "=> CE-PAY-001.payout": "1000000",
+    "=> CE-NWS-001.payout": "0"
+   },
+   "seconds": 0.38,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T2-NWS",
+   "name": "CE-NWS-001 given sum(measure cost) <= total project cost",
+   "mode": "UPSIDE",
+   "status": "PROVED (grid)",
+   "method": "grid",
+   "detail": "",
+   "cex": {},
+   "seconds": 134.26,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T2-cons<=upside",
+   "name": "STK-TOT-001",
+   "mode": "both",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 1.1,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T2-floor<=conservative",
+   "name": "STK-TOT-001",
+   "mode": "both",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 1.65,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9-sum",
+   "name": "STK-TOT-001 FLOOR total = CE-PAY-001 + CE-NWS-001 + FT-PAY-001 FLOOR dollars",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.17,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9",
+   "name": "CE-PAY-001: floor never decreases under refinement (as written)",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "as written, without the intake antecedent: a completion dated before its own install lets a later install date flip CE-TIME-001 / CE-NWS-004 to FALSE; intake flags that input (COMPLETION_BEFORE_INSTALL), and the next result holds under it",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": true,
+    "private.building.is_multifamily_per_coned": false,
+    "private.building.new_construction": false,
+    "private.coned_account.account_class": "industrial",
+    "private.coned_account.directly_metered": true,
+    "private.coned_account.gas_service_class": "Adult Education",
+    "private.coned_account.rolling12_avg_peak_kw": "101",
+    "private.events.coned_application_submitted": "2026-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.coned_ntp_issued": "1969-12-31",
+    "private.events.coned_piol_signed": "1969-12-31",
+    "private.events.coned_pre_inspection_complete": "1969-12-31",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "private.events.equipment_install_start": "1970-01-01",
+    "private.prior_incentives.applied_or_received_same_project (length)": "4",
+    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "0.5",
+    "private.project.measures[0].quantity": "2.631578?",
+    "private.project.measures[0].rate_id": "refrig_case_replace",
+    "private.project.measures[0].replaces": "UNKNOWN",
+    "private.project.measures[0].scope_share": "UNKNOWN",
+    "private.project.measures[1].cost_usd": "2000000.5",
+    "private.project.measures[1].quantity": "40000.02",
+    "private.project.measures[1].rate_id": "anti_sweat_control",
+    "private.project.measures[1].replaces": "UNKNOWN",
+    "private.project.measures[1].scope_share": "UNKNOWN",
+    "private.project.measures[2].cost_usd": "0.5",
+    "private.project.measures[2].quantity": "0.02",
+    "private.project.measures[2].rate_id": "anti_sweat_control",
+    "private.project.measures[2].replaces": "UNKNOWN",
+    "private.project.measures[2].scope_share": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "0.5",
+    "private.project.measures[3].quantity": "0.02",
+    "private.project.measures[3].rate_id": "anti_sweat_control",
+    "private.project.measures[3].replaces": "UNKNOWN",
+    "private.project.measures[3].scope_share": "UNKNOWN",
+    "private.project.total_project_cost_usd": "UNKNOWN",
+    "public.pluto.res_area": "0",
+    "=> floor (copy 1)": "1000000",
+    "=> floor (refined)": "0",
+    "private.project.measures[3].replaces (refined)": "operational",
+    "private.events.equipment_install_complete (refined)": "2026-10-16",
+    "private.project.measures[1].replaces (refined)": "nothing"
+   },
+   "seconds": 0.25,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9",
+   "name": "CE-PAY-001: floor never decreases under refinement, given intake passes on the refined state",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "lemma",
+   "detail": "lemma abstraction: 16/16 sum_over terms abstracted (stable once known), 16 non-negative; 0 kept concrete",
+   "cex": {},
+   "seconds": 1.75,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9",
+   "name": "CE-NWS-001: floor never decreases under refinement (as written)",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "as written, without the intake antecedent: a completion dated before its own install lets a later install date flip CE-TIME-001 / CE-NWS-004 to FALSE; intake flags that input (COMPLETION_BEFORE_INSTALL), and the next result holds under it",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": false,
+    "private.building.is_multifamily_per_coned": false,
+    "private.building.new_construction": false,
+    "private.coned_account.account_class": "industrial",
+    "private.coned_account.directly_metered": true,
+    "private.coned_account.gas_service_class": "Adult Education",
+    "private.coned_account.rolling12_avg_peak_kw": "101",
+    "private.events.coned_application_submitted": "2026-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.coned_ntp_issued": "1969-12-31",
+    "private.events.coned_nws_pre_mv_complete": "1969-12-31",
+    "private.events.coned_piol_signed": "1969-12-31",
+    "private.events.coned_pre_inspection_complete": "1969-12-31",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "private.events.equipment_install_start": "1970-01-01",
+    "private.prior_incentives.applied_or_received_same_project (length)": "1",
+    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
     "private.project.measures (length)": "4",
     "private.project.measures[0].cost_usd": "UNKNOWN",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
     "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "envelope_gas",
-    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[0].rate_id": "air_compressor",
+    "private.project.measures[0].replaces": "failed",
     "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "1000001",
+    "private.project.measures[1].cost_usd": "0.000000?",
     "private.project.measures[1].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[1].quantity": "0.066666?",
-    "private.project.measures[1].rate_id": "envelope_oil",
-    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].quantity": "0.000000?",
+    "private.project.measures[1].rate_id": "bas_steam",
+    "private.project.measures[1].replaces": "operational",
+    "private.project.measures[1].scope_share": "UNKNOWN",
+    "private.project.measures[2].cost_usd": "1999999.999999?",
+    "private.project.measures[2].peak_kw_saved": "999.999999?",
+    "private.project.measures[2].quantity": "10526315.789473?",
+    "private.project.measures[2].rate_id": "refrig_case_replace",
+    "private.project.measures[2].replaces": "operational",
+    "private.project.measures[2].scope_share": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "UNKNOWN",
+    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[3].quantity": "UNKNOWN",
+    "private.project.measures[3].rate_id": "envelope_gas",
+    "private.project.measures[3].replaces": "failed",
+    "private.project.measures[3].scope_share": "UNKNOWN",
+    "private.project.total_project_cost_usd": "1000000.000000?",
+    "public.pluto.res_area": "0",
+    "public.zones.coned_jamaica_network": true,
+    "=> floor (copy 1)": "552779854916/44355577822202772225",
+    "=> floor (refined)": "0",
+    "private.project.measures[1].scope_share (refined)": "1",
+    "private.project.measures[3].peak_kw_saved (refined)": "0",
+    "private.events.equipment_install_complete (refined)": "2026-10-16",
+    "private.project.measures[0].quantity (refined)": "166667/1664999583750",
+    "private.project.measures[2].scope_share (refined)": "1"
+   },
+   "seconds": 0.43,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9",
+   "name": "CE-NWS-001: floor never decreases under refinement, given intake passes on the refined state",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "lemma",
+   "detail": "lemma abstraction: 20/24 sum_over terms abstracted (stable once known), 20 non-negative; 4 kept concrete",
+   "cex": {},
+   "seconds": 2.72,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9",
+   "name": "FT-PAY-001: floor never decreases under refinement (as written)",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T9",
+   "name": "FT-PAY-001: floor never decreases under refinement, given intake passes on the refined state",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "lemma",
+   "detail": "lemma abstraction: 0/0 sum_over terms abstracted (stable once known), 0 non-negative; 0 kept concrete",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-PAY-001 payout >= 0",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 12.14,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-NWS-001 payout >= 0",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-PAY-001 <= min(1M, 0.5 x eligible cost)",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "NWS fires => CE + NWS <= total project cost (as written)",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
+   "cex": {
+    "as_of": "UNKNOWN",
+    "private.building.existing_equipment_fully_operational": "UNKNOWN",
+    "private.building.gut_renovation": true,
+    "private.building.is_multifamily_per_coned": false,
+    "private.building.new_construction": false,
+    "private.coned_account.account_class": "commercial",
+    "private.coned_account.directly_metered": true,
+    "private.coned_account.gas_service_class": "negotiated",
+    "private.coned_account.rolling12_avg_peak_kw": "101",
+    "private.events.coned_application_submitted": "2026-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.coned_ntp_issued": "1969-12-31",
+    "private.events.coned_nws_pre_mv_complete": "1969-12-31",
+    "private.events.coned_piol_signed": "1969-12-31",
+    "private.events.coned_pre_inspection_complete": "1969-12-31",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "private.events.equipment_install_start": "1970-01-01",
+    "private.prior_incentives.applied_or_received_same_project (length)": "1",
+    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "2000002",
+    "private.project.measures[0].peak_kw_saved": "0",
+    "private.project.measures[0].quantity": "4000.008",
+    "private.project.measures[0].rate_id": "air_compressor",
+    "private.project.measures[0].replaces": "UNKNOWN",
+    "private.project.measures[0].scope_share": "1",
+    "private.project.measures[1].cost_usd": "UNKNOWN",
+    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[1].quantity": "UNKNOWN",
+    "private.project.measures[1].rate_id": "custom_gas",
+    "private.project.measures[1].replaces": "UNKNOWN",
     "private.project.measures[1].scope_share": "UNKNOWN",
     "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].peak_kw_saved": "UNKNOWN",
     "private.project.measures[2].quantity": "UNKNOWN",
     "private.project.measures[2].rate_id": "envelope_gas",
-    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[2].replaces": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "999999",
+    "private.project.measures[3].cost_usd": "UNKNOWN",
     "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].quantity": "2857140",
-    "private.project.measures[3].rate_id": "vfd_custom",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].quantity": "UNKNOWN",
+    "private.project.measures[3].rate_id": "envelope_gas",
+    "private.project.measures[3].replaces": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
-    "private.project.total_project_cost_usd": "0",
+    "private.project.total_project_cost_usd": "999999",
+    "public.pluto.res_area": "1",
+    "public.zones.coned_jamaica_network": true,
+    "=> CE-PAY-001.payout": "1000000",
+    "=> CE-NWS-001.payout": "0"
+   },
+   "seconds": 0.33,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "NWS fires => CE + NWS <= total project cost, given sum(measure cost) <= total project cost",
+   "mode": "FLOOR",
+   "status": "PROVED (grid)",
+   "method": "grid",
+   "detail": "",
+   "cex": {},
+   "seconds": 128.64,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-PAY-001 payout >= 0",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.53,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-NWS-001 payout >= 0",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-PAY-001 <= min(1M, 0.5 x eligible cost)",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.33,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "NWS fires => CE + NWS <= total project cost (as written)",
+   "mode": "CONSERVATIVE",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": false,
+    "private.building.is_multifamily_per_coned": false,
+    "private.building.new_construction": false,
+    "private.coned_account.account_class": "commercial",
+    "private.coned_account.directly_metered": true,
+    "private.coned_account.gas_service_class": "Adult Education",
+    "private.coned_account.rolling12_avg_peak_kw": "101",
+    "private.events.coned_application_submitted": "2026-01-01",
+    "private.events.coned_completion_submitted": "2026-10-15",
+    "private.events.coned_ntp_issued": "UNKNOWN",
+    "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
+    "private.events.coned_piol_signed": "UNKNOWN",
+    "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "private.events.equipment_install_start": "UNKNOWN",
+    "private.prior_incentives.applied_or_received_same_project (length)": "1",
+    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "999999",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].quantity": "142856.964285?",
+    "private.project.measures[0].rate_id": "pipe_insul_le2in",
+    "private.project.measures[0].replaces": "nothing",
+    "private.project.measures[0].scope_share": "1",
+    "private.project.measures[1].cost_usd": "1000001",
+    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[1].quantity": "0.04",
+    "private.project.measures[1].rate_id": "envelope_gas",
+    "private.project.measures[1].replaces": "nothing",
+    "private.project.measures[1].scope_share": "1",
+    "private.project.measures[2].cost_usd": "UNKNOWN",
+    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[2].quantity": "UNKNOWN",
+    "private.project.measures[2].rate_id": "envelope_electric",
+    "private.project.measures[2].replaces": "failed",
+    "private.project.measures[2].scope_share": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "1",
+    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[3].quantity": "0.04",
+    "private.project.measures[3].rate_id": "envelope_gas",
+    "private.project.measures[3].replaces": "operational",
+    "private.project.measures[3].scope_share": "1",
+    "private.project.total_project_cost_usd": "999999",
+    "public.pluto.res_area": "1",
+    "public.zones.coned_jamaica_network": true,
+    "=> CE-PAY-001.payout": "1000000",
+    "=> CE-NWS-001.payout": "0"
+   },
+   "seconds": 0.37,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "NWS fires => CE + NWS <= total project cost, given sum(measure cost) <= total project cost",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED (grid)",
+   "method": "grid",
+   "detail": "",
+   "cex": {},
+   "seconds": 137.14,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-PAY-001 payout >= 0",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 3.88,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-NWS-001 payout >= 0",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.34,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "CE-PAY-001 <= min(1M, 0.5 x eligible cost)",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.33,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-1",
+   "name": "NWS fires => CE + NWS <= total project cost (as written)",
+   "mode": "UPSIDE",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": false,
+    "private.building.is_multifamily_per_coned": false,
+    "private.building.new_construction": false,
+    "private.coned_account.account_class": "commercial",
+    "private.coned_account.directly_metered": true,
+    "private.coned_account.gas_service_class": "UNKNOWN",
+    "private.coned_account.rolling12_avg_peak_kw": "101",
+    "private.events.coned_application_submitted": "UNKNOWN",
+    "private.events.coned_completion_submitted": "UNKNOWN",
+    "private.events.coned_ntp_issued": "UNKNOWN",
+    "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
+    "private.events.coned_piol_signed": "UNKNOWN",
+    "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "private.events.equipment_install_start": "UNKNOWN",
+    "private.prior_incentives.applied_or_received_same_project (length)": "1",
+    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "UNKNOWN",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].quantity": "UNKNOWN",
+    "private.project.measures[0].rate_id": "hvac_fuel_switch",
+    "private.project.measures[0].replaces": "failed",
+    "private.project.measures[0].scope_share": "UNKNOWN",
+    "private.project.measures[1].cost_usd": "UNKNOWN",
+    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[1].quantity": "UNKNOWN",
+    "private.project.measures[1].rate_id": "envelope_gas",
+    "private.project.measures[1].replaces": "failed",
+    "private.project.measures[1].scope_share": "UNKNOWN",
+    "private.project.measures[2].cost_usd": "UNKNOWN",
+    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[2].quantity": "UNKNOWN",
+    "private.project.measures[2].rate_id": "envelope_gas",
+    "private.project.measures[2].replaces": "UNKNOWN",
+    "private.project.measures[2].scope_share": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "2000002",
+    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[3].quantity": "2352943.529411?",
+    "private.project.measures[3].rate_id": "envelope_electric",
+    "private.project.measures[3].replaces": "nothing",
+    "private.project.measures[3].scope_share": "UNKNOWN",
+    "private.project.total_project_cost_usd": "999999",
     "public.pluto.res_area": "0",
     "public.zones.coned_jamaica_network": true,
     "=> CE-PAY-001.payout": "1000000",
     "=> CE-NWS-001.payout": "0"
    },
-   "seconds": 0.39,
+   "seconds": 0.35,
    "tier": "domain"
   },
   {
@@ -2190,7 +3475,62 @@
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 143.9,
+   "seconds": 124.63,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-2",
+   "name": "install on/before NTP",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.17,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-2",
+   "name": "install on/before pre-inspection",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.19,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-2",
+   "name": "install on/before PIOL signed",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.19,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-2",
+   "name": "excluded multifamily",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.04,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-2",
+   "name": "competing NYSERDA capital incentive",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -2201,7 +3541,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -2212,7 +3552,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.19,
    "tier": "domain"
   },
   {
@@ -2223,7 +3563,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.22,
+   "seconds": 0.17,
    "tier": "domain"
   },
   {
@@ -2245,7 +3585,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.22,
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -2256,7 +3596,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.19,
    "tier": "domain"
   },
   {
@@ -2267,7 +3607,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -2278,7 +3618,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.19,
    "tier": "domain"
   },
   {
@@ -2289,7 +3629,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.05,
+   "seconds": 0.04,
    "tier": "domain"
   },
   {
@@ -2300,7 +3640,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.17,
    "tier": "domain"
   },
   {
@@ -2347,33 +3687,44 @@
     "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
     "private.project.measures (length)": "4",
-    "private.project.measures[0].cost_usd": "1",
-    "private.project.measures[0].quantity": "0.04",
-    "private.project.measures[0].rate_id": "envelope_gas",
-    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[0].cost_usd": "UNKNOWN",
+    "private.project.measures[0].quantity": "UNKNOWN",
+    "private.project.measures[0].rate_id": "anti_sweat_control",
+    "private.project.measures[0].replaces": "UNKNOWN",
     "private.project.measures[0].scope_share": "UNKNOWN",
     "private.project.measures[1].cost_usd": "UNKNOWN",
     "private.project.measures[1].quantity": "UNKNOWN",
     "private.project.measures[1].rate_id": "anti_sweat_control",
-    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].replaces": "UNKNOWN",
     "private.project.measures[1].scope_share": "UNKNOWN",
     "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "anti_sweat_control",
-    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[2].rate_id": "bas_electric",
+    "private.project.measures[2].replaces": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "0",
-    "private.project.measures[3].quantity": "0",
-    "private.project.measures[3].rate_id": "custom_gas",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "7",
+    "private.project.measures[3].quantity": "1",
+    "private.project.measures[3].rate_id": "pipe_insul_le2in",
+    "private.project.measures[3].replaces": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
     "public.pluto.res_area": "0",
-    "=> CE-PAYG-001.payout": "1"
+    "=> CE-PAYG-001.payout": "7"
    },
    "seconds": 0.04,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-4",
+   "name": "standard commercial study => FT <= min(0.5 study, 500k, 0.2 spend)",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2384,7 +3735,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2395,7 +3746,40 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-5",
+   "name": "residential share >= 0.20 => ICAP-EXCL-001 TRUE",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-5",
+   "name": "prelim == permit => statutory SATISFIED, DOF RISK VIOLATED",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-5",
+   "name": "prelim > permit => both VIOLATED",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2406,7 +3790,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2417,7 +3801,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -2461,235 +3845,13 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-WIN-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-TIME-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAYE-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.23,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAYG-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.15,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAY-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.88,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-NWS-004",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.02,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-NWS-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.79,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-WIN-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-PAY-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.03,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-CAP-002",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.07,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-TIME-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl \u00a72 allows known() for this)",
-   "cex": {
-    "private.events.flextech_po_issued": "UNKNOWN"
-   },
    "seconds": 0.0,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
-   "name": "ICAP-WIN-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.03,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.04,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-002",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-003",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.03,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-004",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.03,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-EXCL-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.82,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-CAP-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.95,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-SEQ-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.69,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-TOT-001",
-   "mode": "CONSERVATIVE",
-   "status": "NOT APPLICABLE",
-   "method": "exact",
-   "detail": "unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to check (STK-TOT-001 fires unconditionally since gate D7)",
-   "cex": {},
-   "seconds": 0.18,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
    "name": "CE-WIN-001",
-   "mode": "UPSIDE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -2700,73 +3862,7 @@
   {
    "theorem": "T5b",
    "name": "CE-TIME-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.02,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAYE-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.23,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAYG-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.13,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAY-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.82,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-NWS-004",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.02,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-NWS-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.86,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-WIN-001",
-   "mode": "UPSIDE",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -2776,19 +3872,19 @@
   },
   {
    "theorem": "T5b",
-   "name": "FT-PAY-001",
-   "mode": "UPSIDE",
+   "name": "CE-PAYE-001",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.09,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
-   "name": "FT-CAP-002",
-   "mode": "UPSIDE",
+   "name": "CE-PAYG-001",
+   "mode": "FLOOR",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -2798,6 +3894,516 @@
   },
   {
    "theorem": "T5b",
+   "name": "CE-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-CAP-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-TIME-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl \u00a72 allows known() for this)",
+   "cex": {
+    "private.events.flextech_po_issued": "UNKNOWN"
+   },
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.36,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-CAP-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.36,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-SEQ-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.33,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-TOT-001",
+   "mode": "FLOOR",
+   "status": "NOT APPLICABLE",
+   "method": "exact",
+   "detail": "unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to check (STK-TOT-001 fires unconditionally since gate D7)",
+   "cex": {},
+   "seconds": 0.06,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-WIN-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-TIME-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAYE-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.09,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAYG-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.06,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAY-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-004",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.35,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-WIN-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-PAY-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-CAP-002",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-TIME-001",
+   "mode": "CONSERVATIVE",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl \u00a72 allows known() for this)",
+   "cex": {
+    "private.events.flextech_po_issued": "UNKNOWN"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-WIN-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-002",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-003",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-004",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-EXCL-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.37,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-CAP-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.37,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-SEQ-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.32,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-TOT-001",
+   "mode": "CONSERVATIVE",
+   "status": "NOT APPLICABLE",
+   "method": "exact",
+   "detail": "unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to check (STK-TOT-001 fires unconditionally since gate D7)",
+   "cex": {},
+   "seconds": 0.06,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-WIN-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-TIME-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAYE-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.08,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAYG-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.05,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.31,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-004",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.36,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-WIN-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-CAP-002",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
    "name": "FT-TIME-001",
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
@@ -2817,7 +4423,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -2828,7 +4434,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2839,7 +4445,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2850,7 +4456,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -2861,7 +4467,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2872,7 +4478,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.88,
+   "seconds": 0.37,
    "tier": "domain"
   },
   {
@@ -2883,7 +4489,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.89,
+   "seconds": 0.37,
    "tier": "domain"
   },
   {
@@ -2894,7 +4500,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.69,
+   "seconds": 0.32,
    "tier": "domain"
   },
   {
@@ -2905,7 +4511,764 @@
    "method": "exact",
    "detail": "unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to check (STK-TOT-001 fires unconditionally since gate D7)",
    "cex": {},
-   "seconds": 0.21,
+   "seconds": 0.08,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-TIME-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL)",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.equipment_install_complete (refined)": "2026-10-17"
+   },
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-ELIG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-ELIG-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-ELIG-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-INFO-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-ELIG-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-ELIG-005",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-ELIG-006",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-EXCL-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-PAYE-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.17,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-PAYG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.06,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-NWS-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.19,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-NWS-004",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL); its application leg is an action window as above",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.events.coned_application_submitted": "1970-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.equipment_install_complete (refined)": "2027-05-02"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-NWS-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.17,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "CE-NWS-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-ELIG-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-ELIG-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-ELIG-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-EXCL-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-PAY-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-CAP-002",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (the soft cap is 'may be limited', a warning)",
+   "cex": {
+    "private.study.entity_flextech_2yr_total_usd": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
+    "=> in:FT-CAP-002:FT-PAY-001.payout": "-1",
+    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "1000001",
+    "private.study.entity_flextech_2yr_total_usd (refined)": "0"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-TIME-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
+   "cex": {
+    "private.events.flextech_po_issued": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\""
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-COV-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "FT-INFO-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-WIN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-EXCL-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "coalesce(private, public proxy): better data replaces the PLUTO/DOF proxy by design; ICAP is trap-only, no payout",
+   "cex": {
+    "private.building.rentable_sf_residential": "0",
+    "private.building.rentable_sf_total": "UNKNOWN",
+    "public.pluto.gsf_total": "1",
+    "public.pluto.res_area": "2",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.building.rentable_sf_total (refined)": "1"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-EXCL-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-SEQ-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "not is_true / not is_false of an upstream rule: a warning shown while still possible, withdrawn once ruled out",
+   "cex": {
+    "private.project.requires_dob_permit": true,
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires": "\"TRUE\"",
+    "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires (refined)": "\"TRUE\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires": "\"PENDING\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"PENDING\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires": "\"PENDING\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"TRUE\""
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-SEQ-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-SEQ-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-EXCL-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-EXCL-004",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
+   "cex": {
+    "private.project.planned_capex_usd": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\""
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-MIN-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "coalesce(private, public proxy): better data replaces the PLUTO/DOF proxy by design; ICAP is trap-only, no payout",
+   "cex": {
+    "private.building.taxable_assessed_value_usd": "UNKNOWN",
+    "private.project.planned_capex_usd": "0",
+    "public.pluto.assessed_total_usd": "3.333333?",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.building.taxable_assessed_value_usd (refined)": "0"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-INFO-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
+   "cex": {
+    "private.project.planned_capex_usd": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\""
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-INFO-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "ICAP-SEQ-004",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-COV-002",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
+   "cex": {
+    "as_of": "2024-01-01",
+    "public.cbl.dof_gsf": "UNKNOWN",
+    "public.pluto.gsf_total": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\""
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-COV-003",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (CBL-vs-statute disagreement note)",
+   "cex": {
+    "as_of": "2026-03-01",
+    "public.cbl.on_ll97_cbl": false,
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
+    "=> in:LL97-COV-003:LL97-COV-002.covered_statutory": "\"PENDING\"",
+    "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"TRUE\""
+   },
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-PATH-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-ESPM-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
+   "cex": {
+    "as_of": "2024-01-01",
+    "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\""
+   },
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-LIM-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (limit is computed only once LL84 uses are known; penalty never netted)",
+   "cex": {
+    "as_of": "2024-01-01",
+    "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "public.ll84.report_year": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-LIM-002",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (as LL97-LIM-001)",
+   "cex": {
+    "as_of": "2024-01-01",
+    "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "public.ll84.report_year": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-LIM-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-EMI-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (emissions computed only once LL84 is known)",
+   "cex": {
+    "as_of": "2024-01-01",
+    "public.ll84.elec_grid_kwh": "UNKNOWN",
+    "public.ll84.report_year": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-EMI-002",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (as LL97-EMI-001)",
+   "cex": {
+    "as_of": "2024-01-01",
+    "public.ll84.elec_grid_kwh": "UNKNOWN",
+    "public.ll84.report_year": "UNKNOWN",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
+   },
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-PEN-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-PEN-002",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "LL97-PEN-003",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "STK-EXCL-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "STK-CAP-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "STK-SEQ-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "not is_true / not is_false of an upstream rule: a warning shown while still possible, withdrawn once ruled out",
+   "cex": {
+    "as_of": "2026-01-01",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "=> in:STK-SEQ-001:ICAP-SEQ-001.fires": "\"PENDING\"",
+    "=> in:STK-SEQ-001:ICAP-SEQ-001.fires (refined)": "\"FALSE\"",
+    "=> in:STK-SEQ-001:CE-PAY-001.fires": "\"TRUE\"",
+    "=> in:STK-SEQ-001:CE-PAY-001.fires (refined)": "\"TRUE\""
+   },
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "STK-INFO-001",
+   "mode": "FLOOR",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "not is_true / not is_false of an upstream rule: a warning shown while still possible, withdrawn once ruled out",
+   "cex": {
+    "as_of": "2024-01-01",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "=> in:STK-INFO-001:LL97-COV-001.fires": "\"PENDING\"",
+    "=> in:STK-INFO-001:LL97-COV-001.fires (refined)": "\"FALSE\""
+   },
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5a",
+   "name": "STK-TOT-001",
+   "mode": "FLOOR",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2916,13 +5279,13 @@
    "method": "exact",
    "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE",
    "cex": {
-    "as_of": "2026-12-31",
+    "as_of": "2026-01-01",
     "private.events.coned_application_submitted": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.coned_application_submitted (refined)": "2027-01-01"
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2940,7 +5303,7 @@
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.equipment_install_complete (refined)": "2026-10-17"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2962,7 +5325,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2973,7 +5336,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2984,7 +5347,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2995,7 +5358,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3006,7 +5369,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3028,7 +5391,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3039,7 +5402,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.04,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3050,7 +5413,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.35,
+   "seconds": 0.19,
    "tier": "domain"
   },
   {
@@ -3061,7 +5424,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.14,
+   "seconds": 0.06,
    "tier": "domain"
   },
   {
@@ -3072,40 +5435,18 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
    "theorem": "T5a",
    "name": "CE-NWS-002",
    "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D12 per-measure gate: coalesce(m.replaces_operational_equipment, building answer) reads an unanswered measure flag as the building's answer; answering it the other way moves that measure in or out",
-   "cex": {
-    "as_of": "2026-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.project.measures (length)": "4",
-    "private.project.measures[0].peak_kw_saved": "14.5",
-    "private.project.measures[0].rate_id": "bas_electric",
-    "private.project.measures[0].replaces_operational_equipment": true,
-    "private.project.measures[1].peak_kw_saved": "0.5",
-    "private.project.measures[1].rate_id": "elevator_modernization",
-    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[2].rate_id": "vfd_custom",
-    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
-    "private.project.measures[3].peak_kw_saved": "0",
-    "private.project.measures[3].rate_id": "elevator_modernization",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
-    "=> pre (copy 1)": "\"TRUE\"",
-    "=> pre (copy 2)": "\"FALSE\"",
-    "private.building.gut_renovation (refined)": false,
-    "private.project.measures[1].replaces_operational_equipment (refined)": false,
-    "private.project.measures[2].replaces_operational_equipment (refined)": true
-   },
-   "seconds": 0.36,
+   "detail": "",
+   "cex": {},
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -3123,9 +5464,9 @@
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.coned_application_submitted (refined)": "2027-01-01",
-    "private.events.equipment_install_complete (refined)": "2027-05-03"
+    "private.events.equipment_install_complete (refined)": "2027-05-02"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3134,40 +5475,36 @@
    "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); the base resolving to FALSE withdraws the bonus. Also carries the D12 measure gate",
+   "detail": "D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); the base resolving to FALSE withdraws the bonus. Also carries the D15 upside measure assumption",
    "cex": {
     "as_of": "2026-01-01",
     "private.building.existing_equipment_fully_operational": true,
     "private.building.gut_renovation": "UNKNOWN",
     "private.project.measures (length)": "4",
     "private.project.measures[0].cost_usd": "0",
-    "private.project.measures[0].peak_kw_saved": "0",
-    "private.project.measures[0].rate_id": "elevator_modernization",
-    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].rate_id": "envelope_electric",
+    "private.project.measures[0].replaces": "operational",
     "private.project.measures[1].cost_usd": "0",
     "private.project.measures[1].peak_kw_saved": "0",
-    "private.project.measures[1].rate_id": "envelope_gas",
-    "private.project.measures[1].replaces_operational_equipment": true,
-    "private.project.measures[2].cost_usd": "0",
-    "private.project.measures[2].peak_kw_saved": "0",
-    "private.project.measures[2].rate_id": "envelope_steam",
-    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].rate_id": "elevator_modernization",
+    "private.project.measures[1].replaces": "UNKNOWN",
+    "private.project.measures[2].cost_usd": "UNKNOWN",
+    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[2].rate_id": "vfd_custom",
+    "private.project.measures[2].replaces": "UNKNOWN",
     "private.project.measures[3].cost_usd": "0",
     "private.project.measures[3].peak_kw_saved": "0",
-    "private.project.measures[3].rate_id": "custom_electric",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].rate_id": "air_compressor",
+    "private.project.measures[3].replaces": "operational",
     "private.project.total_project_cost_usd": "0",
     "public.zones.coned_jamaica_network": true,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "=> in:CE-NWS-001:CE-NWS-002.fires": "\"TRUE\"",
-    "=> in:CE-NWS-001:CE-NWS-002.fires (refined)": "\"TRUE\"",
-    "=> in:CE-NWS-001:CE-PAYE-001.fires": "\"TRUE\"",
-    "=> in:CE-NWS-001:CE-PAYE-001.fires (refined)": "\"TRUE\"",
     "=> in:CE-NWS-001:CE-PAY-001.fires": "\"PENDING\"",
     "=> in:CE-NWS-001:CE-PAY-001.fires (refined)": "\"FALSE\"",
-    "=> in:CE-NWS-001:CE-NWS-004.fires": "\"TRUE\"",
-    "=> in:CE-NWS-001:CE-NWS-004.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires (refined)": "\"TRUE\"",
     "=> in:CE-NWS-001:CE-PAYE-001.payout": "0",
     "=> in:CE-NWS-001:CE-PAYE-001.payout (refined)": "0",
     "=> in:CE-NWS-001:CE-PAYG-001.fires": "\"PENDING\"",
@@ -3178,11 +5515,12 @@
     "=> in:CE-NWS-001:CE-PAYE-001.eligible_cost (refined)": "0",
     "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost": "-1",
     "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost (refined)": "-1",
-    "private.project.measures[3].replaces_operational_equipment (refined)": false,
-    "private.project.measures[0].replaces_operational_equipment (refined)": false,
-    "private.project.measures[2].replaces_operational_equipment (refined)": false
+    "=> in:CE-NWS-001:CE-NWS-002.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-NWS-002.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires (refined)": "\"TRUE\""
    },
-   "seconds": 0.46,
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -3210,7 +5548,7 @@
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.flextech_application_complete (refined)": "2031-01-01"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3221,7 +5559,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3243,7 +5581,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3254,7 +5592,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3265,7 +5603,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3291,10 +5629,10 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\"",
     "=> in:FT-CAP-002:FT-PAY-001.payout": "-1",
-    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "0",
-    "private.study.entity_flextech_2yr_total_usd (refined)": "2000001/2"
+    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "1000001",
+    "private.study.entity_flextech_2yr_total_usd (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3309,7 +5647,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3331,7 +5669,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3343,15 +5681,14 @@
    "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE (ICAP is trap-only, no dollars, but the trap's armed/sprung reading follows it)",
    "cex": {
     "as_of": "1970-01-01",
-    "private.events.dob_first_permit_issued": "UNKNOWN",
+    "private.events.dob_first_permit_issued": "1970-01-01",
     "private.events.icap_preliminary_filed": "UNKNOWN",
-    "private.project.requires_dob_permit": true,
+    "private.project.requires_dob_permit": false,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "private.events.icap_preliminary_filed (refined)": "2029-03-02",
-    "private.events.dob_first_permit_issued (refined)": "2029-04-03"
+    "private.events.icap_preliminary_filed (refined)": "2029-03-02"
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3362,12 +5699,12 @@
    "method": "exact",
    "detail": "coalesce(private, public proxy): better data replaces the PLUTO/DOF proxy by design; ICAP is trap-only, no payout",
    "cex": {
-    "private.building.rentable_sf_residential": "2",
+    "private.building.rentable_sf_residential": "0",
     "private.building.rentable_sf_total": "UNKNOWN",
     "public.pluto.gsf_total": "1",
-    "public.pluto.res_area": "0",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
+    "public.pluto.res_area": "2",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
     "private.building.rentable_sf_total (refined)": "1"
    },
    "seconds": 0.01,
@@ -3398,11 +5735,11 @@
     "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires (refined)": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires": "\"PENDING\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"PENDING\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires": "\"PENDING\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"TRUE\""
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"PENDING\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3413,7 +5750,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3435,7 +5772,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3463,12 +5800,12 @@
    "cex": {
     "private.building.taxable_assessed_value_usd": "UNKNOWN",
     "private.project.planned_capex_usd": "0",
-    "public.pluto.assessed_total_usd": "0",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
-    "private.building.taxable_assessed_value_usd (refined)": "5/3"
+    "public.pluto.assessed_total_usd": "3.333333?",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.building.taxable_assessed_value_usd (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3483,7 +5820,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3494,7 +5831,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3505,7 +5842,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3522,7 +5859,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3534,14 +5871,13 @@
    "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (CBL-vs-statute disagreement note)",
    "cex": {
     "as_of": "2026-03-01",
-    "public.cbl.on_ll97_cbl": "UNKNOWN",
+    "public.cbl.on_ll97_cbl": false,
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\"",
     "=> in:LL97-COV-003:LL97-COV-002.covered_statutory": "\"PENDING\"",
-    "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"FALSE\"",
-    "public.cbl.on_ll97_cbl (refined)": true
+    "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"TRUE\""
    },
-   "seconds": 0.03,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3552,7 +5888,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3568,7 +5904,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3586,7 +5922,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3633,7 +5969,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3662,7 +5998,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3673,7 +6009,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3684,7 +6020,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3695,7 +6031,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3706,7 +6042,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3722,8 +6058,8 @@
     "=> pre (copy 2)": "\"FALSE\"",
     "=> in:STK-SEQ-001:ICAP-SEQ-001.fires": "\"PENDING\"",
     "=> in:STK-SEQ-001:ICAP-SEQ-001.fires (refined)": "\"FALSE\"",
-    "=> in:STK-SEQ-001:CE-PAY-001.fires": "\"TRUE\"",
-    "=> in:STK-SEQ-001:CE-PAY-001.fires (refined)": "\"TRUE\""
+    "=> in:STK-SEQ-001:CE-PAY-001.fires": "\"PENDING\"",
+    "=> in:STK-SEQ-001:CE-PAY-001.fires (refined)": "\"PENDING\""
    },
    "seconds": 0.02,
    "tier": "domain"
@@ -3770,7 +6106,7 @@
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.coned_application_submitted (refined)": "2025-12-31"
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3782,13 +6118,13 @@
    "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL)",
    "cex": {
     "as_of": "2026-01-01",
-    "private.events.coned_completion_submitted": "2026-10-15",
+    "private.events.coned_completion_submitted": "1970-01-01",
     "private.events.equipment_install_complete": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.equipment_install_complete (refined)": "2026-10-16"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3810,7 +6146,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3821,7 +6157,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3832,7 +6168,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3843,7 +6179,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3854,7 +6190,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3887,7 +6223,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.04,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3898,7 +6234,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.44,
+   "seconds": 0.17,
    "tier": "domain"
   },
   {
@@ -3909,7 +6245,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.05,
    "tier": "domain"
   },
   {
@@ -3920,7 +6256,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3929,32 +6265,34 @@
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D12 per-measure gate: coalesce(m.replaces_operational_equipment, building answer) reads an unanswered measure flag as the building's answer; answering it the other way moves that measure in or out",
+   "detail": "D15 upside: an unanswered measure `replaces` is assumed operational in UPSIDE only (unanswered_measure_replaces_operational); answering it 'failed' withdraws that measure. Planning and floor read it as UNKNOWN and do not flip (the D12 building-answer fallback this replaced did)",
    "cex": {
     "as_of": "2026-01-01",
-    "private.building.existing_equipment_fully_operational": true,
+    "private.building.existing_equipment_fully_operational": "UNKNOWN",
     "private.building.gut_renovation": "UNKNOWN",
-    "private.project.measures (length)": "3",
-    "private.project.measures[0].peak_kw_saved": "0.5",
-    "private.project.measures[0].rate_id": "elevator_modernization",
-    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].rate_id": "custom_gas",
+    "private.project.measures[0].replaces": "UNKNOWN",
     "private.project.measures[1].peak_kw_saved": "UNKNOWN",
     "private.project.measures[1].rate_id": "envelope_oil",
-    "private.project.measures[1].replaces_operational_equipment": false,
-    "private.project.measures[2].peak_kw_saved": "14.5",
-    "private.project.measures[2].rate_id": "envelope_steam",
-    "private.project.measures[2].replaces_operational_equipment": true,
+    "private.project.measures[1].replaces": "UNKNOWN",
+    "private.project.measures[2].peak_kw_saved": "15",
+    "private.project.measures[2].rate_id": "envelope_electric",
+    "private.project.measures[2].replaces": "UNKNOWN",
     "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].rate_id": "bas_gas",
+    "private.project.measures[3].replaces": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
+    "private.project.measures[2].replaces (refined)": "failed",
     "private.building.gut_renovation (refined)": false,
-    "private.project.measures[3].replaces_operational_equipment (refined)": false,
-    "private.project.measures[0].replaces_operational_equipment (refined)": false,
-    "private.project.measures[3].rate_id (refined)": "envelope_electric"
+    "private.project.measures[3].replaces (refined)": "operational",
+    "private.building.existing_equipment_fully_operational (refined)": false,
+    "private.project.measures[1].peak_kw_saved (refined)": "1/2",
+    "private.project.measures[3].peak_kw_saved (refined)": "0"
    },
-   "seconds": 0.35,
+   "seconds": 0.19,
    "tier": "domain"
   },
   {
@@ -3965,15 +6303,17 @@
    "method": "exact",
    "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL); its application leg is an action window as above",
    "cex": {
-    "as_of": "2027-01-01",
-    "private.events.coned_application_submitted": "1970-01-01",
-    "private.events.coned_completion_submitted": "1970-01-01",
+    "as_of": "2026-01-01",
+    "private.events.coned_application_submitted": "UNKNOWN",
+    "private.events.coned_completion_submitted": "UNKNOWN",
     "private.events.equipment_install_complete": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "private.events.equipment_install_complete (refined)": "2027-05-02"
+    "private.events.coned_application_submitted (refined)": "2027-01-01",
+    "private.events.equipment_install_complete (refined)": "2027-05-02",
+    "private.events.coned_completion_submitted (refined)": "2027-05-03"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3982,40 +6322,36 @@
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); the base resolving to FALSE withdraws the bonus. Also carries the D12 measure gate",
+   "detail": "D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); the base resolving to FALSE withdraws the bonus. Also carries the D15 upside measure assumption",
    "cex": {
     "as_of": "2026-01-01",
-    "private.building.existing_equipment_fully_operational": "UNKNOWN",
-    "private.building.gut_renovation": false,
-    "private.project.measures (length)": "3",
+    "private.building.existing_equipment_fully_operational": false,
+    "private.building.gut_renovation": true,
+    "private.project.measures (length)": "4",
     "private.project.measures[0].cost_usd": "UNKNOWN",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].rate_id": "air_compressor",
-    "private.project.measures[0].replaces_operational_equipment": false,
+    "private.project.measures[0].rate_id": "bas_gas",
+    "private.project.measures[0].replaces": "UNKNOWN",
     "private.project.measures[1].cost_usd": "UNKNOWN",
     "private.project.measures[1].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[1].rate_id": "hvac_fuel_switch",
-    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].rate_id": "envelope_oil",
+    "private.project.measures[1].replaces": "UNKNOWN",
     "private.project.measures[2].cost_usd": "0",
     "private.project.measures[2].peak_kw_saved": "0",
-    "private.project.measures[2].rate_id": "air_compressor",
-    "private.project.measures[2].replaces_operational_equipment": true,
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[2].rate_id": "refrig_case_replace",
+    "private.project.measures[2].replaces": "nothing",
+    "private.project.measures[3].cost_usd": "0",
+    "private.project.measures[3].peak_kw_saved": "0",
+    "private.project.measures[3].rate_id": "air_compressor",
+    "private.project.measures[3].replaces": "failed",
     "private.project.total_project_cost_usd": "0",
     "public.zones.coned_jamaica_network": true,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "=> in:CE-NWS-001:CE-NWS-002.fires": "\"PENDING\"",
-    "=> in:CE-NWS-001:CE-NWS-002.fires (refined)": "\"PENDING\"",
-    "=> in:CE-NWS-001:CE-PAYE-001.fires": "\"TRUE\"",
-    "=> in:CE-NWS-001:CE-PAYE-001.fires (refined)": "\"TRUE\"",
     "=> in:CE-NWS-001:CE-PAY-001.fires": "\"PENDING\"",
     "=> in:CE-NWS-001:CE-PAY-001.fires (refined)": "\"FALSE\"",
-    "=> in:CE-NWS-001:CE-NWS-004.fires": "\"TRUE\"",
-    "=> in:CE-NWS-001:CE-NWS-004.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires (refined)": "\"TRUE\"",
     "=> in:CE-NWS-001:CE-PAYE-001.payout": "0",
     "=> in:CE-NWS-001:CE-PAYE-001.payout (refined)": "0",
     "=> in:CE-NWS-001:CE-PAYG-001.fires": "\"PENDING\"",
@@ -4026,10 +6362,12 @@
     "=> in:CE-NWS-001:CE-PAYE-001.eligible_cost (refined)": "0",
     "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost": "-1",
     "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost (refined)": "-1",
-    "private.project.measures[3].replaces_operational_equipment (refined)": true,
-    "private.project.measures[3].rate_id (refined)": "elevator_modernization"
+    "=> in:CE-NWS-001:CE-NWS-002.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-NWS-002.fires (refined)": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires (refined)": "\"TRUE\""
    },
-   "seconds": 0.42,
+   "seconds": 0.19,
    "tier": "domain"
   },
   {
@@ -4040,7 +6378,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4057,7 +6395,7 @@
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.flextech_application_complete (refined)": "2031-01-01"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4068,7 +6406,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4079,7 +6417,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4090,7 +6428,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4123,7 +6461,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.03,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4141,7 +6479,7 @@
     "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "0",
     "private.study.entity_flextech_2yr_total_usd (refined)": "1000001"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4156,7 +6494,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4167,7 +6505,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4192,14 +6530,12 @@
     "as_of": "1970-01-01",
     "private.events.dob_first_permit_issued": "UNKNOWN",
     "private.events.icap_preliminary_filed": "UNKNOWN",
-    "private.project.requires_dob_permit": "UNKNOWN",
+    "private.project.requires_dob_permit": true,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "private.project.requires_dob_permit (refined)": true,
-    "private.events.icap_preliminary_filed (refined)": "2029-03-02",
     "private.events.dob_first_permit_issued (refined)": "2029-04-02"
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4210,15 +6546,15 @@
    "method": "exact",
    "detail": "coalesce(private, public proxy): better data replaces the PLUTO/DOF proxy by design; ICAP is trap-only, no payout",
    "cex": {
-    "private.building.rentable_sf_residential": "2",
+    "private.building.rentable_sf_residential": "0",
     "private.building.rentable_sf_total": "UNKNOWN",
     "public.pluto.gsf_total": "1",
-    "public.pluto.res_area": "0",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
+    "public.pluto.res_area": "2",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
     "private.building.rentable_sf_total (refined)": "1"
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4250,7 +6586,7 @@
     "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires": "\"PENDING\"",
     "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"PENDING\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4261,7 +6597,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4283,7 +6619,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4298,7 +6634,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4316,7 +6652,7 @@
     "=> pre (copy 2)": "\"FALSE\"",
     "private.building.taxable_assessed_value_usd (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4331,7 +6667,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4342,7 +6678,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4370,7 +6706,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4382,13 +6718,14 @@
    "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (CBL-vs-statute disagreement note)",
    "cex": {
     "as_of": "2026-03-01",
-    "public.cbl.on_ll97_cbl": false,
+    "public.cbl.on_ll97_cbl": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\"",
     "=> in:LL97-COV-003:LL97-COV-002.covered_statutory": "\"PENDING\"",
-    "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"TRUE\""
+    "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"FALSE\"",
+    "public.cbl.on_ll97_cbl (refined)": true
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4399,7 +6736,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4433,7 +6770,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4462,7 +6799,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4480,7 +6817,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4498,7 +6835,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4509,7 +6846,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4520,7 +6857,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4531,7 +6868,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4553,7 +6890,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4589,7 +6926,7 @@
     "=> in:STK-INFO-001:LL97-COV-001.fires": "\"PENDING\"",
     "=> in:STK-INFO-001:LL97-COV-001.fires (refined)": "\"FALSE\""
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4600,7 +6937,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   }
  ],

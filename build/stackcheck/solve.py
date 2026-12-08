@@ -204,9 +204,10 @@ class Solver:
             "caps": [parse(cap["expr"]) for cap in r.get("caps") or []],
             "outputs": [(k, parse(str(x))) for k, x in (r.get("outputs") or {}).items()],
             "upside": {u["replace"]: parse(str(u["with"])) for u in (r.get("upside_assumptions") or {}).values()},
+            "floor": {u["replace"]: parse(str(u["with"])) for u in (r.get("floor_assumptions") or {}).values()},
         }
         text = json.dumps({k: r.get(k) for k in ("let", "preconditions", "exceptions", "payout_formula", "caps",
-                                                   "outputs", "upside_assumptions")}, default=str)
+                                                   "outputs", "upside_assumptions", "floor_assumptions")}, default=str)
         c["deps"] = {d for d in _OUT_REF.findall(text) if d != r["rule_id"]}
         return c
 
@@ -232,20 +233,26 @@ class Solver:
 
     # -- environments -------------------------------------------------------
 
+    MODES = ("FLOOR", "CONSERVATIVE", "UPSIDE")
+
+    def _replaces(self, rid, mode):
+        """FLOOR applies floor_assumptions, UPSIDE applies upside_assumptions, CONSERVATIVE (planning) neither."""
+        return self._compiled[rid]["floor" if mode == "FLOOR" else "upside"] if mode in ("FLOOR", "UPSIDE") else None
+
     def typed_state(self, building_state):
         return self.typer.convert(copy.deepcopy(building_state))
 
     def make_env(self, building_state, mode="CONSERVATIVE", rule_id=None, results=None):
         state = self.typed_state(building_state)
         params = self.params.get(rule_id, {}) if rule_id else {}
-        replaces = self._compiled[rule_id]["upside"] if (rule_id and mode == "UPSIDE") else None
+        replaces = self._replaces(rule_id, mode) if rule_id else None
         return RuleEnv(self, state, params, results or {}, replaces)
 
     # -- one rule -----------------------------------------------------------
 
     def _eval_rule(self, rid, state, results, mode):
         r, c = self.rules[rid], self._compiled[rid]
-        env = RuleEnv(self, state, self.params[rid], results, c["upside"] if mode == "UPSIDE" else None)
+        env = RuleEnv(self, state, self.params[rid], results, self._replaces(rid, mode))
         as_of = state["as_of"]
 
         for name, node in c["let"]:
@@ -282,7 +289,8 @@ class Solver:
 
         # edges (§3a): live when TRUE or PENDING
         edges = {}
-        forced = False
+        forced = held = False
+        held_paths = []
         for e in r.get("chronological_prerequisites") or []:
             key = f"{rid}:{e['before']}{e['relation']}{e['after']}:{e['severity']}"
             if outcome is False:
@@ -292,6 +300,10 @@ class Solver:
             b = _walk(state, ("private", "events", e["after"]))
             if a is UNKNOWN or b is UNKNOWN:
                 edges[key] = "OPEN"
+                # strict floor (T9): an undischarged FATAL edge is a fact that could still void the rule
+                if mode == "FLOOR" and e["severity"] == "FATAL":
+                    held = True
+                    held_paths += [f"private.events.{n}" for n, v in ((e["before"], a), (e["after"], b)) if v is UNKNOWN]
             elif _REL[e["relation"]](a, b):
                 edges[key] = "SATISFIED"
             else:
@@ -300,6 +312,10 @@ class Solver:
                     forced = True
         if forced:
             outcome = False
+        elif held and outcome is True:
+            outcome = UNKNOWN
+        else:
+            held_paths = []
 
         status = _status(outcome)
         if c["payout"] is None:
@@ -308,7 +324,7 @@ class Solver:
             payout = amount if status == "TRUE" else Decimal(0) if status == "FALSE" else UNKNOWN
 
         result = {"fires": _fires(status), "payout": payout}
-        reads = list(env.unknown_reads)  # §3a: outputs are not a source of missing inputs, so snapshot before them
+        reads = list(env.unknown_reads) + held_paths  # §3a: outputs are not a source of missing inputs, so snapshot before them
         outputs = {}
         for key, node in c["outputs"]:  # §3a: outputs are pure, always evaluated
             v = evaluate(node, env)
@@ -349,16 +365,64 @@ class Solver:
         total = results.get(TOTAL_RULE, {}).get("payout")
         return {"rules": statuses, "outputs": outputs, "edges": edges, "payouts": payouts,
                 "missing_inputs": list(dict.fromkeys(missing)),
+                "missing_by_rule": {r: missing_of[r] for r in self.order if statuses[r] == "PENDING" and missing_of[r]},
                 "total": total if isinstance(total, Decimal) else Decimal(0)}
+
+    def trace(self, building_state, rid, mode="CONSERVATIVE"):
+        """One rule in one mode, every expression evaluated after its dependencies (stackcheck explain)."""
+        if rid not in self.rules:
+            raise KeyError(rid)
+        state = self.typed_state(building_state)
+        results, out = {}, None
+        for r in self.order:
+            st, res, outs, eds, rd = self._eval_rule(r, state, results, mode)
+            results[r] = res
+            if r == rid:
+                out = {"rule_id": rid, "mode": mode, "status": st, "payout": res["payout"], "edges": eds,
+                       "missing": rd, "outputs": outs}
+                break
+        r, c = self.rules[rid], self._compiled[rid]
+        env = RuleEnv(self, state, self.params[rid], results, self._replaces(rid, mode))
+
+        def ev(node):
+            try:
+                return evaluate(node, env)
+            except Exception as e:  # a trace must not crash on a branch the rule itself never takes
+                return f"<error: {e}>"
+
+        lets = []
+        for (name, node), text in zip(c["let"], (r.get("let") or {}).values()):
+            env.lets[name] = ev(node)
+            lets.append({"name": name, "expr": text, "value": env.lookup((name,))})
+        win = r.get("effective_window") or {}
+        field = {"FLOOR": "floor_assumptions", "UPSIDE": "upside_assumptions"}.get(mode)
+        out.update({
+            "title": r.get("title"), "kind": r.get("kind"), "program": r.get("program"),
+            "window": {"start": win.get("start"), "end": win.get("end")},
+            "lets": lets,
+            "preconditions": [{"expr": t, "value": ev(n)} for t, n in zip(r.get("preconditions") or [], c["pre"])],
+            "exceptions": [{"expr": t, "value": ev(n)} for t, n in zip(r.get("exceptions") or [], c["exc"])],
+            "payout_formula": {"expr": r["payout_formula"], "value": ev(c["payout"])} if c["payout"] is not None else None,
+            "caps": [{"expr": cap["expr"], "basis": cap.get("basis"), "value": ev(n)}
+                     for cap, n in zip(r.get("caps") or [], c["caps"])],
+            "assumptions": dict((r.get(field) or {}) if field else {}),
+            "citation": r.get("citation") or [],
+            "notes": r.get("notes"),
+            "determinism_flag": r.get("determinism_flag"),
+        })
+        return out
 
     def solve(self, building_state):
         state = self.typed_state(building_state)
+        floor = self._run(state, "FLOOR")
         cons = self._run(state, "CONSERVATIVE")
         up = self._run(state, "UPSIDE")
         return {
             "rules": cons["rules"], "edges": cons["edges"], "outputs": cons["outputs"], "payouts": cons["payouts"],
-            "totals": {"conservative": cons["total"], "upside": up["total"]},
+            "totals": {"floor": floor["total"], "conservative": cons["total"], "upside": up["total"]},
             "missing_inputs": cons["missing_inputs"],
             "intake": intake_check(building_state),  # D14: never changes an outcome; the dossier reads it
-            "upside": {"rules": up["rules"], "outputs": up["outputs"], "payouts": up["payouts"], "edges": up["edges"]},
+            "missing_by_rule": cons["missing_by_rule"],
+            "upside": {k: up[k] for k in ("rules", "outputs", "payouts", "edges", "missing_inputs", "missing_by_rule")},
+            "floor": {k: floor[k] for k in ("rules", "outputs", "payouts", "edges", "missing_inputs", "missing_by_rule")},
         }

@@ -144,7 +144,7 @@ def grown_state(solver, rng):
         if ms and rng.random() < 0.7:
             m = copy.deepcopy(rng.choice(ms))
         else:
-            m = {"rate_id": rng.choice(rates), "replaces_operational_equipment": True}
+            m = {"rate_id": rng.choice(rates), "replaces": "operational"}
         f = Decimal(str(round(rng.uniform(0.05, 3.0), 4)))
         m["measure_id"] = f"g{len(ms)}"
         m["cost_usd"] = str((Decimal(str(m.get("cost_usd") or rng.randint(1000, 400000))) * f).quantize(Decimal("0.01")))
@@ -288,7 +288,7 @@ _LABEL_PATTERN = {T._KNOWN_GATE: r"known\(", T._PROXY: r"coalesce\(private\.[^,]
 
 
 _GATE_PATTERN = {T._ACTION: r"if\(as_of <= date\(", T._OUTCOME: r"not is_true\(private\.events\.[a-z_]+ > date\(",
-                 T._D12: r"coalesce\(m\.replaces_operational_equipment,", T._D8: r"not is_false\(outputs\.CE-PAY-001\.fires\)"}
+                 T._D15: r"unanswered_replaces", T._D8: r"not is_false\(outputs\.CE-PAY-001\.fires\)"}
 
 
 @pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW) + sorted(T.T5A_GATE))
@@ -303,3 +303,16 @@ def test_t5a_label_matches_rule_text(enc, rid):
     label = T.T5A_ALLOW[rid]
     pat = next(p for prefix, p in _LABEL_PATTERN.items() if label.startswith(prefix))
     assert re.search(pat, text), f"{rid}: label '{label[:40]}' but text {text[:300]}"
+
+
+def test_t9_strict_floor_proved_for_every_line_under_intake():
+    """The strict floor's claim (D15): every program line PROVED under intake, and the total is their sum. A slide to
+    UNKNOWN (the exact two-copy query times out on the CE lines) fails here rather than reading as 'not refuted'."""
+    rs = _theorems()
+    t9 = {r["name"]: r for r in rs if r["theorem"] == "T9"}
+    for rid in ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001"):
+        r = t9[f"{rid}: floor never decreases under refinement, given intake passes on the refined state"]
+        assert r["status"] == "PROVED", (rid, r["status"], r.get("detail"))
+        written = t9[f"{rid}: floor never decreases under refinement (as written)"]
+        assert written["status"] == "PROVED" or written["detail"] == T.T9_AS_WRITTEN, (rid, written["status"])
+    assert [r["status"] for r in rs if r["theorem"] == "T9-sum"] == ["PROVED"]

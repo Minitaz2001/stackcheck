@@ -46,6 +46,9 @@ def diff(v, res):
     for k, x in e["rules"].items():
         if res["rules"].get(k) != x:
             out.append(f"rules[{k}]: golden {x}, solver {res['rules'].get(k)}")
+    for k, x in (e.get("floor_rules") or {}).items():  # strict-floor verdicts (mutation r7: floor readings were unpinned)
+        if res["floor"]["rules"].get(k) != x:
+            out.append(f"floor_rules[{k}]: golden {x}, solver {res['floor']['rules'].get(k)}")
     for k, x in e["edges"].items():
         if res["edges"].get(k) != x:
             out.append(f"edges[{k}]: golden {x}, solver {res['edges'].get(k)}")
@@ -55,7 +58,7 @@ def diff(v, res):
     for k, x in e["payouts"].items():
         if k not in res["payouts"] or not same(x, res["payouts"][k]):
             out.append(f"payouts[{k}]: golden {x}, solver {res['payouts'].get(k, '<missing>')}")
-    for k in ("conservative", "upside"):
+    for k in ("floor", "conservative", "upside"):
         if not same(e["totals"][k], res["totals"].get(k)):
             out.append(f"totals[{k}]: golden {e['totals'][k]}, solver {res['totals'].get(k)}")
     missing = set(res.get("missing_inputs") or [])
@@ -75,7 +78,7 @@ DISPUTE_SCOPE: dict[str, tuple[str, ...]] = {}
 
 
 def test_vector_count():
-    assert len(GOLDEN) == 150
+    assert len(GOLDEN) == 189
 
 
 @pytest.mark.parametrize("v", GOLDEN, ids=[v["id"] for v in GOLDEN])
@@ -98,7 +101,7 @@ def test_result_shape(solver):
     assert set(res["rules"].values()) <= STATUSES
     assert set(res["edges"].values()) <= EDGE_STATUSES
     assert all(isinstance(x, D) for x in res["payouts"].values())
-    assert isinstance(res["totals"]["conservative"], D) and isinstance(res["totals"]["upside"], D)
+    assert all(isinstance(res["totals"][k], D) for k in ("floor", "conservative", "upside"))
     for key in ("rules", "outputs", "payouts"):
         assert key in res["upside"], f"upside.{key}"
     assert len(res["rules"]) == 58  # every rule gets a status

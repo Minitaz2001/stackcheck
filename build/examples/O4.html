@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>stackcheck dossier</title><style>
+:root{--ink:#1d1f21;--mute:#6b6f76;--rule:#e3e3e0;--bg:#fbfbf9;--accent:#2d5b8a;--bad:#a33}
+@media (prefers-color-scheme:dark){:root{--ink:#e6e6e3;--mute:#9a9ea5;--rule:#33363b;--bg:#16181b;--accent:#8fb4dc;--bad:#e07a7a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:36px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+p{margin:6px 0;color:var(--ink)}main>p:first-of-type{color:var(--mute)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--rule)}
+th{color:var(--mute);font-weight:600}td.n{white-space:nowrap}.tw{overflow-x:auto}
+code{font:12.5px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+strong{color:var(--accent)}section.intake strong{color:var(--bad)}
+</style></head><body><main>
+<section><h1>stackcheck dossier</h1>
+<p>295 MADISON AVENUE · BBL 1012750050 · as of 2026-12-08</p>
+</section>
+<section><h2>before you rely on this</h2>
+<p>Get ConEd&#x27;s written confirmation that the FlexTech study is a separate project before filing the FlexTech application (ConEd&#x27;s same-project clause says &quot;applied for&quot;).</p>
+<p>LL97 figures are from LL84 as reported; confirm the building has no unmetered fuel-oil deliveries (A-LL84-NA-ZERO). Penalties are upper bounds.</p>
+</section>
+<section><h2>the stack</h2>
+<p>floor: no fact you can still learn lowers it. planning: the rules as written. upside: the looser reading of each open ambiguity. floor ≤ planning ≤ upside, always.</p>
+<div class=tw><table><thead><tr><th>program</th><th>floor</th><th>planning</th><th>upside</th></tr></thead><tbody>
+<tr><td>ConEd C&amp;I incentive (CE-PAY-001)</td><td class=n>$0 (pending)</td><td class=n>$0 (pending)</td><td class=n>$305,000</td></tr>
+<tr><td>ConEd Jamaica NWS bonus (CE-NWS-001)</td><td class=n>—</td><td class=n>—</td><td class=n>—</td></tr>
+<tr><td>NYSERDA FlexTech cost-share (FT-PAY-001)</td><td class=n>$0 (pending)</td><td class=n>$40,000</td><td class=n>$40,000</td></tr>
+<tr><td class=n><strong>incentive stack</strong></td><td class=n><strong>$0</strong></td><td class=n><strong>$40,000</strong></td><td class=n><strong>$345,000</strong></td></tr>
+</tbody></table></div>
+</section>
+<section><h2>LL97 exposure (beside the stack, never netted)</h2>
+<div class=tw><table><thead><tr><th>rule</th><th>what</th><th>verdict</th><th>amount</th></tr></thead><tbody>
+<tr><td class=n>LL97-PEN-001</td><td>Maximum annual excess-emissions penalty, 2024-2029 limits</td><td class=n>yes</td><td class=n>$0</td></tr>
+<tr><td class=n>LL97-PEN-003</td><td>Maximum annual excess-emissions penalty, 2030-2034 limits (projection at current energy use)</td><td class=n>yes</td><td class=n>$0</td></tr>
+<tr><td class=n>LL97-PEN-002</td><td class=n>Late-report penalty</td><td class=n>yes</td><td class=n>$150,564</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>why the three numbers differ</h2>
+<div class=tw><table><thead><tr><th>rule</th><th>mode</th><th>assumption</th><th>basis</th></tr></thead><tbody>
+<tr><td class=n>CE-WIN-001</td><td class=n>floor</td><td>undated_application_not_counted</td><td>Strict floor: only a dated filing counts; &#x27;you can still file&#x27; is a planning reading (D9/D11).</td></tr>
+<tr><td class=n>CE-PAY-001</td><td class=n>upside</td><td>completion_reduction_not_applied</td><td>Manual p9: incentives for projects completed after 2026-10-15 &#x27;may be reduced&#x27; (no published amount); upside assumes no reduction.</td></tr>
+<tr><td class=n>CE-NWS-004</td><td class=n>upside</td><td>install_ready_not_known_late</td><td>Outcome deadline 2027-05-01 not yet evidenced; upside assumes the project is ready in time unless a date already shows it is not (parallel to CE-PAY-001&#x27;s completion_reduction_not_applied).</td></tr>
+<tr><td class=n>FT-WIN-001</td><td class=n>floor</td><td>undated_application_not_counted</td><td>Strict floor: only a dated filing counts; &#x27;you can still file&#x27; is a planning reading (D9/D11).</td></tr>
+<tr><td class=n>FT-PAY-001</td><td class=n>floor</td><td class=n>open_fatal_edge</td><td>a FATAL sequence edge is not discharged (both dates recorded, order kept), so a date still to be learned could void this rule; the strict floor holds it at PENDING</td></tr>
+<tr><td class=n>ICAP-WIN-001</td><td class=n>floor</td><td>undated_prelim_not_counted</td><td>Strict floor: only a dated filing counts; &#x27;you can still file&#x27; is a planning reading (D9/D11).</td></tr>
+<tr><td class=n>ICAP-WIN-001</td><td class=n>floor</td><td>undated_permit_not_counted</td><td>Strict floor: an undated permit is not known to fall before the cutoff.</td></tr>
+<tr><td class=n>ICAP-SEQ-001</td><td class=n>floor</td><td class=n>open_fatal_edge</td><td>a FATAL sequence edge is not discharged (both dates recorded, order kept), so a date still to be learned could void this rule; the strict floor holds it at PENDING</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>what to find out next</h2>
+<p>ranked by the upside-minus-floor dollars of the program lines each input holds (an attribution, not a marginal value: two inputs holding one line each carry its whole gap).</p>
+<div class=tw><table><thead><tr><th>input</th><th>holds</th><th>gap</th><th>missing in</th><th>what it is</th></tr></thead><tbody>
+<tr><td><code>private.<wbr>events.<wbr>coned_application_submitted</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning</td><td>complete C&amp;I application package submitted</td></tr>
+<tr><td><code>private.<wbr>events.<wbr>coned_completion_submitted</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning, upside</td><td>completion paperwork submitted; ready for post-inspection</td></tr>
+<tr><td><code>private.<wbr>events.<wbr>equipment_install_complete</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning, upside</td><td>100% of incentivized measures installed and operational</td></tr>
+<tr><td><code>private.<wbr>events.<wbr>flextech_application_complete</code></td><td class=n>FT-PAY-001</td><td class=n>$40,000</td><td class=n>floor</td><td>NYSERDA receives the complete application (application + Scope of Work + schedule + budget)</td></tr>
+<tr><td><code>private.<wbr>events.<wbr>dob_first_permit_issued</code></td><td>ICAP-SEQ-001, ICAP-SEQ-003, ICAP-SEQ-004</td><td class=n>—</td><td class=n>floor</td><td>first DOB building permit issued for the work (point of no return)</td></tr>
+<tr><td><code>private.<wbr>events.<wbr>icap_preliminary_filed</code></td><td>ICAP-SEQ-001, ICAP-SEQ-003, ICAP-SEQ-004</td><td class=n>—</td><td class=n>floor</td><td>ICAP preliminary application filed with DOF</td></tr>
+<tr><td><code>private.<wbr>project.<wbr>measures[0].<wbr>peak_kw_saved</code></td><td class=n>CE-NWS-002</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>summer coincident network peak kW (NWS bonus)</td></tr>
+<tr><td><code>private.<wbr>project.<wbr>measures[1].<wbr>peak_kw_saved</code></td><td class=n>CE-NWS-002</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>summer coincident network peak kW (NWS bonus)</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>points of no return</h2>
+<p>FATAL edges: taking the later step before the earlier one forfeits the rule. OPEN = not both dated yet; the strict floor counts the rule only once every FATAL edge is SATISFIED.</p>
+<div class=tw><table><thead><tr><th>status</th><th>must come first</th><th>then</th><th>rule</th><th>effect</th></tr></thead><tbody>
+<tr><td class=n>OPEN</td><td class=n>coned_piol_signed (?)</td><td>equipment_install_start (?)</td><td class=n>CE-PAY-001</td><td>Equipment installed before the signed Preliminary Incentive Offer Letter is returned forfeits the incentive.</td></tr>
+<tr><td class=n>OPEN</td><td>coned_pre_inspection_complete (?)</td><td>equipment_install_start (?)</td><td class=n>CE-PAY-001</td><td>Work may not begin until ConEd&#x27;s pre-inspection of existing conditions is complete.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>coned_ntp_issued (?)</td><td>equipment_install_start (?)</td><td class=n>CE-PAY-001</td><td>Work may not begin until ConEd sends the Notice to Proceed.</td></tr>
+<tr><td class=n>OPEN</td><td>flextech_application_complete (?)</td><td>flextech_study_work_start (?)</td><td class=n>FT-PAY-001</td><td>Study work completed before NYSERDA receives the complete application (application, Scope of Work, schedule and budget) is ineligible for cost-share.</td></tr>
+<tr><td class=n>OPEN</td><td>icap_preliminary_filed (?)</td><td>dob_first_permit_issued (?)</td><td class=n>ICAP-SEQ-001</td><td>No ICAP benefits for any construction work whose first building permit issued before the preliminary application was filed (statute: &#x27;on or before&#x27;). Irreversible.</td></tr>
+<tr><td class=n>DEAD</td><td>coned_nws_pre_mv_complete (?)</td><td>equipment_install_start (?)</td><td class=n>CE-NWS-001</td><td>Custom NWS pathway: installation may not start before NWS pre-installation measurement is completed or waived (bonus is lost, base C&amp;I incentive unaffected).</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>deadlines</h2>
+<div class=tw><table><thead><tr><th>rule</th><th>deadline</th><th>dates</th><th>floor</th><th>planning</th><th>upside</th></tr></thead><tbody>
+<tr><td class=n>CE-WIN-001</td><td>Program Year 2026 rates and conditions: applications first submitted 2026-01-01 .. 2026-12-31</td><td class=n>2026-01-01, 2026-12-31</td><td class=n>pending</td><td class=n>yes</td><td class=n>yes</td></tr>
+<tr><td class=n>CE-TIME-001</td><td>Completion by 2026-10-15 to guarantee 2026 incentive rates</td><td class=n>2026-10-15</td><td class=n>pending</td><td class=n>pending</td><td class=n>pending</td></tr>
+<tr><td class=n>CE-NWS-004</td><td>Jamaica NWS bonus deadlines: apply by 2026-12-31, ready for post-inspection by 2027-05-01</td><td class=n>2026-12-31, 2027-05-01</td><td class=n>pending</td><td class=n>pending</td><td class=n>yes</td></tr>
+<tr><td class=n>FT-WIN-001</td><td>Application window open (first-come, first-served, subject to funds)</td><td class=n>2030-12-31</td><td class=n>pending</td><td class=n>yes</td><td class=n>yes</td></tr>
+<tr><td class=n>FT-TIME-001</td><td>Study must be completed within two years of the PO</td><td class=n></td><td class=n>no</td><td class=n>no</td><td class=n>no</td></tr>
+<tr><td class=n>ICAP-WIN-001</td><td>Preliminary applications accepted until 2029-03-01; no benefits for work under permits issued after 2029-04-01</td><td class=n>2029-03-01, 2029-04-01</td><td class=n>pending</td><td class=n>yes</td><td class=n>yes</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>traps that apply</h2>
+<div class=tw><table><thead><tr><th>rule</th><th>verdict</th><th>trap</th><th>source</th></tr></thead><tbody>
+<tr><td class=n>ICAP-SEQ-001</td><td class=n>yes</td><td>TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work</td><td>rptl_489_cccccc p1: &quot;No benefits pursuant to this title shall be granted for any construction work unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first bui</td></tr>
+<tr><td class=n>ICAP-EXCL-003</td><td class=n>yes</td><td>Manhattan renovation areas (south of 59th St centerline incl. Lower Manhattan, Garment District): new construction ineligible; renovation benefit schedule not encoded</td><td>rptl_489_gggggg p1: &quot;new commercial construction in a renovation area shall not be eligible for abatement benefits.&quot;</td></tr>
+<tr><td class=n>ICAP-MIN-001</td><td class=n>yes</td><td>Minimum required expenditure: 30% of taxable AV within 4 years of the first permit; typical retrofits fall short</td><td>rptl_489_bbbbbb p1: &quot;the minimum required expenditure is thirty percent of the property&#x27;s taxable assessed value in the tax year with a taxable status date immediately preceding the issuance of the first building permit&quot;</td></tr>
+<tr><td class=n>ICAP-INFO-001</td><td class=n>yes</td><td>Abatement base = post-completion tax minus 115% of initial tax: if the work does not raise the assessment &gt;15%, ICAP is worth $0</td><td>rptl_489_bbbbbb p1: &quot;the abatement base used to determine the amount of the abatement provided under this title shall be the amount by which the post-completion tax on a building or structure exceeds one hundred fifteen </td></tr>
+<tr><td class=n>STK-EXCL-001</td><td class=n>pending</td><td>Same-project clause: FlexTech study and ConEd C&amp;I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech</td><td>coned_ci_manual_2026 p8: &quot;The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility f</td></tr>
+<tr><td class=n>STK-SEQ-001</td><td class=n>yes</td><td>Shared point of no return: the first DOB permit can kill ICAP while ConEd install still waits on NTP</td><td>rptl_489_cccccc p1: &quot;unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first building permit for such work.&quot;</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>sequencing risks (not fatal)</h2>
+<div class=tw><table><thead><tr><th>status</th><th>first</th><th>then</th><th>rule</th><th>effect</th></tr></thead><tbody>
+<tr><td class=n>OPEN</td><td>coned_application_submitted</td><td class=n>coned_piol_issued</td><td class=n>CE-PAY-001</td><td>PIOL is issued after ConEd reviews the complete application package.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>coned_piol_issued</td><td class=n>coned_piol_signed</td><td class=n>CE-PAY-001</td><td>PIOL expires 30 days after issue if not returned.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>coned_piol_signed</td><td>coned_pre_inspection_complete</td><td class=n>CE-PAY-001</td><td>Pre-inspection is scheduled after the signed PIOL names a site contact.</td></tr>
+<tr><td class=n>OPEN</td><td>coned_pre_inspection_complete</td><td class=n>coned_ntp_issued</td><td class=n>CE-PAY-001</td><td>NTP follows the post-pre-inspection review.</td></tr>
+<tr><td class=n>OPEN</td><td>equipment_install_complete</td><td>coned_completion_submitted</td><td class=n>CE-PAY-001</td><td>Completion paperwork only after 100% of incentivized measures are installed.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>flextech_po_issued</td><td>flextech_study_work_start</td><td class=n>FT-PAY-001</td><td>Work begun before the Purchase Order is issued is at the customer&#x27;s own risk; NYSERDA is not committed until the PO.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>icap_preliminary_filed</td><td class=n>dob_first_permit_issued</td><td class=n>ICAP-SEQ-001</td><td>DOF&#x27;s page says &#x27;prior to obtaining a building permit&#x27;: file at least a day before the permit.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>icap_preliminary_filed</td><td class=n>icap_final_filed</td><td class=n>ICAP-SEQ-003</td><td>Late final application delays benefits at DOF&#x27;s discretion; it does not by itself forfeit them.</td></tr>
+<tr><td class=n>OPEN</td><td class=n>ll97_report_filed</td><td class=n>ll97_report_due</td><td class=n>LL97-PEN-002</td><td>Filing more than 60 days after May 1 (i.e. after June 30) accrues $0.50/sf for each month since May 1; non-compliant late reports incur both penalties.</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>verdicts and their sources</h2>
+<div class=tw><table><thead><tr><th>rule</th><th>planning</th><th>flag</th><th>source</th></tr></thead><tbody>
+<tr><td class=n>CE-PAY-001</td><td class=n>pending</td><td class=n>DETERMINISTIC</td><td>coned_ci_manual_2026 p8: &quot;Prescriptive and custom incentives cannot exceed 50% of the customer&#x27;s project cost for eligible measure(s) and 100% of each measure cost.&quot;</td></tr>
+<tr><td class=n>CE-NWS-001</td><td class=n>no</td><td class=n>HUMAN_REVIEW_REQUIRED</td><td>coned_ci_manual_2026 p11: &quot;may receive the Neighborhood Bonus in the amount of $2,000/kW saved, up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&amp;I Energy Efficiency Program&quot;</td></tr>
+<tr><td class=n>FT-PAY-001</td><td class=n>yes</td><td class=n>HUMAN_REVIEW_REQUIRED</td><td>nyserda_pon4192_summary p3: &quot;Multifamily - Market Rate 50%&quot;</td></tr>
+</tbody></table></div>
+</section>
+</main></body></html>

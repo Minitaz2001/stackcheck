@@ -1,5 +1,5 @@
 {
- "vectors": 150,
+ "vectors": 189,
  "vector_mismatches": {},
  "random_states": 10000,
  "by_kind": {
@@ -8,7 +8,7 @@
  },
  "random_mismatches": 0,
  "first_mismatches": [],
- "seconds": 536.1,
+ "seconds": 555.3,
  "rules_dir": null,
  "leaves": 115,
  "K": {

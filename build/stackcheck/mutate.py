@@ -113,6 +113,11 @@ def mutants(doc: dict):
         slots += [(("caps", j, "expr"), c["expr"]) for j, c in enumerate(r.get("caps") or [])]
         slots += [(("let", k), s) for k, s in (r.get("let") or {}).items()]
         slots += [(("outputs", k), s) for k, s in (r.get("outputs") or {}).items()]
+        # 2026-12-08: the mode assumptions are rule text too; a floor assumption the vectors cannot miss is the point
+        for fld in ("upside_assumptions", "floor_assumptions"):
+            for k, u in (r.get(fld) or {}).items():
+                yield rid, f"drop_{fld.split('_')[0]}", f"drop {fld}.{k}", put(lambda x, f=fld, k=k: x[f].pop(k))
+                slots.append(((fld, k, "with"), str(u["with"])))
         for where, s in slots:
             for desc, new in _expr_mutants(str(s)):
 
@@ -145,10 +150,11 @@ def mismatches(v, res):
     """Compared keys (the P3 acceptance comparison) where the solver result differs from golden."""
     e, out = v["expect"], set()
     out |= {("rules", k) for k, x in e["rules"].items() if res["rules"].get(k) != x}
+    out |= {("floor_rules", k) for k, x in (e.get("floor_rules") or {}).items() if res["floor"]["rules"].get(k) != x}
     out |= {("edges", k) for k, x in e["edges"].items() if res["edges"].get(k) != x}
     for sec in ("outputs", "payouts"):
         out |= {(sec, k) for k, x in e[sec].items() if k not in res[sec] or not _same(x, res[sec][k])}
-    out |= {("totals", k) for k in ("conservative", "upside") if not _same(e["totals"][k], res["totals"][k])}
+    out |= {("totals", k) for k in ("floor", "conservative", "upside") if not _same(e["totals"][k], res["totals"][k])}
     if "missing_inputs" in e and set(res["missing_inputs"]) != set(e["missing_inputs"]):
         out.add(("missing_inputs", ""))
     if any(p not in set(res["missing_inputs"]) for p in e.get("missing_includes") or []):

@@ -36,7 +36,7 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 | `rules/stacking.yaml` | same-project warning (FlexTech study vs ConEd measures, distinct projects by gate decision), NWS stack cap, shared-PNR timeline, stack total |
 | `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
 | `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
-| `test_vectors/` | 12 recorded fixtures + 150 golden vectors (12 real public-only, 5 real + synthetic owner answers, 114 boundary/cap/exclusion/equality/probe (B100-B115 from mutation r5: deadline-day event dates, gas/NWS measure gate, LL84 report-year edges, NWS cap binding), 19 window-boundary W01–W19); `expect` covers every rule, edge and output, missing inputs included, all oracle-derived; none disputed since the 2026-12-08 gate |
+| `test_vectors/` | 12 recorded fixtures + 189 golden vectors (12 real public-only, 5 real + synthetic owner answers, 132 boundary/cap/exclusion/equality/probe (B100-B115 from mutation r5; B116-B133 three-way `replaces`, strict floor and the mutation r7 gaps, 2026-12-08), 19 window-boundary W01–W19, 21 floor twins F* (a B vector with its filings dated and its FATAL sequence recorded, so the floor arithmetic is pinned)); `expect` covers every rule, edge and output (planning), totals in all three modes, `floor_rules` (the FLOOR verdicts of the 23 ConEd, FlexTech and ICAP-WIN rules the floor reading touches, added after mutation r7), missing inputs included, all oracle-derived; none disputed since the 2026-12-08 gate |
 
 Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (171) ·
 G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
@@ -67,8 +67,8 @@ output equals each fixture vector's `building_state.public` (17 vectors over 12 
 `tools/capture_fixtures.py` for v0.1 (Socrata 64uk-42ks, 5zyy-y8am; CBL from `sources/raw/ll97_cbl26.xlsx`); porting it
 into the package is deferred because no test can exercise it without the network.
 
-**P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, both modes (CONSERVATIVE,
-UPSIDE §5a), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
+**P3 — stack_solver** (`stackcheck/solve.py`): evaluate all rules in dependency order, three modes (FLOOR §5b,
+CONSERVATIVE, UPSIDE §5a; two until 2026-12-08), effective windows, unknown-amount → PENDING, edge activation and FATAL forcing (§3a), payouts with caps,
 `missing_critical_inputs` (UNKNOWN leaves of PENDING rules, with `missing_input_prompt`). Check: for all golden vectors,
 every key present in `expect.rules`, `edges` (key `RULE:before<rel>after:SEV`), `outputs`, `payouts` and `totals`
 matches exactly; `missing_inputs` equals the oracle's set exactly (oracle-derived since 2026-12-08). `expect` is a subset: the oracle omits output-only rules
@@ -105,7 +105,8 @@ matches exactly; `missing_inputs` equals the oracle's set exactly (oracle-derive
 - **T7 equivalence:** Python evaluator ≡ Z3 encoding on ≥ 10k random states + all golden and boundary states; a Z3
   rational rounded half-even to 28 significant digits equals the Decimal result (gate).
 
-**P5 — dossier_generator** (`stackcheck/dossier.py`): per lot, a markdown/HTML dossier: conservative and upside stack
+**P5 — dossier_generator** (`stackcheck/dossier.py`, BUILT 2026-12-08 with the `stackcheck` CLI; see the repo
+README): per lot, a markdown/HTML/JSON dossier: floor, conservative (planning) and upside stack
 (labelled with the upside assumptions each dollar rides on), LL97 exposure beside (never netted), a timeline of OPEN
 FATAL edges as points of no return (permit, PIOL, NTP, FlexTech application), traps, owner questions from
 `missing_input_prompt`, each line citing doc/page/section; any number depending on a policy is labelled

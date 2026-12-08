@@ -72,7 +72,7 @@ def compare(enc: Encoder, building_state, res=None):
     ev = TermEval(enc.concretize(building_state))
     models = enc.model()
     bad = []
-    for mode, py in (("CONSERVATIVE", res), ("UPSIDE", res["upside"])):
+    for mode, py in (("FLOOR", res["floor"]), ("CONSERVATIVE", res), ("UPSIDE", res["upside"])):
         run = models[mode]
         for rid, rt in run.rules.items():
             st = _status(ev(rt.t), ev(rt.f))
@@ -93,7 +93,7 @@ def compare(enc: Encoder, building_state, res=None):
                     if py["edges"].get(key) != got:
                         bad.append(f"{mode} edges[{key}]: py {py['edges'].get(key)}, z3 {got}")
         tot = q28(ev(run.total))
-        want = res["totals"]["conservative" if mode == "CONSERVATIVE" else "upside"]
+        want = res["totals"][mode.lower()]
         if tot != CTX.plus(want):
             bad.append(f"{mode} total: py {want}, z3 {tot}")
     return bad

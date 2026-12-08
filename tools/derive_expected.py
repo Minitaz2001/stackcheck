@@ -89,10 +89,14 @@ def coalesce(a, b):
     return a if a is not None else b
 
 
-def replaces_ok(m, b):
-    """Gate D12 (manual p9): the measure replaces fully operational equipment, or the project is a gut renovation.
-    Per-measure answer first; null falls back to the building-level answer."""
-    return OR(CMP(coalesce(m.get("replaces_operational_equipment"), b.get("existing_equipment_fully_operational")), "==", True),
+def replaces_ok(m, b, upside=False):
+    """Gate D12 (manual p9), three-way field: operational -> eligible; failed -> not unless gut renovation; nothing (an
+    add-on) -> the building-level answer; null = not answered -> UNKNOWN (upside assumes operational)."""
+    r = m.get("replaces")
+    if r is None and upside:
+        r = "operational"
+    return OR(CMP(r, "==", "operational"),
+              AND(CMP(r, "==", "nothing"), CMP(b.get("existing_equipment_fully_operational"), "==", True)),
               CMP(b.get("gut_renovation"), "==", True))
 
 
@@ -186,14 +190,17 @@ def ll97(bs, x):
     x["prov"]["LL97"] = "statute_arithmetic (103-14 factors + §28-320.3.1.1 coefficients, hand-transcribed) + cbl_oracle"
 
 
-def coned(bs, x, upside=False):
+def coned(bs, x, upside=False, floor=False, sink=None):
+    """floor: the strict floor (gate 2026-12-08): undated filings do not count, the NWS bonus needs C&I TRUE, and its
+    project-cost cap stays unknown while a commodity sub-incentive is PENDING."""
     pub, pv, as_of = bs["public"], bs["private"], dd(bs["as_of"])
-    if upside:  # write into a scratch copy; upside replaces CE-TIME-001.fires with true
+    if upside or floor:  # write into a scratch copy; upside replaces CE-TIME-001.fires with true
         x = {"rules": {}, "outputs": {}, "payouts": {}, "edges": {}, "prov": {}}
     ca, b, pr, ev = pv["coned_account"], pv["building"], pv["project"], pv.get("events") or {}
     app = dd(ev.get("coned_application_submitted"))
     R = x["rules"]
-    R["CE-WIN-001"] = outcome(as_of, ("2026-01-01", None), action(AND(CMP(app, ">=", date(2026, 1, 1)), CMP(app, "<=", date(2026, 12, 31))), as_of, date(2026, 12, 31)))
+    app_ok = AND(CMP(app, ">=", date(2026, 1, 1)), CMP(app, "<=", date(2026, 12, 31)))
+    R["CE-WIN-001"] = outcome(as_of, ("2026-01-01", None), app_ok if floor else action(app_ok, as_of, date(2026, 12, 31)))
     comp, inst = dd(ev.get("coned_completion_submitted")), dd(ev.get("equipment_install_complete"))
     R["CE-TIME-001"] = outcome(as_of, ("2026-01-01", None), by_outcome(comp, date(2026, 10, 15), inst))
     time_ok = True if (upside or R["CE-TIME-001"] == "TRUE") else None
@@ -216,7 +223,7 @@ def coned(bs, x, upside=False):
             rate, grp, _ = RATES[m["rate_id"]]
             if grp != g:
                 continue
-            gate = replaces_ok(m, b)
+            gate = replaces_ok(m, b, upside)
             if gate is None:
                 return None, None
             if gate is False:
@@ -238,7 +245,7 @@ def coned(bs, x, upside=False):
         raw, cost = group_sum(g)
         R[rid] = outcome(as_of, ("2026-01-01", None), AND(*base, fires(R[gate])), exc, raw)
         sub[rid] = (raw, cost)
-    if not upside:
+    if not (upside or floor):
         x["_ce_cost"] = {"elec": sub["CE-PAYE-001"][1], "gas": sub["CE-PAYG-001"][1]}
     pre = AND(OR(fires(R["CE-PAYE-001"]), fires(R["CE-PAYG-001"])), time_ok)
     raw = sum((sub[k][0] for k in sub if R[k] == "TRUE"), D(0))
@@ -251,6 +258,8 @@ def coned(bs, x, upside=False):
         x["edges"][f"CE-PAY-001:{bef}<equipment_install_start:FATAL"] = st
         if st == "VIOLATED":
             o = "FALSE"
+        elif floor and st == "OPEN" and o == "TRUE":  # strict floor: an undischarged FATAL edge holds the rule
+            o = "PENDING"
     R["CE-PAY-001"] = o
     ce_pay = min(raw, D("0.5") * cost, D(1000000)) if o == "TRUE" else D(0)
     if o == "TRUE":
@@ -260,9 +269,10 @@ def coned(bs, x, upside=False):
     ready = by_outcome(comp, date(2027, 5, 1), inst)
     if upside:  # install_ready_not_known_late: ready in time unless a date already shows it is not
         ready = ready is not False
-    R["CE-NWS-004"] = outcome(as_of, ("2026-01-01", None), AND(action(CMP(app, "<=", date(2026, 12, 31)), as_of, date(2026, 12, 31)), ready))
+    nws_app = CMP(app, "<=", date(2026, 12, 31))
+    R["CE-NWS-004"] = outcome(as_of, ("2026-01-01", None), AND(nws_app if floor else action(nws_app, as_of, date(2026, 12, 31)), ready))
     cm = None if ms is None else [m for m in ms if RATES[m["rate_id"]][2] == "custom"]
-    cg = None if cm is None else [replaces_ok(m, b) for m in cm]
+    cg = None if cm is None else [replaces_ok(m, b, upside) for m in cm]
     ckw = None if (cm is None or any(gt is None or (gt and m.get("peak_kw_saved") is None) for m, gt in zip(cm, cg)))         else sum((dec(m["peak_kw_saved"]) for m, gt in zip(cm, cg) if gt), D(0))
     R["CE-NWS-002"] = outcome(as_of, ("2026-01-01", None), CMP(ckw, ">=", D(15)))
     bonus = None
@@ -272,7 +282,7 @@ def coned(bs, x, upside=False):
             flag = RATES[m["rate_id"]][2]
             if flag == "none" or (flag == "custom" and R["CE-NWS-002"] != "TRUE"):
                 continue
-            gate = replaces_ok(m, b)
+            gate = replaces_ok(m, b, upside)
             if gate is None:
                 bonus = None
                 break
@@ -287,28 +297,37 @@ def coned(bs, x, upside=False):
     # D2: clamped (gate decision 11). D8: the cap counts the C&I incentive at its full 2026 rate (an upper bound on a
     # reduced rate), and the bonus needs C&I to be possible, not paid at the guaranteed rate (own clock, p15).
     ce_full = min(raw, D("0.5") * cost, D(1000000))
-    amt = None if (bonus is None or tpc is None) else min(bonus, max(D(0), tpc - ce_full))
-    pre = AND(fires(R["CE-PAYE-001"]), fires(R["CE-PAY-001"]) is not False, CMP(nws, "==", True), fires(R["CE-NWS-004"]))
+    if floor and any(R[k] == "PENDING" for k in sub):  # a PENDING sub-incentive could still shrink the cap
+        ce_full = None
+    amt = None if (bonus is None or tpc is None or ce_full is None) else min(bonus, max(D(0), tpc - ce_full))
+    base = fires(R["CE-PAY-001"]) if floor else (fires(R["CE-PAY-001"]) is not False)
+    pre = AND(fires(R["CE-PAYE-001"]), base, CMP(nws, "==", True), fires(R["CE-NWS-004"]))
     o = outcome(as_of, ("2026-01-01", None), pre, False, amt)
     x["_nws_live"] = o != "FALSE"
     st = edge_status(o != "FALSE", ev, "coned_nws_pre_mv_complete", "equipment_install_start", "<")
     x["edges"]["CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL"] = st
     if st == "VIOLATED":
         o = "FALSE"
+    elif floor and st == "OPEN" and o == "TRUE":
+        o = "PENDING"
     R["CE-NWS-001"] = o
     if o == "TRUE":
         x["payouts"]["CE-NWS-001"] = amt
     x["prov"]["CONED"] = "source_reading (manual v1.1 pp6-15, fact sheet pp2-3)"
+    if sink is not None:  # floor verdicts of every rule this pass computed (expect.floor_rules, mutation r7)
+        sink.update(R)
     return ce_pay if R["CE-PAY-001"] == "TRUE" else D(0), (amt if o == "TRUE" else D(0))
 
 
-def flextech(bs, x, upside=False):
+def flextech(bs, x, upside=False, floor=False, sink=None):
     pv, as_of = bs["private"], dd(bs["as_of"])
     b, st, ca, ev = pv["building"], pv["study"], pv["coned_account"], pv.get("events") or {}
-    R = x["rules"] if not upside else {}
+    scratch = upside or floor
+    R = x["rules"] if not scratch else {}
     w = (None, None)  # gate D9: 2030-12-31 is the application deadline (FT-WIN-001), not the rules' edition
     r = {}
-    r["FT-WIN-001"] = outcome(as_of, w, action(CMP(dd(ev.get("flextech_application_complete")), "<=", date(2030, 12, 31)), as_of, date(2030, 12, 31)))
+    ft_app = CMP(dd(ev.get("flextech_application_complete")), "<=", date(2030, 12, 31))
+    r["FT-WIN-001"] = outcome(as_of, w, ft_app if floor else action(ft_app, as_of, date(2030, 12, 31)))
     sec = b.get("sector_for_flextech")
     r["FT-ELIG-001"] = outcome(as_of, w, IN(sec, ["commercial", "industrial", "institutional", "multifamily_affordable", "multifamily_market_rate", "hospital", "safety_net_hospital"]))
     r["FT-ELIG-002"] = outcome(as_of, w, CMP(ca.get("sbc_paid"), "==", True))
@@ -333,14 +352,18 @@ def flextech(bs, x, upside=False):
     s2 = edge_status(o != "FALSE", ev, "flextech_po_issued", "flextech_study_work_start", "<=")
     if s1 == "VIOLATED":
         o = "FALSE"
+    elif floor and s1 == "OPEN" and o == "TRUE":
+        o = "PENDING"
     r["FT-PAY-001"] = o
-    if not upside:
+    if not scratch:
         R.update(r)
         x["edges"]["FT-PAY-001:flextech_application_complete<=flextech_study_work_start:FATAL"] = s1
         x["edges"]["FT-PAY-001:flextech_po_issued<=flextech_study_work_start:RISK"] = s2
         if o == "TRUE":
             x["payouts"]["FT-PAY-001"] = amt
         x["prov"]["FLEXTECH"] = "source_reading (PON 4192 pp3-6)"
+    if sink is not None:
+        sink.update(r)
     return (amt if o == "TRUE" else D(0)), o
 
 
@@ -393,7 +416,17 @@ def expected(bs):
     cons = ce + nws + ft
     ft_up, _ = flextech(bs, x, upside=True)
     ce_up, nws_up = coned(bs, x, upside=True)
-    x["totals"] = {"conservative": cons, "upside": ce_up + nws_up + ft_up}
+    fl_rules = {}
+    ft_fl, _ = flextech(bs, x, floor=True, sink=fl_rules)
+    ce_fl, nws_fl = coned(bs, x, floor=True, sink=fl_rules)
+    # ICAP-WIN-001 in the floor: both legs strict (undated_prelim_not_counted, undated_permit_not_counted)
+    pv_ev = bs["private"].get("events") or {}
+    fl_rules["ICAP-WIN-001"] = outcome(dd(bs["as_of"]), (None, None), AND(
+        CMP(dd(pv_ev.get("icap_preliminary_filed")), "<=", date(2029, 3, 1)),
+        OR(CMP(bs["private"]["project"].get("requires_dob_permit"), "==", False),
+           CMP(dd(pv_ev.get("dob_first_permit_issued")), "<=", date(2029, 4, 1)))))
+    x["floor_rules"] = fl_rules
+    x["totals"] = {"floor": ce_fl + nws_fl + ft_fl, "conservative": cons, "upside": ce_up + nws_up + ft_up}
     x["prov"]["STACK"] = "source_reading (ConEd p8 same-project clause; distinct projects per gate decision 2026-12-08; warning only)"
     pays = {k: _payout_of(x["rules"][k], x["payouts"].get(k)) for k in ("FT-PAY-001", "CE-PAY-001", "CE-NWS-001")}
     more(bs, x, pays)
@@ -579,15 +612,16 @@ def missing(bs, x, pays):
     F = {k: fires(v) for k, v in S.items()}
     MEAS = "private.project.measures"
 
-    def gate_reads(r, i, m):  # D12 replacement gate, read left to right with lazy or
-        v = r.el(MEAS, i, m, "replaces_operational_equipment")
-        if v is None:
-            v = r.g("private.building.existing_equipment_fully_operational")
-        a = CMP(v, "==", True)
+    def gate_reads(r, i, m):  # D12 replacement gate (three-way), read left to right with lazy and/or
+        v = r.el(MEAS, i, m, "replaces")
+        a = CMP(v, "==", "operational")
         if a is True:
             return True
-        b_ = CMP(r.g("private.building.gut_renovation"), "==", True)
-        return OR(a, b_)
+        c = CMP(v, "==", "nothing")
+        mid = False if c is False else AND(c, CMP(r.g("private.building.existing_equipment_fully_operational"), "==", True))
+        if OR(a, mid) is True:
+            return True
+        return OR(a, mid, CMP(r.g("private.building.gut_renovation"), "==", True))
 
     def reads_of(rid, r):
         g = r.g

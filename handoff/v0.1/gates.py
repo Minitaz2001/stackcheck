@@ -234,7 +234,7 @@ def g7_vectors():
         exp = oracle.jsonable(oracle.expected(bs))
         if json.dumps(exp["missing_inputs"]) != json.dumps(v["expect"].get("missing_inputs")):
             errs.append(f"{vid}: expect.missing_inputs: stored != oracle")
-        for k in ("rules", "outputs", "payouts", "edges", "totals"):
+        for k in ("rules", "floor_rules", "outputs", "payouts", "edges", "totals"):
             a, b = exp[k], v["expect"].get(k, {})
             for key in sorted(set(a) | set(b)):
                 if json.dumps(a.get(key)) != json.dumps(b.get(key)):

@@ -23,7 +23,13 @@ rules:
     kind: window
     title: "Preliminary applications accepted until 2029-03-01; no benefits for work under permits issued after 2029-04-01"
     effective_window: {start: null, end: null}
-    preconditions: ["coalesce(private.events.icap_preliminary_filed <= date('2029-03-01'), if(as_of <= date('2029-03-01'), true, null))", "private.project.requires_dob_permit == false or coalesce(private.events.dob_first_permit_issued <= date('2029-04-01'), if(as_of <= date('2029-04-01'), true, null))"]
+    let:
+      prelim_in_time: "coalesce(private.events.icap_preliminary_filed <= date('2029-03-01'), if(as_of <= date('2029-03-01'), true, null))"
+      permit_in_time: "coalesce(private.events.dob_first_permit_issued <= date('2029-04-01'), if(as_of <= date('2029-04-01'), true, null))"
+    preconditions: ["prelim_in_time", "private.project.requires_dob_permit == false or permit_in_time"]
+    floor_assumptions:
+      undated_prelim_not_counted: {replace: "prelim_in_time", with: "private.events.icap_preliminary_filed <= date('2029-03-01')", basis: "Strict floor: only a dated filing counts; 'you can still file' is a planning reading (D9/D11)."}
+      undated_permit_not_counted: {replace: "permit_in_time", with: "private.events.dob_first_permit_issued <= date('2029-04-01')", basis: "Strict floor: an undated permit is not known to fall before the cutoff."}
     exceptions: []
     payout_formula: null
     caps: []

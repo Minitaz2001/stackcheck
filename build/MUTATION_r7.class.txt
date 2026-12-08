@@ -1,0 +1,72 @@
+| class | mutants |
+|---|---|
+| DAG-equivalent (unproven) | 13 |
+| gap | 12 |
+| equivalent | 5 |
+| equivalent (unproven) | 4 |
+| dead parameter | 4 |
+| encoding oddity | 3 |
+| redundant pair | 2 |
+| valid_state only | 2 |
+| **total** | **45** |
+
+gap:
+  LL97-COV-003 window.start-1d -- window matters only when the rule fires; no boundary vector makes it fire
+  LL97-LIM-003 window.start-1d -- window matters only when the rule fires; no boundary vector makes it fire
+  LL97-LIM-003 window.start+1d -- window matters only when the rule fires; no boundary vector makes it fire
+  FT-PAY-001 drop preconditions[1] -- no vector with a FlexTech sector outside the eligible list
+  CE-EXCL-001 window.start-1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-EXCL-001 window.start+1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-ELIG-002 window.start-1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-ELIG-002 window.start+1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-INFO-001 window.start-1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-INFO-001 window.start+1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-EXCL-002 window.start-1d -- window matters only when the rule fires; no boundary vector makes it fire
+  CE-EXCL-002 window.start+1d -- window matters only when the rule fires; no boundary vector makes it fire
+
+DAG-equivalent (unproven):
+  LL97-PEN-001 drop preconditions[0] -- LL97-PATH-001 fires only when LL97-COV-001 fires, so article_320 == true already implies coverage
+  LL97-PEN-001 window.start-1d -- gated by LL97-COV-001, whose window start 2024-01-01 binds first
+  LL97-PEN-002 drop preconditions[0] -- same: the article_320 precondition implies LL97-COV-001 TRUE
+  LL97-PEN-003 drop preconditions[0] -- same: the article_320 precondition implies LL97-COV-001 TRUE
+  LL97-PEN-003 window.start-1d -- gated by LL97-COV-001, whose window start 2024-01-01 binds first
+  CE-PAYE-001 window.start-1d -- gated by CE-ELIG-001, whose window start 2026-01-01 binds first
+  CE-PAYG-001 window.start-1d -- gated by CE-ELIG-001, whose window start 2026-01-01 binds first
+  CE-PAY-001 window.start-1d -- gated by CE-PAYE-001, whose window start 2026-01-01 binds first
+  CE-NWS-001 window.start-1d -- gated by CE-NWS-004, whose window start 2026-01-01 binds first
+  STK-EXCL-001 window.start-1d -- gated by CE-PAY-001, whose window start 2026-01-01 binds first
+  STK-CAP-001 window.start-1d -- gated by CE-NWS-001, whose window start 2026-01-01 binds first
+  STK-SEQ-001 window.start-1d -- gated by CE-PAY-001, whose window start 2026-01-01 binds first
+  STK-INFO-001 window.start-1d -- gated by LL97-COV-001, whose window start 2024-01-01 binds first
+
+equivalent (unproven):
+  LL97-PEN-001 preconditions.2: rel <=->< @41 -- first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three
+  LL97-PEN-001 preconditions.2: num 2029->2030 -- first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three
+  LL97-PEN-003 preconditions.2: rel <=->< @41 -- same first_penalty_year domain
+  CE-NWS-001 caps.0.expr: num 0->1 -- five zeros share this label. max(0, ...) moves only when total project cost < $2 under intake (D14); both CE-PAYE-001 defaults are unreachable (CE-NWS-001 requires CE-PAYE-001 TRUE); the CE-PAYG-001 eligible-cost default cannot bind because each C&I payout is already <= 50% of its own eligible cost. B115 kills the CE-PAYG-001 payout default
+
+encoding oddity:
+  LL97-PEN-002 drop caps[0] -- 12-month cap is unreachable: the payout is one month
+  LL97-PEN-002 caps.0.expr: num 12->13 -- same unreachable cap
+  STK-CAP-001 drop caps[0] -- rule has no payout_formula, so its cap is never applied
+
+dead parameter:
+  params params.rate_commercial_max +1ulp -- declared and cited, read by no expression
+  params params.piol_return_days +1ulp -- declared and cited, read by no expression
+  params params.ntp_install_days +1ulp -- declared and cited, read by no expression
+  params params.abatement_base_multiplier +1ulp -- declared and cited, read by no expression
+
+redundant pair:
+  CE-NWS-001 drop floor_assumptions.ce_paid_known -- the cap is tpc - min(ce_paid, 50% x ce_eligible_cost, $1M); either Kleene term alone makes min UNKNOWN while a sub-incentive is PENDING, so dropping one is invisible; dropping both is not (B122/F122 hold NWS)
+  CE-NWS-001 drop floor_assumptions.ce_cost_known -- as ce_paid_known: the other term still holds the cap
+
+equivalent:
+  CE-NWS-001 let.ce_paid: num 0->1 -- the CE-PAYE-001 else-branch: CE-NWS-001 requires CE-PAYE-001 TRUE, so that 0 is never read (the CE-PAYG-001 default in the same let is killed by B115)
+  CE-NWS-001 let.ce_eligible_cost: num 0->1 -- as let.ce_paid: the CE-PAYE-001 branch is unreachable; the CE-PAYG-001 default is killed by B129
+  CE-NWS-001 floor_assumptions.ce_paid_known.with: num 0->1 -- the floor form of let.ce_paid, same unreachable CE-PAYE-001 branch (CE-PAYG-001 default killed by F115)
+  CE-NWS-001 floor_assumptions.ce_cost_known.with: num 0->1 -- the floor form of let.ce_eligible_cost, same unreachable branch (CE-PAYG-001 default killed by B129)
+  STK-TOT-001 drop preconditions[0] -- the precondition is the literal true (gate D7: the total always fires)
+
+valid_state only:
+  ICAP-EXCL-002 drop preconditions[0] -- south-of-96th flag implies borough MN
+  ICAP-EXCL-003 drop preconditions[0] -- south-of-59th flag implies borough MN

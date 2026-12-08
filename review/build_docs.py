@@ -2,10 +2,11 @@
 import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GROUPS = [
+  ("tool", ["README.md", "build/examples/EXAMPLES.md"]),
   ("results", ["build/THEOREMS.md", "build/BLIND_DIFF.md", "build/MUTATION.md", "build/laya/README.md"]),
   ("decisions", ["build/DISAGREEMENTS.md", "handoff/v0.1/ambiguity_log.md"]),
   ("briefs", ["build/BRIEF_P4.md", "build/BRIEF_P3.md", "build/BRIEF_P2.md", "build/BRIEF_P1.md", "build/blind/NOTES.gemini.md"]),
-  ("handoff", ["README.md", "BACKLOG.md", "handoff/v0.1/HANDOFF.md", "handoff/v0.1/schema/rule_dsl.md"]),
+  ("handoff", ["BACKLOG.md", "handoff/v0.1/HANDOFF.md", "handoff/v0.1/schema/rule_dsl.md"]),
 ]
 docs = []
 for g, paths in GROUPS:

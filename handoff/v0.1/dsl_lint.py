@@ -211,12 +211,13 @@ def g8_dsl(files):
                 jobs.append((f"{rid}.caps[{i}]", c["expr"], lets))
             for k, x in (r.get("outputs") or {}).items():
                 jobs.append((f"{rid}.outputs.{k}", str(x), lets))
-            for k, u in (r.get("upside_assumptions") or {}).items():
-                if not isinstance(u, dict) or not {"replace", "with", "basis"} <= set(u):
-                    errs.append(f"{rid}.upside_assumptions.{k}: needs replace/with/basis")
-                    continue
-                jobs.append((f"{rid}.upside.{k}.replace", u["replace"], lets))
-                jobs.append((f"{rid}.upside.{k}.with", str(u["with"]), lets))
+            for field, tag in (("upside_assumptions", "upside"), ("floor_assumptions", "floor")):
+                for k, u in (r.get(field) or {}).items():
+                    if not isinstance(u, dict) or not {"replace", "with", "basis"} <= set(u):
+                        errs.append(f"{rid}.{field}.{k}: needs replace/with/basis")
+                        continue
+                    jobs.append((f"{rid}.{tag}.{k}.replace", u["replace"], lets))
+                    jobs.append((f"{rid}.{tag}.{k}.with", str(u["with"]), lets))
             for where, x, lv in jobs:
                 count += 1
                 lint_expr(x, where, ctx, params, lv, errs)

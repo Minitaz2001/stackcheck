@@ -330,6 +330,110 @@ def t2_cons_le_up(enc, P):
                     show={"conservative": m["CONSERVATIVE"].total, "upside": m["UPSIDE"].total})]
 
 
+def t2_floor_le_cons(enc, P):
+    m = enc.model()
+    return [P.check("T2-floor<=conservative", "STK-TOT-001", "both", TRUE, m["FLOOR"].total <= m["CONSERVATIVE"].total,
+                    show={"floor": m["FLOOR"].total, "conservative": m["CONSERVATIVE"].total})]
+
+
+T9_AS_WRITTEN = ("as written, without the intake antecedent: a completion dated before its own install lets a later "
+                 "install date flip CE-TIME-001 / CE-NWS-004 to FALSE; intake flags that input (COMPLETION_BEFORE_INSTALL), "
+                 "and the next result holds under it")
+
+
+def t9(enc, P):
+    """The strict floor never decreases as facts arrive. Copy 2 refines copy 1 (every known leaf keeps its value, any
+    unknown leaf may become anything valid); FLOOR dollars(copy 1) <= FLOOR dollars(copy 2) for each program line. The
+    floor total is the sum of the three lines (checked on one copy, T9-sum), so the per-line results compose into the
+    total without asking Z3 for the two-copy total, which the grid fallback could not finish (12-08 run). With
+    floor <= conservative at every state (T2-floor<=conservative), the floor is <= the planning total of every state
+    the owner can reach. stackcheck.t9fuzz samples the same claim on the interpreter."""
+    out = []
+    m = enc.model()
+    run = m["FLOOR"]
+    line = {rid: z3.If(run.rules[rid].t, run.rules[rid].payout.v, 0) for rid in ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001")}
+    out.append(P.check("T9-sum", "STK-TOT-001 FLOOR total = CE-PAY-001 + CE-NWS-001 + FT-PAY-001 FLOOR dollars", "FLOOR",
+                       TRUE, run.total == sum(line.values()), grid=False))
+    for rid, total in line.items():
+        intake = enc.intake_valid()
+        qc = consts(total, intake)
+        pairs = [(c, prime(c)) for c in qc]
+        total2, intake2 = z3.substitute(total, pairs), z3.substitute(intake, pairs)
+        ref = refinement(enc, qc, [], pairs)
+        show = {"floor (copy 1)": total, "floor (refined)": total2}
+        r = P.check("T9", f"{rid}: floor never decreases under refinement (as written)", "FLOOR", TRUE, total <= total2,
+                    extra=ref, copy2=pairs, show=show, grid=False)
+        if r.status == "COUNTEREXAMPLE":
+            r.detail = T9_AS_WRITTEN
+        out.append(r)
+        name = f"{rid}: floor never decreases under refinement, given intake passes on the refined state"
+        r = t9_lemma(enc, P, rid, total, intake)
+        if r.status != "PROVED":  # the abstraction is only ever weaker: fall back to the exact two-copy query
+            r = P.check("T9", name, "FLOOR", TRUE, total <= total2, extra=tuple(ref) + (intake2,), copy2=pairs, show=show,
+                        grid=False)
+        r.name = name
+        out.append(r)
+    return out
+
+
+def _sub_ids(e):
+    seen, st = set(), [e]
+    while st:
+        x = st.pop()
+        if x.get_id() not in seen:
+            seen.add(x.get_id())
+            st.extend(x.children())
+    return seen
+
+
+def t9_lemma(enc, P, rid, line, intake):
+    """T9 by lemma abstraction (12-08). The exact two-copy query times out on the CE lines: every measure term
+    min(rate x qty, cost) x share appears twice, under Kleene known-flags, for K measures. Two lemmas per sum_over term,
+    each a small query over one measure: (a) once known, a term keeps its value under refinement; (b) a known term is
+    >= 0. Each proved term's value is then replaced, in both copies, by a fresh real carrying (a) and (b); known-flags
+    stay concrete. Sound for PROVED: the abstraction only removes constraints, and every axiom added is a proved lemma
+    (a term whose lemma fails stays concrete). A sat answer proves nothing, so the caller falls back to the exact query.
+    The encoder's FLOOR edge-hold removed, this method finds the floor drop on both CE lines (12-08 teeth check)."""
+    t0 = time.time()
+    run = enc.model()["FLOOR"]
+
+    def S(e):
+        return z3.substitute(e, [(c, prime(c)) for c in consts(e)])
+
+    def unsat(goal, extra=()):
+        qc = {c for c in consts(goal, *extra) if not c.decl().name().endswith("'")}
+        pairs = [(c, prime(c)) for c in qc]
+        ref = refinement(enc, qc, [], pairs)
+        r, _ = P._solve(P.vs("domain", qc | consts(*ref), pairs) + list(ref) + list(extra) + [z3.Not(goal)])
+        return r == z3.unsat
+
+    goal, intake2 = line <= S(line), S(intake)
+    gid = _sub_ids(z3.And(goal, intake2))
+    terms = {}
+    for mode, _rid, _lst, ts, out in enc.sums:
+        if mode == "FLOOR" and (out.v.get_id() in gid or out.k.get_id() in gid):
+            for _live, t in ts:
+                terms[(t.v.get_id(), t.k.get_id())] = t
+    sub, ax, kept, nonneg = [], [], 0, 0
+    for i, t in enumerate(terms.values()):
+        if z3.is_const(t.v) or not unsat(z3.Implies(t.k, z3.And(S(t.k), S(t.v) == t.v))):
+            continue
+        x1, x2 = z3.Real(f"_t9x{i}"), z3.Real(f"_t9x{i}'")
+        sub += [(t.v, x1), (S(t.v), x2)]
+        ax.append(z3.Implies(t.k, z3.And(S(t.k), x2 == x1)))
+        kept += 1
+        if unsat(z3.Implies(t.k, t.v >= 0)):
+            ax += [z3.Implies(t.k, x1 >= 0), z3.Implies(S(t.k), x2 >= 0)]
+            nonneg += 1
+    A = (lambda e: z3.substitute(e, sub)) if sub else (lambda e: e)
+    ok = unsat(A(goal), ax + [A(intake2)])
+    r = Result("T9", rid, "FLOOR", "PROVED" if ok else "UNKNOWN", method="lemma")
+    r.detail = (f"lemma abstraction: {kept}/{len(terms)} sum_over terms abstracted (stable once known), {nonneg} "
+                f"non-negative; {len(terms) - kept} kept concrete")
+    r.seconds = round(time.time() - t0, 2)
+    return r
+
+
 _EXC_REF = re.compile(r"^(?:is_true\()?outputs\.([A-Z0-9-]+)\.fires(?:\)| == true)?$")
 
 
@@ -377,24 +481,25 @@ _ACTION = ("D9/D11 action window: an undated filing reads TRUE while as_of is on
 _OUTCOME = ("D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the "
             "deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before "
             "install, that intake flags as COMPLETION_BEFORE_INSTALL)")
-_D12 = ("D12 per-measure gate: coalesce(m.replaces_operational_equipment, building answer) reads an unanswered measure flag "
-        "as the building's answer; answering it the other way moves that measure in or out")
+_D15 = ("D15 upside: an unanswered measure `replaces` is assumed operational in UPSIDE only "
+        "(unanswered_measure_replaces_operational); answering it 'failed' withdraws that measure. Planning and floor read "
+        "it as UNKNOWN and do not flip (the D12 building-answer fallback this replaced did)")
 _D8 = ("D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); "
-       "the base resolving to FALSE withdraws the bonus. Also carries the D12 measure gate")
+       "the base resolving to FALSE withdraws the bonus. Also carries the D15 upside measure assumption")
 T5A_GATE = {
     "CE-WIN-001": _ACTION,
     "FT-WIN-001": _ACTION,
     "ICAP-WIN-001": _ACTION + " (ICAP is trap-only, no dollars, but the trap's armed/sprung reading follows it)",
     "CE-TIME-001": _OUTCOME,
     "CE-NWS-004": _OUTCOME + "; its application leg is an action window as above",
-    "CE-NWS-002": _D12,
+    "CE-NWS-002": _D15,
     "CE-NWS-001": _D8,
 }
 
 
 def t5a(enc, P, rules=None):
     out = []
-    for mode in ("CONSERVATIVE", "UPSIDE"):
+    for mode in ("FLOOR", "CONSERVATIVE", "UPSIDE"):
         for rid in rules or enc.solver.order:
             rt, inputs = local_rule(enc, rid, mode)
             qc = consts(rt.pre_t, rt.pre_f, *[x for sv in inputs for x in (sv.t, sv.f, sv.v, sv.k) if x is not None])
@@ -411,7 +516,9 @@ def t5a(enc, P, rules=None):
                 show[nm + " (refined)"] = two
             r = P.check("T5a", rid, mode, TRUE, cons, extra=ref, copy2=pairs, show=show)
             if r.status == "COUNTEREXAMPLE":
-                r.detail = T5A_ALLOW.get(rid) or T5A_GATE.get(rid, "")
+                # gate readings label planning/upside flips only: in FLOOR a dollar-feeding flip is a finding (T9),
+                # except the outcome-deadline pair, which needs a completion dated before its install (intake rejects it)
+                r.detail = T5A_ALLOW.get(rid) or (T5A_GATE.get(rid, "") if mode != "FLOOR" or T5A_GATE.get(rid, "").startswith(_OUTCOME) else "")
                 r.cex = {k: v for k, v in r.cex.items() if "'" not in k}
                 r.cex.update(_render_copy2(P, enc, r, qc, pairs))
             out.append(r)
@@ -601,13 +708,13 @@ def t8_5(enc, P):
 SOUNDNESS = ("T1", "T2-caps", "T2-STK", "T3-one-outcome", "T3-known-payout", "T3-exclusion")
 
 
-SLOW_STEPS = {"T2-NWS": 30000, "T8-1": 30000}  # ms; the nonlinear NWS cap needs longer than the 5 s default (12-08 run: UNKNOWN at 5 s)
+SLOW_STEPS = {"T2-NWS": 30000, "T8-1": 30000, "T9": 300000}  # ms; the nonlinear NWS cap needs longer than the 5 s default (12-08 run: UNKNOWN at 5 s)
 
 
 def run_all(enc, P, log=print, only=None):
     results, notes = [], {}
     steps = [("T1", t1), ("T2-caps", t2_caps), ("T2-STK", t2_stk), ("T3", t3), ("T2-NWS", t2_nws),
-             ("T2-cons<=upside", t2_cons_le_up), ("T8-1", t8_1), ("T8-2", t8_2), ("T8-3", t8_3), ("T8-4", t8_4),
+             ("T2-cons<=upside", t2_cons_le_up), ("T2-floor<=conservative", t2_floor_le_cons), ("T9", t9), ("T8-1", t8_1), ("T8-2", t8_2), ("T8-3", t8_3), ("T8-4", t8_4),
              ("T8-5", t8_5), ("T5b", t5b), ("T5a", t5a)]
     for name, fn in steps:
         if only and name not in only:

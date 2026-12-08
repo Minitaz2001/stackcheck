@@ -310,9 +310,54 @@ All twelve picks are in the rules, the oracle and the vectors. What the re-run t
 - **D12's null fallback is a non-monotone default.** A null per-measure flag reads as the building's answer, so
   answering the flag can move a measure in or out (T5a CE-NWS-002). That is the pick as written (null = "replaces
   nothing, use the building answer"), but it cannot tell "add-on" from "not answered". A three-way enum
-  (`replaces | addon | failed`) would.
+  (`replaces | addon | failed`) would. **Adopted the same day, D15.**
 - **T5b is clean** (36 PROVED, was 18 counterexamples); T5a's dollar-moving flips are exactly the gate readings
   (`T5A_GATE`, 14). THEOREMS.md, "reading the specification bucket".
 - **Mutation r5 → B100-B115**: deadline-day event dates (the deadline literal sits in both legs of an action window,
   so as_of-only boundary vectors left the event leg untested), gas and NWS measures on failed equipment, LL84 report
   years 2029/2034/2035, and the NWS cap binding with no gas program. All agree with the oracle on the first run.
+
+## D15 — three-way `replaces` and a strict floor (travis, 2026-12-08: "three way schema is probably optimal. strict floor is optimal")
+
+**Three-way field.** `project.measures[].replaces_operational_equipment` (bool, null = fall back to the building) is
+replaced by `replaces: operational | failed | nothing | null`:
+
+- `operational`: eligible (the p9 case);
+- `failed`: no C&I and no NWS unless gut renovation;
+- `nothing`: an add-on (BAS, envelope, controls), which falls back to `building.existing_equipment_fully_operational`;
+- `null`: **not answered**, so it is UNKNOWN. The measure's commodity sub-rule goes PENDING in planning and floor ($0).
+  Upside assumes `operational` (`unanswered_measure_replaces_operational`, on CE-PAYE/PAYG-001 and CE-NWS-001/002).
+
+This removes the D12 non-monotone default: answering the field can no longer move a measure from paid to unpaid in
+planning. The CE-NWS-002 flip that T5a carried under `T5A_GATE` goes away. Vectors: B116 (unanswered beside a paid
+measure), B117 (add-on on a non-operational building), and B87 renamed to `B87-addon-measure-replaces-nothing`.
+
+**Strict floor.** This is a third whole-stack mode, FLOOR (rule_dsl §3a, §5b). Its claim is that no fact you can still
+learn lowers it. That is the number a lender or a CFO can book. Three changes make the claim true:
+
+1. *Undated filings count $0.* Each action-window deadline has a `floor_assumptions` entry that replaces it with the
+   strict form (CE-WIN-001, CE-NWS-004, FT-WIN-001, ICAP-WIN-001).
+2. *Readers of PENDING rules wait.* CE-NWS-001 needs CE-PAY-001 TRUE, not just possible. Its cap reads the C&I payout
+   Kleene-style, so a PENDING gas sub-incentive that could still shrink the cap holds the bonus. B119, B120, B122.
+3. *Open FATAL edges hold.* **Found by T9 on its first run, not by design.** Counterexamples, all of one shape:
+   FT-PAY-001 counted with `flextech_study_work_start` unknown, then dated before the application, and the floor went
+   $499,999 → $0. Likewise CE-PAY-001 with `coned_ntp_issued` / `coned_pre_inspection_complete` unknown, then dated
+   after install ($1,000,000 → $0). The rules as written read an OPEN edge as "not yet violated". That is right for
+   planning and wrong for a floor. Fix: in FLOOR, a TRUE rule with an OPEN FATAL edge is PENDING. Its unknown endpoint
+   dates become its missing inputs, so the dossier asks for them. Implemented identically in the solver, the Z3
+   encoder and the oracle. Vectors: B123 (NTP not recorded, floor $0 / planning $35k), B124 and B125 (FlexTech study
+   start unknown vs recorded).
+
+**Consequence worth knowing.** A project that has not yet started has a floor of $0 for ConEd and FlexTech, and it
+rises step by step as the sequence gets recorded. That is the claim working, not a bug: before NTP is dated nothing
+guarantees the ConEd money. The dossier's "what to find out next" table ranks those dates by the dollars they release.
+The 21 floor twins (`F*`) now also record a full FATAL sequence, so the floor arithmetic stays pinned on each of them.
+
+**Verification.**
+- T2-floor<=conservative: PROVED.
+- T9, per program line, under the intake antecedents: **PROVED for all three lines** (FT-PAY-001 exact; CE-PAY-001
+  and CE-NWS-001 by lemma abstraction, because the exact two-copy query times out at 300 s). The total is their sum
+  (T9-sum, PROVED). As written, without intake, the two CE lines have one labelled counterexample: a completion dated
+  before its own install (COMPLETION_BEFORE_INSTALL). Details in THEOREMS.md.
+- `stackcheck.t9fuzz`: 0 violations in 20,000 refinement pairs. Mutation-checked: with the edge hold disabled it finds
+  83 violations in 3,000.

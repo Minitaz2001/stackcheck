@@ -6,7 +6,7 @@ Z3 Bool "known". A list is K slots plus a length n and a known flag; a record is
 this file names a program or a rule except STK-TOT-001 (the stack total, as in solve.py).
 
     enc = Encoder(handoff_dir)                  # loads rules like Solver (rules dir is swappable: gate outcomes, blind file)
-    m = enc.model()                             # {"CONSERVATIVE": RunTerms, "UPSIDE": RunTerms}; leaves in enc.leaves
+    m = enc.model()                             # {"FLOOR": RunTerms, "CONSERVATIVE": RunTerms, "UPSIDE": RunTerms}; leaves in enc.leaves
     enc.valid_state(tier="schema" | "domain")   # list of Z3 constraints
     enc.concretize(building_state)              # {leaf const: Z3 value} for one concrete state
 
@@ -157,6 +157,8 @@ class Encoder:
             for t in rows:
                 self.code(t)
         self._models = None
+        self.sums: list[tuple] = []  # (mode, rule id, list SV, [(live, term SV)], result SV): T9's lemma abstraction
+        self._at = (None, None)
 
     # -- strings ------------------------------------------------------------
 
@@ -398,7 +400,7 @@ class Encoder:
             lst = self.read(node.list_path.segs, env, loops)
             if lst.kind == "null":
                 return NULL
-            total, allk = z3.RealVal(0), []
+            total, allk, terms = z3.RealVal(0), [], []
             for i, it in enumerate(lst.items):
                 live = z3.IntVal(i) < lst.n
                 term = as_kind(self.ev(node.body, env, loops + [(node.var, it)]), "num")
@@ -406,7 +408,10 @@ class Encoder:
                     raise EncodingError(f"sum_over body is {term.kind}")
                 total = total + z3.If(live, term.v, z3.RealVal(0))
                 allk.append(z3.Implies(live, term.k))
-            return num(total, z3.And(lst.k, *allk))
+                terms.append((live, term))
+            out = num(total, z3.And(lst.k, *allk))
+            self.sums.append((*self._at, lst, terms, out))
+            return out
         raise EncodingError(f"node {t.__name__}")
 
     def _rate_field(self, x: SV, fld: str):
@@ -493,9 +498,10 @@ class Encoder:
     # -- rules --------------------------------------------------------------
 
     def _eval_rule(self, rid, results, mode):
+        self._at = (mode, rid)
         s = self.solver
         r, c = s.rules[rid], s._compiled[rid]
-        env = _SymEnv(self, s.params[rid], results, c["upside"] if mode == "UPSIDE" else {})
+        env = _SymEnv(self, s.params[rid], results, s._replaces(rid, mode) or {})
         for name, node in c["let"]:
             env.lets[name] = self.ev(node, env, [])
         as_of = self.state_path(("as_of",))
@@ -526,7 +532,7 @@ class Encoder:
                 acc = z3.If(v.v < acc, v.v, acc)
             amount = acc
         pre_t, pre_f = ot, of
-        edges, forced = {}, []
+        edges, forced, held = {}, [], []
         for e in r.get("chronological_prerequisites") or []:
             key = f"{rid}:{e['before']}{e['relation']}{e['after']}:{e['severity']}"
             a = self.state_path(("private", "events", e["before"]))
@@ -537,9 +543,13 @@ class Encoder:
             edges[key] = z3.If(of, EDGE["DEAD"], z3.If(z3.Not(both), EDGE["OPEN"], z3.If(rel, EDGE["SATISFIED"], EDGE["VIOLATED"])))
             if e["severity"] == "FATAL":
                 forced.append(z3.And(z3.Not(of), both, z3.Not(rel)))
+                if mode == "FLOOR":  # strict floor (T9): an OPEN FATAL edge keeps the rule from TRUE
+                    held.append(both)
         if forced:
             fz = z3.Or(forced)
             ot, of = z3.And(ot, z3.Not(fz)), z3.Or(of, fz)
+        if held:
+            ot = z3.And(ot, *held)
         if c["payout"] is not None:
             payout = num(z3.If(ot, amount, z3.RealVal(0)), z3.Or(ot, of))
         else:
@@ -564,7 +574,7 @@ class Encoder:
 
     def model(self):
         if self._models is None:
-            self._models = {m: self.run(m) for m in ("CONSERVATIVE", "UPSIDE")}
+            self._models = {m: self.run(m) for m in ("FLOOR", "CONSERVATIVE", "UPSIDE")}
         return self._models
 
     # -- valid_state --------------------------------------------------------
@@ -615,6 +625,20 @@ class Encoder:
             if c is not None:
                 costs.append(z3.If(z3.And(z3.IntVal(i) < ml.n, c[2]), c[1], 0))
         return z3.Implies(z3.And(tpc[2], ml.k), z3.Sum(costs) <= tpc[1]) if costs else TRUE
+
+    def date_consistency(self):
+        """ConEd completion is not dated before its own install (intake COMPLETION_BEFORE_INSTALL). A named antecedent,
+        like cost_consistency, never part of valid_state."""
+        self.model()
+        c = self.leaves.get("private.events.coned_completion_submitted")
+        i = self.leaves.get("private.events.equipment_install_complete")
+        if c is None or i is None:
+            return TRUE
+        return z3.Implies(z3.And(c[2], i[2]), i[1] <= c[1])
+
+    def intake_valid(self):
+        """Every intake check passes (stackcheck/intake.py): the antecedent the strict floor is sound under."""
+        return z3.And(self.cost_consistency(), self.date_consistency())
 
     # -- concrete states ----------------------------------------------------
 

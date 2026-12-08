@@ -6,8 +6,8 @@
   "table_rows_checked": 262,
   "dag_edges": 17,
   "ambiguity_entries": 32,
-  "golden_vectors": 150,
-  "dsl_expressions": 177
+  "golden_vectors": 189,
+  "dsl_expressions": 213
  },
  "errors": {
   "G0_lock_hashes": [],

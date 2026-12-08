@@ -47,7 +47,8 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
   two sources only when both exist (LL97-COV-003).
 * `coalesce(a,b)` → a unless UNKNOWN, else b. Allowed only to fall back from one **data source** to another
   (e.g. `coalesce(public.cbl.dof_gsf, public.pluto.gsf_total)`), never to supply a literal default for an
-  unknown fact. Literal defaults exist only in `upside_assumptions`, and in the one deadline form below.
+  unknown fact. Literal defaults exist only in `upside_assumptions` / `floor_assumptions`, and in the one deadline form
+  below.
 * **Deadlines (gates D9/D11, 2026-12-08).** A deadline is a precondition on the event it is about, never an
   `effective_window` end and never `coalesce(event, as_of)` (which reads an unreported event as "not yet, today").
   Two forms, chosen by who controls the event:
@@ -94,8 +95,12 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
   scope). Readers that only want an output when the rule fires must guard it with `is_true(outputs.X.fires)`.
 * **payout.** `outputs.X.payout` = min(payout_formula, every cap) when X is TRUE; `0` when X is FALSE; UNKNOWN when X is
   PENDING. Stack totals (STK-TOT-001) only add payouts behind `is_true(...)` guards, so PENDING contributes $0.
-* **Modes.** Every rule is evaluated twice: CONSERVATIVE (as written) and UPSIDE (every `upside_assumptions` replacement
-  applied, §5a). Both results are reported; nothing else differs between the modes.
+* **Modes (2026-12-08: three).** Every rule is evaluated three times, each a whole-stack pass:
+  * FLOOR (strict, §5b): every `floor_assumptions` replacement applied, and a rule with an OPEN FATAL edge cannot be
+    TRUE (it is PENDING). Claim, proved as T9: no fact still to be learned lowers the floor.
+  * CONSERVATIVE (as written; the dossier calls it *planning*).
+  * UPSIDE (every `upside_assumptions` replacement applied, §5a).
+  All three are reported; nothing else differs between them. floor <= planning <= upside at every state (T2).
 * **fires polarity.** TRUE always means "the thing the title says is the case": eligibility/window/coverage = satisfied;
   payout = money is due; penalty = exposure exists; **exclusion = the exclusion applies (disqualifies)**; trap = the
   warning applies; info = the note is relevant; cap = the cap is relevant. Payout rules list disqualifying exclusions as
@@ -106,7 +111,9 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
   * both dates known and the relation fails → `VIOLATED`. FATAL: the owning rule's outcome is forced to FALSE with
     reason `EDGE_VIOLATED:<before>-><after>` (payout 0; for a trap rule, the trap is reported as `SPRUNG`). RISK: the
     outcome is unchanged and the violation is reported;
-  * either date unknown → `OPEN`. Open FATAL edges are the points of no return the dossier puts on the timeline.
+  * either date unknown → `OPEN`. Open FATAL edges are the points of no return the dossier puts on the timeline. In
+    FLOOR mode an OPEN FATAL edge holds a TRUE rule at PENDING (its unknown endpoint dates are its missing inputs),
+    because a date still to be learned could violate it.
   Edges with the same (before, after) pair but different severities (ICAP-SEQ-001) are evaluated independently.
 * **missing_critical_inputs** of a PENDING rule = every UNKNOWN BuildingState leaf read while evaluating its
   preconditions, exceptions, `let`, payout_formula and caps (payout and caps are evaluated whenever the rule is
@@ -182,6 +189,31 @@ UPSIDE is a whole-stack evaluation: a `replace` applies only inside the rule tha
 same reference see its normal value), and every `outputs.<rule>` reference read during the UPSIDE pass returns that
 rule's UPSIDE result. So CE-NWS-001's precondition and cap read CE-PAY-001's upside outcome and payout, and STK-TOT-001
 reads the upside payouts it sums.
+
+## 5b. Floor assumptions and the strict floor (2026-12-08)
+
+```yaml
+floor_assumptions:
+  <name>: {replace: "<let-name | BuildingState leaf | outputs.<rule>.fires>", with: "<DSL expr>", basis: "text"}
+```
+
+Same mechanics as §5a (declared per rule, whole-stack pass, `outputs.<rule>` returns FLOOR results), opposite
+direction. A floor assumption exists wherever the rules as written read an unknown favourably and a later fact could
+take the money back. Each must be written so the FLOOR verdict and amount are monotone in information: once known,
+they stay. The v0.1 set:
+
+* *undated filings*: every action-window deadline (§2) is replaced by its strict form, judged on the event date only
+  (CE-WIN-001, CE-NWS-004, FT-WIN-001, ICAP-WIN-001). "You can still apply" is a planning reading.
+* *readers of PENDING upstream rules*: CE-NWS-001 needs CE-PAY-001 TRUE (not "possible"), and its cap reads the C&I
+  payout Kleene-style, so a PENDING sub-incentive that could still shrink the cap holds the bonus.
+* *open FATAL edges*: not an assumption but a mode rule (§3a): a FATAL edge counts only once both dates are recorded in
+  order.
+* *unanswered measure fields*: `replaces: null` (§ building_state) is UNKNOWN in FLOOR and CONSERVATIVE; only UPSIDE
+  assumes `operational`.
+
+T9 states the claim on the Z3 encoding (per program line, under the intake antecedents of gate D14; the total is their
+sum, T9-sum); `stackcheck.t9fuzz` samples it on the interpreter. A rule edit that adds a new favourable reading of an
+unknown without a floor assumption shows up as a T9 counterexample.
 
 ## 6. Policies
 

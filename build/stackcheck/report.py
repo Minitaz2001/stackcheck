@@ -9,7 +9,7 @@ import json
 from collections import OrderedDict
 
 SOUNDNESS = ["T1", "T2-caps", "T2-STK", "T3-one-outcome", "T3-known-payout", "T3-exclusion"]
-SPEC = ["T2-NWS", "T2-cons<=upside", "T5a", "T5b", "T8-1", "T8-2", "T8-3", "T8-4", "T8-5"]
+SPEC = ["T2-NWS", "T2-cons<=upside", "T2-floor<=conservative", "T9-sum", "T9", "T5a", "T5b", "T8-1", "T8-2", "T8-3", "T8-4", "T8-5"]
 
 
 def counts(rs):

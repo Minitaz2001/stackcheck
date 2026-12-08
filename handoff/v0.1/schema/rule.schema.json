@@ -44,6 +44,7 @@
           "ambiguity_refs": {"type": "array", "items": {"type": "string"}},
           "missing_input_prompt": {"type": "string"},
           "upside_assumptions": {"type": "object"},
+          "floor_assumptions": {"type": "object"},
           "outputs": {"type": "object"},
           "notes": {"type": "string"}
         }

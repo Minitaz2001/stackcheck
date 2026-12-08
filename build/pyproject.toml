@@ -1,7 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "stackcheck"
 version = "0.1.0"
+description = "Formally verified NYC building-incentive stack calculator (ConEd C&I, NWS, FlexTech, LL97, ICAP), PY2026"
 requires-python = ">=3.10"
+dependencies = ["pyyaml", "jsonschema", "z3-solver"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+stackcheck = "stackcheck.cli:main"
+
+[tool.setuptools]
+packages = ["stackcheck"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

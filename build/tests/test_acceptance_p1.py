@@ -266,6 +266,8 @@ def rule_expressions():
             out += [(f"{rid}.out.{k}", str(x)) for k, x in (r.get("outputs") or {}).items()]
             for k, u in (r.get("upside_assumptions") or {}).items():
                 out += [(f"{rid}.up.{k}.replace", u["replace"]), (f"{rid}.up.{k}.with", str(u["with"]))]
+            for k, u in (r.get("floor_assumptions") or {}).items():
+                out += [(f"{rid}.floor.{k}.replace", u["replace"]), (f"{rid}.floor.{k}.with", str(u["with"]))]
     return out
 
 

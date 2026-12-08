@@ -169,7 +169,7 @@
                   "cost_usd": {"$ref": "#/$defs/money"},
                   "quantity": {"$ref": "#/$defs/decimal", "description": "savings or units in the rate's unit (kWh, therm, MMBtu, Mlbs, gal, HP, LF, door)"},
                   "peak_kw_saved": {"$ref": "#/$defs/decimal", "description": "summer coincident network peak kW (NWS bonus)"},
-                  "replaces_operational_equipment": {"$ref": "#/$defs/tri", "description": "The equipment this measure replaces was fully operational (ConEd manual p9). false = it replaces failed or non-functional equipment: the measure gets no C&I or NWS incentive unless the project is a gut renovation. null = not applicable (an add-on that replaces nothing: controls, BAS, envelope) or not answered; falls back to building.existing_equipment_fully_operational (gate D12, 2026-12-08)."},
+                  "replaces": {"type": ["string", "null"], "enum": ["operational", "failed", "nothing", null], "description": "What this measure replaces (ConEd manual p9; gate D12 as refined 2026-12-08). operational = equipment that is fully operational: eligible. failed = failed or non-functional equipment: no C&I or NWS incentive unless the project is a gut renovation. nothing = an add-on that replaces no equipment (controls, BAS, envelope): falls back to building.existing_equipment_fully_operational. null = not answered: the measure is PENDING (planning and floor count it $0; upside assumes operational)."},
                   "scope_share": {"$ref": "#/$defs/decimal", "description": "share of this measure serving the commercial/industrial portion (mixed-use lots only; CE-ELIG-002). Ignored when PLUTO res_area is 0."}
                 }
               }

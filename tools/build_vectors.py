@@ -181,7 +181,7 @@ ELIGIBLE = {  # synthetic owner answers that pass every ConEd/FlexTech gate
 
 
 def M(mid, rate_id, qty, cost, kw=None, scope=None):
-    m = {"measure_id": mid, "rate_id": rate_id, "quantity": qty, "cost_usd": cost, "peak_kw_saved": kw, "replaces_operational_equipment": True}
+    m = {"measure_id": mid, "rate_id": rate_id, "quantity": qty, "cost_usd": cost, "peak_kw_saved": kw, "replaces": "operational"}
     if scope is not None:
         m["scope_share"] = scope
     return m
@@ -202,7 +202,7 @@ def vec(vid, kind, desc, as_of, public, private, fixture=None, zone_note=None, t
     bs = {"schema_version": "0.1", "as_of": as_of, "public": public, "private": private}
     exp = oracle.jsonable(oracle.expected(bs))
     v = {"id": vid, "kind": kind, "description": desc, "fixture": fixture, "zone_evidence": zone_note, "tags": list(tags),
-         "building_state": bs, "expect": {k: exp[k] for k in ("rules", "outputs", "payouts", "edges", "totals", "missing_inputs")},
+         "building_state": bs, "expect": {k: exp[k] for k in ("rules", "floor_rules", "outputs", "payouts", "edges", "totals", "missing_inputs")},
          "provenance": exp["prov"]}
     # missing_inputs is oracle-derived (travis 2026-12-08, Q2); the hand-set missing_includes list (source of D1) is gone.
     return v
@@ -427,17 +427,17 @@ def build():
       merge(hosp, {"building": {"sector_for_flextech": "safety_net_hospital"}, "study": {"study_cost_usd": "333334", "first_time_flextech_participant": True}}), tags=["equality"])
     # ---- B85+ (2026-12-08, gate D12): per-measure replacement gate; D8: NWS bonus on its own clock ----
     dead = M("dead", "custom_electric", "50000", "40000")
-    dead["replaces_operational_equipment"] = False
+    dead["replaces"] = "failed"
     pair = {"project": {"total_project_cost_usd": "140000", "measures": [M("e", "custom_electric", "100000", "100000"), dead]}}
     B("B85-measure-replaces-failed-equipment", "Building equipment operational, but one measure replaces a failed chiller -> that measure gets no C&I incentive", None, pair)
     B("B86-failed-equipment-gut-renovation", "B85 in a gut renovation -> the failed-equipment measure is paid", None,
       merge(pair, {"building": {"gut_renovation": True}}))
     addon = M("bas", "bas_electric", "100000", "40000")
-    addon["replaces_operational_equipment"] = None
-    B("B87-addon-measure-null-flag", "Add-on measure (replaces nothing, flag null) falls back to the building answer -> paid", None,
+    addon["replaces"] = "nothing"
+    B("B87-addon-measure-replaces-nothing", "Add-on measure (replaces: nothing) falls back to the building answer -> paid", None,
       {"project": {"total_project_cost_usd": "140000", "measures": [M("e", "custom_electric", "100000", "100000"), addon]}})
     deadkw = M("dead", "custom_electric", "100000", "100000", kw="10")
-    deadkw["replaces_operational_equipment"] = False
+    deadkw["replaces"] = "failed"
     B("B88-jamaica-failed-custom-kw", "Jamaica: custom 10 kW on failed equipment + custom 10 kW replacing operational equipment -> only 10 kW counts, under 15", nws,
       {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="10"), deadkw]}})
     B("B89-jamaica-completion-after-oct15", "Jamaica, completion 2026-11-15: C&I rate no longer guaranteed (PENDING), NWS bonus on its own clock still TRUE (gate D8)", nws,
@@ -489,13 +489,13 @@ def build():
     B("B109-jamaica-completion-2027-05-02", "Jamaica: application 2026-11-01, completion 2027-05-02, run 2027-06-01 -> NWS ready-by missed, no bonus", nws,
       merge(jam20, {"events": {"coned_application_submitted": "2026-11-01", "coned_completion_submitted": "2027-05-02"}}), as_of="2027-06-01")
     deadg = M("deadg", "custom_gas", "1000", "20000")
-    deadg["replaces_operational_equipment"] = False
+    deadg["replaces"] = "failed"
     B("B110-gas-measure-replaces-failed-equipment", "A gas measure replacing failed equipment (not gut renovation) beside a paid electric one -> gas pays $0 (D12)", None,
       {"project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000"), deadg]}})
     deadr = M("deadr", "refrig_case_replace", "10000", "20000", kw="5")
-    deadr["replaces_operational_equipment"] = False
+    deadr["replaces"] = "failed"
     deadc = M("deadc", "custom_electric", "100000", "100000", kw="10")
-    deadc["replaces_operational_equipment"] = False
+    deadc["replaces"] = "failed"
     B("B111-jamaica-failed-nws-measures", "Jamaica: custom 14.5 kW replacing operational equipment + custom 10 kW and a prescriptive 5 kW measure on failed equipment -> 14.5 kW < 15, no custom bonus, failed prescriptive gets none", nws,
       {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="14.5"), deadc, deadr]}})
     B("B112-ll84-2029-run-2030", "LL84 report year 2029 (last year of the first period), run 2030-03-01 -> 2024-2029 limits and penalty apply", merge(oil, {"ll84": {"report_year": 2029}}),
@@ -506,6 +506,85 @@ def build():
       as_of="2036-03-01")
     B("B115-jamaica-nws-cap-binds-no-gas", "Jamaica, gas SC-14 (no gas program), custom 40 kW on a $100k project: NWS bonus $80k capped at project cost less C&I -> $65,000", nws,
       {"coned_account": {"gas_service_class": "SC-14"}, "project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="40")]}})
+    # ---- B116+ (2026-12-08, three-way replaces field + strict floor) ----
+    unans = M("u", "custom_electric", "50000", "40000")
+    unans["replaces"] = None
+    B("B116-measure-replaces-unanswered", "One measure's replacement answer missing beside a paid one: C&I PENDING in planning and floor ($0), upside assumes operational", None,
+      {"project": {"total_project_cost_usd": "140000", "measures": [M("e", "custom_electric", "100000", "100000"), unans]}})
+    addon_bad = M("bas", "bas_electric", "100000", "40000")
+    addon_bad["replaces"] = "nothing"
+    B("B117-addon-building-not-operational", "Add-on measure (replaces nothing) on a building whose equipment is not fully operational, not gut renovation -> no C&I at all (CE-ELIG-006 FALSE)", None,
+      {"building": {"existing_equipment_fully_operational": False, "gut_renovation": False},
+       "project": {"total_project_cost_usd": "40000", "measures": [addon_bad]}})
+    B("B118-floor-undated-coned-application", "Run 2026-03-01, completion dated 2026-09-30, application undated: planning counts C&I (still time to apply), the strict floor does not", None,
+      merge(one, {"events": {"coned_completion_submitted": "2026-09-30"}}))
+    B("B119-floor-nws-base-pending", "Jamaica, completion 2026-11-15 (C&I rate not guaranteed, PENDING): planning keeps the NWS bonus on its own clock (D8), the floor needs C&I TRUE", nws,
+      {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="20")]},
+       "events": {"coned_application_submitted": "2026-05-01", "coned_completion_submitted": "2026-11-15"}}, as_of="2026-12-08")
+    B("B120-floor-nws-gas-pending", "Jamaica, electric paid, gas measure but gas service class unknown (PAYG PENDING): planning caps NWS without gas, the floor holds NWS until gas is decided", nws,
+      {"coned_account": {"gas_service_class": None}, "events": {"coned_application_submitted": "2026-05-01"},
+       "project": {"total_project_cost_usd": "200000", "measures": [M("c", "custom_electric", "100000", "100000", kw="40"), M("g", "custom_gas", "1000", "20000")]}})
+    B("B122-floor-nws-cap-waits-for-gas", "Jamaica, application, completion and FATAL sequence dated in time, electric paid, gas class unknown: planning pays NWS capped without gas; the floor pays C&I electric but holds NWS (a gas payout would shrink the cap)", nws,
+      {"coned_account": {"gas_service_class": None}, "events": {"coned_application_submitted": "2026-02-15", "coned_completion_submitted": "2026-09-30",
+       "coned_piol_signed": "2026-03-01", "coned_pre_inspection_complete": "2026-03-05", "coned_ntp_issued": "2026-03-10",
+       "coned_nws_pre_mv_complete": "2026-03-10", "equipment_install_start": "2026-03-15"},
+       "project": {"total_project_cost_usd": "100000", "measures": [M("c", "custom_electric", "100000", "80000", kw="40"), M("g", "custom_gas", "1000", "20000")]}})
+    B("B121-floor-ft-undated-application", "FlexTech study, application undated, run 2026-03-01: planning counts the cost-share, the floor waits for a dated application", None, study)
+    seq = {"coned_application_submitted": "2026-02-15", "coned_piol_signed": "2026-03-01", "coned_pre_inspection_complete": "2026-03-05",
+           "equipment_install_start": "2026-03-15", "coned_completion_submitted": "2026-09-30"}
+    B("B123-floor-held-ntp-not-recorded", "Application, PIOL, pre-inspection and install dated, Notice to Proceed not recorded: planning pays C&I, the strict floor holds it (an NTP dated after install would void it)", None,
+      merge(one, {"events": seq}))
+    B("B124-floor-held-ft-work-start-unknown", "FlexTech application dated, study start not recorded: planning counts the cost-share, the floor holds it (work before the application voids it)", None,
+      merge(study, {"events": {"flextech_application_complete": "2026-02-20"}}))
+    B("B125-floor-ft-sequence-recorded", "FlexTech application dated, study started after it: the floor counts the cost-share", None,
+      merge(study, {"events": {"flextech_application_complete": "2026-02-20", "flextech_study_work_start": "2026-03-01"}}))
+    B("B126-floor-sequence-recorded-application-undated", "ConEd FATAL sequence recorded and completion dated in time, application undated, run 2026-03-01: planning pays C&I (still time to apply), the floor's CE-WIN-001 reads only a dated application (mutation r7: the undated-application floor assumption was otherwise masked by the edge hold)", None,
+      merge(one, {"events": {k: v for k, v in seq.items() if k != "coned_application_submitted"} | {"coned_ntp_issued": "2026-03-10"}}))
+    # mutation r7 survivors on the mode assumptions (2026-12-08)
+    fseq = {"coned_application_submitted": "2026-02-15", "coned_piol_signed": "2026-03-01", "coned_pre_inspection_complete": "2026-03-05",
+            "coned_ntp_issued": "2026-03-10", "coned_nws_pre_mv_complete": "2026-03-10", "equipment_install_start": "2026-03-15"}
+    ugas = M("g", "custom_gas", "1000", "20000")
+    ugas["replaces"] = None
+    B("B127-unanswered-gas-measure", "Paid electric measure beside a gas measure whose replacement answer is missing: gas PENDING in planning and floor, upside assumes operational and pays it", None,
+      {"project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000"), ugas]}})
+    unws = M("c", "custom_electric", "100000", "100000", kw="40")
+    unws["replaces"] = None
+    B("B128-jamaica-unanswered-nws-measure", "Jamaica, gas SC-14, the custom NWS measure's replacement answer missing: no C&I or NWS in planning, upside pays both on the operational assumption", nws,
+      {"coned_account": {"gas_service_class": "SC-14"}, "project": {"total_project_cost_usd": "100000", "measures": [unws]}})
+    B("B129-floor-nws-cost-cap-binds", "Jamaica, gas SC-14, sequence recorded: C&I capped at 50% of eligible cost ($20,000) and the NWS bonus capped at project cost less C&I ($30,000); pins the floor's cap terms", nws,
+      {"coned_account": {"gas_service_class": "SC-14"}, "events": dict(fseq, coned_completion_submitted="2026-09-30"),
+       "project": {"total_project_cost_usd": "50000", "measures": [M("c", "custom_electric", "100000", "40000", kw="40")]}})
+    def Mr(id_, rate, q, c, rep, kw=None):
+        m = M(id_, rate, q, c, kw=kw) if kw else M(id_, rate, q, c)
+        m["replaces"] = rep
+        return m
+    op = {"existing_equipment_fully_operational": True, "gut_renovation": False}
+    B("B130-gas-addon-operational-building", "Gas add-on measure (replaces nothing) on a fully operational building: falls back to the building answer and pays", None,
+      {"building": op, "project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000"), Mr("g", "custom_gas", "1000", "20000", "nothing")]}})
+    B("B131-gas-failed-operational-building", "Gas measure on failed equipment, building otherwise fully operational, no gut renovation: the gas measure is excluded, electric pays", None,
+      {"building": op, "project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000"), Mr("g", "custom_gas", "1000", "20000", "failed")]}})
+    B("B132-jamaica-nws-addon-operational-building", "Jamaica, gas SC-14, custom NWS measure that replaces nothing on a fully operational building: C&I and the NWS bonus both pay", nws,
+      {"building": op, "coned_account": {"gas_service_class": "SC-14"}, "project": {"total_project_cost_usd": "200000", "measures": [Mr("c", "custom_electric", "100000", "100000", "nothing", kw="40")]}})
+    B("B133-jamaica-nws-failed-beside-operational", "Jamaica, gas SC-14, building fully operational: one paid NWS measure and one on failed equipment; the failed one adds neither C&I nor bonus kW", nws,
+      {"building": op, "coned_account": {"gas_service_class": "SC-14"}, "project": {"total_project_cost_usd": "300000", "measures": [
+          M("c", "custom_electric", "100000", "100000", kw="20"), Mr("f", "custom_electric", "100000", "100000", "failed", kw="30")]}})
+    # floor twins (2026-12-08): the synthetic owner never dates its applications, so its planning stack counts "you can
+    # still apply" and its strict floor is $0. Each twin dates both applications, so the floor arithmetic is pinned.
+    twins = ["B14", "B15", "B16", "B17", "B18", "B66", "B67", "B69", "B70", "B81", "B82", "B84", "B85", "B86", "B87",
+             "B88", "B110", "B111", "B115", "B116", "B119"]
+    for v in [v for v in list(out) if v["id"].split("-")[0] in twins]:
+        bs = copy.deepcopy(v["building_state"])
+        ev = dict(bs["private"].get("events") or {})
+        ev.setdefault("coned_application_submitted", "2026-02-15")
+        ev.setdefault("flextech_application_complete", "2026-02-20")
+        # strict floor: every FATAL edge must be discharged (both dates recorded, order kept) or the rule is held
+        for k, d in (("coned_piol_signed", "2026-03-01"), ("coned_pre_inspection_complete", "2026-03-05"),
+                     ("coned_ntp_issued", "2026-03-10"), ("coned_nws_pre_mv_complete", "2026-03-10"),
+                     ("equipment_install_start", "2026-03-15"), ("flextech_study_work_start", "2026-03-01")):
+            ev.setdefault(k, d)
+        bs["private"]["events"] = ev
+        out.append(vec("F" + v["id"][1:], "floor_twin", v["description"] + " [floor twin: applications dated, FATAL sequence recorded]",
+                       bs["as_of"], bs["public"], bs["private"], tags=["floor"]))
     # window boundaries: one lot where every program is live, run on the day before / of each effective_window start
     # and the day of / after each end (mutation r2: 114 of 148 survivors were window +-1d mutants)
     wpub = merge(merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84), nws)
