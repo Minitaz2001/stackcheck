@@ -1,0 +1,1800 @@
+[
+ {
+  "set": "T5a",
+  "id": "FT-CAP-002",
+  "mine": "known_gate",
+  "laya": "warning",
+  "p": 0.3521,
+  "probs": {
+   "known_gate": 0.3311,
+   "proxy": 0.141,
+   "warning": 0.3521,
+   "deadline_default": 0.1758
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "FT-TIME-001",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.31,
+  "probs": {
+   "known_gate": 0.31,
+   "proxy": 0.2095,
+   "warning": 0.2438,
+   "deadline_default": 0.2367
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-EXCL-004",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.3068,
+  "probs": {
+   "known_gate": 0.3068,
+   "proxy": 0.2395,
+   "warning": 0.2442,
+   "deadline_default": 0.2096
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-INFO-001",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.3299,
+  "probs": {
+   "known_gate": 0.3299,
+   "proxy": 0.2212,
+   "warning": 0.2469,
+   "deadline_default": 0.2019
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-COV-002",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.3286,
+  "probs": {
+   "known_gate": 0.3286,
+   "proxy": 0.182,
+   "warning": 0.3022,
+   "deadline_default": 0.1872
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-COV-003",
+  "mine": "known_gate",
+  "laya": "warning",
+  "p": 0.3526,
+  "probs": {
+   "known_gate": 0.3176,
+   "proxy": 0.142,
+   "warning": 0.3526,
+   "deadline_default": 0.1879
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-ESPM-001",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.3065,
+  "probs": {
+   "known_gate": 0.3065,
+   "proxy": 0.2033,
+   "warning": 0.2504,
+   "deadline_default": 0.2398
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-LIM-001",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.325,
+  "probs": {
+   "known_gate": 0.325,
+   "proxy": 0.1777,
+   "warning": 0.2617,
+   "deadline_default": 0.2356
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-LIM-002",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.32,
+  "probs": {
+   "known_gate": 0.32,
+   "proxy": 0.1804,
+   "warning": 0.2643,
+   "deadline_default": 0.2353
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-EMI-001",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.3112,
+  "probs": {
+   "known_gate": 0.3112,
+   "proxy": 0.1721,
+   "warning": 0.273,
+   "deadline_default": 0.2437
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-EMI-002",
+  "mine": "known_gate",
+  "laya": "known_gate",
+  "p": 0.3071,
+  "probs": {
+   "known_gate": 0.3071,
+   "proxy": 0.1749,
+   "warning": 0.2754,
+   "deadline_default": 0.2426
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-EXCL-001",
+  "mine": "proxy",
+  "laya": "known_gate",
+  "p": 0.2741,
+  "probs": {
+   "known_gate": 0.2741,
+   "proxy": 0.2652,
+   "warning": 0.2687,
+   "deadline_default": 0.1921
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-MIN-001",
+  "mine": "proxy",
+  "laya": "known_gate",
+  "p": 0.3023,
+  "probs": {
+   "known_gate": 0.3023,
+   "proxy": 0.2379,
+   "warning": 0.2684,
+   "deadline_default": 0.1915
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-SEQ-001",
+  "mine": "warning",
+  "laya": "warning",
+  "p": 0.3664,
+  "probs": {
+   "known_gate": 0.2631,
+   "proxy": 0.1748,
+   "warning": 0.3664,
+   "deadline_default": 0.1958
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "STK-SEQ-001",
+  "mine": "warning",
+  "laya": "known_gate",
+  "p": 0.3042,
+  "probs": {
+   "known_gate": 0.3042,
+   "proxy": 0.1579,
+   "warning": 0.2823,
+   "deadline_default": 0.2557
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "STK-INFO-001",
+  "mine": "warning",
+  "laya": "warning",
+  "p": 0.3088,
+  "probs": {
+   "known_gate": 0.2703,
+   "proxy": 0.1977,
+   "warning": 0.3088,
+   "deadline_default": 0.2232
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "CE-TIME-001",
+  "mine": "deadline_default",
+  "laya": "proxy",
+  "p": 0.2952,
+  "probs": {
+   "known_gate": 0.2009,
+   "proxy": 0.2952,
+   "warning": 0.217,
+   "deadline_default": 0.2868
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-WIN-001",
+  "mine": "deadline_default",
+  "laya": "deadline_default",
+  "p": 0.2884,
+  "probs": {
+   "known_gate": 0.2089,
+   "proxy": 0.2803,
+   "warning": 0.2225,
+   "deadline_default": 0.2884
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "CE-NWS-004",
+  "mine": "deadline_default",
+  "laya": "deadline_default",
+  "p": 0.3127,
+  "probs": {
+   "known_gate": 0.2183,
+   "proxy": 0.2724,
+   "warning": 0.1966,
+   "deadline_default": 0.3127
+  },
+  "truncated": false
+ },
+ {
+  "set": "T5a",
+  "id": "CE-WIN-001",
+  "mine": "deadline_default",
+  "laya": "deadline_default",
+  "p": 0.3117,
+  "probs": {
+   "known_gate": 0.1956,
+   "proxy": 0.3023,
+   "warning": 0.1904,
+   "deadline_default": 0.3117
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-PAY-001 mine > blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.3525,
+  "probs": {
+   "operational_gate": 0.104,
+   "prior_incentive": 0.2772,
+   "deadline": 0.0779,
+   "scope_share": 0.0585,
+   "nws": 0.3525,
+   "unclear": 0.1299
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-PAY-001 mine < blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.456,
+  "probs": {
+   "operational_gate": 0.0851,
+   "prior_incentive": 0.2646,
+   "deadline": 0.0552,
+   "scope_share": 0.0421,
+   "nws": 0.456,
+   "unclear": 0.0969
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-NWS-001 mine > blind",
+  "mine": null,
+  "laya": "prior_incentive",
+  "p": 0.3932,
+  "probs": {
+   "operational_gate": 0.0734,
+   "prior_incentive": 0.3932,
+   "deadline": 0.0465,
+   "scope_share": 0.0347,
+   "nws": 0.3625,
+   "unclear": 0.0897
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-NWS-001 mine < blind",
+  "mine": null,
+  "laya": "prior_incentive",
+  "p": 0.3544,
+  "probs": {
+   "operational_gate": 0.1075,
+   "prior_incentive": 0.3544,
+   "deadline": 0.112,
+   "scope_share": 0.0557,
+   "nws": 0.2526,
+   "unclear": 0.1178
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE STK-TOT-001 total mine > blind",
+  "mine": null,
+  "laya": "prior_incentive",
+  "p": 0.4356,
+  "probs": {
+   "operational_gate": 0.1035,
+   "prior_incentive": 0.4356,
+   "deadline": 0.0867,
+   "scope_share": 0.045,
+   "nws": 0.2066,
+   "unclear": 0.1226
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE STK-TOT-001 total mine < blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.3427,
+  "probs": {
+   "operational_gate": 0.0944,
+   "prior_incentive": 0.2788,
+   "deadline": 0.0932,
+   "scope_share": 0.0707,
+   "nws": 0.3427,
+   "unclear": 0.1203
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-PAY-001 mine > blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.3286,
+  "probs": {
+   "operational_gate": 0.0897,
+   "prior_incentive": 0.2893,
+   "deadline": 0.0827,
+   "scope_share": 0.0565,
+   "nws": 0.3286,
+   "unclear": 0.1532
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-PAY-001 mine < blind",
+  "mine": null,
+  "laya": "prior_incentive",
+  "p": 0.2854,
+  "probs": {
+   "operational_gate": 0.1282,
+   "prior_incentive": 0.2854,
+   "deadline": 0.0953,
+   "scope_share": 0.0618,
+   "nws": 0.2767,
+   "unclear": 0.1526
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-NWS-001 mine > blind",
+  "mine": null,
+  "laya": "prior_incentive",
+  "p": 0.4221,
+  "probs": {
+   "operational_gate": 0.0772,
+   "prior_incentive": 0.4221,
+   "deadline": 0.0458,
+   "scope_share": 0.0386,
+   "nws": 0.3141,
+   "unclear": 0.1022
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-NWS-001 mine < blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.3631,
+  "probs": {
+   "operational_gate": 0.0961,
+   "prior_incentive": 0.2585,
+   "deadline": 0.0965,
+   "scope_share": 0.0647,
+   "nws": 0.3631,
+   "unclear": 0.121
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE STK-TOT-001 total mine > blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.3932,
+  "probs": {
+   "operational_gate": 0.1067,
+   "prior_incentive": 0.2524,
+   "deadline": 0.0861,
+   "scope_share": 0.0462,
+   "nws": 0.3932,
+   "unclear": 0.1154
+  },
+  "truncated": false
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE STK-TOT-001 total mine < blind",
+  "mine": null,
+  "laya": "nws",
+  "p": 0.3065,
+  "probs": {
+   "operational_gate": 0.1116,
+   "prior_incentive": 0.3054,
+   "deadline": 0.0714,
+   "scope_share": 0.0682,
+   "nws": 0.3065,
+   "unclear": 0.1369
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-COV-001 window.start-1d",
+  "mine": "dispute",
+  "laya": "upstream",
+  "p": 0.2172,
+  "probs": {
+   "gap": 0.1314,
+   "upstream": 0.2172,
+   "redundant": 0.1179,
+   "equivalent": 0.2156,
+   "dead": 0.1066,
+   "dispute": 0.0967,
+   "other": 0.1147
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-COV-003 window.start-1d",
+  "mine": "gap",
+  "laya": "dispute",
+  "p": 0.2029,
+  "probs": {
+   "gap": 0.1648,
+   "upstream": 0.1662,
+   "redundant": 0.1048,
+   "equivalent": 0.1334,
+   "dead": 0.1399,
+   "dispute": 0.2029,
+   "other": 0.088
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PATH-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2191,
+  "probs": {
+   "gap": 0.1255,
+   "upstream": 0.2191,
+   "redundant": 0.1291,
+   "equivalent": 0.1768,
+   "dead": 0.108,
+   "dispute": 0.1364,
+   "other": 0.105
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.start-1d",
+  "mine": "gap",
+  "laya": "dead",
+  "p": 0.2134,
+  "probs": {
+   "gap": 0.1385,
+   "upstream": 0.1449,
+   "redundant": 0.1131,
+   "equivalent": 0.1437,
+   "dead": 0.2134,
+   "dispute": 0.15,
+   "other": 0.0964
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.start+1d",
+  "mine": "gap",
+  "laya": "dead",
+  "p": 0.2024,
+  "probs": {
+   "gap": 0.1408,
+   "upstream": 0.1456,
+   "redundant": 0.1096,
+   "equivalent": 0.1403,
+   "dead": 0.2024,
+   "dispute": 0.1657,
+   "other": 0.0956
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.end-1d",
+  "mine": "gap",
+  "laya": "dead",
+  "p": 0.2124,
+  "probs": {
+   "gap": 0.1446,
+   "upstream": 0.1431,
+   "redundant": 0.1066,
+   "equivalent": 0.1413,
+   "dead": 0.2124,
+   "dispute": 0.1532,
+   "other": 0.0989
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.end+1d",
+  "mine": "gap",
+  "laya": "dead",
+  "p": 0.1896,
+  "probs": {
+   "gap": 0.1407,
+   "upstream": 0.1478,
+   "redundant": 0.1091,
+   "equivalent": 0.1434,
+   "dead": 0.1896,
+   "dispute": 0.1598,
+   "other": 0.1095
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 drop preconditions[0]",
+  "mine": "dispute",
+  "laya": "upstream",
+  "p": 0.2777,
+  "probs": {
+   "gap": 0.1011,
+   "upstream": 0.2777,
+   "redundant": 0.1255,
+   "equivalent": 0.2156,
+   "dead": 0.0932,
+   "dispute": 0.1019,
+   "other": 0.085
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2793,
+  "probs": {
+   "gap": 0.0991,
+   "upstream": 0.2793,
+   "redundant": 0.1206,
+   "equivalent": 0.2348,
+   "dead": 0.105,
+   "dispute": 0.0874,
+   "other": 0.0737
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 window.start+1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2824,
+  "probs": {
+   "gap": 0.1095,
+   "upstream": 0.2824,
+   "redundant": 0.1238,
+   "equivalent": 0.2041,
+   "dead": 0.098,
+   "dispute": 0.095,
+   "other": 0.0872
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 preconditions.2: rel <=->< @41",
+  "mine": "equivalent",
+  "laya": "upstream",
+  "p": 0.2526,
+  "probs": {
+   "gap": 0.1112,
+   "upstream": 0.2526,
+   "redundant": 0.1199,
+   "equivalent": 0.2057,
+   "dead": 0.1004,
+   "dispute": 0.1164,
+   "other": 0.0939
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 preconditions.2: num 2029->2030",
+  "mine": "equivalent",
+  "laya": "upstream",
+  "p": 0.2344,
+  "probs": {
+   "gap": 0.1283,
+   "upstream": 0.2344,
+   "redundant": 0.1259,
+   "equivalent": 0.1896,
+   "dead": 0.1118,
+   "dispute": 0.1237,
+   "other": 0.0863
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 drop preconditions[0]",
+  "mine": "dispute",
+  "laya": "upstream",
+  "p": 0.2386,
+  "probs": {
+   "gap": 0.0944,
+   "upstream": 0.2386,
+   "redundant": 0.12,
+   "equivalent": 0.2052,
+   "dead": 0.0887,
+   "dispute": 0.1226,
+   "other": 0.1306
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 drop caps[0]",
+  "mine": "other",
+  "laya": "upstream",
+  "p": 0.2488,
+  "probs": {
+   "gap": 0.0907,
+   "upstream": 0.2488,
+   "redundant": 0.116,
+   "equivalent": 0.1721,
+   "dead": 0.0956,
+   "dispute": 0.1455,
+   "other": 0.1314
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.24,
+  "probs": {
+   "gap": 0.1041,
+   "upstream": 0.24,
+   "redundant": 0.1354,
+   "equivalent": 0.2198,
+   "dead": 0.0951,
+   "dispute": 0.0973,
+   "other": 0.1082
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 window.start+1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.238,
+  "probs": {
+   "gap": 0.12,
+   "upstream": 0.238,
+   "redundant": 0.1339,
+   "equivalent": 0.1958,
+   "dead": 0.091,
+   "dispute": 0.1059,
+   "other": 0.1154
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 caps.0.expr: num 12->13",
+  "mine": "other",
+  "laya": "upstream",
+  "p": 0.2068,
+  "probs": {
+   "gap": 0.1234,
+   "upstream": 0.2068,
+   "redundant": 0.1207,
+   "equivalent": 0.1623,
+   "dead": 0.0823,
+   "dispute": 0.1602,
+   "other": 0.1444
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 drop preconditions[0]",
+  "mine": "dispute",
+  "laya": "upstream",
+  "p": 0.2519,
+  "probs": {
+   "gap": 0.1032,
+   "upstream": 0.2519,
+   "redundant": 0.1185,
+   "equivalent": 0.2188,
+   "dead": 0.1026,
+   "dispute": 0.1121,
+   "other": 0.093
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2595,
+  "probs": {
+   "gap": 0.0968,
+   "upstream": 0.2595,
+   "redundant": 0.1119,
+   "equivalent": 0.2491,
+   "dead": 0.1095,
+   "dispute": 0.0878,
+   "other": 0.0854
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 window.start+1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2627,
+  "probs": {
+   "gap": 0.1058,
+   "upstream": 0.2627,
+   "redundant": 0.1177,
+   "equivalent": 0.2142,
+   "dead": 0.1037,
+   "dispute": 0.0995,
+   "other": 0.0964
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 preconditions.2: rel <=->< @41",
+  "mine": "equivalent",
+  "laya": "upstream",
+  "p": 0.2338,
+  "probs": {
+   "gap": 0.1129,
+   "upstream": 0.2338,
+   "redundant": 0.1132,
+   "equivalent": 0.1998,
+   "dead": 0.1084,
+   "dispute": 0.1313,
+   "other": 0.1006
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "params params.rate_commercial_max +1ulp",
+  "mine": "dead",
+  "laya": "upstream",
+  "p": 0.2485,
+  "probs": {
+   "gap": 0.144,
+   "upstream": 0.2485,
+   "redundant": 0.0937,
+   "equivalent": 0.2197,
+   "dead": 0.0798,
+   "dispute": 0.0921,
+   "other": 0.1221
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-WIN-001 drop preconditions[0]",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.4723,
+  "probs": {
+   "gap": 0.0467,
+   "upstream": 0.212,
+   "redundant": 0.1508,
+   "equivalent": 0.4723,
+   "dead": 0.0479,
+   "dispute": 0.0383,
+   "other": 0.0321
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-WIN-001 window.end+1d",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.3101,
+  "probs": {
+   "gap": 0.0751,
+   "upstream": 0.2107,
+   "redundant": 0.1826,
+   "equivalent": 0.3101,
+   "dead": 0.0971,
+   "dispute": 0.0611,
+   "other": 0.0632
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-WIN-001 preconditions.0: date 2030-12-31+1d",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.3106,
+  "probs": {
+   "gap": 0.1087,
+   "upstream": 0.2442,
+   "redundant": 0.1504,
+   "equivalent": 0.3106,
+   "dead": 0.0855,
+   "dispute": 0.0523,
+   "other": 0.0483
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-001 window.end-1d",
+  "mine": "gap",
+  "laya": "dispute",
+  "p": 0.1789,
+  "probs": {
+   "gap": 0.1737,
+   "upstream": 0.1603,
+   "redundant": 0.0789,
+   "equivalent": 0.1147,
+   "dead": 0.1509,
+   "dispute": 0.1789,
+   "other": 0.1426
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-001 window.end+1d",
+  "mine": "gap",
+  "laya": "dispute",
+  "p": 0.1907,
+  "probs": {
+   "gap": 0.1878,
+   "upstream": 0.1622,
+   "redundant": 0.0775,
+   "equivalent": 0.1039,
+   "dead": 0.1271,
+   "dispute": 0.1907,
+   "other": 0.1508
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-002 window.end-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.1779,
+  "probs": {
+   "gap": 0.1466,
+   "upstream": 0.1779,
+   "redundant": 0.1007,
+   "equivalent": 0.1166,
+   "dead": 0.1352,
+   "dispute": 0.174,
+   "other": 0.149
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-002 window.end+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.1812,
+  "probs": {
+   "gap": 0.1562,
+   "upstream": 0.1812,
+   "redundant": 0.0966,
+   "equivalent": 0.1088,
+   "dead": 0.1188,
+   "dispute": 0.1775,
+   "other": 0.1608
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-PAY-001 drop preconditions[0]",
+  "mine": "redundant",
+  "laya": "upstream",
+  "p": 0.1788,
+  "probs": {
+   "gap": 0.1472,
+   "upstream": 0.1788,
+   "redundant": 0.0985,
+   "equivalent": 0.1706,
+   "dead": 0.1104,
+   "dispute": 0.1285,
+   "other": 0.1661
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-PAY-001 drop preconditions[1]",
+  "mine": "gap",
+  "laya": "equivalent",
+  "p": 0.1839,
+  "probs": {
+   "gap": 0.1478,
+   "upstream": 0.1809,
+   "redundant": 0.0978,
+   "equivalent": 0.1839,
+   "dead": 0.1002,
+   "dispute": 0.1225,
+   "other": 0.1669
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-PAY-001 window.end+1d",
+  "mine": "upstream",
+  "laya": "equivalent",
+  "p": 0.2528,
+  "probs": {
+   "gap": 0.1374,
+   "upstream": 0.2032,
+   "redundant": 0.1127,
+   "equivalent": 0.2528,
+   "dead": 0.1194,
+   "dispute": 0.0773,
+   "other": 0.0973
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-CAP-002 window.end-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.207,
+  "probs": {
+   "gap": 0.1175,
+   "upstream": 0.207,
+   "redundant": 0.1123,
+   "equivalent": 0.1894,
+   "dead": 0.1259,
+   "dispute": 0.1459,
+   "other": 0.1021
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-CAP-002 window.end+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2221,
+  "probs": {
+   "gap": 0.1157,
+   "upstream": 0.2221,
+   "redundant": 0.1208,
+   "equivalent": 0.1976,
+   "dead": 0.1094,
+   "dispute": 0.143,
+   "other": 0.0913
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-TIME-001 window.end-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.1793,
+  "probs": {
+   "gap": 0.1357,
+   "upstream": 0.1793,
+   "redundant": 0.1151,
+   "equivalent": 0.122,
+   "dead": 0.1218,
+   "dispute": 0.1757,
+   "other": 0.1504
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "FT-TIME-001 window.end+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.1902,
+  "probs": {
+   "gap": 0.139,
+   "upstream": 0.1902,
+   "redundant": 0.1114,
+   "equivalent": 0.1131,
+   "dead": 0.1041,
+   "dispute": 0.1875,
+   "other": 0.1549
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "params params.piol_return_days +1ulp",
+  "mine": "dead",
+  "laya": "upstream",
+  "p": 0.2453,
+  "probs": {
+   "gap": 0.1373,
+   "upstream": 0.2453,
+   "redundant": 0.0884,
+   "equivalent": 0.2121,
+   "dead": 0.0776,
+   "dispute": 0.0979,
+   "other": 0.1414
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "params params.ntp_install_days +1ulp",
+  "mine": "dead",
+  "laya": "upstream",
+  "p": 0.2468,
+  "probs": {
+   "gap": 0.1488,
+   "upstream": 0.2468,
+   "redundant": 0.0939,
+   "equivalent": 0.2055,
+   "dead": 0.0775,
+   "dispute": 0.0971,
+   "other": 0.1304
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-WIN-001 window.start-1d",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.3756,
+  "probs": {
+   "gap": 0.0725,
+   "upstream": 0.2146,
+   "redundant": 0.1137,
+   "equivalent": 0.3756,
+   "dead": 0.0959,
+   "dispute": 0.0822,
+   "other": 0.0456
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-001 window.start-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.1855,
+  "probs": {
+   "gap": 0.1468,
+   "upstream": 0.1855,
+   "redundant": 0.0921,
+   "equivalent": 0.1499,
+   "dead": 0.1225,
+   "dispute": 0.1376,
+   "other": 0.1656
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-001 window.start+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.1891,
+  "probs": {
+   "gap": 0.1633,
+   "upstream": 0.1891,
+   "redundant": 0.1032,
+   "equivalent": 0.1566,
+   "dead": 0.1118,
+   "dispute": 0.1278,
+   "other": 0.1483
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-ELIG-002 window.start-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2374,
+  "probs": {
+   "gap": 0.1193,
+   "upstream": 0.2374,
+   "redundant": 0.1206,
+   "equivalent": 0.218,
+   "dead": 0.1089,
+   "dispute": 0.1014,
+   "other": 0.0944
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-ELIG-002 window.start+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2351,
+  "probs": {
+   "gap": 0.128,
+   "upstream": 0.2351,
+   "redundant": 0.1187,
+   "equivalent": 0.2188,
+   "dead": 0.1033,
+   "dispute": 0.1003,
+   "other": 0.0958
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-INFO-001 window.start-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2151,
+  "probs": {
+   "gap": 0.1455,
+   "upstream": 0.2151,
+   "redundant": 0.117,
+   "equivalent": 0.1802,
+   "dead": 0.133,
+   "dispute": 0.1028,
+   "other": 0.1064
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-INFO-001 window.start+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2084,
+  "probs": {
+   "gap": 0.1549,
+   "upstream": 0.2084,
+   "redundant": 0.1207,
+   "equivalent": 0.1869,
+   "dead": 0.1151,
+   "dispute": 0.1079,
+   "other": 0.1062
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-002 window.start-1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2124,
+  "probs": {
+   "gap": 0.1415,
+   "upstream": 0.2124,
+   "redundant": 0.0941,
+   "equivalent": 0.1246,
+   "dead": 0.1289,
+   "dispute": 0.169,
+   "other": 0.1296
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-002 window.start+1d",
+  "mine": "gap",
+  "laya": "upstream",
+  "p": 0.2229,
+  "probs": {
+   "gap": 0.1494,
+   "upstream": 0.2229,
+   "redundant": 0.1016,
+   "equivalent": 0.1361,
+   "dead": 0.1168,
+   "dispute": 0.1733,
+   "other": 0.0998
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAYE-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2269,
+  "probs": {
+   "gap": 0.108,
+   "upstream": 0.2269,
+   "redundant": 0.1195,
+   "equivalent": 0.2007,
+   "dead": 0.1048,
+   "dispute": 0.1142,
+   "other": 0.1259
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAYG-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "equivalent",
+  "p": 0.2847,
+  "probs": {
+   "gap": 0.0876,
+   "upstream": 0.2555,
+   "redundant": 0.1238,
+   "equivalent": 0.2847,
+   "dead": 0.0831,
+   "dispute": 0.0721,
+   "other": 0.0932
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAY-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "equivalent",
+  "p": 0.301,
+  "probs": {
+   "gap": 0.0856,
+   "upstream": 0.234,
+   "redundant": 0.1765,
+   "equivalent": 0.301,
+   "dead": 0.0832,
+   "dispute": 0.0627,
+   "other": 0.0569
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAY-001 let.eligible_cost: num 0->1",
+  "mine": "gap",
+  "laya": "equivalent",
+  "p": 0.3146,
+  "probs": {
+   "gap": 0.0725,
+   "upstream": 0.2573,
+   "redundant": 0.1823,
+   "equivalent": 0.3146,
+   "dead": 0.0618,
+   "dispute": 0.059,
+   "other": 0.0525
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-001 drop preconditions[3]",
+  "mine": "dispute",
+  "laya": "equivalent",
+  "p": 0.277,
+  "probs": {
+   "gap": 0.0803,
+   "upstream": 0.2458,
+   "redundant": 0.1562,
+   "equivalent": 0.277,
+   "dead": 0.0843,
+   "dispute": 0.0825,
+   "other": 0.0739
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "equivalent",
+  "p": 0.2958,
+  "probs": {
+   "gap": 0.0844,
+   "upstream": 0.2402,
+   "redundant": 0.1321,
+   "equivalent": 0.2958,
+   "dead": 0.091,
+   "dispute": 0.0795,
+   "other": 0.077
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-001 window.end+1d",
+  "mine": "dispute",
+  "laya": "equivalent",
+  "p": 0.2769,
+  "probs": {
+   "gap": 0.0833,
+   "upstream": 0.2383,
+   "redundant": 0.1423,
+   "equivalent": 0.2769,
+   "dead": 0.0926,
+   "dispute": 0.0834,
+   "other": 0.0831
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-004 window.end-1d",
+  "mine": "gap",
+  "laya": "equivalent",
+  "p": 0.2176,
+  "probs": {
+   "gap": 0.1022,
+   "upstream": 0.2105,
+   "redundant": 0.1129,
+   "equivalent": 0.2176,
+   "dead": 0.1153,
+   "dispute": 0.12,
+   "other": 0.1214
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-004 window.end+1d",
+  "mine": "gap",
+  "laya": "equivalent",
+  "p": 0.2371,
+  "probs": {
+   "gap": 0.097,
+   "upstream": 0.2331,
+   "redundant": 0.1153,
+   "equivalent": 0.2371,
+   "dead": 0.0978,
+   "dispute": 0.1029,
+   "other": 0.1168
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "params params.abatement_base_multiplier +1ulp",
+  "mine": "dead",
+  "laya": "upstream",
+  "p": 0.249,
+  "probs": {
+   "gap": 0.1391,
+   "upstream": 0.249,
+   "redundant": 0.0956,
+   "equivalent": 0.2094,
+   "dead": 0.0662,
+   "dispute": 0.0914,
+   "other": 0.1494
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-WIN-001 drop preconditions[0]",
+  "mine": "redundant",
+  "laya": "upstream",
+  "p": 0.248,
+  "probs": {
+   "gap": 0.088,
+   "upstream": 0.248,
+   "redundant": 0.1168,
+   "equivalent": 0.2292,
+   "dead": 0.0909,
+   "dispute": 0.1349,
+   "other": 0.0922
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-WIN-001 window.end+1d",
+  "mine": "redundant",
+  "laya": "upstream",
+  "p": 0.2522,
+  "probs": {
+   "gap": 0.0937,
+   "upstream": 0.2522,
+   "redundant": 0.1141,
+   "equivalent": 0.2247,
+   "dead": 0.095,
+   "dispute": 0.1265,
+   "other": 0.0938
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-WIN-001 preconditions.0: date 2029-03-01+1d",
+  "mine": "redundant",
+  "laya": "upstream",
+  "p": 0.2613,
+  "probs": {
+   "gap": 0.1,
+   "upstream": 0.2613,
+   "redundant": 0.143,
+   "equivalent": 0.2481,
+   "dead": 0.0785,
+   "dispute": 0.1043,
+   "other": 0.0648
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-001 window.end+1d",
+  "mine": "upstream",
+  "laya": "dispute",
+  "p": 0.2102,
+  "probs": {
+   "gap": 0.1691,
+   "upstream": 0.191,
+   "redundant": 0.087,
+   "equivalent": 0.0798,
+   "dead": 0.1644,
+   "dispute": 0.2102,
+   "other": 0.0985
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-002 drop preconditions[0]",
+  "mine": "redundant",
+  "laya": "upstream",
+  "p": 0.3171,
+  "probs": {
+   "gap": 0.0758,
+   "upstream": 0.3171,
+   "redundant": 0.123,
+   "equivalent": 0.2566,
+   "dead": 0.0753,
+   "dispute": 0.0838,
+   "other": 0.0683
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-002 window.end-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.3193,
+  "probs": {
+   "gap": 0.0762,
+   "upstream": 0.3193,
+   "redundant": 0.1225,
+   "equivalent": 0.2207,
+   "dead": 0.093,
+   "dispute": 0.0936,
+   "other": 0.0747
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-002 window.end+1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.337,
+  "probs": {
+   "gap": 0.0817,
+   "upstream": 0.337,
+   "redundant": 0.1254,
+   "equivalent": 0.1944,
+   "dead": 0.0814,
+   "dispute": 0.0988,
+   "other": 0.0812
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-EXCL-002 drop preconditions[0]",
+  "mine": "other",
+  "laya": "upstream",
+  "p": 0.2115,
+  "probs": {
+   "gap": 0.1609,
+   "upstream": 0.2115,
+   "redundant": 0.0927,
+   "equivalent": 0.1651,
+   "dead": 0.0888,
+   "dispute": 0.1241,
+   "other": 0.157
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-EXCL-003 drop preconditions[0]",
+  "mine": "other",
+  "laya": "upstream",
+  "p": 0.199,
+  "probs": {
+   "gap": 0.1586,
+   "upstream": 0.199,
+   "redundant": 0.1009,
+   "equivalent": 0.1645,
+   "dead": 0.0888,
+   "dispute": 0.1164,
+   "other": 0.1718
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-EXCL-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "equivalent",
+  "p": 0.2323,
+  "probs": {
+   "gap": 0.1035,
+   "upstream": 0.2311,
+   "redundant": 0.1238,
+   "equivalent": 0.2323,
+   "dead": 0.0992,
+   "dispute": 0.1039,
+   "other": 0.1063
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-CAP-001 drop caps[0]",
+  "mine": "other",
+  "laya": "upstream",
+  "p": 0.2269,
+  "probs": {
+   "gap": 0.1216,
+   "upstream": 0.2269,
+   "redundant": 0.1074,
+   "equivalent": 0.1416,
+   "dead": 0.1239,
+   "dispute": 0.1695,
+   "other": 0.1091
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-CAP-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2233,
+  "probs": {
+   "gap": 0.1088,
+   "upstream": 0.2233,
+   "redundant": 0.1246,
+   "equivalent": 0.1985,
+   "dead": 0.1067,
+   "dispute": 0.1344,
+   "other": 0.1036
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-CAP-001 window.end+1d",
+  "mine": "dispute",
+  "laya": "upstream",
+  "p": 0.2027,
+  "probs": {
+   "gap": 0.125,
+   "upstream": 0.2027,
+   "redundant": 0.1241,
+   "equivalent": 0.1695,
+   "dead": 0.1019,
+   "dispute": 0.1461,
+   "other": 0.1306
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-SEQ-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2293,
+  "probs": {
+   "gap": 0.1148,
+   "upstream": 0.2293,
+   "redundant": 0.1032,
+   "equivalent": 0.1607,
+   "dead": 0.1075,
+   "dispute": 0.1636,
+   "other": 0.1211
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-SEQ-001 window.end-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.218,
+  "probs": {
+   "gap": 0.1215,
+   "upstream": 0.218,
+   "redundant": 0.0979,
+   "equivalent": 0.1577,
+   "dead": 0.1182,
+   "dispute": 0.1611,
+   "other": 0.1256
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-SEQ-001 window.end+1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2152,
+  "probs": {
+   "gap": 0.1493,
+   "upstream": 0.2152,
+   "redundant": 0.0955,
+   "equivalent": 0.1516,
+   "dead": 0.1003,
+   "dispute": 0.1474,
+   "other": 0.1408
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-INFO-001 window.start-1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2113,
+  "probs": {
+   "gap": 0.1175,
+   "upstream": 0.2113,
+   "redundant": 0.1191,
+   "equivalent": 0.2016,
+   "dead": 0.1303,
+   "dispute": 0.1267,
+   "other": 0.0934
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-INFO-001 window.start+1d",
+  "mine": "upstream",
+  "laya": "upstream",
+  "p": 0.2188,
+  "probs": {
+   "gap": 0.1272,
+   "upstream": 0.2188,
+   "redundant": 0.1268,
+   "equivalent": 0.1974,
+   "dead": 0.1125,
+   "dispute": 0.1239,
+   "other": 0.0934
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-TOT-001 drop preconditions[0]",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.3273,
+  "probs": {
+   "gap": 0.08,
+   "upstream": 0.2469,
+   "redundant": 0.14,
+   "equivalent": 0.3273,
+   "dead": 0.0713,
+   "dispute": 0.0648,
+   "other": 0.0698
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-TOT-001 window.start-1d",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.359,
+  "probs": {
+   "gap": 0.0913,
+   "upstream": 0.2357,
+   "redundant": 0.1258,
+   "equivalent": 0.359,
+   "dead": 0.0711,
+   "dispute": 0.0632,
+   "other": 0.0539
+  },
+  "truncated": false
+ },
+ {
+  "set": "mutation",
+  "id": "STK-TOT-001 preconditions.0: date 2026-01-01-1d",
+  "mine": "redundant",
+  "laya": "equivalent",
+  "p": 0.3465,
+  "probs": {
+   "gap": 0.0875,
+   "upstream": 0.2553,
+   "redundant": 0.1537,
+   "equivalent": 0.3465,
+   "dead": 0.0565,
+   "dispute": 0.0559,
+   "other": 0.0446
+  },
+  "truncated": false
+ }
+]

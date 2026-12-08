@@ -279,3 +279,21 @@ def test_k10_generator_reaches_the_guards(gen10):
         hit["beyond_K"] += len(bs["private"]["project"]["measures"]) > K_DEFAULT["private.project.measures"]
         hit["mixed"] += Decimal(str((bs["public"].get("pluto") or {}).get("res_area") or 0)) > 0
     assert hit["pay"] >= 0.5 * n and hit["nws"] >= 0.15 * n and hit["beyond_K"] >= 0.4 * n and hit["mixed"] >= 0.15 * n, hit
+
+
+# --- the T5 labels are syntactic: check each against the rule's own text ------------------------------------------
+# (a Laya second opinion agreed on 14/20 and was wrong on all 6 disagreements; a pattern check is the right tool)
+
+_LABEL_PATTERN = {T._KNOWN_GATE: r"known\(", T._PROXY: r"coalesce\(private\.[^,]+,\s*public\.", T._WARN: r"not is_(true|false)\("}
+
+
+@pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW) + sorted(T.T5A_D11))
+def test_t5a_label_matches_rule_text(enc, rid):
+    import re
+    text = json.dumps({k: enc.solver.rules[rid].get(k) for k in ("let", "preconditions")}, default=str)
+    if rid in T.T5A_D11:
+        assert re.search(r"coalesce\(private\.events\.[a-z_]+,\s*as_of\)", text), text
+        return
+    label = T.T5A_ALLOW[rid]
+    pat = next(p for prefix, p in _LABEL_PATTERN.items() if label.startswith(prefix))
+    assert re.search(pat, text), f"{rid}: label '{label[:40]}' but text {text[:300]}"

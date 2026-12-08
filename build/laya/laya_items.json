@@ -1,0 +1,662 @@
+[
+ {
+  "set": "T5a",
+  "id": "FT-CAP-002",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule FT-CAP-002 kind=cap\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"known(private.study.entity_flextech_2yr_total_usd)\", \"private.study.entity_flextech_2yr_total_usd + outputs.FT-PAY-001.payout > params.entity_soft_cap_2yr_usd\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "FT-TIME-001",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule FT-TIME-001 kind=sequence\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"known(private.events.flextech_po_issued)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-EXCL-004",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule ICAP-EXCL-004 kind=info\nwindow={'start': None, 'end': None}\npreconditions: [\"known(private.project.planned_capex_usd)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-INFO-001",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule ICAP-INFO-001 kind=trap\nwindow={'start': None, 'end': None}\npreconditions: [\"known(private.project.planned_capex_usd)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-COV-002",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-COV-002 kind=coverage\nwindow={'start': datetime.date(2024, 1, 1), 'end': None}\nlet: {\"gsf\": \"coalesce(public.cbl.dof_gsf, public.pluto.gsf_total)\", \"nb\": \"coalesce(public.cbl.dof_building_count, public.pluto.num_buildings)\"}\npreconditions: [\"known(public.pluto.gsf_total) or known(public.cbl.dof_gsf)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-COV-003",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-COV-003 kind=info\nwindow={'start': datetime.date(2026, 3, 1), 'end': None}\npreconditions: [\"known(public.cbl.on_ll97_cbl)\", \"known(outputs.LL97-COV-002.covered_statutory)\", \"public.cbl.on_ll97_cbl != outputs.LL97-COV-002.covered_statutory\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-ESPM-001",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-ESPM-001 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': None}\npreconditions: [\"known(public.ll84.property_uses)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-LIM-001",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-LIM-001 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"known(public.ll84.property_uses)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-LIM-002",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-LIM-002 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2034, 12, 31)}\npreconditions: [\"known(public.ll84.property_uses)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-EMI-001",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-EMI-001 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"known(public.ll84.elec_grid_kwh)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "LL97-EMI-002",
+  "mine": "known_gate",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule LL97-EMI-002 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2034, 12, 31)}\npreconditions: [\"known(public.ll84.elec_grid_kwh)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-EXCL-001",
+  "mine": "proxy",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule ICAP-EXCL-001 kind=trap\nwindow={'start': None, 'end': None}\nlet: {\"res_share\": \"coalesce(private.building.rentable_sf_residential / private.building.rentable_sf_total, public.pluto.res_area / public.pluto.gsf_total)\"}\npreconditions: [\"res_share >= params.residential_bar_share\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-MIN-001",
+  "mine": "proxy",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule ICAP-MIN-001 kind=trap\nwindow={'start': None, 'end': None}\nlet: {\"av\": \"coalesce(private.building.taxable_assessed_value_usd, public.pluto.assessed_total_usd)\", \"threshold\": \"params.min_expenditure_share * av\"}\npreconditions: [\"private.project.planned_capex_usd < threshold\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-SEQ-001",
+  "mine": "warning",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule ICAP-SEQ-001 kind=trap\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"outputs.ICAP-WIN-001.fires == true\", \"private.project.requires_dob_permit == true\", \"not is_true(outputs.ICAP-EXCL-001.fires)\", \"not is_true(outputs.ICAP-EXCL-002.fires)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "STK-SEQ-001",
+  "mine": "warning",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule STK-SEQ-001 kind=trap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"not is_false(outputs.ICAP-SEQ-001.fires)\", \"not is_false(outputs.CE-PAY-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "STK-INFO-001",
+  "mine": "warning",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule STK-INFO-001 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': None}\npreconditions: [\"not is_false(outputs.LL97-COV-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "CE-TIME-001",
+  "mine": "deadline_default",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule CE-TIME-001 kind=window\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"coalesce(private.events.coned_completion_submitted, as_of) <= date('2026-10-15')\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "ICAP-WIN-001",
+  "mine": "deadline_default",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule ICAP-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"as_of <= date('2029-03-01')\", \"coalesce(private.events.dob_first_permit_issued, as_of) <= date('2029-04-01')\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "CE-NWS-004",
+  "mine": "deadline_default",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule CE-NWS-004 kind=window\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2027, 5, 1)}\npreconditions: [\"coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "T5a",
+  "id": "CE-WIN-001",
+  "mine": "deadline_default",
+  "state": "A rule whose TRUE/FALSE outcome can flip when an unknown input is later filled in.\nrule CE-WIN-001 kind=window\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"coalesce(private.events.coned_application_submitted, as_of) >= date('2026-01-01')\", \"coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-PAY-001 mine > blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nCONS CE-PAYE-001: mine TRUE 999999.687500 | blind TRUE 0\nCONS CE-PAYG-001: mine TRUE 1.0791015625 | blind TRUE 0.2392578125\nCONS CE-PAY-001: mine TRUE 1000000 | blind TRUE 0.2392578125\nCONS CE-NWS-002: mine PENDING  | blind FALSE\nCONS CE-NWS-001: mine PENDING  | blind FALSE\nCONS STK-CAP-001: mine PENDING  | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-PAY-001 mine < blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nCONS CE-ELIG-002: mine PENDING  | blind TRUE\nCONS CE-INFO-001: mine FALSE  | blind TRUE\nCONS CE-PAYE-001: mine TRUE 0 | blind FALSE\nCONS CE-PAYG-001: mine PENDING  | blind TRUE 1000000.046324729919433593750\nCONS CE-PAY-001: mine TRUE 0 | blind TRUE 1000000\nCONS CE-NWS-001: mine PENDING  | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-NWS-001 mine > blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nCONS CE-INFO-001: mine FALSE  | blind TRUE\nCONS CE-EXCL-002: mine FALSE  | blind TRUE\nCONS CE-PAYE-001: mine TRUE 2.500000000000000000000000000 | blind FALSE\nCONS CE-PAYG-001: mine TRUE 1 | blind FALSE\nCONS CE-PAY-001: mine TRUE 3.500000000000000000000000000 | blind FALSE\nCONS CE-NWS-002: mine TRUE  | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE CE-NWS-001 mine < blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nCONS CE-ELIG-002: mine FALSE  | blind TRUE\nCONS CE-INFO-001: mine FALSE  | blind TRUE\nCONS CE-PAYE-001: mine TRUE 1000000.023315386846380775382 | blind TRUE 1000000.007690386846380775382\nCONS CE-NWS-002: mine FALSE  | blind TRUE\nCONS CE-NWS-001: mine TRUE 0.015625 | blind TRUE 30000.00000049591065591623589\nCONS STK-TOT-001: mine TRUE 1000000.015625 | blind TRUE 1030000.000000495910655916236"
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE STK-TOT-001 total mine > blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nCONS CE-ELIG-002: mine PENDING  | blind FALSE\nCONS CE-INFO-001: mine FALSE  | blind TRUE\nCONS CE-EXCL-002: mine FALSE  | blind TRUE\nCONS CE-PAYE-001: mine TRUE 0.9992594455982253675028165776 | blind FALSE\nCONS CE-PAYG-001: mine TRUE 246.9126748999999914860780034 | blind FALSE\nCONS CE-PAY-001: mine TRUE 247.4123044703922630333542016 | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "CONSERVATIVE STK-TOT-001 total mine < blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nCONS CE-PAYE-001: mine PENDING  | blind TRUE 0\nCONS CE-PAYG-001: mine PENDING  | blind TRUE 1000001.00\nCONS CE-PAY-001: mine PENDING  | blind TRUE 1000000\nCONS CE-NWS-001: mine PENDING  | blind FALSE\nCONS STK-CAP-001: mine PENDING  | blind FALSE\nCONS STK-TOT-001: mine TRUE 0 | blind TRUE 1000000"
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-PAY-001 mine > blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nUP CE-ELIG-002: mine FALSE  | blind TRUE\nUP CE-INFO-001: mine FALSE  | blind TRUE\nUP CE-PAYG-001: mine TRUE 3.00 | blind TRUE 2.0\nUP CE-PAY-001: mine TRUE 3.00 | blind TRUE 2.0\nUP CE-NWS-002: mine PENDING  | blind FALSE\nUP CE-NWS-001: mine PENDING  | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-PAY-001 mine < blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nUP CE-ELIG-002: mine PENDING  | blind TRUE\nUP CE-PAYE-001: mine PENDING  | blind TRUE 1000001.00\nUP CE-PAY-001: mine PENDING  | blind TRUE 1000000\nUP STK-TOT-001: mine TRUE 0 | blind TRUE 1000000\nUP total: mine 0 | blind 1000000"
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-NWS-001 mine > blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nUP CE-EXCL-002: mine FALSE  | blind TRUE\nUP CE-PAYE-001: mine TRUE 0.00 | blind FALSE\nUP CE-PAYG-001: mine PENDING  | blind FALSE\nUP CE-PAY-001: mine TRUE 0.00 | blind FALSE\nUP CE-NWS-002: mine TRUE  | blind FALSE\nUP CE-NWS-001: mine TRUE 1.00 | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE CE-NWS-001 mine < blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nUP CE-INFO-001: mine FALSE  | blind TRUE\nUP CE-PAYE-001: mine PENDING  | blind TRUE 0.000\nUP CE-PAY-001: mine PENDING  | blind TRUE 0.000\nUP CE-NWS-001: mine PENDING  | blind TRUE 0.750000\nUP STK-CAP-001: mine PENDING  | blind TRUE\nUP STK-TOT-001: mine TRUE 0 | blind TRUE 0.750000"
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE STK-TOT-001 total mine > blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nUP CE-ELIG-002: mine PENDING  | blind FALSE\nUP CE-INFO-001: mine FALSE  | blind TRUE\nUP CE-PAYE-001: mine TRUE 1000000.500 | blind FALSE\nUP CE-PAYG-001: mine TRUE 0 | blind FALSE\nUP CE-PAY-001: mine TRUE 1000000 | blind FALSE\nUP CE-NWS-004: mine TRUE  | blind FALSE"
+ },
+ {
+  "set": "blind",
+  "id": "UPSIDE STK-TOT-001 total mine < blind",
+  "mine": null,
+  "state": "Two encodings of the same ConEd incentive rules disagree. Rules whose outcome differs (mine | other):\nUP CE-ELIG-002: mine PENDING  | blind TRUE\nUP CE-INFO-001: mine PENDING  | blind FALSE\nUP CE-PAYG-001: mine PENDING  | blind TRUE 1000001.0\nUP CE-PAY-001: mine PENDING  | blind TRUE 1000000\nUP CE-NWS-001: mine PENDING  | blind FALSE\nUP STK-CAP-001: mine PENDING  | blind FALSE"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-COV-001 window.start-1d",
+  "mine": "shadowed by a dispute",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-COV-001 kind=coverage\nwindow={'start': datetime.date(2026, 3, 1), 'end': None}\npreconditions: [\"public.cbl.on_ll97_cbl == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-COV-003 window.start-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-COV-003 kind=info\nwindow={'start': datetime.date(2026, 3, 1), 'end': None}\npreconditions: [\"known(public.cbl.on_ll97_cbl)\", \"known(outputs.LL97-COV-002.covered_statutory)\", \"public.cbl.on_ll97_cbl != outputs.LL97-COV-002.covered_statutory\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PATH-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-PATH-001 kind=coverage\nwindow={'start': datetime.date(2026, 3, 1), 'end': None}\npreconditions: [\"outputs.LL97-COV-001.fires == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.start-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-LIM-003 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2025, 12, 31)}\npreconditions: [\"false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.start+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule LL97-LIM-003 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2025, 12, 31)}\npreconditions: [\"false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.end-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule LL97-LIM-003 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2025, 12, 31)}\npreconditions: [\"false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-LIM-003 window.end+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule LL97-LIM-003 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2025, 12, 31)}\npreconditions: [\"false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 drop preconditions[0]",
+  "mine": "shadowed by a dispute",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule LL97-PEN-001 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2029\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-PEN-001 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2029\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 window.start+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule LL97-PEN-001 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2029\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 preconditions.2: rel <=->< @41",
+  "mine": "equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: rel / preconditions.2: rel <=->< @41\nrule LL97-PEN-001 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2029\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-001 preconditions.2: num 2029->2030",
+  "mine": "equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: num / preconditions.2: num 2029->2030\nrule LL97-PEN-001 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2029, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2029\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 drop preconditions[0]",
+  "mine": "shadowed by a dispute",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule LL97-PEN-002 kind=penalty\nwindow={'start': datetime.date(2025, 5, 1), 'end': None}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 drop caps[0]",
+  "mine": "encoding oddity",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_cap / drop caps[0]\nrule LL97-PEN-002 kind=penalty\nwindow={'start': datetime.date(2025, 5, 1), 'end': None}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-PEN-002 kind=penalty\nwindow={'start': datetime.date(2025, 5, 1), 'end': None}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 window.start+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule LL97-PEN-002 kind=penalty\nwindow={'start': datetime.date(2025, 5, 1), 'end': None}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-002 caps.0.expr: num 12->13",
+  "mine": "encoding oddity",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: num / caps.0.expr: num 12->13\nrule LL97-PEN-002 kind=penalty\nwindow={'start': datetime.date(2025, 5, 1), 'end': None}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 drop preconditions[0]",
+  "mine": "shadowed by a dispute",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule LL97-PEN-003 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2034, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2034\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule LL97-PEN-003 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2034, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2034\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 window.start+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule LL97-PEN-003 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2034, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2034\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "LL97-PEN-003 preconditions.2: rel <=->< @41",
+  "mine": "equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: rel / preconditions.2: rel <=->< @41\nrule LL97-PEN-003 kind=penalty\nwindow={'start': datetime.date(2024, 1, 1), 'end': datetime.date(2034, 12, 31)}\npreconditions: [\"outputs.LL97-COV-001.fires == true\", \"outputs.LL97-PATH-001.article_320 == true\", \"outputs.LL97-PATH-001.first_penalty_year <= 2034\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "params params.rate_commercial_max +1ulp",
+  "mine": "dead parameter",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: param / params.rate_commercial_max +1ulp\n(program-level params, not a single rule)"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-WIN-001 drop preconditions[0]",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule FT-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"as_of <= date('2030-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-WIN-001 window.end+1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule FT-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"as_of <= date('2030-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-WIN-001 preconditions.0: date 2030-12-31+1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: date / preconditions.0: date 2030-12-31+1d\nrule FT-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"as_of <= date('2030-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-001 window.end-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule FT-EXCL-001 kind=exclusion\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"private.building.customer_controls_hvac == false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-001 window.end+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule FT-EXCL-001 kind=exclusion\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"private.building.customer_controls_hvac == false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-002 window.end-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule FT-EXCL-002 kind=exclusion\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"private.study.service_type in ['lighting_only','detailed_engineering_design']\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-EXCL-002 window.end+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule FT-EXCL-002 kind=exclusion\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"private.study.service_type in ['lighting_only','detailed_engineering_design']\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-PAY-001 drop preconditions[0]",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule FT-PAY-001 kind=payout\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\nlet: {\"sector\": \"private.building.sector_for_flextech\", \"rate\": \"if(sector == 'multifamily_affordable', params.rate_mf_affordable, if(sector == 'multifamily_market_rate', params.rate_mf_market, if(sector == 'industrial', params.rate_industrial, params.rate_commercial)))\", \"hospital_tier\": \"if(sector == 'safety_net_hospital' and private.study.first_time_flextech_participant == true, min(private.study.study_cost_usd, params.hospital_first_tier_cap_usd) * params.hospital_first_tier_rate + max(0, private.study.s"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-PAY-001 drop preconditions[1]",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[1]\nrule FT-PAY-001 kind=payout\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\nlet: {\"sector\": \"private.building.sector_for_flextech\", \"rate\": \"if(sector == 'multifamily_affordable', params.rate_mf_affordable, if(sector == 'multifamily_market_rate', params.rate_mf_market, if(sector == 'industrial', params.rate_industrial, params.rate_commercial)))\", \"hospital_tier\": \"if(sector == 'safety_net_hospital' and private.study.first_time_flextech_participant == true, min(private.study.study_cost_usd, params.hospital_first_tier_cap_usd) * params.hospital_first_tier_rate + max(0, private.study.s"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-PAY-001 window.end+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule FT-PAY-001 kind=payout\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\nlet: {\"sector\": \"private.building.sector_for_flextech\", \"rate\": \"if(sector == 'multifamily_affordable', params.rate_mf_affordable, if(sector == 'multifamily_market_rate', params.rate_mf_market, if(sector == 'industrial', params.rate_industrial, params.rate_commercial)))\", \"hospital_tier\": \"if(sector == 'safety_net_hospital' and private.study.first_time_flextech_participant == true, min(private.study.study_cost_usd, params.hospital_first_tier_cap_usd) * params.hospital_first_tier_rate + max(0, private.study.s"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-CAP-002 window.end-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule FT-CAP-002 kind=cap\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"known(private.study.entity_flextech_2yr_total_usd)\", \"private.study.entity_flextech_2yr_total_usd + outputs.FT-PAY-001.payout > params.entity_soft_cap_2yr_usd\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-CAP-002 window.end+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule FT-CAP-002 kind=cap\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"known(private.study.entity_flextech_2yr_total_usd)\", \"private.study.entity_flextech_2yr_total_usd + outputs.FT-PAY-001.payout > params.entity_soft_cap_2yr_usd\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-TIME-001 window.end-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule FT-TIME-001 kind=sequence\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"known(private.events.flextech_po_issued)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "FT-TIME-001 window.end+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule FT-TIME-001 kind=sequence\nwindow={'start': None, 'end': datetime.date(2030, 12, 31)}\npreconditions: [\"known(private.events.flextech_po_issued)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "params params.piol_return_days +1ulp",
+  "mine": "dead parameter",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: param / params.piol_return_days +1ulp\n(program-level params, not a single rule)"
+ },
+ {
+  "set": "mutation",
+  "id": "params params.ntp_install_days +1ulp",
+  "mine": "dead parameter",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: param / params.ntp_install_days +1ulp\n(program-level params, not a single rule)"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-WIN-001 window.start-1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-WIN-001 kind=window\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"coalesce(private.events.coned_application_submitted, as_of) >= date('2026-01-01')\", \"coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-001 window.start-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-EXCL-001 kind=exclusion\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"private.building.is_multifamily_per_coned == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-001 window.start+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule CE-EXCL-001 kind=exclusion\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"private.building.is_multifamily_per_coned == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-ELIG-002 window.start-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-ELIG-002 kind=eligibility\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"public.pluto.res_area > 0\", \"public.pluto.com_area > 0\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-ELIG-002 window.start+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule CE-ELIG-002 kind=eligibility\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"public.pluto.res_area > 0\", \"public.pluto.com_area > 0\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-INFO-001 window.start-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-INFO-001 kind=info\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"private.coned_account.rolling12_avg_peak_kw >= 100\", \"private.coned_account.rolling12_avg_peak_kw <= 300\", \"private.coned_account.account_class == 'commercial'\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-INFO-001 window.start+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule CE-INFO-001 kind=info\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"private.coned_account.rolling12_avg_peak_kw >= 100\", \"private.coned_account.rolling12_avg_peak_kw <= 300\", \"private.coned_account.account_class == 'commercial'\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-002 window.start-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-EXCL-002 kind=exclusion\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"'NYSERDA_OTHER' in private.prior_incentives.applied_or_received_same_project or 'CONED_OTHER' in private.prior_incentives.applied_or_received_same_project or 'OTHER_UTILITY' in private.prior_incentives.applied_or_received_same_project\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-EXCL-002 window.start+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule CE-EXCL-002 kind=exclusion\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"'NYSERDA_OTHER' in private.prior_incentives.applied_or_received_same_project or 'CONED_OTHER' in private.prior_incentives.applied_or_received_same_project or 'OTHER_UTILITY' in private.prior_incentives.applied_or_received_same_project\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAYE-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-PAYE-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"raw\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric','steam','oil','electrification'], min(rate(m.rate_id).usd_per_unit * m.quantity, m.cost_usd) * if(public.pluto.res_area > 0, m.scope_share, 1), 0))\", \"cost\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric','steam','oil','electrification'], m.cost_usd * if(public.pluto.res_area > 0, m.scope_share, 1), 0))\"}\npreconditions: [\"outputs.CE-WIN-001.fires == true\", \"outputs.CE-ELIG-001.fi"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAYG-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-PAYG-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"raw\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', min(rate(m.rate_id).usd_per_unit * m.quantity, m.cost_usd) * if(public.pluto.res_area > 0, m.scope_share, 1), 0))\", \"cost\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', m.cost_usd * if(public.pluto.res_area > 0, m.scope_share, 1), 0))\"}\npreconditions: [\"outputs.CE-WIN-001.fires == true\", \"outputs.CE-ELIG-001.fires == true\", \"outputs.CE-ELIG-005.fires == true\", \"outputs.CE-ELIG-006.fires "
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAY-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-PAY-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"raw\": \"if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.payout, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.payout, 0)\", \"eligible_cost\": \"if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.eligible_cost, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.eligible_cost, 0)\"}\npreconditions: [\"outputs.CE-PAYE-001.fires or outputs.CE-PAYG-001.fires\", \"if(is_true(outputs.CE-TIME-001.fires), true, null)\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-PAY-001 let.eligible_cost: num 0->1",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: num / let.eligible_cost: num 0->1\nrule CE-PAY-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"raw\": \"if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.payout, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.payout, 0)\", \"eligible_cost\": \"if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.eligible_cost, 0) + if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.eligible_cost, 0)\"}\npreconditions: [\"outputs.CE-PAYE-001.fires or outputs.CE-PAYG-001.fires\", \"if(is_true(outputs.CE-TIME-001.fires), true, null)\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-001 drop preconditions[3]",
+  "mine": "masked by D9",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[3]\nrule CE-NWS-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2026, 12, 31)}\nlet: {\"raw_bonus\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'none', 0, if(rate(m.rate_id).nws == 'custom' and not is_true(outputs.CE-NWS-002.fires), 0, min(m.peak_kw_saved * params.nws_bonus_usd_per_kw, m.cost_usd))))\"}\npreconditions: [\"outputs.CE-PAYE-001.fires == true\", \"outputs.CE-PAY-001.fires == true\", \"public.zones.coned_jamaica_network == true\", \"outputs.CE-NWS-004.fires == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule CE-NWS-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2026, 12, 31)}\nlet: {\"raw_bonus\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'none', 0, if(rate(m.rate_id).nws == 'custom' and not is_true(outputs.CE-NWS-002.fires), 0, min(m.peak_kw_saved * params.nws_bonus_usd_per_kw, m.cost_usd))))\"}\npreconditions: [\"outputs.CE-PAYE-001.fires == true\", \"outputs.CE-PAY-001.fires == true\", \"public.zones.coned_jamaica_network == true\", \"outputs.CE-NWS-004.fires == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-001 window.end+1d",
+  "mine": "defect (D9)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule CE-NWS-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2026, 12, 31)}\nlet: {\"raw_bonus\": \"sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'none', 0, if(rate(m.rate_id).nws == 'custom' and not is_true(outputs.CE-NWS-002.fires), 0, min(m.peak_kw_saved * params.nws_bonus_usd_per_kw, m.cost_usd))))\"}\npreconditions: [\"outputs.CE-PAYE-001.fires == true\", \"outputs.CE-PAY-001.fires == true\", \"public.zones.coned_jamaica_network == true\", \"outputs.CE-NWS-004.fires == true\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-004 window.end-1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule CE-NWS-004 kind=window\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2027, 5, 1)}\npreconditions: [\"coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "CE-NWS-004 window.end+1d",
+  "mine": "gap",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule CE-NWS-004 kind=window\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2027, 5, 1)}\npreconditions: [\"coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "params params.abatement_base_multiplier +1ulp",
+  "mine": "dead parameter",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: param / params.abatement_base_multiplier +1ulp\n(program-level params, not a single rule)"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-WIN-001 drop preconditions[0]",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule ICAP-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"as_of <= date('2029-03-01')\", \"coalesce(private.events.dob_first_permit_issued, as_of) <= date('2029-04-01')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-WIN-001 window.end+1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule ICAP-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"as_of <= date('2029-03-01')\", \"coalesce(private.events.dob_first_permit_issued, as_of) <= date('2029-04-01')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-WIN-001 preconditions.0: date 2029-03-01+1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: date / preconditions.0: date 2029-03-01+1d\nrule ICAP-WIN-001 kind=window\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"as_of <= date('2029-03-01')\", \"coalesce(private.events.dob_first_permit_issued, as_of) <= date('2029-04-01')\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-001 window.end+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule ICAP-SEQ-001 kind=trap\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"outputs.ICAP-WIN-001.fires == true\", \"private.project.requires_dob_permit == true\", \"not is_true(outputs.ICAP-EXCL-001.fires)\", \"not is_true(outputs.ICAP-EXCL-002.fires)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-002 drop preconditions[0]",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule ICAP-SEQ-002 kind=trap\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"outputs.ICAP-WIN-001.fires == true\", \"private.project.requires_dob_permit == false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-002 window.end-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule ICAP-SEQ-002 kind=trap\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"outputs.ICAP-WIN-001.fires == true\", \"private.project.requires_dob_permit == false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-SEQ-002 window.end+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule ICAP-SEQ-002 kind=trap\nwindow={'start': None, 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"outputs.ICAP-WIN-001.fires == true\", \"private.project.requires_dob_permit == false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-EXCL-002 drop preconditions[0]",
+  "mine": "valid_state only",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule ICAP-EXCL-002 kind=trap\nwindow={'start': None, 'end': None}\npreconditions: [\"public.borough == 'MN'\", \"public.zones.mn_south_of_96th_centerline == true\", \"public.zones.mn_south_of_59th_centerline == false\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "ICAP-EXCL-003 drop preconditions[0]",
+  "mine": "valid_state only",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule ICAP-EXCL-003 kind=trap\nwindow={'start': None, 'end': None}\npreconditions: [\"public.borough == 'MN'\", \"public.zones.mn_south_of_59th_centerline == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-EXCL-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule STK-EXCL-001 kind=trap\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\npreconditions: [\"outputs.FT-PAY-001.fires == true\", \"outputs.CE-PAY-001.fires == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-CAP-001 drop caps[0]",
+  "mine": "encoding oddity",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_cap / drop caps[0]\nrule STK-CAP-001 kind=cap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2026, 12, 31)}\npreconditions: [\"outputs.CE-NWS-001.fires == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-CAP-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule STK-CAP-001 kind=cap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2026, 12, 31)}\npreconditions: [\"outputs.CE-NWS-001.fires == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-CAP-001 window.end+1d",
+  "mine": "defect (D9)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule STK-CAP-001 kind=cap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2026, 12, 31)}\npreconditions: [\"outputs.CE-NWS-001.fires == true\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-SEQ-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule STK-SEQ-001 kind=trap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"not is_false(outputs.ICAP-SEQ-001.fires)\", \"not is_false(outputs.CE-PAY-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-SEQ-001 window.end-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end-1d\nrule STK-SEQ-001 kind=trap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"not is_false(outputs.ICAP-SEQ-001.fires)\", \"not is_false(outputs.CE-PAY-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-SEQ-001 window.end+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.end+1d\nrule STK-SEQ-001 kind=trap\nwindow={'start': datetime.date(2026, 1, 1), 'end': datetime.date(2029, 3, 1)}\npreconditions: [\"not is_false(outputs.ICAP-SEQ-001.fires)\", \"not is_false(outputs.CE-PAY-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-INFO-001 window.start-1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule STK-INFO-001 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': None}\npreconditions: [\"not is_false(outputs.LL97-COV-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-INFO-001 window.start+1d",
+  "mine": "DAG-equivalent (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start+1d\nrule STK-INFO-001 kind=info\nwindow={'start': datetime.date(2024, 1, 1), 'end': None}\npreconditions: [\"not is_false(outputs.LL97-COV-001.fires)\"]\npays money: no"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-TOT-001 drop preconditions[0]",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: drop_precondition / drop preconditions[0]\nrule STK-TOT-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"ce\": \"if(is_true(outputs.CE-PAY-001.fires), outputs.CE-PAY-001.payout, 0) + if(is_true(outputs.CE-NWS-001.fires), outputs.CE-NWS-001.payout, 0)\", \"ft\": \"if(is_true(outputs.FT-PAY-001.fires), outputs.FT-PAY-001.payout, 0)\"}\npreconditions: [\"as_of >= date('2026-01-01')\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-TOT-001 window.start-1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: window / window.start-1d\nrule STK-TOT-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"ce\": \"if(is_true(outputs.CE-PAY-001.fires), outputs.CE-PAY-001.payout, 0) + if(is_true(outputs.CE-NWS-001.fires), outputs.CE-NWS-001.payout, 0)\", \"ft\": \"if(is_true(outputs.FT-PAY-001.fires), outputs.FT-PAY-001.payout, 0)\"}\npreconditions: [\"as_of >= date('2026-01-01')\"]\npays money: yes"
+ },
+ {
+  "set": "mutation",
+  "id": "STK-TOT-001 preconditions.0: date 2026-01-01-1d",
+  "mine": "redundant (unproven)",
+  "state": "A mutant of the rule survived the test suite (no test vector's result changed).\nmutation: date / preconditions.0: date 2026-01-01-1d\nrule STK-TOT-001 kind=payout\nwindow={'start': datetime.date(2026, 1, 1), 'end': None}\nlet: {\"ce\": \"if(is_true(outputs.CE-PAY-001.fires), outputs.CE-PAY-001.payout, 0) + if(is_true(outputs.CE-NWS-001.fires), outputs.CE-NWS-001.payout, 0)\", \"ft\": \"if(is_true(outputs.FT-PAY-001.fires), outputs.FT-PAY-001.payout, 0)\"}\npreconditions: [\"as_of >= date('2026-01-01')\"]\npays money: yes"
+ }
+]
