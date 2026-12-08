@@ -76,3 +76,31 @@ already matched on all 58 rules after the oracle was widened to cover them.
 - **Oracle follows:** the total is arithmetic over the programs that fire; each program's own window already gates it.
 - **Research agent's pick:** the oracle. The window on an arithmetic rule encodes "program year 2026" in the wrong
   place: it reports $0 beside a TRUE $25,000 payout. Fix = drop STK-TOT-001's window and as_of precondition.
+
+## D8 — NWS bonus gated on the C&I rate guarantee (blind cross-family encoding, 2026-12-08) — OPEN, human gate
+
+- **Found by:** the blind ConEd re-encoding (Gemini, `build/blind/`), not by any vector or the oracle.
+- **Vectors:** O5 (Jamaica, as_of 2026-12-08), W08 (2026-12-31); probe: B69 lot with application 2026-11-01.
+  Conservative total: mine $0, blind $52,000 (O5) / $40,000 (W08, probe).
+- **Mine:** CE-NWS-001 requires `outputs.CE-PAY-001.fires == true`. After 2026-10-15 with no completion filed,
+  CE-PAY-001 is PENDING (ruling: "incentives for projects completed after this date may be reduced"), so the bonus is
+  PENDING too and counts only in UPSIDE.
+- **Blind:** gates on `not is_false(CE-PAY-001.fires)` and bounds the project-cost cap with CE-PAY's full 2026 payout,
+  so the bonus fires in CONSERVATIVE while the base stays PENDING.
+- **Source:** manual p11 "a bonus incentive, in addition to C&I program incentives"; p15 (1.9.4) Jamaica: "submitted
+  ... no later than December 31, 2026, and installed and ready for post-installation inspection no later than May 1,
+  2027, to be eligible"; p9 the Oct-15 line guarantees *rates*.
+- **Research agent's pick:** blind's reading. The Oct-15 rule speaks to the C&I rate, and 1.9.4 gives NWS its own
+  clock. Residual doubt: whether "incentives ... may be reduced" also covers the NWS bonus; nothing says so.
+
+## D9 — CE-NWS-001/002/003 and STK-CAP-001 end on 2026-12-31 by `as_of` (blind cross-family encoding, 2026-12-08) — OPEN, research agent says rules defect
+
+- **Probe:** Jamaica lot, application 2026-11-01, completion 2027-01-20, as_of 2027-02-01. Mine: CE-NWS-001 FALSE in
+  **both** modes, upside total $77,500 → $37,500. Blind: TRUE $40,000.
+- **Cause:** `effective_window.end: 2026-12-31` evaluates the as_of date, but the source deadlines (p15) are on the
+  application date and the install-ready date, which CE-NWS-004 already encodes. CE-WIN-001 got this right (end null,
+  application date checked in a precondition); the NWS rules did not.
+- **Shared blind spot:** the oracle has the same windows and W09–W19 golden says FALSE, so rules, oracle and vectors
+  agreed on the wrong answer. Mutation r4 listed CE-NWS-001 `window.end+1d` as DAG-equivalent; it is not, it is a
+  defect masked by an oracle that shares it.
+- **Fix (proposed):** end → null on CE-NWS-001/002/003 and STK-CAP-001 in rules and oracle; add the probe as a vector.

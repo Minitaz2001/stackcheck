@@ -1,0 +1,24 @@
+You are encoding legal/program rules into a small formal rule language. Work only with the files in the current directory; do not read, search or fetch anything outside it, and do not use the web.
+
+Files:
+- rule_dsl.md: the rule language contract (grammar, three-valued semantics, rule object fields). Follow it exactly.
+- rule.schema.json: the YAML shape a rules file must have.
+- building_state.json: the input schema. Expressions may only read paths that exist here (public.*, private.*, as_of), `params.<name>` from your file's top-level `params:` block, `let:` names, `rate(<rate_id>).<field>` from coned_rates.yaml, and `outputs.<RULE_ID>.fires` / `.payout` / `.<output key>` of other rules in your file.
+- events.yaml: the only event ids allowed in chronological_prerequisites. Event dates live at private.events.<event_id>.
+- coned_rates.yaml: per-measure incentive rates (already verified against the fact sheet; use it as given).
+- sources/: page text of the Con Edison 2026 Commercial & Industrial program documents (pNNNN.raw.txt = PDF page NNNN).
+- rule_skeletons.yaml: the 18 rules to write. For each you get rule_id, program, kind, the citations (verbatim quotes) the rule must rest on, and output keys other rules rely on (you must define exactly those keys, you may add more).
+
+Task: write `coned_ci.yaml` in the current directory: a file with top-level `program: CONED_CI`, `params:` (decimal values as quoted strings, e.g. "0.50"), and `rules:` containing all 18 rule_ids from rule_skeletons.yaml, each with: rule_id, program, kind, title (your own words), effective_window, preconditions, exceptions, let (optional), payout_formula (payout kinds; else null), caps, mutual_exclusions, chronological_prerequisites (only edges the sources state), operator_text when a threshold appears, citation (reuse the given ones; add more only verbatim), determinism_flag, ambiguity_refs (may be []), missing_input_prompt, outputs, and upside_assumptions where needed. Read the sources yourself: the meaning of each rule must come from the source text, not from the rule_id.
+
+Human rulings already decided (encode them; they override your own reading where they apply):
+1. "Must be installed after" PIOL / pre-inspection / Notice to Proceed is strict: installing on the same date is a violation (FATAL).
+2. Completion after October 15, 2026: incentives "may be reduced" with no published amount. The base payout rule must then be PENDING (not FALSE) in the conservative stack; add an upside assumption that no reduction applies.
+3. The >100 kW electric test uses the account's rolling 12-month average peak from bills (private.coned_account.rolling12_avg_peak_kw). No public-data proxy.
+4. Whether the building is Multifamily per ConEd's Multifamily manual is an owner answer (use the schema field), unknown until answered.
+5. A NYSERDA FlexTech study is not the "same project" as the ConEd-incentivized measures; FlexTech study participation alone must not trigger the same-project exclusion. Other NYSERDA or utility incentives for the same measures still do.
+6. 2026 rates and conditions apply only if the application is submitted (or, when no application date is known, as_of falls) within calendar 2026.
+7. Jamaica network membership is the zone leaf public.zones.coned_jamaica_network; UNKNOWN unless confirmed.
+8. Which measures earn the NWS bonus follows the `nws` field of coned_rates.yaml.
+
+Before finishing, re-read rule_dsl.md sections 3, 3a and 5 and check every expression against the grammar (only the listed functions; no == null; `known()` never as an eligibility test). Then also write NOTES.md: for each rule, one line on any reading you were unsure of.

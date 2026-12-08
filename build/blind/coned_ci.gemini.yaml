@@ -1,0 +1,704 @@
+program: CONED_CI
+description: >
+  Con Edison 2026 Commercial & Industrial (C&I) Energy Efficiency and Electrification Program
+  (Manual Version 1.1, Incentives Fact Sheet Effective 1/2026, Application 2026_v2) including
+  Non-Wires Solutions (NWS) Neighborhood Program Bonus rules.
+
+params:
+  electric_min_avg_peak_kw: "100"
+  small_biz_max_avg_peak_kw: "300"
+  base_project_cost_cap_pct: "0.50"
+  measure_cost_cap_pct: "1.00"
+  annual_account_cap_usd: "1000000"
+  nws_bonus_per_kw: "2000"
+  nws_custom_min_peak_kw: "15"
+  nws_project_cost_cap_pct: "1.00"
+
+param_citations:
+  electric_min_avg_peak_kw:
+    doc_id: coned_ci_manual_2026
+    page: 9
+    section: 1.4 Eligibility for Projects with Electric Saving Measures or Building Electrification Measures
+    quote: Customers with a Con Edison nonresidential account over 100 kW average peak demand on a rolling 12- month basis are eligible for C&I incentives.
+  small_biz_max_avg_peak_kw:
+    doc_id: coned_ci_manual_2026
+    page: 9
+    section: 1.4 Eligibility (electric)
+    quote: Commercial customers between 100-300 kW may also choose to participate with Con Edison through the Small Biz and Non-Profit Program.
+  base_project_cost_cap_pct:
+    doc_id: coned_ci_manual_2026
+    page: 8
+    section: 1.2 Incentive Payments
+    quote: Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost.
+  measure_cost_cap_pct:
+    doc_id: coned_ci_manual_2026
+    page: 8
+    section: 1.2 Incentive Payments
+    quote: Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost.
+  annual_account_cap_usd:
+    doc_id: coned_ci_manual_2026
+    page: 8
+    section: 1.2 Incentive Payments
+    quote: Total incentives are capped at $1,000,000 for all projects, per account per year.
+  nws_bonus_per_kw:
+    doc_id: coned_ci_manual_2026
+    page: 11
+    section: 1.9 NWS Neighborhood Program Bonus Eligibility
+    quote: may receive the Neighborhood Bonus in the amount of $2,000/kW saved, up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&I Energy Efficiency Program
+  nws_custom_min_peak_kw:
+    doc_id: coned_ci_manual_2026
+    page: 13
+    section: 1.9.2 NWS Custom Neighborhood Bonus Eligibility
+    quote: meeting a minimum peak demand (kW) savings requirement of 15 kW or greater, may participate for the NWS Neighborhood Program Bonus
+  nws_project_cost_cap_pct:
+    doc_id: coned_ci_manual_2026
+    page: 11
+    section: 1.9 NWS Neighborhood Program Bonus Eligibility
+    quote: may receive the Neighborhood Bonus in the amount of $2,000/kW saved, up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&I Energy Efficiency Program
+
+rules:
+  - rule_id: CE-WIN-001
+    program: CONED_CI
+    kind: window
+    title: 2026 C&I program rates and conditions application window
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      app_date: "coalesce(private.events.coned_application_submitted, as_of)"
+    preconditions:
+      - "app_date >= date('2026-01-01')"
+      - "app_date <= date('2026-12-31')"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "as of January 1, 2026"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 1
+        section: "Cover: Program Year 2026, Version 1.1"
+        quote: The new rates and conditions in this program manual are effective for first-time completed application package submissions as of January 1, 2026.
+      - doc_id: coned_ci_manual_2026
+        page: 1
+        section: Cover
+        quote: Submitted applications will be eligible for the rates and conditions in effect on the date of application to the program.
+      - doc_id: coned_ci_manual_2026
+        page: 40
+        section: 9.0 Terms and Conditions - PROGRAM EXPIRATION
+        quote: "PROGRAM EXPIRATION: This program will expire December 31, 2026, when funds are depleted, or when the program is terminated"
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Provide the date the completed C&I application package was or will be submitted to Con Edison.
+    outputs: {}
+
+  - rule_id: CE-TIME-001
+    program: CONED_CI
+    kind: window
+    title: Project completed by October 15, 2026 for guaranteed 2026 incentive rates
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      completion_or_as_of: "coalesce(private.events.coned_completion_submitted, as_of)"
+      completion_or_install: "coalesce(private.events.coned_completion_submitted, coalesce(private.events.equipment_install_complete, as_of))"
+    preconditions:
+      - "completion_or_as_of <= date('2026-10-15')"
+      - "completion_or_install <= date('2026-10-15')"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "by October 15, 2026"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.5 Completion Deadlines
+        quote: All projects must be completed (all documents received, and project is ready for post inspection) by October 15, 2026, to be guaranteed for 2026 incentive rates. Incentives for projects completed after this date may be reduced.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Provide the actual or scheduled date completion paperwork is submitted and the project is ready for Con Edison post-inspection.
+    outputs: {}
+
+  - rule_id: CE-ELIG-001
+    program: CONED_CI
+    kind: eligibility
+    title: Directly metered Con Edison commercial or industrial customer account
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "private.coned_account.directly_metered == true"
+      - "private.coned_account.account_class in ['commercial', 'industrial']"
+    exceptions:
+      - "outputs.CE-EXCL-001.fires == true"
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: The Con Edison customer of record listed on the application is directly metered and must have a commercial or industrial account.
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: Commercial or industrial accounts include all non-residential accounts, except for those associated with multifamily buildings.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Confirm whether the Con Edison customer of record is directly metered, provide the Con Edison account class (commercial, industrial, residential, or multifamily), and confirm whether the building is classified as multifamily under Con Edison's Multifamily Energy Efficiency Program Manual.
+    outputs: {}
+
+  - rule_id: CE-EXCL-001
+    program: CONED_CI
+    kind: exclusion
+    title: Multifamily building exclusion under Con Edison Multifamily Manual
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "private.building.is_multifamily_per_coned == true"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: Multifamily buildings, as defined in the Con Edison Multifamily Energy Efficiency Program Manual, are not eligible for C&I incentives.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Confirm whether the building qualifies as a multifamily building as defined in the Con Edison Multifamily Energy Efficiency Program Manual.
+    outputs: {}
+
+  - rule_id: CE-ELIG-002
+    program: CONED_CI
+    kind: eligibility
+    title: Commercial or industrial portion eligibility for mixed-use buildings
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      share: "if(is_true(public.pluto.res_area == 0), 1, private.building.commercial_share_of_mixed_use)"
+    preconditions:
+      - "share > 0"
+      - "share <= 1"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: For mixed use buildings, only the commercial or industrial portion of the building is eligible for C&I incentives.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: For a mixed-use building, provide the fraction (0 to 1) of project scope serving the commercial or industrial portion of the building.
+    outputs:
+      eligible_scope_share: "share"
+
+  - rule_id: CE-ELIG-003
+    program: CONED_CI
+    kind: eligibility
+    title: Electric and electrification account peak demand over 100 kW
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "private.coned_account.rolling12_avg_peak_kw > params.electric_min_avg_peak_kw"
+      - "outputs.CE-ELIG-001.fires == true"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "over 100 kW"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.4 Eligibility for Projects with Electric Saving Measures or Building Electrification Measures
+        quote: Customers with a Con Edison nonresidential account over 100 kW average peak demand on a rolling 12- month basis are eligible for C&I incentives.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Provide the Con Edison electric account's rolling 12-month average peak demand (kW) from the last 12 months of Con Edison electric bills.
+    outputs: {}
+
+  - rule_id: CE-INFO-001
+    program: CONED_CI
+    kind: info
+    title: Small Biz and Non-Profit Program alternative for 100-300 kW commercial customers
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "known(private.coned_account.rolling12_avg_peak_kw)"
+      - "not is_false(outputs.CE-ELIG-001.fires)"
+      - "private.coned_account.rolling12_avg_peak_kw > params.electric_min_avg_peak_kw"
+      - "private.coned_account.rolling12_avg_peak_kw <= params.small_biz_max_avg_peak_kw"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "between 100-300 kW"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.4 Eligibility (electric)
+        quote: Commercial customers between 100-300 kW may also choose to participate with Con Edison through the Small Biz and Non-Profit Program.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Provide the Con Edison electric account's rolling 12-month average peak demand (kW) to check Small Biz and Non-Profit Program eligibility.
+    outputs: {}
+
+  - rule_id: CE-ELIG-004
+    program: CONED_CI
+    kind: eligibility
+    title: Eligible Con Edison commercial gas account excluding SC-14 and negotiated contracts
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "outputs.CE-ELIG-001.fires == true"
+    exceptions:
+      - "private.coned_account.gas_service_class in ['SC-14', 'negotiated']"
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.4 Eligibility for Projects with Gas Saving Measures
+        quote: All customers with Con Edison commercial accounts are eligible except customers with a service class of SC-14 or customers receiving service via a negotiated contract.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Provide the Con Edison gas service classification (e.g., SC-2, SC-14, or negotiated contract) from the gas bill.
+    outputs: {}
+
+  - rule_id: CE-ELIG-005
+    program: CONED_CI
+    kind: eligibility
+    title: Existing facility retrofit or gut renovation excluding new construction
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "private.building.new_construction == false"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.5 Project Eligibility
+        quote: Project must be in an existing facility, either a retrofit or gut renovation.
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.5 Project Eligibility
+        quote: New construction is not eligible for this program.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Confirm whether the project is in an existing facility (retrofit or gut renovation) rather than new construction.
+    outputs: {}
+
+  - rule_id: CE-ELIG-006
+    program: CONED_CI
+    kind: eligibility
+    title: Replacement of existing fully operational systems unless gut renovation
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "private.building.existing_equipment_fully_operational == true or private.building.gut_renovation == true"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.5 Project Eligibility
+        quote: All incentives provided are for replacement of existing fully operational systems unless the project is a gut renovation.
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.5 Project Eligibility
+        quote: Incentives do not cover maintenance, repairs, or replacement of existing non-functional equipment unless explicitly state herein.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Confirm whether the existing equipment being replaced is fully operational, or whether the project qualifies as a gut renovation.
+    outputs: {}
+
+  - rule_id: CE-EXCL-002
+    program: CONED_CI
+    kind: exclusion
+    title: Prior or concurrent NYSERDA, Con Edison, or other utility incentive exclusion for same measures
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "'NYSERDA_OTHER' in private.prior_incentives.applied_or_received_same_project or 'CONED_CI' in private.prior_incentives.applied_or_received_same_project or 'CONED_OTHER' in private.prior_incentives.applied_or_received_same_project or 'OTHER_UTILITY' in private.prior_incentives.applied_or_received_same_project"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility for the same project.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Disclose whether the customer or any other entity has applied for or received any incentive from NYSERDA (other than a FlexTech study), Con Edison, or another utility for the same measures.
+    outputs: {}
+
+  - rule_id: CE-PAYE-001
+    program: CONED_CI
+    kind: payout
+    title: Electric, secondary steam/oil, and electrification base incentive bucket (per-measure capped)
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      has_elec_measures: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity in ['electric', 'steam', 'oil', 'electrification'], 1, 0)) > 0"
+      elec_eligible_cost: >-
+        sum_over(private.project.measures, m,
+          if(rate(m.rate_id).commodity in ['electric', 'steam', 'oil', 'electrification'],
+             if(coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true
+                or private.building.gut_renovation == true,
+                m.cost_usd * if(is_true(public.pluto.res_area == 0), 1, coalesce(m.scope_share, outputs.CE-ELIG-002.eligible_scope_share)),
+                0),
+             0))
+    preconditions:
+      - "has_elec_measures"
+      - "outputs.CE-WIN-001.fires == true"
+      - "outputs.CE-ELIG-003.fires == true"
+      - "not is_false(outputs.CE-ELIG-002.fires)"
+      - "outputs.CE-ELIG-005.fires == true"
+      - "outputs.CE-ELIG-006.fires == true"
+    exceptions:
+      - "outputs.CE-EXCL-001.fires == true"
+      - "outputs.CE-EXCL-002.fires == true"
+    payout_formula: >-
+      sum_over(private.project.measures, m,
+        if(rate(m.rate_id).commodity in ['electric', 'steam', 'oil', 'electrification'],
+           if(coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true
+              or private.building.gut_renovation == true,
+              min(rate(m.rate_id).usd_per_unit * m.quantity, params.measure_cost_cap_pct * m.cost_usd)
+              * if(is_true(public.pluto.res_area == 0), 1, coalesce(m.scope_share, outputs.CE-ELIG-002.eligible_scope_share)),
+              0),
+           0))
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "100% of each measure cost"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.4 Eligibility for Projects with Electric Saving Measures or Building Electrification Measures
+        quote: Customers with a Con Edison nonresidential account over 100 kW average peak demand on a rolling 12- month basis are eligible for C&I incentives.
+      - doc_id: coned_ci_manual_2026
+        page: 26
+        section: 2.6.2 Secondary Steam and Fuel Oil Incentives
+        quote: Secondary Steam or Fuel Oil savings are defined as secondary savings achieved by a measure that also reduces electric energy use.
+      - doc_id: coned_ci_manual_2026
+        page: 26
+        section: 2.6.2 Secondary Steam and Fuel Oil Incentives
+        quote: "To qualify for Secondary Steam incentives, a project must: 1. Have an eligible Con Edison electric account"
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.2 Incentive Payments
+        quote: Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost.
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: For mixed use buildings, only the commercial or industrial portion of the building is eligible for C&I incentives.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Provide the electric, secondary steam/oil, and electrification measures with annual savings/units, measure costs, operational status, and (for mixed-use buildings) C&I scope share, along with electric account eligibility inputs.
+    outputs:
+      eligible_cost: "elec_eligible_cost"
+
+  - rule_id: CE-PAYG-001
+    program: CONED_CI
+    kind: payout
+    title: Gas measures base incentive bucket (per-measure capped)
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      has_gas_measures: "sum_over(private.project.measures, m, if(rate(m.rate_id).commodity == 'gas', 1, 0)) > 0"
+      gas_eligible_cost: >-
+        sum_over(private.project.measures, m,
+          if(rate(m.rate_id).commodity == 'gas',
+             if(coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true
+                or private.building.gut_renovation == true,
+                m.cost_usd * if(is_true(public.pluto.res_area == 0), 1, coalesce(m.scope_share, outputs.CE-ELIG-002.eligible_scope_share)),
+                0),
+             0))
+    preconditions:
+      - "has_gas_measures"
+      - "outputs.CE-WIN-001.fires == true"
+      - "outputs.CE-ELIG-004.fires == true"
+      - "not is_false(outputs.CE-ELIG-002.fires)"
+      - "outputs.CE-ELIG-005.fires == true"
+      - "outputs.CE-ELIG-006.fires == true"
+    exceptions:
+      - "outputs.CE-EXCL-001.fires == true"
+      - "outputs.CE-EXCL-002.fires == true"
+    payout_formula: >-
+      sum_over(private.project.measures, m,
+        if(rate(m.rate_id).commodity == 'gas',
+           if(coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true
+              or private.building.gut_renovation == true,
+              min(rate(m.rate_id).usd_per_unit * m.quantity, params.measure_cost_cap_pct * m.cost_usd)
+              * if(is_true(public.pluto.res_area == 0), 1, coalesce(m.scope_share, outputs.CE-ELIG-002.eligible_scope_share)),
+              0),
+           0))
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "100% of each measure cost"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.4 Eligibility for Projects with Gas Saving Measures
+        quote: All customers with Con Edison commercial accounts are eligible except customers with a service class of SC-14 or customers receiving service via a negotiated contract.
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.2 Incentive Payments
+        quote: Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost.
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.4 Customer Eligibility, General Requirements
+        quote: For mixed use buildings, only the commercial or industrial portion of the building is eligible for C&I incentives.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Provide the gas measures with annual therm/unit savings, measure costs, operational status, and (for mixed-use buildings) C&I scope share, along with gas account eligibility inputs.
+    outputs:
+      eligible_cost: "gas_eligible_cost"
+
+  - rule_id: CE-PAY-001
+    program: CONED_CI
+    kind: payout
+    title: Combined Con Edison C&I base incentive payout with project and annual caps
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      elec_payout: "if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.payout, 0)"
+      gas_payout: "if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.payout, 0)"
+      raw_base: "elec_payout + gas_payout"
+      elec_eligible_cost: "if(is_true(outputs.CE-PAYE-001.fires), outputs.CE-PAYE-001.eligible_cost, 0)"
+      gas_eligible_cost: "if(is_true(outputs.CE-PAYG-001.fires), outputs.CE-PAYG-001.eligible_cost, 0)"
+      total_eligible_cost: "elec_eligible_cost + gas_eligible_cost"
+      full_2026_payout: "min(min(raw_base, params.base_project_cost_cap_pct * total_eligible_cost), params.annual_account_cap_usd)"
+    preconditions:
+      - "outputs.CE-WIN-001.fires == true"
+      - "outputs.CE-ELIG-001.fires == true"
+      - "outputs.CE-ELIG-005.fires == true"
+      - "outputs.CE-ELIG-006.fires == true"
+      - "outputs.CE-PAYE-001.fires or outputs.CE-PAYG-001.fires"
+      - "if(outputs.CE-TIME-001.fires, true, null)"
+    exceptions:
+      - "outputs.CE-EXCL-001.fires == true"
+      - "outputs.CE-EXCL-002.fires == true"
+    payout_formula: "raw_base"
+    caps:
+      - expr: "params.base_project_cost_cap_pct * total_eligible_cost"
+        basis: "Prescriptive and custom C&I base incentives cannot exceed 50% of the customer's project cost for eligible measure(s) (manual p8)."
+        citation_ref: 0
+      - expr: "params.annual_account_cap_usd"
+        basis: "Total C&I incentives are capped at $1,000,000 for all projects, per account per year (manual p8)."
+        citation_ref: 1
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - before: coned_piol_signed
+        after: equipment_install_start
+        relation: "<"
+        severity: FATAL
+        effect: "Equipment must be installed strictly after the customer signs and submits the Preliminary Incentive Offer Letter; installing on or before PIOL signature forfeits C&I incentives."
+      - before: coned_pre_inspection_complete
+        after: equipment_install_start
+        relation: "<"
+        severity: FATAL
+        effect: "Work may not begin until Con Edison pre-installation inspection is completed; installing on or before pre-inspection forfeits C&I incentives."
+      - before: coned_ntp_issued
+        after: equipment_install_start
+        relation: "<"
+        severity: FATAL
+        effect: "Work may not begin until Con Edison sends a Notice to Proceed; installing on or before NTP issuance forfeits C&I incentives."
+      - before: equipment_install_complete
+        after: coned_completion_submitted
+        relation: "<"
+        severity: RISK
+        effect: "Completion paperwork should only be submitted after 100% of incentivized measures are installed; premature submission risks failing post-inspection."
+    operator_text: "cannot exceed 50%"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.2 Incentive Payments
+        quote: Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost.
+      - doc_id: coned_ci_manual_2026
+        page: 8
+        section: 1.2 Incentive Payments
+        quote: Total incentives are capped at $1,000,000 for all projects, per account per year.
+      - doc_id: coned_ci_manual_2026
+        page: 9
+        section: 1.5 Project Eligibility
+        quote: Equipment must be installed after customer signs and submits a signed preliminary IOL from Con Edison, allows for a pre-installation inspection, and receives a Notice to Proceed from Con Edison.
+      - doc_id: coned_ci_manual_2026
+        page: 6
+        section: 1.1 Program Process, step 4
+        quote: To be eligible for incentives work may not begin until this pre-inspection has been completed and a Notice to Proceed has been sent by Con Edison.
+      - doc_id: coned_ci_manual_2026
+        page: 7
+        section: 1.1 Program Process, step 7
+        quote: Completion paperwork should only be submitted after 100% of incentivized measures are installed.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Provide missing account, building, measure cost/savings, or project completion date inputs; if completion is after October 15, 2026, confirm with Con Edison whether any rate reduction applies.
+    upside_assumptions:
+      no_post_oct15_reduction:
+        replace: outputs.CE-TIME-001.fires
+        with: "true"
+        basis: "Manual p9 states incentives for projects completed after October 15, 2026 'may be reduced' with no published amount; upside mode assumes no reduction applies and full 2026 rates are paid."
+    outputs:
+      eligible_cost: "total_eligible_cost"
+      raw_base_payout: "raw_base"
+      full_2026_payout: "full_2026_payout"
+
+  - rule_id: CE-NWS-001
+    program: CONED_CI
+    kind: payout
+    title: NWS Neighborhood Program Bonus payout ($2,000/kW up to 100% measure and project cost)
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      has_prescriptive_nws: "sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'prescriptive', 1, 0)) > 0"
+      has_custom_nws: "sum_over(private.project.measures, m, if(rate(m.rate_id).nws in ['custom', 'prescriptive_or_custom'], 1, 0)) > 0"
+    preconditions:
+      - "has_prescriptive_nws or has_custom_nws"
+      - "outputs.CE-NWS-003.fires == true"
+      - "outputs.CE-NWS-004.fires == true"
+      - "has_prescriptive_nws or outputs.CE-NWS-002.fires == true"
+      - "outputs.CE-PAYE-001.fires == true"
+      - "not is_false(outputs.CE-PAY-001.fires)"
+    exceptions:
+      - "outputs.CE-EXCL-001.fires == true"
+      - "outputs.CE-EXCL-002.fires == true"
+    payout_formula: >-
+      sum_over(private.project.measures, m,
+        if(rate(m.rate_id).nws == 'prescriptive'
+           or (rate(m.rate_id).nws in ['custom', 'prescriptive_or_custom'] and is_true(outputs.CE-NWS-002.fires)),
+           if(coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true
+              or private.building.gut_renovation == true,
+              min(params.nws_bonus_per_kw * m.peak_kw_saved,
+                  max(0, params.nws_project_cost_cap_pct * m.cost_usd
+                         - if(outputs.CE-PAY-001.raw_base_payout > 0,
+                              (min(rate(m.rate_id).usd_per_unit * m.quantity, params.measure_cost_cap_pct * m.cost_usd)
+                               * outputs.CE-PAY-001.full_2026_payout) / outputs.CE-PAY-001.raw_base_payout,
+                              0)))
+              * if(is_true(public.pluto.res_area == 0), 1, coalesce(m.scope_share, outputs.CE-ELIG-002.eligible_scope_share)),
+              0),
+           0))
+    caps:
+      - expr: "max(0, params.nws_project_cost_cap_pct * outputs.CE-PAY-001.eligible_cost - outputs.CE-PAY-001.full_2026_payout)"
+        basis: "NWS Neighborhood Bonus plus all offers through the C&I Energy Efficiency Program cannot exceed 100% of total eligible project cost (manual p11)."
+        citation_ref: 0
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - before: coned_nws_pre_mv_complete
+        after: equipment_install_start
+        relation: "<"
+        severity: FATAL
+        effect: "Applicant must allow the NWS Neighborhood Program team to complete required pre-installation inspection and measurement activities (or receive a waiver) prior to commencing installation work."
+    operator_text: "up to 100% of each measure cost, and 100% of the total project cost"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 11
+        section: 1.9 NWS Neighborhood Program Bonus Eligibility
+        quote: may receive the Neighborhood Bonus in the amount of $2,000/kW saved, up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&I Energy Efficiency Program
+      - doc_id: coned_ci_manual_2026
+        page: 13
+        section: 1.9.2 NWS Custom Neighborhood Bonus Eligibility
+        quote: The Applicant must allow the NWS Neighborhood Program team to complete required pre-installation inspection and measurement activities, if any, prior to commencing installation work.
+      - doc_id: coned_ci_manual_2026
+        page: 13
+        section: 1.9.2 Performance-Based Bonus
+        quote: As the bonus incentive is based on actual savings performance, the final bonus incentive amount may differ from the PIOL.
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Confirm Jamaica electric network membership, summer coincident peak kW savings for NWS-eligible measures, and C&I electric eligibility inputs.
+    outputs: {}
+
+  - rule_id: CE-NWS-002
+    program: CONED_CI
+    kind: eligibility
+    title: NWS custom pathway minimum 15 kW peak demand savings requirement
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      has_custom_nws: "sum_over(private.project.measures, m, if(rate(m.rate_id).nws in ['custom', 'prescriptive_or_custom'], 1, 0)) > 0"
+      custom_nws_kw: >-
+        sum_over(private.project.measures, m,
+          if(rate(m.rate_id).nws in ['custom', 'prescriptive_or_custom'],
+             if(is_false(m.replaces_operational_equipment) and is_false(private.building.gut_renovation),
+                0,
+                m.peak_kw_saved * if(is_true(public.pluto.res_area == 0), 1, coalesce(m.scope_share, outputs.CE-ELIG-002.eligible_scope_share))),
+             0))
+    preconditions:
+      - "has_custom_nws"
+      - "custom_nws_kw >= params.nws_custom_min_peak_kw"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "15 kW or greater"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 13
+        section: 1.9.2 NWS Custom Neighborhood Bonus Eligibility
+        quote: meeting a minimum peak demand (kW) savings requirement of 15 kW or greater, may participate for the NWS Neighborhood Program Bonus
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Provide estimated summer coincident network peak demand savings (kW) for custom NWS-eligible measures.
+    outputs: {}
+
+  - rule_id: CE-NWS-003
+    program: CONED_CI
+    kind: eligibility
+    title: Project located in eligible 2026 NWS electric network (Jamaica network)
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "public.zones.coned_jamaica_network == true"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 14
+        section: 1.9.3 NWS Neighborhood Bonus - Network Eligibility
+        quote: The following neighborhoods are eligible for the NWS Neighborhood Bonus in 2026
+      - doc_id: coned_ci_manual_2026
+        page: 14
+        section: 1.9.3
+        quote: "Jamaica (Southeast Queens): Jamaica network"
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: []
+    missing_input_prompt: Confirm with Con Edison or your Energy Advisor whether the building is served by the Jamaica electric network in Southeast Queens.
+    outputs: {}
+
+  - rule_id: CE-NWS-004
+    program: CONED_CI
+    kind: window
+    title: NWS Neighborhood Bonus application (Dec 31, 2026) and installation (May 1, 2027) deadlines
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      app_date: "coalesce(private.events.coned_application_submitted, as_of)"
+      comp_or_as_of: "coalesce(private.events.coned_completion_submitted, as_of)"
+      comp_or_install: "coalesce(private.events.coned_completion_submitted, coalesce(private.events.equipment_install_complete, as_of))"
+    preconditions:
+      - "app_date <= date('2026-12-31')"
+      - "comp_or_as_of <= date('2027-05-01')"
+      - "comp_or_install <= date('2027-05-01')"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "no later than December 31, 2026, and installed and ready for post-installation inspection no later than May 1, 2027"
+    citation:
+      - doc_id: coned_ci_manual_2026
+        page: 15
+        section: 1.9.4 NWS Neighborhood Bonus - Eligibility Updates
+        quote: Project applications must be submitted to the C&I Program no later than December 31, 2026, and installed and ready for post-installation inspection no later than May 1, 2027, to be eligible.
+    determinism_flag: DETERMINISTIC
+    ambiguity_refs: []
+    missing_input_prompt: Provide the actual or expected C&I application submission date and installation/post-inspection readiness date for NWS eligibility.
+    outputs:
+      install_deadline: "date('2027-05-01')"
