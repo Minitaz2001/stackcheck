@@ -232,6 +232,7 @@ def build():
                     "measures": [M("bas", "bas_electric", "400000", "250000"), M("env", "envelope_steam", "900", "300000"), M("gas", "custom_gas", "20000", "60000")]},
         "events": {"coned_application_submitted": "2026-02-15", "coned_piol_signed": "2026-04-01", "coned_pre_inspection_complete": "2026-04-10",
                    "coned_ntp_issued": "2026-04-20", "equipment_install_start": "2026-05-01",
+                   "equipment_install_complete": "2026-09-15", "coned_completion_submitted": "2026-09-30",
                    "flextech_application_complete": "2026-03-15", "flextech_po_issued": "2026-03-25", "flextech_study_work_start": "2026-04-01"}})
     out.append(vec("O1-295madison-stack", "real_owner", "295 Madison + synthetic owner answers: ConEd electric+steam+gas measures (50% cap binds), FlexTech study, same-project warning (distinct projects per gate decision); ICAP min-expenditure trap armed, prelim not yet filed (OPEN PNR).",
                    "2026-03-01", pub, o1, rel, note, ["cap_50pct", "stack_warning", "icap_open_pnr"]))
@@ -248,7 +249,8 @@ def build():
         "project": {"total_project_cost_usd": "150000", "requires_dob_permit": False, "planned_capex_usd": "150000",
                     "measures": [M("cust", "custom_electric", "150000", "120000", kw="20"), M("refr", "refrig_case_replace", "40000", "30000", kw="6")]},
         "events": {"coned_application_submitted": "2026-02-20", "coned_piol_signed": "2026-03-10", "coned_pre_inspection_complete": "2026-03-20",
-                   "coned_nws_pre_mv_complete": "2026-04-01", "coned_ntp_issued": "2026-04-05", "equipment_install_start": "2026-04-15"}})
+                   "coned_nws_pre_mv_complete": "2026-04-01", "coned_ntp_issued": "2026-04-05", "equipment_install_start": "2026-04-15",
+                   "equipment_install_complete": "2026-08-01", "coned_completion_submitted": "2026-08-15"}})
     out.append(vec("O2-8930-161st-jamaica-nws", "real_owner", "89-30 161 St with Jamaica network CONFIRMED (synthetic): NWS custom + prescriptive bonus; fully exempt so ICAP moot.",
                    "2026-03-01", pub, o2, rel, note + "; coned_jamaica_network set TRUE as if ConEd confirmed (synthetic)", ["nws"]))
     # O5: O2 evaluated today, nothing filed: CE-PAY-001 PENDING (after 10-15) -> NWS PENDING; upside reads CE-PAY-001's upside payout
@@ -265,13 +267,15 @@ def build():
         "project": {"total_project_cost_usd": "298000", "requires_dob_permit": True, "planned_capex_usd": "298000",
                     "measures": [M("g1", "custom_gas", "30000", "200000"), M("g2", "boiler_oar", "10000", "8000"), M("e1", "bas_electric", "100000", "90000")]},
         "events": {"flextech_application_complete": "2026-03-10", "flextech_study_work_start": "2026-03-10", "flextech_po_issued": "2026-03-20",
-                   "icap_preliminary_filed": "2026-04-01", "dob_first_permit_issued": "2026-04-01"}})
+                   "icap_preliminary_filed": "2026-04-01", "dob_first_permit_issued": "2026-04-01", "coned_completion_submitted": "2026-09-30"}})
     out.append(vec("O3-310tiffany-gas-only", "real_owner", "310 Tiffany: peak kW unknown -> electric measures PENDING ($0), gas measures pay; FlexTech 20%-of-spend cap binds; FlexTech app same day as study start (<= satisfied) but PO after start (RISK); ICAP prelim same day as permit (FATAL <= satisfied, RISK < violated).",
                    "2026-03-01", pub, o3, rel, note, ["pending_gate", "cap_ft_20pct", "same_day"]))
 
     # ---- boundary + cap vectors on a synthetic lot ----
     A = "2026-03-01"
-    elig = merge(blank_private(), ELIGIBLE)
+    # D11 (2026-12-08): the 2026-10-15 completion guarantee is an outcome deadline, PENDING until a completion is dated.
+    # The synthetic owner plans to complete 2026-09-30; a vector that passes its own "events" replaces this.
+    elig = merge(merge(blank_private(), ELIGIBLE), {"events": {"coned_completion_submitted": "2026-09-30"}})
     def B(vid, desc, pub_over=None, priv_over=None, tags=(), as_of=A, disputed=None):
         out.append(vec(vid, "boundary", desc, as_of, synthetic_public(pub_over), merge(elig, priv_over or {}), tags=tags))
         if disputed:  # solver and oracle disagree; logged in build/DISAGREEMENTS.md, awaiting the human gate
@@ -306,8 +310,8 @@ def build():
       {"project": {"total_project_cost_usd": "40000", "measures": [M("m", "custom_electric", "50000", "40000", kw="30")]}}, tags=["cap"])
     B("B18-mixed-use-scope", "Mixed-use lot: measure scope_share 0.6 applied before the 50% cap", {"pluto": {"res_area": "10000"}},
       {"project": {"total_project_cost_usd": "60000", "measures": [M("m", "custom_electric", "100000", "60000", scope="0.6")]}})
-    B("B19-windows-closed-2031", "as_of 2031-01-15, nothing filed: ConEd PY2026 rules no longer govern a new application; FlexTech (2030-12-31) and ICAP (2029-03-01) windows closed", None,
-      merge(one, {"building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "500000"}, "study": {"study_cost_usd": "50000", "service_type": "energy_study"}, "project": {"requires_dob_permit": True}}),
+    B("B19-windows-closed-2031", "as_of 2031-01-15, nothing dated: every application deadline (ConEd 2026-12-31, ICAP 2029-03-01, FlexTech 2030-12-31) has passed, so each window is PENDING (did you file in time?), not FALSE (D9/D11)", None,
+      merge(one, {"building": {"sector_for_flextech": "commercial", "annual_energy_expenditure_usd": "500000"}, "study": {"study_cost_usd": "50000", "service_type": "energy_study"}, "project": {"requires_dob_permit": True}, "events": {}}),
       as_of="2031-01-15")
     l84 = {"ll84": {"report_year": 2025, "selection_status": "SINGLE", "property_uses": [{"espm_type": "Office", "gfa_sf": "40000"}],
                     "property_gfa_sf": "40000", "elec_grid_kwh": "600000", "natural_gas_kbtu": "1000000", "fuel_oil_2_kbtu": "0",
@@ -342,9 +346,9 @@ def build():
     B("B32-completion-oct16", "Completion 2026-10-16 -> CE-TIME-001 FALSE, base incentive PENDING (may be reduced)", None,
       merge(one, {"events": {"coned_application_submitted": "2026-05-01", "coned_completion_submitted": "2026-10-16"}}), as_of="2026-12-08")
     B("B33-app-2026-01-01", "ConEd application on the first day of program year 2026 -> 2026 terms apply", None,
-      merge(one, {"events": {"coned_application_submitted": "2026-01-01"}}), tags=["equality"])
+      merge(one, {"events": {"coned_application_submitted": "2026-01-01", "coned_completion_submitted": "2026-09-30"}}), tags=["equality"])
     B("B34-app-2025-12-31", "ConEd application 2025-12-31 -> 2026 terms do not govern (CE-WIN-001 FALSE)", None,
-      merge(one, {"events": {"coned_application_submitted": "2025-12-31"}}))
+      merge(one, {"events": {"coned_application_submitted": "2025-12-31", "coned_completion_submitted": "2026-09-30"}}))
     B("B35-ft-last-day-2030-12-31", "FlexTech on the last day of the PON (until December 31, 2030) -> window open", None, study, tags=["equality"], as_of="2030-12-31")
     B("B36-icap-permit-2029-04-01", "ICAP at as_of 2029-03-01 (last preliminary day), permit 2029-04-01 (last permitted date) -> window TRUE", None,
       {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-02-01", "dob_first_permit_issued": "2029-04-01"}}, tags=["equality"], as_of="2029-03-01")
@@ -439,6 +443,69 @@ def build():
     B("B89-jamaica-completion-after-oct15", "Jamaica, completion 2026-11-15: C&I rate no longer guaranteed (PENDING), NWS bonus on its own clock still TRUE (gate D8)", nws,
       {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="20")]},
        "events": {"coned_application_submitted": "2026-05-01", "coned_completion_submitted": "2026-11-15"}}, as_of="2026-12-08")
+    # ---- B90+ (2026-12-08, gates D9/D11): deadlines on their events; undated action windows vs outcome deadlines ----
+    B("B90-probe-ft-applied-in-time-run-later", "D9 probe: FlexTech application 2030-11-01, PO 2030-12-01, run 2031-02-01 -> window TRUE, $25,000 study cost-share", None,
+      merge(study, {"events": {"flextech_application_complete": "2030-11-01", "flextech_po_issued": "2030-12-01"}}), as_of="2031-02-01")
+    B("B91-probe-icap-filed-in-time-run-later", "D9 probe: ICAP prelim 2029-02-01, permit 2029-02-15, run 2029-06-01 -> window TRUE, trap armed with both edges satisfied", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-02-01", "dob_first_permit_issued": "2029-02-15"}}, as_of="2029-06-01")
+    B("B92-probe-jamaica-ready-in-time-run-later", "D9 probe: Jamaica, application 2026-11-01, ready 2027-04-15, run 2027-06-01 -> NWS deadlines met, bonus TRUE; C&I rate not guaranteed (PENDING)", nws,
+      {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="20")]},
+       "events": {"coned_application_submitted": "2026-11-01", "coned_completion_submitted": "2027-04-15"}}, as_of="2027-06-01")
+    B("B93-probe-ll84-2025-run-2030", "D9 probe: LL84 report year 2025, run 2030-03-01 -> 2024-2029 limits still judge that report (PEN-001 TRUE)", oil, as_of="2030-03-01")
+    B("B94-install-after-oct15-no-completion", "Install complete dated 2026-10-20, completion undated, run 2026-09-01: the guarantee is already missed -> CE-TIME-001 FALSE (lower bound, D11)", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-05-01", "equipment_install_complete": "2026-10-20"}}), as_of="2026-09-01")
+    B("B95-applied-undated-after-pyend", "Completion dated 2026-09-30, application undated, run 2027-02-01 -> CE-WIN-001 PENDING (did you apply in 2026?), not FALSE (D11)", None,
+      merge(one, {"events": {"coned_completion_submitted": "2026-09-30"}}), as_of="2027-02-01")
+    B("B96-completion-undated-before-oct15", "Nothing dated, run 2026-03-01: application window open (TRUE), completion guarantee PENDING -> C&I $0 conservative, full upside (D11)", None,
+      merge(one, {"events": {}}))
+    l84y30 = merge(oil, {"ll84": {"report_year": 2030}})
+    B("B97-ll84-2030-run-2031", "LL84 report year 2030, run 2031-06-01 -> the 2024-2029 penalty does not apply to that report, the 2030-2034 one does", l84y30, as_of="2031-06-01")
+    B("B98-icap-permit-undated-after-cutoff", "ICAP prelim dated 2029-02-01, permit needed but undated, run 2029-04-02 -> permit leg PENDING (was it issued by 04-01?)", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-02-01"}}, as_of="2029-04-02")
+    B("B99-icap-no-permit-after-cutoff", "No permit needed, prelim dated 2029-02-01, run 2029-06-01 -> the permit cutoff cannot fail", None,
+      {"project": {"requires_dob_permit": False}, "events": {"icap_preliminary_filed": "2029-02-01", "construction_start": "2029-02-10"}}, as_of="2029-06-01")
+    # ---- B100+ (2026-12-08, mutation r5): deadline-day event dates, per-measure gate on gas / NWS, LL84 year edges ----
+    B("B100-ft-applied-on-deadline", "FlexTech application dated 2030-12-31 (the last day), run 2031-02-01 -> window TRUE", None,
+      merge(study, {"events": {"flextech_application_complete": "2030-12-31", "flextech_po_issued": "2031-01-10"}}), tags=["equality"], as_of="2031-02-01")
+    B("B101-ft-applied-day-after", "FlexTech application dated 2031-01-01, run 2031-02-01 -> window FALSE, no study cost-share", None,
+      merge(study, {"events": {"flextech_application_complete": "2031-01-01", "flextech_po_issued": "2031-01-10"}}), as_of="2031-02-01")
+    B("B102-icap-prelim-and-permit-on-deadlines", "ICAP prelim dated 2029-03-01, first permit dated 2029-04-01 (both last days), run 2029-06-01 -> window TRUE", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-03-01", "dob_first_permit_issued": "2029-04-01"}}, tags=["equality"], as_of="2029-06-01")
+    B("B103-icap-prelim-day-after-no-permit", "ICAP prelim dated 2029-03-02, no permit needed, run 2029-06-01 -> window FALSE, so the no-permit letter rule is moot", None,
+      {"project": {"requires_dob_permit": False}, "events": {"icap_preliminary_filed": "2029-03-02", "construction_start": "2029-03-10"}}, as_of="2029-06-01")
+    B("B104-icap-permit-undated-on-cutoff", "ICAP prelim dated 2029-02-01, permit needed but undated, run on 2029-04-01 (the cutoff) -> permit leg still TRUE", None,
+      {"project": {"requires_dob_permit": True}, "events": {"icap_preliminary_filed": "2029-02-01"}}, tags=["equality"], as_of="2029-04-01")
+    B("B105-ce-install-and-completion-oct15", "Install and completion both dated 2026-10-15 -> guarantee met (install is not after the deadline)", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-05-01", "equipment_install_complete": "2026-10-15", "coned_completion_submitted": "2026-10-15"}}),
+      tags=["equality"], as_of="2026-12-08")
+    B("B106-ce-install-oct16-no-completion", "Install dated 2026-10-16, completion undated, run 2026-09-01 -> guarantee already missed (FALSE)", None,
+      merge(one, {"events": {"coned_application_submitted": "2026-05-01", "equipment_install_complete": "2026-10-16"}}), as_of="2026-09-01")
+    jam20 = {"project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="20")]}}
+    B("B107-jamaica-ready-on-2027-05-01", "Jamaica: application 2026-11-01, install and completion both 2027-05-01, run 2027-06-01 -> NWS ready in time, bonus TRUE", nws,
+      merge(jam20, {"events": {"coned_application_submitted": "2026-11-01", "equipment_install_complete": "2027-05-01", "coned_completion_submitted": "2027-05-01"}}),
+      tags=["equality"], as_of="2027-06-01")
+    B("B108-jamaica-install-2027-05-02-undated-completion", "Jamaica: application 2026-11-01, install 2027-05-02, completion undated, run 2027-03-01 -> NWS ready-by already missed (FALSE)", nws,
+      merge(jam20, {"events": {"coned_application_submitted": "2026-11-01", "equipment_install_complete": "2027-05-02"}}), as_of="2027-03-01")
+    B("B109-jamaica-completion-2027-05-02", "Jamaica: application 2026-11-01, completion 2027-05-02, run 2027-06-01 -> NWS ready-by missed, no bonus", nws,
+      merge(jam20, {"events": {"coned_application_submitted": "2026-11-01", "coned_completion_submitted": "2027-05-02"}}), as_of="2027-06-01")
+    deadg = M("deadg", "custom_gas", "1000", "20000")
+    deadg["replaces_operational_equipment"] = False
+    B("B110-gas-measure-replaces-failed-equipment", "A gas measure replacing failed equipment (not gut renovation) beside a paid electric one -> gas pays $0 (D12)", None,
+      {"project": {"total_project_cost_usd": "120000", "measures": [M("e", "custom_electric", "100000", "100000"), deadg]}})
+    deadr = M("deadr", "refrig_case_replace", "10000", "20000", kw="5")
+    deadr["replaces_operational_equipment"] = False
+    deadc = M("deadc", "custom_electric", "100000", "100000", kw="10")
+    deadc["replaces_operational_equipment"] = False
+    B("B111-jamaica-failed-nws-measures", "Jamaica: custom 14.5 kW replacing operational equipment + custom 10 kW and a prescriptive 5 kW measure on failed equipment -> 14.5 kW < 15, no custom bonus, failed prescriptive gets none", nws,
+      {"project": {"total_project_cost_usd": "500000", "measures": [M("c", "custom_electric", "100000", "100000", kw="14.5"), deadc, deadr]}})
+    B("B112-ll84-2029-run-2030", "LL84 report year 2029 (last year of the first period), run 2030-03-01 -> 2024-2029 limits and penalty apply", merge(oil, {"ll84": {"report_year": 2029}}),
+      tags=["equality"], as_of="2030-03-01")
+    B("B113-ll84-2034-run-2035", "LL84 report year 2034, run 2035-03-01 -> 2030-2034 limits and penalty apply", merge(oil, {"ll84": {"report_year": 2034}}),
+      tags=["equality"], as_of="2035-03-01")
+    B("B114-ll84-2035-run-2036", "LL84 report year 2035, run 2036-03-01 -> past both encoded periods: no limit, no emissions penalty", merge(oil, {"ll84": {"report_year": 2035}}),
+      as_of="2036-03-01")
+    B("B115-jamaica-nws-cap-binds-no-gas", "Jamaica, gas SC-14 (no gas program), custom 40 kW on a $100k project: NWS bonus $80k capped at project cost less C&I -> $65,000", nws,
+      {"coned_account": {"gas_service_class": "SC-14"}, "project": {"total_project_cost_usd": "100000", "measures": [M("m", "custom_electric", "100000", "100000", kw="40")]}})
     # window boundaries: one lot where every program is live, run on the day before / of each effective_window start
     # and the day of / after each end (mutation r2: 114 of 148 survivors were window +-1d mutants)
     wpub = merge(merge({"cbl": {"on_ll97_cbl": True, "compliance_pathways": [0], "bins": ["3999999"], "dof_gsf": "40000", "dof_building_count": 1}}, l84), nws)

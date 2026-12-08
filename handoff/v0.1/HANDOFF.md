@@ -36,12 +36,22 @@ Read in this order: this file → `schema/rule_dsl.md` (the contract) → `schem
 | `rules/stacking.yaml` | same-project warning (FlexTech study vs ConEd measures, distinct projects by gate decision), NWS stack cap, shared-PNR timeline, stack total |
 | `rules/policy.yaml` | data-handling policies (not law), each tied to an ambiguity id |
 | `ambiguity_log.md` | every open reading, its encoded default, and what flipping it changes |
-| `test_vectors/` | 12 recorded fixtures + 116 golden vectors (12 real public-only, 5 real + synthetic owner answers, 80 boundary/cap/exclusion/equality, 19 window-boundary W01–W19); `expect` covers every rule, edge and output, missing inputs included, all oracle-derived; 9 carry `disputed` (D6/D7, build/DISAGREEMENTS.md) |
+| `test_vectors/` | 12 recorded fixtures + 150 golden vectors (12 real public-only, 5 real + synthetic owner answers, 114 boundary/cap/exclusion/equality/probe (B100-B115 from mutation r5: deadline-day event dates, gas/NWS measure gate, LL84 report-year edges, NWS cap binding), 19 window-boundary W01–W19); `expect` covers every rule, edge and output, missing inputs included, all oracle-derived; none disputed since the 2026-12-08 gate |
 
 Gate summary (`gates_report.json`): G0 hashes · G1 schema · G2 every citation quote found verbatim on its page (171) ·
 G3 every factor row and rate on its page (262) · G4 DAG: required points-of-no-return present, acyclic · G5 every
 HUMAN_REVIEW rule and policy points at a logged ambiguity · G6/G8 every DSL string parses and every path resolves (168)
 · G7 vectors validate, `public` re-derives from the fixture, `expect` re-derives from the oracle.
+
+**Gate 2026-12-08 (travis: "keep running with your picks"), build/DISAGREEMENTS.md D3-D14.** Deadlines are event
+preconditions in two forms (rule_dsl §2): an *action window* (apply / file by) is TRUE while open and PENDING after
+it when undated, never FALSE for want of a date; an *outcome deadline* (complete / ready by) is TRUE only when dated in
+time, FALSE when dated late or installation is dated past it. `effective_window` carries no deadline (every `end` is
+null). LL97 periods key on the LL84 reporting year. Also: FlexTech hospital tier is a cost-share cap (D3); LL97
+coverage from 2024 (D6); the stack total has no window (D7); the NWS bonus runs on its own clock (D8); a measure on
+failed equipment earns nothing unless gut renovation (D12); `applied_or_received_same_project` excludes the
+application under evaluation (D13); the solver result carries `intake` findings, measure costs above total project cost
+(D14) and a ConEd completion dated before its install (post-gate, D11 x D14).
 
 ## build phases (each ends with a runnable check)
 
@@ -106,6 +116,11 @@ Dossier wording required by the gate (2026-12-08):
   filing the FlexTech application" (ConEd's clause says "applied for").
 - Any LL97 number → "from LL84 as reported; confirm the building has no unmetered fuel-oil deliveries" (A-LL84-NA-ZERO).
 - CE-ELIG-003 PENDING → "Send 12 months of ConEd bills to unlock the electric-measure estimate" (A-CE-PEAK-ACCOUNT).
+- An action window PENDING (undated, deadline passed) → "Did you file before <deadline>? Enter the date; until then
+  this counts $0 in the conservative stack" (D11). Never "the window is closed" without a dated filing.
+- `intake` non-empty → show each finding above the stack; with MEASURE_COST_EXCEEDS_PROJECT_COST, do not present
+  ConEd + NWS as bounded by project cost (D14); with COMPLETION_BEFORE_INSTALL, mark the 10-15 guarantee and the NWS
+  ready-by verdicts as unstable until the dates are corrected.
 - CE-ELIG-003 FALSE or PENDING → name ConEd's Small and Medium Business program as an alternative this tool does not
   model, so a $0 C&I electric line never reads as $0 utility eligibility. No SMB figures until its source is pinned.
 
@@ -120,5 +135,7 @@ Dossier wording required by the gate (2026-12-08):
 - Zones are hand-set or UNKNOWN (no centerline / network polygons in the corpus).
 - ICAP is warnings only; renovation-area schedule (489-bbbbbb(3)(d)) not captured. The no-permit path (preliminary
   application within 30 days of work start, DOF letter) is a RISK edge only: the grammar has no deadline-offset edge.
-- Any run dated after 2026-10-15 shows ConEd at $0 in the conservative stack (completion "may be reduced", unpublished
-  amount, A-CE-AFTER-OCT15); the upside stack carries the full rate. For an as-of-today run that is most of the gap.
+- ConEd C&I counts in the conservative stack only once a completion is dated on or before 2026-10-15 (outcome
+  deadline, D11); undated or later, it is $0 conservative (completion "may be reduced", unpublished amount,
+  A-CE-AFTER-OCT15) and the full rate in upside. The NWS bonus likewise needs its ready-by date (2027-05-01) dated in
+  time for the conservative stack. For an as-of-today run that is most of the gap.

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stackcheck docs</title>
+<meta name="claude:search" content="A reading room for the markdown documents of a formal-verification project on stacked building-energy incentives: theorem results, a blind cross-reading diff, mutation analysis, disagreement log, phase briefs and the handoff spec. Pick a document from the index to read it rendered, with tables and code. Plain monograph styling, white and concrete grey with one yellow marker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet project binder, read for hours; nothing shouts.
+   IDEA: an architect's monograph spine: index column of documents, one open sheet.
+   PICTURE: the open document itself, set wide; the index is the only chrome.
+   COLOUR and TYPE: white sheet, concrete index plane, black ink, safety yellow marks the open doc. Hanken Grotesk, mono for code.
+   LAYOUT: index left above 900px, sticky; below, a wrapping row of links on top. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mute:light-dark(#5c5c58,#a3a39d);--plane:light-dark(#d8d8d4,#262624);--line:light-dark(#d8d8d4,#3a3a37);--code:light-dark(#f2f2ef,#222220);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav{background:var(--plane);padding:28px 20px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .brand{font-weight:600;font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--mute);font-size:13px;margin:0 0 24px}
+nav h3{font-size:13px;font-weight:500;color:var(--mute);margin:20px 0 6px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:7px 10px;margin:0 -10px;border-radius:2px;font-size:14px;line-height:1.35}
+nav a small{display:block;color:var(--mute);font-size:13px;font-family:"JetBrains Mono",monospace;font-size:11.5px;margin-top:2px}
+nav a:hover{background:light-dark(#c9c9c4,#30302d)}
+nav a[aria-current]{background:var(--y);color:#111}nav a[aria-current] small{color:#3a3a00}
+nav a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+main{padding:clamp(28px,4vw,64px) max(5vw,20px) 96px;max-width:1040px}
+.meta{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mute);margin:0 0 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.meta button{font:inherit;font-family:"Hanken Grotesk",sans-serif;font-size:13px;min-height:36px;padding:0 14px;background:none;color:var(--ink);border:1px solid var(--line);border-radius:2px;cursor:pointer}
+.meta button:hover{border-color:var(--ink)}
+article{max-width:76ch}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:500;text-wrap:balance;margin:0 0 24px;letter-spacing:-.01em}
+article h2{font-size:24px;font-weight:500;line-height:1.2;margin:44px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+article h3{font-size:18px;font-weight:600;margin:30px 0 8px}
+article h4{font-size:16px;font-weight:600;margin:22px 0 6px}
+article p,article li{max-width:72ch}
+article a{color:inherit;text-decoration-color:var(--mute);text-underline-offset:3px}
+article code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--code);padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
+article pre{background:var(--code);padding:14px 16px;overflow-x:auto;border-radius:2px;font-size:13px;line-height:1.5;max-width:100%}
+article pre code{background:none;padding:0;overflow-wrap:normal;font-size:inherit}
+article blockquote{margin:16px 0;padding:2px 0 2px 16px;border-left:3px solid var(--y);color:var(--mute)}
+article hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.tw{overflow-x:auto;margin:16px 0;max-width:calc(100vw - 40px)}
+article table{border-collapse:collapse;font-size:14px;width:max-content;max-width:none}
+article th{font-weight:600;text-align:left;border-bottom:2px solid var(--ink);padding:6px 12px 6px 0;vertical-align:bottom}
+article td{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;vertical-align:top;max-width:46ch}
+article td:last-child,article th:last-child{padding-right:0}
+.empty{color:var(--mute)}
+html{scroll-padding-top:24px}
+@media(max-width:900px){
+ .wrap{display:block}
+ nav{position:static;height:auto;padding:20px max(5vw,16px) 14px}
+ nav .groups{display:flex;flex-wrap:wrap;gap:4px 6px}
+ nav h3{display:none}nav .sub{margin-bottom:12px}
+ nav a{margin:0;padding:8px 10px;min-height:40px;font-size:13.5px}nav a small{display:none}
+ .tw{max-width:calc(100vw - 2*max(5vw,20px))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Documents">
+  <p class="brand">stackcheck</p>
+  <p class="sub">project documents, as of 2026-12-08</p>
+  <div class="groups" id="idx"></div>
+</nav>
+<main>
+  <div class="meta"><span id="path">loading…</span><button id="copy" type="button">Copy markdown</button></div>
+  <article id="doc"><p class="empty">Loading documents…</p></article>
+</main>
+</div>
+<script id="data" type="application/json">/*DOCS*/[]</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+const docs = JSON.parse(document.getElementById('data').textContent);
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idx = document.getElementById('idx'), art = document.getElementById('doc'), pathEl = document.getElementById('path'), copyBtn = document.getElementById('copy');
+const groups = [...new Set(docs.map(d => d.g))];
+idx.innerHTML = groups.map(g => `<h3>${esc(g)}</h3>` + docs.filter(d => d.g === g).map(d =>
+  `<a href="#${d.slug}" data-s="${d.slug}">${esc(d.title.replace(/[`*]/g,''))}<small>${esc(d.path)}</small></a>`).join('')).join('');
+const render = md => {
+  if (window.marked) return marked.parse(md, {gfm: true});
+  return `<pre>${esc(md)}</pre>`;
+};
+let cur = null;
+const show = () => {
+  const h = location.hash.slice(1);
+  cur = docs.find(d => d.slug === h) || docs[0];
+  art.innerHTML = render(cur.md);
+  for (const t of art.querySelectorAll('table')) { const w = document.createElement('div'); w.className = 'tw'; t.before(w); w.append(t); }
+  for (const a of art.querySelectorAll('a[href]')) { const href = a.getAttribute('href'); const hit = docs.find(d => href.endsWith(d.path.split('/').pop())); if (hit) a.setAttribute('href', '#' + hit.slug); }
+  pathEl.textContent = cur.path + ' · ' + cur.md.split('\n').length + ' lines';
+  for (const a of idx.querySelectorAll('a')) a.toggleAttribute('aria-current', a.dataset.s === cur.slug);
+  document.title = cur.title.replace(/[`*]/g,'') + ' · stackcheck';
+  if (h) window.scrollTo(0, 0);
+};
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(cur.md); copyBtn.textContent = 'Copied'; }
+  catch (e) { copyBtn.textContent = 'Copy blocked'; }
+  setTimeout(() => copyBtn.textContent = 'Copy markdown', 1500);
+});
+window.addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>

@@ -38,7 +38,7 @@ rules:
     program: STACK
     kind: cap
     title: "NWS bonus plus all C&I offers may not exceed 100% of total project cost"
-    effective_window: {start: 2026-01-01, end: 2026-12-31}
+    effective_window: {start: 2026-01-01, end: null}
     preconditions: ["outputs.CE-NWS-001.fires == true"]
     exceptions: []
     payout_formula: null
@@ -57,7 +57,7 @@ rules:
     program: STACK
     kind: trap
     title: "Shared point of no return: the first DOB permit can kill ICAP while ConEd install still waits on NTP"
-    effective_window: {start: 2026-01-01, end: 2029-03-01}
+    effective_window: {start: 2026-01-01, end: null}
     preconditions: ["not is_false(outputs.ICAP-SEQ-001.fires)", "not is_false(outputs.CE-PAY-001.fires)"]
     exceptions: []
     payout_formula: null

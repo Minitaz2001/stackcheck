@@ -22,8 +22,8 @@ rules:
     program: ICAP
     kind: window
     title: "Preliminary applications accepted until 2029-03-01; no benefits for work under permits issued after 2029-04-01"
-    effective_window: {start: null, end: 2029-03-01}
-    preconditions: ["as_of <= date('2029-03-01')", "coalesce(private.events.dob_first_permit_issued, as_of) <= date('2029-04-01')"]
+    effective_window: {start: null, end: null}
+    preconditions: ["coalesce(private.events.icap_preliminary_filed <= date('2029-03-01'), if(as_of <= date('2029-03-01'), true, null))", "private.project.requires_dob_permit == false or coalesce(private.events.dob_first_permit_issued <= date('2029-04-01'), if(as_of <= date('2029-04-01'), true, null))"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -35,12 +35,13 @@ rules:
       - {doc_id: rptl_489_dddddd, page: 1, section: "489-dddddd(3)(a)", quote: "No benefits authorized pursuant to this title shall be granted for construction work performed pursuant to a building permit issued after April first, two thousand twenty-nine."}
       - {doc_id: dof_icap_rules_2025, page: 5, section: "19 RCNY 36-03(b)(3) as amended", quote: "The preliminary application deadline for ICAP benefits is March 1, [2019] 2029."}
     determinism_flag: DETERMINISTIC
+    notes: "Two action windows (gates D9/D11, 2026-12-08), each on its own event: the preliminary application (by 2029-03-01) and the first permit (by 2029-04-01). Dated on time -> TRUE whenever the run is; undated -> TRUE while as_of is on or before that deadline, PENDING after it. Work that needs no permit cannot fail the permit cutoff."
 
   - rule_id: ICAP-SEQ-001
     program: ICAP
     kind: trap
     title: "TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work"
-    effective_window: {start: null, end: 2029-03-01}
+    effective_window: {start: null, end: null}
     preconditions: ["outputs.ICAP-WIN-001.fires == true", "private.project.requires_dob_permit == true", "not is_true(outputs.ICAP-EXCL-001.fires)", "not is_true(outputs.ICAP-EXCL-002.fires)"]
     exceptions: []
     payout_formula: null
@@ -63,7 +64,7 @@ rules:
     program: ICAP
     kind: trap
     title: "TRAP: no-permit work needs a notarized architect/engineer letter within 30 days of construction start"
-    effective_window: {start: null, end: 2029-03-01}
+    effective_window: {start: null, end: null}
     preconditions: ["outputs.ICAP-WIN-001.fires == true", "private.project.requires_dob_permit == false"]
     exceptions: []
     payout_formula: null

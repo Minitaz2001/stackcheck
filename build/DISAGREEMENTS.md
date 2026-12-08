@@ -24,7 +24,7 @@
 non-blocking "likely next" preview). Missing inputs move to the oracle (see D-ORACLE-MISSING below once built).
 Suite after the fix: 350/350.
 
-## D3 — FlexTech hospital tier: study-cost bracket or cost-share cap (review, 2026-12-08) — OPEN, human gate
+## D3 — FlexTech hospital tier: study-cost bracket or cost-share cap (review, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Found by:** the reviewer reading the D1 snippet against PON 4192 p3 footnote 6, not by any test. Solver and oracle
   share the reading, so 47/47 agreement was structurally blind to it.
@@ -57,7 +57,7 @@ rational (B46: ...334 vs ...333). B46 moved to $283,333.33; B82-B84 added.
 Both found only because missing inputs became oracle-derived (travis, Q2). Every status, edge, output, payout and total
 already matched on all 58 rules after the oracle was widened to cover them.
 
-## D6 — LL97 coverage windows: rules start 2026-03-01, oracle 2024-01-01 / none (widened vectors, 2026-12-08) — OPEN, human gate
+## D6 — LL97 coverage windows: rules start 2026-03-01, oracle 2024-01-01 / none (widened vectors, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Vectors:** B56 (as_of 2025-12-31), B57 (2026-01-01); both marked `disputed`, xfail in acceptance.
 - **Field:** `rules[LL97-COV-003]`: golden TRUE, solver FALSE. (LL97-COV-001 has the same split, rules 2026-03-01 vs
@@ -77,7 +77,7 @@ already matched on all 58 rules after the oracle was widened to cover them.
 LL97-PATH-001 keeps 2026-03-01: its `fires` is not read by the penalty rules, which read its pure outputs. Disputes
 cleared on B56, B57, W02-W07.
 
-## D7 — STK-TOT-001 starts 2026-01-01, zeroing the stack total for earlier as_of (widened vectors, 2026-12-08) — OPEN, human gate
+## D7 — STK-TOT-001 starts 2026-01-01, zeroing the stack total for earlier as_of (widened vectors, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Vectors:** B56, W01–W05 (as_of before 2026-01-01; W01 is 2023-12-31, where FlexTech has no start window). `totals.conservative` and `totals.upside`: golden 25000, solver 0.
 - **Solver follows:** `stacking.yaml` STK-TOT-001 `effective_window: {start: 2026-01-01}` plus precondition
@@ -88,7 +88,7 @@ cleared on B56, B57, W02-W07.
 
 **Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** done; STK-TOT-001 has no window and precondition `true`. Disputes cleared on B56, W01-W05.
 
-## D8 — NWS bonus gated on the C&I rate guarantee (blind cross-family encoding, 2026-12-08) — OPEN, human gate
+## D8 — NWS bonus gated on the C&I rate guarantee (blind cross-family encoding, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Found by:** the blind ConEd re-encoding (Gemini, `build/blind/`), not by any vector or the oracle.
 - **Vectors:** O5 (Jamaica, as_of 2026-12-08), W08 (2026-12-31); probe: B69 lot with application 2026-11-01.
@@ -108,7 +108,7 @@ cleared on B56, B57, W02-W07.
 identical results). The oracle matches. O5 conservative $0 -> $52,000; B89 (completion 2026-11-15) pins it. Read with
 D11: once outcome deadlines wait for their dates, the bonus also needs CE-NWS-004's install-ready leg evidenced.
 
-## D9 — deadlines encoded as `as_of` windows (found in CE-NWS by the blind encoding, class confirmed by probes, 2026-12-08) — OPEN, research agent says rules defect
+## D9 — deadlines encoded as `as_of` windows (found in CE-NWS by the blind encoding, class confirmed by probes, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Probe:** Jamaica lot, application 2026-11-01, completion 2027-01-20, as_of 2027-02-01. Mine: CE-NWS-001 FALSE in
   **both** modes, upside total $77,500 → $37,500. Blind: TRUE $40,000.
@@ -143,6 +143,17 @@ D11: once outcome deadlines wait for their dates, the bonus also needs CE-NWS-00
   outcome deadlines (complete / ready / PO by) are PENDING. LL97 keys on report_year as before. D11 decides the
   no-date branch, so D11 first, then D9.
 
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** the restated fix, landed with D11. Every `effective_window` end is gone (25 rules); `effective_window` now
+means only the edition of the source that is law (rule_dsl §3a). Each deadline is a precondition on its own event, in
+one of the two forms now written into rule_dsl §2: FT-WIN-001 (application by 2030-12-31), CE-WIN-001 (application
+in 2026), CE-NWS-004 (application by 2026-12-31, ready by 2027-05-01), ICAP-WIN-001 (preliminary by 2029-03-01, permit by
+2029-04-01; work that needs no permit cannot fail the permit leg, which the old encoding got wrong after April 2029).
+LL97-LIM/EMI/PEN key on `public.ll84.report_year` (<= 2029 for the 2024-2029 rules, <= 2034 for 2030-2034). The four
+probes are vectors B90-B93 and all behave: FlexTech TRUE $25,000; ICAP window and trap TRUE; Jamaica NWS TRUE $40,000;
+LL84 2025 judged under 2024-2029 limits in 2030. B97 is the converse (a 2030 report is not judged under 2024-2029
+limits). The oracle carried the same windows, so it changed in step; MUTATION.md predates this and still lists the
+window-end mutants, which no longer exist.
+
 ## D2 — CE-NWS-001 cap goes negative when CE-PAY-001 exceeds total project cost (T8-1, 2026-12-08) — FIXED per gate decision 11
 
 - **Found by:** T8-1 "CE-NWS-001 payout ≥ 0" (travis's blind invariant), run unclamped first as decision 11 asked.
@@ -164,7 +175,7 @@ D11: once outcome deadlines wait for their dates, the bonus also needs CE-NWS-00
 - **Contract:** null is UNKNOWN (§3a). The interpreter was wrong; fixed in `dsl.py` (`it is None` → UNKNOWN). The
   deeper gap: the solver does not validate input against `building_state.json`, so schema-invalid states get answers.
 
-## D11 — `coalesce(private.events.X, as_of)` defaults an unreported event to "today" (T5b, 2026-12-08) — OPEN, human gate
+## D11 — `coalesce(private.events.X, as_of)` defaults an unreported event to "today" (T5b, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Found by:** T5b (edges/events are a one-way door: filling an event date may move a rule TRUE/PENDING→FALSE, never
   FALSE→TRUE). 18 counterexamples = 9 rules × 2 modes. One is by design (FT-TIME-001, a `known()` relevance gate,
@@ -205,7 +216,25 @@ D11: once outcome deadlines wait for their dates, the bonus also needs CE-NWS-00
   full-rate C&I payout then waits for a completion date. For live use (as_of today, 2026-12-08) the two readings
   agree, because the Oct 15 deadline has passed.
 
-## D12 — per-measure `replaces_operational_equipment` is never read (blind Z3 diff, 2026-12-08) — OPEN, reading question (was: rules defect)
+**Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** the revised split, implemented as two DSL forms (rule_dsl §2):
+- *Action windows* `coalesce(event <= D, if(as_of <= D, true, null))`: CE-WIN-001, CE-NWS-004's application leg,
+  ICAP-WIN-001's two legs, FT-WIN-001. Undated: TRUE while open, PENDING after; never FALSE for want of a date. The one
+  literal default outside upside assumptions, named in the contract as a planning assumption.
+- *Outcome deadlines* `event <= D and not is_true(lower_bound > D)`: CE-TIME-001 (completion by 2026-10-15) and
+  CE-NWS-004's install-ready leg (completion paperwork by 2027-05-01), lower bound `equipment_install_complete` (the
+  blind encoding's catch). TRUE only when dated in time. Written with `and not is_true(...)` rather than `coalesce`, so
+  filling in a date can only move it TRUE/PENDING -> FALSE or PENDING -> TRUE, never FALSE -> TRUE (T5b).
+- *Added beyond the pick:* CE-NWS-004 gets the upside assumption `install_ready_not_known_late` (ready in time unless a
+  date already says otherwise), parallel to CE-PAY-001's `completion_reduction_not_applied`. Without it O5's upside
+  dropped the bonus ($112,100 -> $60,100) because the ready-by date is undated in both modes.
+- *Dollar effect, as forecast:* CONSERVATIVE C&I waits for a dated completion before 2026-10-16 (B96: $0 conservative,
+  $35,000 upside). O5 conservative is $0 again: D8 lets the bonus run on its own clock, but that clock's ready-by date
+  is undated. B89 and B92 carry the dates and show D8's $40,000. The synthetic owner base now plans completion on
+  2026-09-30, and O1-O3 carry dated install and completion, so the boundary vectors keep pinning C&I arithmetic.
+- New vectors: B94 (install dated after 10-15 decides CE-TIME FALSE with no completion date), B95 (undated application
+  after the program year: PENDING), B96, B98 (permit undated past the cutoff: PENDING), B99 (no permit needed).
+
+## D12 — per-measure `replaces_operational_equipment` is never read (blind Z3 diff, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Found by:** blind chain-dollar diff, CONSERVATIVE CE-PAY-001 mine > blind. In the witness, mine's CE-PAYE-001 pays
   $999,999.69 and blind's pays $0 for the same measures. Traced through both interpreters (Z3 and Python agree to
@@ -238,7 +267,7 @@ and CE-NWS-002 and in the oracle. Not adopted from the blind encoding: its `coal
 and its per-measure NWS netting. Vectors B85 (failed-equipment measure excluded), B86 (gut renovation pays it), B87
 (add-on with null flag falls back), B88 (failed-equipment kW do not count toward 15 kW).
 
-## D13 — `applied_or_received_same_project` containing CONED_CI (blind Z3 diff, 2026-12-08) — OPEN, schema question
+## D13 — `applied_or_received_same_project` containing CONED_CI (blind Z3 diff, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Found by:** blind diff, CE-EXCL-002. The blind encoding treats CONED_CI in the list as a disqualifying prior
   incentive. That zeroes every ConEd dollar, NWS included (chain witnesses, both modes). Mine ignores CONED_CI there.
@@ -250,7 +279,7 @@ and its per-measure NWS netting. Vectors B85 (failed-equipment measure excluded)
 
 **Resolution (gate, 2026-12-08: travis, "keep running with your picks"):** mine kept; the description is in `building_state.json` and CE-EXCL-002's note. No outcome moves.
 
-## D14 — CE + NWS can exceed total project cost when measure costs exceed it (T2-NWS / T8-1, blind diff, 2026-12-08) — OPEN, human gate
+## D14 — CE + NWS can exceed total project cost when measure costs exceed it (T2-NWS / T8-1, blind diff, 2026-12-08) — RESOLVED at the gate (research agent's pick)
 
 - **Found by:** T2-NWS and T8-1 clause 3 (travis's blind invariant "when CE-NWS-001 fires, CE-PAY-001 + CE-NWS-001 ≤
   total_project_cost"), first run after the D2 clamp. Also in the blind chain diff.
@@ -269,3 +298,21 @@ and its per-measure NWS netting. Vectors B85 (failed-equipment measure excluded)
 solver result's new `intake` list; it never changes an outcome, and the dossier must not present the ConEd + NWS sum as
 bounded by project cost while it is raised. The theorems keep both rows: as written (counterexample, labelled D14) and
 under the antecedent, which the intake now enforces. Every golden vector passes the check (tests/test_intake.py).
+
+## after the gate — what re-verification found (2026-12-08)
+
+All twelve picks are in the rules, the oracle and the vectors. What the re-run turned up, none of it a new dispute:
+
+- **D11 × D14, closed the D14 way.** CE-TIME-001 and CE-NWS-004 can flip TRUE → FALSE when an install date after the
+  deadline is added to a completion dated before it, a physically impossible pair. Following the D14 pick (flag, never
+  change an outcome), intake now reports `COMPLETION_BEFORE_INSTALL`. The theorems still range over the pair, so T5a
+  keeps the flip, labelled.
+- **D12's null fallback is a non-monotone default.** A null per-measure flag reads as the building's answer, so
+  answering the flag can move a measure in or out (T5a CE-NWS-002). That is the pick as written (null = "replaces
+  nothing, use the building answer"), but it cannot tell "add-on" from "not answered". A three-way enum
+  (`replaces | addon | failed`) would.
+- **T5b is clean** (36 PROVED, was 18 counterexamples); T5a's dollar-moving flips are exactly the gate readings
+  (`T5A_GATE`, 14). THEOREMS.md, "reading the specification bucket".
+- **Mutation r5 → B100-B115**: deadline-day event dates (the deadline literal sits in both legs of an action window,
+  so as_of-only boundary vectors left the event leg untested), gas and NWS measures on failed equipment, LL84 report
+  years 2029/2034/2035, and the NWS cap binding with no gas program. All agree with the oracle on the first run.

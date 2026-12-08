@@ -1,0 +1,4314 @@
+{
+ "summary": {
+  "total": {
+   "killed": 428,
+   "unobserved": 0,
+   "survived": 81,
+   "error": 0
+  },
+  "by_class": {
+   "param": {
+    "killed": 31,
+    "unobserved": 0,
+    "survived": 4,
+    "error": 0
+   },
+   "drop_precondition": {
+    "killed": 92,
+    "unobserved": 0,
+    "survived": 11,
+    "error": 0
+   },
+   "window": {
+    "killed": 49,
+    "unobserved": 0,
+    "survived": 21,
+    "error": 0
+   },
+   "rel": {
+    "killed": 109,
+    "unobserved": 0,
+    "survived": 17,
+    "error": 0
+   },
+   "bool": {
+    "killed": 24,
+    "unobserved": 0,
+    "survived": 0,
+    "error": 0
+   },
+   "num": {
+    "killed": 57,
+    "unobserved": 0,
+    "survived": 15,
+    "error": 0
+   },
+   "drop_cap": {
+    "killed": 5,
+    "unobserved": 0,
+    "survived": 2,
+    "error": 0
+   },
+   "edge_rel": {
+    "killed": 17,
+    "unobserved": 0,
+    "survived": 0,
+    "error": 0
+   },
+   "edge_sev": {
+    "killed": 17,
+    "unobserved": 0,
+    "survived": 0,
+    "error": 0
+   },
+   "date": {
+    "killed": 21,
+    "unobserved": 0,
+    "survived": 11,
+    "error": 0
+   },
+   "drop_exception": {
+    "killed": 6,
+    "unobserved": 0,
+    "survived": 0,
+    "error": 0
+   }
+  }
+ },
+ "mutants": [
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.penalty_usd_per_tco2e +1ulp",
+   "status": "killed",
+   "by": "R-1006370081"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.late_report_usd_per_sf_month +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2024_2029.elec_kwh +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2024_2029.gas_kbtu +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2024_2029.oil2_kbtu +1ulp",
+   "status": "killed",
+   "by": "B51-ll97-oil"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2024_2029.oil4_kbtu +1ulp",
+   "status": "killed",
+   "by": "B51-ll97-oil"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2024_2029.steam_kbtu +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2030_2034.elec_kwh +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2030_2034.gas_kbtu +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2030_2034.oil2_kbtu +1ulp",
+   "status": "killed",
+   "by": "B51-ll97-oil"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2030_2034.oil4_kbtu +1ulp",
+   "status": "killed",
+   "by": "B51-ll97-oil"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.coef_2030_2034.steam_kbtu +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1002030002"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @23",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B54-gsf-unknown"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "bool",
+   "mutant": "preconditions.0: bool or->and @30",
+   "status": "killed",
+   "by": "R-1002030002"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "rel",
+   "mutant": "outputs.covered_statutory: rel <=->< @7",
+   "status": "killed",
+   "by": "B01-gsf-25000"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "rel",
+   "mutant": "outputs.covered_statutory: rel >->>= @31",
+   "status": "killed",
+   "by": "B03-gsf-50000-2bldg"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "rel",
+   "mutant": "outputs.covered_statutory: rel ==->!= @52",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "num",
+   "mutant": "outputs.covered_statutory: num 25000->25001",
+   "status": "killed",
+   "by": "B02-gsf-25001"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "num",
+   "mutant": "outputs.covered_statutory: num 50000->50001",
+   "status": "killed",
+   "by": "B04-gsf-50001-2bldg"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-002",
+   "class": "num",
+   "mutant": "outputs.covered_statutory: num 1->2",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B55-cbl-unknown"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1002030002"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-003",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-003",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "R-4003310008"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-COV-003",
+   "class": "rel",
+   "mutant": "preconditions.2: rel !=->== @23",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1002030002"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W07-asof-2026-02-28"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "bool",
+   "mutant": "outputs.article_320: bool or->and @36",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "bool",
+   "mutant": "outputs.article_320: bool or->and @75",
+   "status": "killed",
+   "by": "B20-cp1-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.article_320: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.article_320: num 1->2",
+   "status": "killed",
+   "by": "B20-cp1-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.article_320: num 2->3",
+   "status": "killed",
+   "by": "B21-cp2-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.first_penalty_year: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.first_penalty_year: num 2024->2025",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.first_penalty_year: num 1->2",
+   "status": "killed",
+   "by": "B20-cp1-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.first_penalty_year: num 2026->2027",
+   "status": "killed",
+   "by": "B20-cp1-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.first_penalty_year: num 2->3",
+   "status": "killed",
+   "by": "B21-cp2-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.first_penalty_year: num 2035->2036",
+   "status": "killed",
+   "by": "B21-cp2-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "bool",
+   "mutant": "outputs.mixed_pathways: bool or->and @37",
+   "status": "killed",
+   "by": "B52-pathways-0-3"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "bool",
+   "mutant": "outputs.mixed_pathways: bool or->and @76",
+   "status": "killed",
+   "by": "B53-pathways-2-4"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "bool",
+   "mutant": "outputs.mixed_pathways: bool and->or @116",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "bool",
+   "mutant": "outputs.mixed_pathways: bool or->and @157",
+   "status": "killed",
+   "by": "B52-pathways-0-3"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.mixed_pathways: num 0->1",
+   "status": "killed",
+   "by": "B52-pathways-0-3"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.mixed_pathways: num 1->2",
+   "status": "killed",
+   "by": "B80-pathways-1-4"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.mixed_pathways: num 2->3",
+   "status": "killed",
+   "by": "B53-pathways-2-4"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.mixed_pathways: num 3->4",
+   "status": "killed",
+   "by": "B52-pathways-0-3"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PATH-001",
+   "class": "num",
+   "mutant": "outputs.mixed_pathways: num 4->5",
+   "status": "killed",
+   "by": "B53-pathways-2-4"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-ESPM-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-ESPM-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-ESPM-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B97-ll84-2030-run-2031"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @24",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-001",
+   "class": "num",
+   "mutant": "preconditions.1: num 2029->2030",
+   "status": "killed",
+   "by": "B97-ll84-2030-run-2031"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @24",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-002",
+   "class": "num",
+   "mutant": "preconditions.1: num 2034->2035",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-003",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-LIM-003",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B97-ll84-2030-run-2031"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @24",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-001",
+   "class": "num",
+   "mutant": "preconditions.1: num 2029->2030",
+   "status": "killed",
+   "by": "B97-ll84-2030-run-2031"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W01-asof-2023-12-31"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @24",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-EMI-002",
+   "class": "num",
+   "mutant": "preconditions.1: num 2034->2035",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-4101150045"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "B21-cp2-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "killed",
+   "by": "B97-ll84-2030-run-2031"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2024-01-01 binds first"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @34",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "rel",
+   "mutant": "preconditions.2: rel <=->< @41",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "equivalent (unproven)",
+   "survivor_reason": "first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "num",
+   "mutant": "preconditions.2: num 2029->2030",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "equivalent (unproven)",
+   "survivor_reason": "first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "rel",
+   "mutant": "preconditions.3: rel <=->< @24",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "num",
+   "mutant": "preconditions.3: num 2029->2030",
+   "status": "killed",
+   "by": "B97-ll84-2030-run-2031"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-001",
+   "class": "num",
+   "mutant": "payout_formula: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-4101150045"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "drop_cap",
+   "mutant": "drop caps[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "encoding oddity",
+   "survivor_reason": "12-month cap is unreachable: the payout is one month"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "edge_rel",
+   "mutant": "edge[0] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "edge_sev",
+   "mutant": "edge[0] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W03-asof-2025-04-30"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W04-asof-2025-05-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @34",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-002",
+   "class": "num",
+   "mutant": "caps.0.expr: num 12->13",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "encoding oddity",
+   "survivor_reason": "same unreachable cap"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-4101150045"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "B21-cp2-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2024-01-01 binds first"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @34",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "rel",
+   "mutant": "preconditions.2: rel <=->< @41",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "equivalent (unproven)",
+   "survivor_reason": "same first_penalty_year domain"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "num",
+   "mutant": "preconditions.2: num 2034->2035",
+   "status": "killed",
+   "by": "B21-cp2-lot"
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "rel",
+   "mutant": "preconditions.3: rel <=->< @24",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "num",
+   "mutant": "preconditions.3: num 2034->2035",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "ll97.yaml",
+   "rule": "LL97-PEN-003",
+   "class": "num",
+   "mutant": "payout_formula: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.cap_per_project_usd +1ulp",
+   "status": "killed",
+   "by": "B16-cap-ft-500k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.cap_share_of_annual_energy_expenditure +1ulp",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.entity_soft_cap_2yr_usd +1ulp",
+   "status": "killed",
+   "by": "B42-ft-entity-1M-plus-1"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_commercial +1ulp",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_commercial_max +1ulp",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_industrial +1ulp",
+   "status": "killed",
+   "by": "B43-ft-industrial"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_industrial_dac_or_electrification +1ulp",
+   "status": "killed",
+   "by": "B43-ft-industrial"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_mf_affordable +1ulp",
+   "status": "killed",
+   "by": "B45-ft-mf-affordable"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_mf_affordable_max +1ulp",
+   "status": "killed",
+   "by": "B45-ft-mf-affordable"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.rate_mf_market +1ulp",
+   "status": "killed",
+   "by": "B44-ft-mf-market"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.hospital_first_tier_rate +1ulp",
+   "status": "killed",
+   "by": "B46-ft-safety-net-400k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.hospital_first_tier_cap_usd +1ulp",
+   "status": "killed",
+   "by": "B46-ft-safety-net-400k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @54",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @86",
+   "status": "killed",
+   "by": "B35-ft-last-day-2030-12-31"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2030-12-31-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2030-12-31+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2030-12-31-1d",
+   "status": "killed",
+   "by": "B35-ft-last-day-2030-12-31"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2030-12-31+1d",
+   "status": "killed",
+   "by": "W17-asof-2031-01-01"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-ELIG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-ELIG-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-ELIG-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @31",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-ELIG-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-ELIG-003",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @44",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-EXCL-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-EXCL-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @40",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-EXCL-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "no vector with a FlexTech sector outside the eligible list"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "B49-ft-no-sbc"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "killed",
+   "by": "B50-ft-under-1yr"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_exception",
+   "mutant": "drop exceptions[0]",
+   "status": "killed",
+   "by": "B25-ft-tenant-no-hvac"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_exception",
+   "mutant": "drop exceptions[1]",
+   "status": "killed",
+   "by": "B26-ft-lighting-only"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_cap",
+   "mutant": "drop caps[0]",
+   "status": "killed",
+   "by": "B16-cap-ft-500k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "drop_cap",
+   "mutant": "drop caps[1]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[0] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[0] FATAL->RISK",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[1] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[1] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @25",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "preconditions.2: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "preconditions.3: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "exceptions.0: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "exceptions.1: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.rate: rel ==->!= @10",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.rate: rel ==->!= @76",
+   "status": "killed",
+   "by": "B43-ft-industrial"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.rate: rel ==->!= @139",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.hospital_tier: rel ==->!= @10",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.hospital_tier: rel ==->!= @45",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.hospital_tier: rel ==->!= @117",
+   "status": "killed",
+   "by": "B46-ft-safety-net-400k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.hospital_tier: rel ==->!= @139",
+   "status": "killed",
+   "by": "B46-ft-safety-net-400k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "rel",
+   "mutant": "let.hospital_tier: rel ==->!= @195",
+   "status": "killed",
+   "by": "B82-ft-dac-hospital-400k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "bool",
+   "mutant": "let.hospital_tier: bool or->and @35",
+   "status": "killed",
+   "by": "B46-ft-safety-net-400k"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-PAY-001",
+   "class": "bool",
+   "mutant": "let.hospital_tier: bool and->or @125",
+   "status": "killed",
+   "by": "B83-ft-safety-net-first-time-unknown"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-CAP-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-CAP-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B41-ft-entity-exactly-1M"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-CAP-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel >->>= @72",
+   "status": "killed",
+   "by": "B41-ft-entity-exactly-1M"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-TIME-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-TIME-001",
+   "class": "num",
+   "mutant": "outputs.study_deadline: num 730->731",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-INFO-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1002030002"
+  },
+  {
+   "file": "flextech.yaml",
+   "rule": "FT-INFO-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.cap_share_of_project_cost +1ulp",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.cap_per_account_year_usd +1ulp",
+   "status": "killed",
+   "by": "B14-cap-1M"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.peak_kw_threshold +1ulp",
+   "status": "killed",
+   "by": "B06-peak-100.01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.nws_bonus_usd_per_kw +1ulp",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.nws_custom_min_kw +1ulp",
+   "status": "killed",
+   "by": "B09-nws-custom-15kw"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.piol_return_days +1ulp",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.ntp_install_days +1ulp",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >=->> @52",
+   "status": "killed",
+   "by": "B33-app-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @121",
+   "status": "killed",
+   "by": "B28-app-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @153",
+   "status": "killed",
+   "by": "W08-asof-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "bool",
+   "mutant": "preconditions.0: bool and->or @74",
+   "status": "killed",
+   "by": "B29-app-2027-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-01-01-1d",
+   "status": "killed",
+   "by": "B34-app-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-01-01+1d",
+   "status": "killed",
+   "by": "B33-app-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31-1d",
+   "status": "killed",
+   "by": "B28-app-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31+1d",
+   "status": "killed",
+   "by": "B29-app-2027-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31-1d",
+   "status": "killed",
+   "by": "W08-asof-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31+1d",
+   "status": "killed",
+   "by": "W09-asof-2027-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @42",
+   "status": "killed",
+   "by": "B31-completion-on-oct15"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >->>= @122",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "bool",
+   "mutant": "preconditions.0: bool and->or @64",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-10-15-1d",
+   "status": "killed",
+   "by": "B31-completion-on-oct15"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-10-15+1d",
+   "status": "killed",
+   "by": "B32-completion-oct16"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-10-15-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-TIME-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-10-15+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B79-residential-account"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @39",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @42",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1006370081"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >->>= @22",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "num",
+   "mutant": "preconditions.0: num 0->1",
+   "status": "killed",
+   "by": "B59-mixed-1sf"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel >->>= @22",
+   "status": "killed",
+   "by": "R-1006370081"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-002",
+   "class": "num",
+   "mutant": "preconditions.1: num 0->1",
+   "status": "killed",
+   "by": "B59-mixed-1sf"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-003",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-003",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-003",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >->>= @44",
+   "status": "killed",
+   "by": "B05-peak-100"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B40-smb-peak-99.99"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >=->> @44",
+   "status": "killed",
+   "by": "B05-peak-100"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "num",
+   "mutant": "preconditions.0: num 100->101",
+   "status": "killed",
+   "by": "B05-peak-100"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @44",
+   "status": "killed",
+   "by": "B38-smb-peak-300"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "num",
+   "mutant": "preconditions.1: num 300->301",
+   "status": "killed",
+   "by": "B39-smb-peak-300.5"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-INFO-001",
+   "class": "rel",
+   "mutant": "preconditions.2: rel ==->!= @36",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-004",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-004",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-004",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-005",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-005",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-005",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-005",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @34",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-006",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-006",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-006",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-006",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @32",
+   "status": "killed",
+   "by": "B60-gut-renovation"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-006",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @97",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-ELIG-006",
+   "class": "bool",
+   "mutant": "preconditions.0: bool or->and @40",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "window matters only when the rule fires; no boundary vector makes it fire"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-002",
+   "class": "bool",
+   "mutant": "preconditions.0: bool or->and @77",
+   "status": "killed",
+   "by": "B24-excl-prior-nyserda"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-EXCL-002",
+   "class": "bool",
+   "mutant": "preconditions.0: bool or->and @155",
+   "status": "killed",
+   "by": "B61-prior-coned-other"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B62-not-directly-metered"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "B63-new-construction"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "killed",
+   "by": "B64-no-replacement"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[4]",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_exception",
+   "mutant": "drop exceptions[0]",
+   "status": "killed",
+   "by": "B23-excl-multifamily"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "drop_exception",
+   "mutant": "drop exceptions[1]",
+   "status": "killed",
+   "by": "B24-excl-prior-nyserda"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-ELIG-001, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @25",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "preconditions.2: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "preconditions.3: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "preconditions.4: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "exceptions.0: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "exceptions.1: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "let.raw: rel ==->!= @218",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "let.raw: rel ==->!= @261",
+   "status": "killed",
+   "by": "B85-measure-replaces-failed-equipment"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "let.raw: rel >->>= @357",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "bool",
+   "mutant": "let.raw: bool or->and @226",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "B81-mixed-1sf-scoped"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.raw: num 1->2",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "B85-measure-replaces-failed-equipment"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "B65-gas-sc14"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "let.cost: rel ==->!= @218",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "let.cost: rel ==->!= @261",
+   "status": "killed",
+   "by": "B85-measure-replaces-failed-equipment"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "rel",
+   "mutant": "let.cost: rel >->>= @309",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "bool",
+   "mutant": "let.cost: bool or->and @226",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.cost: num 0->1",
+   "status": "killed",
+   "by": "B81-mixed-1sf-scoped"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.cost: num 1->2",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.cost: num 0->1",
+   "status": "killed",
+   "by": "B85-measure-replaces-failed-equipment"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYE-001",
+   "class": "num",
+   "mutant": "let.cost: num 0->1",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B62-not-directly-metered"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "B63-new-construction"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "killed",
+   "by": "B64-no-replacement"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[4]",
+   "status": "killed",
+   "by": "B65-gas-sc14"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_exception",
+   "mutant": "drop exceptions[0]",
+   "status": "killed",
+   "by": "B23-excl-multifamily"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "drop_exception",
+   "mutant": "drop exceptions[1]",
+   "status": "killed",
+   "by": "B24-excl-prior-nyserda"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-ELIG-001, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @25",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "preconditions.2: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "preconditions.3: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "preconditions.4: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "exceptions.0: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "exceptions.1: rel ==->!= @26",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.raw: rel ==->!= @67",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.raw: rel ==->!= @179",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.raw: rel ==->!= @222",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.raw: rel >->>= @318",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "bool",
+   "mutant": "let.raw: bool or->and @187",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "B81-mixed-1sf-scoped"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.raw: num 1->2",
+   "status": "killed",
+   "by": "B66-mixed-measures-uncapped"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.cost: rel ==->!= @67",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.cost: rel ==->!= @179",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.cost: rel ==->!= @222",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "rel",
+   "mutant": "let.cost: rel >->>= @270",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "bool",
+   "mutant": "let.cost: bool or->and @187",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.cost: num 0->1",
+   "status": "killed",
+   "by": "B81-mixed-1sf-scoped"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.cost: num 1->2",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.cost: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAYG-001",
+   "class": "num",
+   "mutant": "let.cost: num 0->1",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B01-gsf-25000"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "O4-295madison-asof-today"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "drop_cap",
+   "mutant": "drop caps[0]",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "drop_cap",
+   "mutant": "drop caps[1]",
+   "status": "killed",
+   "by": "B14-cap-1M"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[0] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[0] FATAL->RISK",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[1] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[1] FATAL->RISK",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[2] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[2] FATAL->RISK",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[3] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[3] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[4] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[4] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[5] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[5] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[6] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[6] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_rel",
+   "mutant": "edge[7] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "edge_sev",
+   "mutant": "edge[7] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-PAYE-001, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "bool",
+   "mutant": "preconditions.0: bool or->and @26",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "B67-gas-only-uncapped"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "num",
+   "mutant": "let.raw: num 0->1",
+   "status": "killed",
+   "by": "B65-gas-sc14"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "num",
+   "mutant": "let.eligible_cost: num 0->1",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-PAY-001",
+   "class": "num",
+   "mutant": "let.eligible_cost: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "gap",
+   "survivor_reason": "needs the 50% cap binding with exactly one commodity firing"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B68-jamaica-gas-only"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B30-ntp-day-install-jamaica"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "killed",
+   "by": "O5-8930-161st-jamaica-asof-today"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "drop_cap",
+   "mutant": "drop caps[0]",
+   "status": "killed",
+   "by": "R-4097580041"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "edge_rel",
+   "mutant": "edge[0] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "edge_sev",
+   "mutant": "edge[0] FATAL->RISK",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "edge_rel",
+   "mutant": "edge[1] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "edge_sev",
+   "mutant": "edge[1] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-NWS-004, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W06-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @26",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "preconditions.2: rel ==->!= @35",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "preconditions.3: rel ==->!= @25",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "caps.0.expr: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "caps.0.expr: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "caps.0.expr: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "caps.0.expr: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "caps.0.expr: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "let.raw_bonus: rel ==->!= @61",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "let.raw_bonus: rel ==->!= @98",
+   "status": "killed",
+   "by": "B10-nws-custom-14.99kw"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "let.raw_bonus: rel ==->!= @258",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "rel",
+   "mutant": "let.raw_bonus: rel ==->!= @301",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "bool",
+   "mutant": "let.raw_bonus: bool and->or @110",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "bool",
+   "mutant": "let.raw_bonus: bool or->and @266",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "let.raw_bonus: num 0->1",
+   "status": "killed",
+   "by": "B69-jamaica-mixed-nws"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "let.raw_bonus: num 0->1",
+   "status": "killed",
+   "by": "B10-nws-custom-14.99kw"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-001",
+   "class": "num",
+   "mutant": "let.raw_bonus: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @61",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @176",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @219",
+   "status": "killed",
+   "by": "B85-measure-replaces-failed-equipment"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >=->> @254",
+   "status": "killed",
+   "by": "B09-nws-custom-15kw"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "bool",
+   "mutant": "preconditions.0: bool or->and @184",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "num",
+   "mutant": "preconditions.0: num 0->1",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-002",
+   "class": "num",
+   "mutant": "preconditions.0: num 0->1",
+   "status": "killed",
+   "by": "B70-jamaica-custom-14.5-plus-prescriptive"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-003",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "W05-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-003",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W06-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-003",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @35",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "killed",
+   "by": "B56-asof-2025-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @52",
+   "status": "killed",
+   "by": "B28-app-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @84",
+   "status": "killed",
+   "by": "W08-asof-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31-1d",
+   "status": "killed",
+   "by": "B28-app-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31+1d",
+   "status": "killed",
+   "by": "B29-app-2027-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31-1d",
+   "status": "killed",
+   "by": "W08-asof-2026-12-31"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "preconditions.0: date 2026-12-31+1d",
+   "status": "killed",
+   "by": "W09-asof-2027-01-01"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "rel",
+   "mutant": "let.ready_in_time: rel <=->< @42",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "rel",
+   "mutant": "let.ready_in_time: rel >->>= @122",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "bool",
+   "mutant": "let.ready_in_time: bool and->or @64",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "let.ready_in_time: date 2027-05-01-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "let.ready_in_time: date 2027-05-01+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "let.ready_in_time: date 2027-05-01-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "let.ready_in_time: date 2027-05-01+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "unclassified",
+   "survivor_reason": ""
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "outputs.install_deadline: date 2027-05-01-1d",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "coned_ci.yaml",
+   "rule": "CE-NWS-004",
+   "class": "date",
+   "mutant": "outputs.install_deadline: date 2027-05-01+1d",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.min_expenditure_share +1ulp",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.residential_bar_share +1ulp",
+   "status": "killed",
+   "by": "B07-res-20.0pct"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.residential_deminimis_share +1ulp",
+   "status": "killed",
+   "by": "B75-res-5.0pct"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "params",
+   "class": "param",
+   "mutant": "params.abatement_base_multiplier +1ulp",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "dead parameter",
+   "survivor_reason": "declared and cited, read by no expression"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @47",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <=->< @79",
+   "status": "killed",
+   "by": "W12-asof-2029-03-01"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2029-03-01-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2029-03-01+1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2029-03-01-1d",
+   "status": "killed",
+   "by": "W12-asof-2029-03-01"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.0: date 2029-03-01+1d",
+   "status": "killed",
+   "by": "W13-asof-2029-03-02"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @36",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @96",
+   "status": "killed",
+   "by": "B36-icap-permit-2029-04-01"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel <=->< @128",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "bool",
+   "mutant": "preconditions.1: bool or->and @45",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.1: date 2029-04-01-1d",
+   "status": "killed",
+   "by": "B36-icap-permit-2029-04-01"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.1: date 2029-04-01+1d",
+   "status": "killed",
+   "by": "B37-icap-permit-2029-04-02"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.1: date 2029-04-01-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window end duplicated by the as_of precondition"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-WIN-001",
+   "class": "date",
+   "mutant": "preconditions.1: date 2029-04-01+1d",
+   "status": "killed",
+   "by": "B98-icap-permit-undated-after-cutoff"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "B19-windows-closed-2031"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "R-1006370081"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[3]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "edge_rel",
+   "mutant": "edge[0] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "edge_sev",
+   "mutant": "edge[0] FATAL->RISK",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "edge_rel",
+   "mutant": "edge[1] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "edge_sev",
+   "mutant": "edge[1] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @36",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "ICAP-WIN gate; ICAP-SEQ-002's own window is the same"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "edge_rel",
+   "mutant": "edge[0] <=-><",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "edge_sev",
+   "mutant": "edge[0] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @36",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-002",
+   "class": "num",
+   "mutant": "outputs.letter_deadline: num 30->31",
+   "status": "killed",
+   "by": "B78-icap-no-permit-letter"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-003",
+   "class": "edge_rel",
+   "mutant": "edge[0] <-><=",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-003",
+   "class": "edge_sev",
+   "mutant": "edge[0] RISK->FATAL",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-003",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-003",
+   "class": "num",
+   "mutant": "outputs.final_application_target: num 365->366",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >=->> @10",
+   "status": "killed",
+   "by": "B07-res-20.0pct"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-001",
+   "class": "rel",
+   "mutant": "outputs.deminimis: rel <-><= @10",
+   "status": "killed",
+   "by": "B75-res-5.0pct"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "valid_state only",
+   "survivor_reason": "south-of-96th flag implies borough MN"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B77-mn-north-of-96th"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[2]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @15",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @41",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-002",
+   "class": "rel",
+   "mutant": "preconditions.2: rel ==->!= @41",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "valid_state only",
+   "survivor_reason": "south-of-59th flag implies borough MN"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-003",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-003",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @15",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-003",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @41",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-003",
+   "class": "rel",
+   "mutant": "outputs.new_construction_barred: rel ==->!= @34",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-EXCL-004",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-MIN-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-MIN-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel <-><= @34",
+   "status": "killed",
+   "by": "B71-icap-capex-equals-30pct"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-MIN-001",
+   "class": "num",
+   "mutant": "outputs.shortfall_usd: num 0->1",
+   "status": "killed",
+   "by": "B71-icap-capex-equals-30pct"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-MIN-001",
+   "class": "num",
+   "mutant": "outputs.min_expenditure_deadline: num 1461->1462",
+   "status": "killed",
+   "by": "O3-310tiffany-gas-only"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-INFO-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-INFO-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-INFO-002",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B73-av-zero"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-INFO-002",
+   "class": "rel",
+   "mutant": "preconditions.0: rel >=->> @30",
+   "status": "killed",
+   "by": "R-4097580041"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-INFO-002",
+   "class": "rel",
+   "mutant": "preconditions.1: rel >->>= @32",
+   "status": "killed",
+   "by": "B73-av-zero"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-INFO-002",
+   "class": "num",
+   "mutant": "preconditions.1: num 0->1",
+   "status": "killed",
+   "by": "B74-av-one-exempt"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-004",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "icap.yaml",
+   "rule": "ICAP-SEQ-004",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @27",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-EXCL-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "O2-8930-161st-jamaica-nws"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-EXCL-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "O4-295madison-asof-today"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-EXCL-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-PAY-001, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-EXCL-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-EXCL-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @25",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-EXCL-001",
+   "class": "rel",
+   "mutant": "preconditions.1: rel ==->!= @25",
+   "status": "killed",
+   "by": "O1-295madison-stack"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-CAP-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-CAP-001",
+   "class": "drop_cap",
+   "mutant": "drop caps[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "encoding oddity",
+   "survivor_reason": "rule has no payout_formula, so its cap is never applied"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-CAP-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-NWS-001, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-CAP-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W06-asof-2026-01-01"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-CAP-001",
+   "class": "rel",
+   "mutant": "preconditions.0: rel ==->!= @25",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-SEQ-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1011660020"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-SEQ-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[1]",
+   "status": "killed",
+   "by": "B13-coned-install-on-ntp-day"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-SEQ-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by CE-PAY-001, whose window start 2026-01-01 binds first"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-SEQ-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "B57-asof-2026-01-01"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-INFO-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "killed",
+   "by": "R-1002030002"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-INFO-001",
+   "class": "window",
+   "mutant": "window.start-1d",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "DAG-equivalent (unproven)",
+   "survivor_reason": "gated by LL97-COV-001, whose window start 2024-01-01 binds first"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-INFO-001",
+   "class": "window",
+   "mutant": "window.start+1d",
+   "status": "killed",
+   "by": "W02-asof-2024-01-01"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-TOT-001",
+   "class": "drop_precondition",
+   "mutant": "drop preconditions[0]",
+   "status": "survived",
+   "by": null,
+   "survivor_class": "redundant (unproven)",
+   "survivor_reason": "window start duplicated by the as_of precondition"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-TOT-001",
+   "class": "num",
+   "mutant": "let.ce: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-TOT-001",
+   "class": "num",
+   "mutant": "let.ce: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-TOT-001",
+   "class": "num",
+   "mutant": "let.ft: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  },
+  {
+   "file": "stacking.yaml",
+   "rule": "STK-TOT-001",
+   "class": "num",
+   "mutant": "outputs.icap_usd: num 0->1",
+   "status": "killed",
+   "by": "R-1012750050"
+  }
+ ]
+}

@@ -369,7 +369,27 @@ T5A_ALLOW = {  # rule -> why its pre-edge outcome may flip TRUE<->FALSE when an 
     "STK-SEQ-001": _WARN,
     "STK-INFO-001": _WARN,
 }
-T5A_D11 = {"CE-WIN-001", "CE-TIME-001", "CE-NWS-004", "ICAP-WIN-001"}
+# Flips on rules that DO feed dollars, each one a reading adopted at the gate (12-08). They make the conservative total
+# "what you get if the facts still open go your way in time", not a floor over every future fact. Kept apart from
+# T5A_ALLOW because test_t5a_allowlisted_rules_feed_no_total cannot hold for them.
+_ACTION = ("D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time "
+           "to file); dating the filing after the deadline flips it to FALSE")
+_OUTCOME = ("D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the "
+            "deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before "
+            "install, that intake flags as COMPLETION_BEFORE_INSTALL)")
+_D12 = ("D12 per-measure gate: coalesce(m.replaces_operational_equipment, building answer) reads an unanswered measure flag "
+        "as the building's answer; answering it the other way moves that measure in or out")
+_D8 = ("D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); "
+       "the base resolving to FALSE withdraws the bonus. Also carries the D12 measure gate")
+T5A_GATE = {
+    "CE-WIN-001": _ACTION,
+    "FT-WIN-001": _ACTION,
+    "ICAP-WIN-001": _ACTION + " (ICAP is trap-only, no dollars, but the trap's armed/sprung reading follows it)",
+    "CE-TIME-001": _OUTCOME,
+    "CE-NWS-004": _OUTCOME + "; its application leg is an action window as above",
+    "CE-NWS-002": _D12,
+    "CE-NWS-001": _D8,
+}
 
 
 def t5a(enc, P, rules=None):
@@ -391,9 +411,7 @@ def t5a(enc, P, rules=None):
                 show[nm + " (refined)"] = two
             r = P.check("T5a", rid, mode, TRUE, cons, extra=ref, copy2=pairs, show=show)
             if r.status == "COUNTEREXAMPLE":
-                r.detail = T5A_ALLOW.get(rid) or ("D11: coalesce(event, as_of): the outcome flips when the unreported event "
-                                                  "is filled with a date on the other side of the deadline from as_of"
-                                                  if rid in T5A_D11 else "")
+                r.detail = T5A_ALLOW.get(rid) or T5A_GATE.get(rid, "")
                 r.cex = {k: v for k, v in r.cex.items() if "'" not in k}
                 r.cex.update(_render_copy2(P, enc, r, qc, pairs))
             out.append(r)
@@ -411,7 +429,8 @@ def _render_copy2(P, enc, r, qc, pairs):
 T5B_ALLOW = {  # rule -> why filling an event may move it FALSE -> TRUE (by design, not a defect)
     "FT-TIME-001": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl §2 allows known() for this)",
 }
-T5B_D11 = {"CE-WIN-001", "CE-TIME-001", "CE-NWS-004", "CE-PAYE-001", "CE-PAYG-001", "CE-PAY-001", "STK-EXCL-001", "STK-SEQ-001"}
+# (the 12-08 D11 set left: deadlines now key on the event with a not-is_true lower bound, so filling an event is
+# monotone everywhere; only FT-TIME-001's relevance gate remains)
 
 
 def t5b(enc, P):
@@ -427,8 +446,11 @@ def t5b(enc, P):
             ref = refinement(enc, qc, [], pairs, only=lambda p: p.startswith("private.events."))
             r = P.check("T5b", rid, mode, rt.f, z3.Not(z3.substitute(rt.t, pairs)), extra=ref, copy2=pairs)
             if r.status == "COUNTEREXAMPLE":
-                r.detail = T5B_ALLOW.get(rid) or ("D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'"
-                                                   if rid in T5B_D11 else "")
+                r.detail = T5B_ALLOW.get(rid, "")
+            elif r.status == "VACUOUS":  # antecedent is "rule FALSE": unsat means the rule is never FALSE (itself a proof)
+                r.status = "NOT APPLICABLE"
+                r.detail = ("unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to "
+                            "check (STK-TOT-001 fires unconditionally since gate D7)")
             out.append(r)
     return out
 
@@ -539,7 +561,7 @@ def t8_4(enc, P):
 
 
 def t8_4_point(enc):
-    """First-time safety-net hospital, study $400k, spend $5M: the interpreter's figure (D3 decides which is right)."""
+    """First-time safety-net hospital, study $400k, spend $5M: the interpreter's figure under the D3 reading."""
     bs = {"as_of": "2026-03-01", "public": {"bbl": "1000000001", "borough": "MN"},
           "private": {"building": {"sector_for_flextech": "safety_net_hospital", "annual_energy_expenditure_usd": "5000000",
                                    "in_operation_more_than_1yr": True, "customer_controls_hvac": True},
@@ -549,7 +571,8 @@ def t8_4_point(enc):
     res = enc.solver.solve(bs)
     return {"FT-PAY-001": res["rules"].get("FT-PAY-001"), "payout": str(res["payouts"].get("FT-PAY-001")),
             "bracket reading": "262500.00", "cost-share-cap reading": "283333.33",
-            "DAC hospital": "not expressible: the schema has public.zones.nys_disadvantaged_community but FT-PAY-001 reads no DAC leaf"}
+            "reading adopted": "cost-share cap (gate D3)",
+            "DAC hospital": "expressible since D3: FT-PAY-001 reads public.zones.nys_disadvantaged_community for sector 'hospital' (B82)"}
 
 
 def t8_5(enc, P):

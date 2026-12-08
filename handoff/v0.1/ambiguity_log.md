@@ -205,8 +205,9 @@ suggestive, not proof.
 ### A-CE-PY-END
 The 2026 manual governs applications "as of January 1, 2026" with "rates and conditions in effect on the date of
 application". It doesn't say when it stops; a 2027 manual will supersede it for new applications.
-**default:** CE-WIN-001 requires the application date (or as_of if none) to fall in 2026. Later → FALSE, "2026 terms
-no longer apply; re-run against the 2027 manual".
+**default:** CE-WIN-001 requires the application date to fall in 2026. Dated later → FALSE, "2026 terms no longer
+apply; re-run against the 2027 manual". Undated: TRUE through 2026-12-31, PENDING after (gates D9/D11: never FALSE for
+want of a date).
 **flip →** no upper bound (2026 rates projected forward). Not recommended.
 
 ### A-CE-SMALLBIZ
@@ -217,6 +218,9 @@ no longer apply; re-run against the 2027 manual".
 Which evaluation date the golden vectors use.
 **default:** primary vectors at `as_of = 2026-03-01` (all 2026 windows open; matches CBL26 date); one expiration
 variant at `as_of = 2026-12-08` (today: ConEd completion guarantee passed, NWS application window closes 2026-12-31).
+Since the 2026-12-08 gate (D9/D11) deadlines sit on event dates, so the synthetic owner carries a planned ConEd
+completion of 2026-09-30 and the real-owner vectors carry dated install and completion; vectors that test "nothing
+dated" say so.
 
 ## low / housekeeping
 

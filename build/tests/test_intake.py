@@ -31,3 +31,17 @@ def test_golden_vectors_are_consistent(vectors=None):
     doc = json.loads((pathlib.Path(__file__).resolve().parents[2] / "handoff/v0.1/test_vectors/golden_bbls.json").read_text(encoding="utf-8"))
     bad = [v["id"] for v in doc["vectors"] if check(v["building_state"])]
     assert bad == [], bad
+
+
+def _ev(comp, inst):
+    return {"private": {"events": {"coned_completion_submitted": comp, "equipment_install_complete": inst}}}
+
+
+def test_completion_before_install_flagged():
+    f = check(_ev("2026-10-01", "2026-10-20"))
+    assert [x["code"] for x in f] == ["COMPLETION_BEFORE_INSTALL"]
+
+
+def test_completion_on_or_after_install_or_undated_passes():
+    assert check(_ev("2026-10-15", "2026-10-15")) == [] and check(_ev("2026-10-20", "2026-10-01")) == []
+    assert check(_ev(None, "2026-10-20")) == [] and check(_ev("2026-10-01", None)) == []

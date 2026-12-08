@@ -35,8 +35,8 @@ rules:
     program: FLEXTECH
     kind: window
     title: "Application window open (first-come, first-served, subject to funds)"
-    effective_window: {start: null, end: 2030-12-31}
-    preconditions: ["as_of <= date('2030-12-31')"]
+    effective_window: {start: null, end: null}
+    preconditions: ["coalesce(private.events.flextech_application_complete <= date('2030-12-31'), if(as_of <= date('2030-12-31'), true, null))"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -46,12 +46,13 @@ rules:
     citation:
       - {doc_id: nyserda_pon4192_summary, page: 1, section: "cover", quote: "Applications accepted on a first-come, first-serve basis dependent on funding availability until December 31, 2030 by 3:00 PM Eastern Time."}
     determinism_flag: DETERMINISTIC
+    notes: "Action window (gates D9/D11, 2026-12-08): the deadline is on the application, not on as_of. An application dated by 2030-12-31 is TRUE whenever the run is; with no application date the window is TRUE while as_of <= 2030-12-31 (planning assumption: you can still apply) and PENDING after it (did you apply in time?), never FALSE for want of a date."
 
   - rule_id: FT-ELIG-001
     program: FLEXTECH
     kind: eligibility
     title: "Eligible participant type and location"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["private.building.sector_for_flextech in ['commercial','industrial','institutional','multifamily_affordable','multifamily_market_rate','hospital','safety_net_hospital']"]
     exceptions: []
     payout_formula: null
@@ -67,7 +68,7 @@ rules:
     program: FLEXTECH
     kind: eligibility
     title: "Pays the System Benefits Charge (SBC)"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["private.coned_account.sbc_paid == true"]
     exceptions: []
     payout_formula: null
@@ -86,7 +87,7 @@ rules:
     program: FLEXTECH
     kind: eligibility
     title: "Existing facility in operation more than one year"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["private.building.in_operation_more_than_1yr == true"]
     exceptions: []
     payout_formula: null
@@ -103,7 +104,7 @@ rules:
     program: FLEXTECH
     kind: exclusion
     title: "Tenants without ownership/ability to retrofit HVAC are ineligible"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["private.building.customer_controls_hvac == false"]
     exceptions: []
     payout_formula: null
@@ -119,7 +120,7 @@ rules:
     program: FLEXTECH
     kind: exclusion
     title: "Ineligible study types (lighting-only, detailed engineering design)"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["private.study.service_type in ['lighting_only','detailed_engineering_design']"]
     exceptions: []
     payout_formula: null
@@ -135,7 +136,7 @@ rules:
     program: FLEXTECH
     kind: payout
     title: "NYSERDA cost-share of the study"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     let:
       sector: "private.building.sector_for_flextech"
       rate: "if(sector == 'multifamily_affordable', params.rate_mf_affordable, if(sector == 'multifamily_market_rate', params.rate_mf_market, if(sector == 'industrial', params.rate_industrial, params.rate_commercial)))"
@@ -168,7 +169,7 @@ rules:
     program: FLEXTECH
     kind: cap
     title: "Entity soft cap: $1,000,000 per two years for large owners/managers"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["known(private.study.entity_flextech_2yr_total_usd)", "private.study.entity_flextech_2yr_total_usd + outputs.FT-PAY-001.payout > params.entity_soft_cap_2yr_usd"]
     exceptions: []
     payout_formula: null
@@ -185,7 +186,7 @@ rules:
     program: FLEXTECH
     kind: sequence
     title: "Study must be completed within two years of the PO"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["known(private.events.flextech_po_issued)"]
     exceptions: []
     payout_formula: null
@@ -203,7 +204,7 @@ rules:
     program: FLEXTECH
     kind: info
     title: "LL97 decarbonization plans are a cost-shareable study type"
-    effective_window: {start: null, end: 2030-12-31}
+    effective_window: {start: null, end: null}
     preconditions: ["outputs.LL97-COV-001.fires == true"]
     exceptions: []
     payout_formula: null

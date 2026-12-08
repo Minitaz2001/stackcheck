@@ -1,6 +1,6 @@
 """Classify the mutants a mutation run did not kill, and print the MUTATION.md survivor table.
 
-    python -m stackcheck.mutclass MUTATION_r4.json
+    python -m stackcheck.mutclass MUTATION_r6.json
 
 Automatic classes come from the rule files (redundant date literal, parent gate with an equal or narrower window,
 dead parameter, a disputed vector as the only witness). The rest is a hand-written table with one reason per mutant.
@@ -21,19 +21,17 @@ FILES = ["ll97.yaml", "flextech.yaml", "coned_ci.yaml", "icap.yaml", "stacking.y
 
 # (rule, mutant) -> (class, reason); a mutant prefix ending in '*' matches any mutant starting with it
 MANUAL = {
-    ("CE-NWS-001", "window.end*"): ("defect (D9)", "window ends by as_of; source deadline is on the application/install dates"),
-    ("CE-NWS-002", "window.end*"): ("defect (D9)", "same window as CE-NWS-001"),
-    ("CE-NWS-003", "window.end*"): ("defect (D9)", "same window as CE-NWS-001"),
-    ("STK-CAP-001", "window.end*"): ("defect (D9)", "mirrors the CE-NWS-001 window"),
-    ("CE-NWS-001", "drop preconditions[3]"): ("masked by D9", "CE-NWS-004's dates cannot bind while CE-NWS-001's own window ends 2026-12-31"),
+    # r5/r6 (2026-12-08, after gates D3-D14; every window end is null now, deadlines live in preconditions)
+    ("LL97-PEN-001", "drop preconditions[0]"): ("DAG-equivalent (unproven)", "LL97-PATH-001 fires only when LL97-COV-001 fires, so article_320 == true already implies coverage"),
+    ("LL97-PEN-002", "drop preconditions[0]"): ("DAG-equivalent (unproven)", "same: the article_320 precondition implies LL97-COV-001 TRUE"),
+    ("LL97-PEN-003", "drop preconditions[0]"): ("DAG-equivalent (unproven)", "same: the article_320 precondition implies LL97-COV-001 TRUE"),
+    ("STK-TOT-001", "drop preconditions[0]"): ("equivalent", "the precondition is the literal true (gate D7: the total always fires)"),
+    ("CE-NWS-001", "caps.0.expr: num 0->1"): ("equivalent (unproven)", "five zeros share this label. max(0, ...) moves only when total project cost < $2 under intake (D14); both CE-PAYE-001 defaults are unreachable (CE-NWS-001 requires CE-PAYE-001 TRUE); the CE-PAYG-001 eligible-cost default cannot bind because each C&I payout is already <= 50% of its own eligible cost. B115 kills the CE-PAYG-001 payout default"),
     ("LL97-PEN-001", "preconditions.2:*"): ("equivalent (unproven)", "first_penalty_year takes only 2024, 2026, 2035; <=2029 vs <2029 vs <=2030 agree on all three"),
     ("LL97-PEN-003", "preconditions.2:*"): ("equivalent (unproven)", "same first_penalty_year domain"),
     ("LL97-PEN-002", "drop caps[0]"): ("encoding oddity", "12-month cap is unreachable: the payout is one month"),
     ("LL97-PEN-002", "caps.0.expr:*"): ("encoding oddity", "same unreachable cap"),
     ("STK-CAP-001", "drop caps[0]"): ("encoding oddity", "rule has no payout_formula, so its cap is never applied"),
-    ("FT-WIN-001", "*"): ("redundant (unproven)", "window end duplicated by the as_of precondition"),
-    ("ICAP-WIN-001", "*"): ("redundant (unproven)", "window end duplicated by the as_of precondition"),
-    ("STK-TOT-001", "*"): ("redundant (unproven)", "window start duplicated by the as_of precondition"),
     ("FT-PAY-001", "drop preconditions[0]"): ("redundant (unproven)", "FT-WIN gate; FT-PAY-001's own window is the same"),
     ("ICAP-SEQ-002", "drop preconditions[0]"): ("redundant (unproven)", "ICAP-WIN gate; ICAP-SEQ-002's own window is the same"),
     ("FT-PAY-001", "drop preconditions[1]"): ("gap", "no vector with a FlexTech sector outside the eligible list"),

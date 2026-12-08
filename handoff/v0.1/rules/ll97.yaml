@@ -139,8 +139,8 @@ rules:
     program: LL97
     kind: info
     title: "Annual emissions limit, calendar years 2024-2029"
-    effective_window: {start: 2024-01-01, end: 2029-12-31}
-    preconditions: ["known(public.ll84.property_uses)"]
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.property_uses)", "public.ll84.report_year <= 2029"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -157,8 +157,8 @@ rules:
     program: LL97
     kind: info
     title: "Annual emissions limit, calendar years 2030-2034"
-    effective_window: {start: 2024-01-01, end: 2034-12-31}
-    preconditions: ["known(public.ll84.property_uses)"]
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.property_uses)", "public.ll84.report_year <= 2034"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -174,7 +174,7 @@ rules:
     program: LL97
     kind: info
     title: "2024-2025 option: occupancy-group limit from § 28-320.3.1 if higher (upside only)"
-    effective_window: {start: 2024-01-01, end: 2025-12-31}
+    effective_window: {start: 2024-01-01, end: null}
     preconditions: ["false"]
     exceptions: []
     payout_formula: null
@@ -191,8 +191,8 @@ rules:
     program: LL97
     kind: info
     title: "Annual building emissions, coefficients for 2024-2029"
-    effective_window: {start: 2024-01-01, end: 2029-12-31}
-    preconditions: ["known(public.ll84.elec_grid_kwh)"]
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.elec_grid_kwh)", "public.ll84.report_year <= 2029"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -209,8 +209,8 @@ rules:
     program: LL97
     kind: info
     title: "Annual building emissions, coefficients for 2030-2034 (flat grid coefficient; TOU option not modeled)"
-    effective_window: {start: 2024-01-01, end: 2034-12-31}
-    preconditions: ["known(public.ll84.elec_grid_kwh)"]
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.elec_grid_kwh)", "public.ll84.report_year <= 2034"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -227,8 +227,8 @@ rules:
     program: LL97
     kind: penalty
     title: "Maximum annual excess-emissions penalty, 2024-2029 limits"
-    effective_window: {start: 2024-01-01, end: 2029-12-31}
-    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true", "outputs.LL97-PATH-001.first_penalty_year <= 2029"]
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true", "outputs.LL97-PATH-001.first_penalty_year <= 2029", "public.ll84.report_year <= 2029"]
     exceptions: []
     payout_formula: "max(0, outputs.LL97-EMI-001.emissions_tco2e - outputs.LL97-LIM-001.limit_tco2e) * params.penalty_usd_per_tco2e"
     caps: []
@@ -238,7 +238,7 @@ rules:
     citation:
       - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6 Penalties", quote: "shall be liable for a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year"}
     determinism_flag: DETERMINISTIC
-    notes: "UPPER BOUND ('not more than'); § 28-320.6.1 mitigating factors can reduce it. Render as 'up to $X per year'."
+    notes: "Keyed on the LL84 reporting year, not as_of (gate D9, 2026-12-08): a 2024-2029 report is judged under 2024-2029 limits whenever the run is, and a report for 2030 or later is not. UPPER BOUND ('not more than'); § 28-320.6.1 mitigating factors can reduce it. Render as 'up to $X per year'."
 
   - rule_id: LL97-PEN-002
     program: LL97
@@ -263,8 +263,8 @@ rules:
     program: LL97
     kind: penalty
     title: "Maximum annual excess-emissions penalty, 2030-2034 limits (projection at current energy use)"
-    effective_window: {start: 2024-01-01, end: 2034-12-31}
-    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true", "outputs.LL97-PATH-001.first_penalty_year <= 2034"]
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true", "outputs.LL97-PATH-001.first_penalty_year <= 2034", "public.ll84.report_year <= 2034"]
     exceptions: []
     payout_formula: "max(0, outputs.LL97-EMI-002.emissions_tco2e - outputs.LL97-LIM-002.limit_tco2e) * params.penalty_usd_per_tco2e"
     caps: []
@@ -274,5 +274,5 @@ rules:
     citation:
       - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6 Penalties", quote: "shall be liable for a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year"}
     determinism_flag: DETERMINISTIC
-    notes: "UPPER BOUND ('not more than'); § 28-320.6.1 mitigating factors can reduce it. Render as 'up to $X per year'."
+    notes: "Keyed on the LL84 reporting year (gate D9, 2026-12-08): a projection from a report for 2034 or earlier. UPPER BOUND ('not more than'); § 28-320.6.1 mitigating factors can reduce it. Render as 'up to $X per year'."
 

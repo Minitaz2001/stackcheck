@@ -27,7 +27,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.37,
    "tier": "schema"
   },
   {
@@ -49,13 +49,57 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
    "theorem": "T1",
    "name": "CE-PAY-001",
    "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.33,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "CE-NWS-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.37,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "FT-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T1",
+   "name": "ICAP-SEQ-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "schema"
+  },
+  {
+   "theorem": "T2-caps",
+   "name": "CE-PAY-001",
+   "mode": "CONSERVATIVE",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
@@ -64,50 +108,6 @@
    "tier": "schema"
   },
   {
-   "theorem": "T1",
-   "name": "CE-NWS-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.19,
-   "tier": "schema"
-  },
-  {
-   "theorem": "T1",
-   "name": "FT-PAY-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "schema"
-  },
-  {
-   "theorem": "T1",
-   "name": "ICAP-SEQ-001",
-   "mode": "UPSIDE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "schema"
-  },
-  {
-   "theorem": "T2-caps",
-   "name": "CE-PAY-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.33,
-   "tier": "schema"
-  },
-  {
    "theorem": "T2-caps",
    "name": "CE-NWS-001",
    "mode": "CONSERVATIVE",
@@ -115,7 +115,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.33,
+   "seconds": 0.37,
    "tier": "schema"
   },
   {
@@ -126,7 +126,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -148,7 +148,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.33,
+   "seconds": 0.32,
    "tier": "schema"
   },
   {
@@ -159,7 +159,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.39,
+   "seconds": 0.37,
    "tier": "schema"
   },
   {
@@ -192,7 +192,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.18,
    "tier": "schema"
   },
   {
@@ -247,7 +247,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -401,7 +401,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -456,7 +456,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -467,7 +467,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.22,
    "tier": "schema"
   },
   {
@@ -478,7 +478,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.38,
    "tier": "schema"
   },
   {
@@ -555,7 +555,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -698,7 +698,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -720,7 +720,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -775,7 +775,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -786,7 +786,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -841,7 +841,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -874,7 +874,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -885,7 +885,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -907,7 +907,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -951,7 +951,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.19,
    "tier": "schema"
   },
   {
@@ -962,7 +962,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.21,
    "tier": "schema"
   },
   {
@@ -973,7 +973,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -1006,7 +1006,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.19,
+   "seconds": 0.18,
    "tier": "schema"
   },
   {
@@ -1017,7 +1017,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1028,7 +1028,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1105,7 +1105,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1127,7 +1127,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1149,7 +1149,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.07,
+   "seconds": 0.08,
    "tier": "schema"
   },
   {
@@ -1171,7 +1171,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1182,7 +1182,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -1270,7 +1270,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.2,
    "tier": "schema"
   },
   {
@@ -1281,7 +1281,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.37,
    "tier": "schema"
   },
   {
@@ -1292,7 +1292,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1314,7 +1314,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1358,7 +1358,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1413,7 +1413,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1457,7 +1457,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1479,7 +1479,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1578,7 +1578,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "schema"
   },
   {
@@ -1710,7 +1710,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1721,7 +1721,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "schema"
   },
   {
@@ -1732,7 +1732,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "schema"
   },
   {
@@ -1765,7 +1765,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.21,
    "tier": "schema"
   },
   {
@@ -1787,7 +1787,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "schema"
   },
   {
@@ -1798,7 +1798,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.04,
+   "seconds": 0.05,
    "tier": "schema"
   },
   {
@@ -1809,7 +1809,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.23,
    "tier": "schema"
   },
   {
@@ -1830,116 +1830,127 @@
     "private.coned_account.gas_service_class": "Adult Education",
     "private.coned_account.rolling12_avg_peak_kw": "101",
     "private.events.coned_application_submitted": "2026-01-01",
-    "private.events.coned_completion_submitted": "2026-10-15",
+    "private.events.coned_completion_submitted": "1970-01-01",
     "private.events.coned_ntp_issued": "UNKNOWN",
     "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
     "private.events.coned_piol_signed": "UNKNOWN",
     "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.equipment_install_complete": "UNKNOWN",
     "private.events.equipment_install_start": "UNKNOWN",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
     "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "4",
-    "private.project.measures[0].cost_usd": "2000003",
-    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "28571.467857?",
-    "private.project.measures[0].rate_id": "hvac_fuel_switch",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "1",
-    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[1].quantity": "0",
-    "private.project.measures[1].rate_id": "pipe_insul_le2in",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "2000003",
-    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[2].quantity": "0",
-    "private.project.measures[2].rate_id": "envelope_gas",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "2",
-    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].quantity": "2",
-    "private.project.measures[3].rate_id": "elec_space_heat_phased",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "private.project.total_project_cost_usd": "999999",
-    "public.pluto.res_area": "0",
-    "public.zones.coned_jamaica_network": true,
-    "=> CE-PAY-001.payout": "1000000",
-    "=> CE-NWS-001.payout": "0"
-   },
-   "seconds": 0.35,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T2-NWS",
-   "name": "CE-NWS-001 given sum(measure cost) <= total project cost",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED (grid)",
-   "method": "grid",
-   "detail": "",
-   "cex": {},
-   "seconds": 100.78,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T2-NWS",
-   "name": "CE-NWS-001 (as written)",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
-   "cex": {
-    "as_of": "2026-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "Adult Education",
-    "private.coned_account.rolling12_avg_peak_kw": "101",
-    "private.events.coned_application_submitted": "2026-01-01",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
-    "private.project.measures (length)": "1",
-    "private.project.measures[0].cost_usd": "2000002",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
+    "private.project.measures (length)": "2",
+    "private.project.measures[0].cost_usd": "1.5",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "66666.8",
-    "private.project.measures[0].rate_id": "envelope_oil",
+    "private.project.measures[0].quantity": "0.142857?",
+    "private.project.measures[0].rate_id": "pipe_insul_le2in",
+    "private.project.measures[0].replaces_operational_equipment": true,
     "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "UNKNOWN",
+    "private.project.measures[1].cost_usd": "0.5",
+    "private.project.measures[1].peak_kw_saved": "0.00075",
+    "private.project.measures[1].quantity": "0",
+    "private.project.measures[1].rate_id": "anti_sweat_control",
+    "private.project.measures[1].replaces_operational_equipment": true,
     "private.project.measures[1].scope_share": "UNKNOWN",
     "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].peak_kw_saved": "UNKNOWN",
     "private.project.measures[2].quantity": "UNKNOWN",
     "private.project.measures[2].rate_id": "UNKNOWN",
+    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
     "private.project.measures[3].cost_usd": "UNKNOWN",
     "private.project.measures[3].peak_kw_saved": "UNKNOWN",
     "private.project.measures[3].quantity": "UNKNOWN",
     "private.project.measures[3].rate_id": "UNKNOWN",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
-    "private.project.total_project_cost_usd": "999999",
+    "private.project.total_project_cost_usd": "0",
     "public.pluto.res_area": "0",
     "public.zones.coned_jamaica_network": true,
-    "=> CE-PAY-001.payout": "1000000",
+    "=> CE-PAY-001.payout": "1",
     "=> CE-NWS-001.payout": "0"
    },
-   "seconds": 0.33,
+   "seconds": 0.4,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T2-NWS",
+   "name": "CE-NWS-001 given sum(measure cost) <= total project cost",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED (grid)",
+   "method": "grid",
+   "detail": "",
+   "cex": {},
+   "seconds": 142.38,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T2-NWS",
+   "name": "CE-NWS-001 (as written)",
+   "mode": "UPSIDE",
+   "status": "COUNTEREXAMPLE",
+   "method": "exact",
+   "detail": "D14: false of the rules as written. CE-PAY-001 is capped by eligible measure cost, CE-NWS-001 by total project cost, and nothing ties the two inputs together. Holds under the antecedent sum(measure cost) <= total project cost (the next result)",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": false,
+    "private.building.is_multifamily_per_coned": false,
+    "private.building.new_construction": false,
+    "private.coned_account.account_class": "commercial",
+    "private.coned_account.directly_metered": true,
+    "private.coned_account.gas_service_class": "UNKNOWN",
+    "private.coned_account.rolling12_avg_peak_kw": "101",
+    "private.events.coned_application_submitted": "2026-01-01",
+    "private.events.coned_completion_submitted": "UNKNOWN",
+    "private.events.coned_ntp_issued": "UNKNOWN",
+    "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
+    "private.events.coned_piol_signed": "UNKNOWN",
+    "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "private.events.equipment_install_start": "UNKNOWN",
+    "private.prior_incentives.applied_or_received_same_project (length)": "1",
+    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "3",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].quantity": "0.059375",
+    "private.project.measures[0].rate_id": "envelope_oil",
+    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[0].scope_share": "0.6875",
+    "private.project.measures[1].cost_usd": "0",
+    "private.project.measures[1].peak_kw_saved": "16",
+    "private.project.measures[1].quantity": "1",
+    "private.project.measures[1].rate_id": "envelope_electric",
+    "private.project.measures[1].replaces_operational_equipment": true,
+    "private.project.measures[1].scope_share": "0",
+    "private.project.measures[2].cost_usd": "UNKNOWN",
+    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[2].quantity": "UNKNOWN",
+    "private.project.measures[2].rate_id": "anti_sweat_control",
+    "private.project.measures[2].replaces_operational_equipment": false,
+    "private.project.measures[2].scope_share": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "0.9375",
+    "private.project.measures[3].peak_kw_saved": "0",
+    "private.project.measures[3].quantity": "1.047794?",
+    "private.project.measures[3].rate_id": "envelope_electric",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].scope_share": "0.9375",
+    "private.project.total_project_cost_usd": "0",
+    "public.pluto.res_area": "1",
+    "public.zones.coned_jamaica_network": true,
+    "=> CE-PAY-001.payout": "741/512",
+    "=> CE-NWS-001.payout": "0"
+   },
+   "seconds": 0.47,
    "tier": "domain"
   },
   {
@@ -1950,7 +1961,7 @@
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 95.0,
+   "seconds": 136.65,
    "tier": "domain"
   },
   {
@@ -1961,7 +1972,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 3.47,
+   "seconds": 1.4,
    "tier": "domain"
   },
   {
@@ -1972,7 +1983,7 @@
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 40.42,
+   "seconds": 40.58,
    "tier": "domain"
   },
   {
@@ -1983,7 +1994,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.38,
    "tier": "domain"
   },
   {
@@ -1994,7 +2005,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.34,
+   "seconds": 0.36,
    "tier": "domain"
   },
   {
@@ -2020,41 +2031,46 @@
     "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
     "private.events.coned_piol_signed": "UNKNOWN",
     "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.equipment_install_complete": "UNKNOWN",
     "private.events.equipment_install_start": "UNKNOWN",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "4",
-    "private.project.measures[0].cost_usd": "0.111111?",
+    "private.project.measures (length)": "2",
+    "private.project.measures[0].cost_usd": "2000000",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "0.277777?",
-    "private.project.measures[0].rate_id": "boiler_oar",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "500000.027777?",
-    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[1].quantity": "20000.007777?",
-    "private.project.measures[1].rate_id": "envelope_gas",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "500000.027777?",
+    "private.project.measures[0].quantity": "142857.428571?",
+    "private.project.measures[0].rate_id": "pipe_insul_le2in",
+    "private.project.measures[0].replaces_operational_equipment": true,
+    "private.project.measures[0].scope_share": "1",
+    "private.project.measures[1].cost_usd": "1",
+    "private.project.measures[1].peak_kw_saved": "0",
+    "private.project.measures[1].quantity": "0",
+    "private.project.measures[1].rate_id": "refrig_case_replace",
+    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].scope_share": "1",
+    "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[2].quantity": "100000.038888?",
-    "private.project.measures[2].rate_id": "bas_gas",
+    "private.project.measures[2].quantity": "UNKNOWN",
+    "private.project.measures[2].rate_id": "UNKNOWN",
+    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "1000000.166666?",
+    "private.project.measures[3].cost_usd": "UNKNOWN",
     "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].quantity": "0.023809?",
-    "private.project.measures[3].rate_id": "pipe_insul_le2in",
+    "private.project.measures[3].quantity": "UNKNOWN",
+    "private.project.measures[3].rate_id": "UNKNOWN",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
-    "private.project.total_project_cost_usd": "999999",
-    "public.pluto.res_area": "0",
+    "private.project.total_project_cost_usd": "0",
+    "public.pluto.res_area": "1",
     "public.zones.coned_jamaica_network": true,
     "=> CE-PAY-001.payout": "1000000",
     "=> CE-NWS-001.payout": "0"
    },
-   "seconds": 0.32,
+   "seconds": 0.4,
    "tier": "domain"
   },
   {
@@ -2065,7 +2081,7 @@
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 99.78,
+   "seconds": 136.81,
    "tier": "domain"
   },
   {
@@ -2076,7 +2092,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 15.53,
+   "seconds": 1.46,
    "tier": "domain"
   },
   {
@@ -2087,7 +2103,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.32,
+   "seconds": 0.4,
    "tier": "domain"
   },
   {
@@ -2098,7 +2114,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.35,
+   "seconds": 0.34,
    "tier": "domain"
   },
   {
@@ -2119,37 +2135,43 @@
     "private.coned_account.gas_service_class": "UNKNOWN",
     "private.coned_account.rolling12_avg_peak_kw": "101",
     "private.events.coned_application_submitted": "2026-01-01",
+    "private.events.coned_completion_submitted": "UNKNOWN",
     "private.events.coned_ntp_issued": "UNKNOWN",
     "private.events.coned_nws_pre_mv_complete": "UNKNOWN",
     "private.events.coned_piol_signed": "UNKNOWN",
     "private.events.coned_pre_inspection_complete": "UNKNOWN",
+    "private.events.equipment_install_complete": "UNKNOWN",
     "private.events.equipment_install_start": "UNKNOWN",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
     "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[4]": "UNKNOWN",
+    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
+    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
     "private.project.measures (length)": "4",
-    "private.project.measures[0].cost_usd": "1",
+    "private.project.measures[0].cost_usd": "UNKNOWN",
     "private.project.measures[0].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[0].quantity": "0.066666?",
-    "private.project.measures[0].rate_id": "envelope_oil",
+    "private.project.measures[0].quantity": "UNKNOWN",
+    "private.project.measures[0].rate_id": "envelope_gas",
+    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "1000002",
+    "private.project.measures[1].cost_usd": "1000001",
     "private.project.measures[1].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[1].quantity": "0.133333?",
+    "private.project.measures[1].quantity": "0.066666?",
     "private.project.measures[1].rate_id": "envelope_oil",
+    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "0",
+    "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[2].quantity": "0",
-    "private.project.measures[2].rate_id": "elec_space_heat_full",
+    "private.project.measures[2].quantity": "UNKNOWN",
+    "private.project.measures[2].rate_id": "envelope_gas",
+    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "999997",
+    "private.project.measures[3].cost_usd": "999999",
     "private.project.measures[3].peak_kw_saved": "UNKNOWN",
-    "private.project.measures[3].quantity": "4999.985",
-    "private.project.measures[3].rate_id": "elec_dhw",
+    "private.project.measures[3].quantity": "2857140",
+    "private.project.measures[3].rate_id": "vfd_custom",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
     "private.project.total_project_cost_usd": "0",
     "public.pluto.res_area": "0",
@@ -2157,7 +2179,7 @@
     "=> CE-PAY-001.payout": "1000000",
     "=> CE-NWS-001.payout": "0"
    },
-   "seconds": 0.33,
+   "seconds": 0.39,
    "tier": "domain"
   },
   {
@@ -2168,7 +2190,7 @@
    "method": "grid",
    "detail": "",
    "cex": {},
-   "seconds": 96.73,
+   "seconds": 143.9,
    "tier": "domain"
   },
   {
@@ -2179,7 +2201,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.21,
    "tier": "domain"
   },
   {
@@ -2190,7 +2212,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.18,
+   "seconds": 0.2,
    "tier": "domain"
   },
   {
@@ -2201,7 +2223,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.22,
    "tier": "domain"
   },
   {
@@ -2212,7 +2234,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.04,
+   "seconds": 0.05,
    "tier": "domain"
   },
   {
@@ -2223,7 +2245,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.19,
+   "seconds": 0.22,
    "tier": "domain"
   },
   {
@@ -2234,7 +2256,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.17,
+   "seconds": 0.21,
    "tier": "domain"
   },
   {
@@ -2245,7 +2267,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.2,
+   "seconds": 0.21,
    "tier": "domain"
   },
   {
@@ -2256,7 +2278,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.19,
+   "seconds": 0.21,
    "tier": "domain"
   },
   {
@@ -2267,7 +2289,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.04,
+   "seconds": 0.05,
    "tier": "domain"
   },
   {
@@ -2300,7 +2322,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
@@ -2312,8 +2334,8 @@
    "detail": "",
    "cex": {
     "as_of": "2026-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
+    "private.building.existing_equipment_fully_operational": "UNKNOWN",
+    "private.building.gut_renovation": true,
     "private.building.is_multifamily_per_coned": false,
     "private.building.new_construction": false,
     "private.coned_account.account_class": "commercial",
@@ -2322,32 +2344,36 @@
     "private.coned_account.rolling12_avg_peak_kw": "0",
     "private.events.coned_application_submitted": "2026-01-01",
     "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
+    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
     "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
     "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
-    "private.project.measures (length)": "1",
+    "private.project.measures (length)": "4",
     "private.project.measures[0].cost_usd": "1",
-    "private.project.measures[0].quantity": "0.142857?",
-    "private.project.measures[0].rate_id": "pipe_insul_le2in",
-    "private.project.measures[0].scope_share": "1",
+    "private.project.measures[0].quantity": "0.04",
+    "private.project.measures[0].rate_id": "envelope_gas",
+    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[0].scope_share": "UNKNOWN",
     "private.project.measures[1].cost_usd": "UNKNOWN",
     "private.project.measures[1].quantity": "UNKNOWN",
     "private.project.measures[1].rate_id": "anti_sweat_control",
+    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[1].scope_share": "UNKNOWN",
     "private.project.measures[2].cost_usd": "UNKNOWN",
     "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "bas_electric",
+    "private.project.measures[2].rate_id": "anti_sweat_control",
+    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "0",
+    "private.project.measures[3].quantity": "0",
+    "private.project.measures[3].rate_id": "custom_gas",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
     "private.project.measures[3].scope_share": "UNKNOWN",
-    "public.pluto.res_area": "1",
+    "public.pluto.res_area": "0",
     "=> CE-PAYG-001.payout": "1"
    },
-   "seconds": 0.03,
+   "seconds": 0.04,
    "tier": "domain"
   },
   {
@@ -2358,7 +2384,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -2369,51 +2395,51 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-5",
-   "name": "residential share >= 0.20 => ICAP-EXCL-001 TRUE",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-5",
-   "name": "prelim == permit => statutory SATISFIED, DOF RISK VIOLATED",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T8-5",
-   "name": "prelim > permit => both VIOLATED",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
    "seconds": 0.02,
    "tier": "domain"
   },
   {
    "theorem": "T8-5",
    "name": "residential share >= 0.20 => ICAP-EXCL-001 TRUE",
-   "mode": "UPSIDE",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-5",
+   "name": "prelim == permit => statutory SATISFIED, DOF RISK VIOLATED",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-5",
+   "name": "prelim > permit => both VIOLATED",
+   "mode": "CONSERVATIVE",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
    "seconds": 0.0,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T8-5",
+   "name": "residential share >= 0.20 => ICAP-EXCL-001 TRUE",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -2435,423 +2461,34 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "CE-WIN-001",
    "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-12-31"
-   },
-   "seconds": 0.0,
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "CE-TIME-001",
    "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2026-10-16",
-    "private.events.coned_completion_submitted": "UNKNOWN",
-    "private.events.coned_completion_submitted (refined)": "2026-10-14"
-   },
+   "detail": "",
+   "cex": {},
    "seconds": 0.01,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "CE-PAYE-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": "UNKNOWN",
-    "private.building.gut_renovation": true,
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.rolling12_avg_peak_kw": "101",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "0",
-    "private.project.measures[0].cost_usd": "UNKNOWN",
-    "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "pipe_insul_le2in",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "envelope_gas",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "envelope_gas",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "envelope_gas",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "public.pluto.res_area": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-12-31"
-   },
-   "seconds": 0.08,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAYG-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "Adult Education",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "0",
-    "private.project.measures[0].cost_usd": "UNKNOWN",
-    "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "UNKNOWN",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "UNKNOWN",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "UNKNOWN",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "public.pluto.res_area": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-12-31"
-   },
-   "seconds": 0.06,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAY-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": "UNKNOWN",
-    "private.building.gut_renovation": true,
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "industrial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "Adult Education",
-    "private.coned_account.rolling12_avg_peak_kw": "UNKNOWN",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_completion_submitted": "1970-01-01",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "NYSERDA_FLEXTECH",
-    "private.project.measures (length)": "3",
-    "private.project.measures[0].cost_usd": "0",
-    "private.project.measures[0].quantity": "0",
-    "private.project.measures[0].rate_id": "envelope_gas",
-    "private.project.measures[0].scope_share": "0",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "envelope_steam",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "0",
-    "private.project.measures[2].quantity": "0",
-    "private.project.measures[2].rate_id": "pipe_insul_le2in",
-    "private.project.measures[2].scope_share": "0",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "public.pluto.res_area": "0.5",
-    "private.events.coned_application_submitted (refined)": "2026-01-01"
-   },
-   "seconds": 0.35,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-NWS-004",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "1970-01-01"
-   },
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-NWS-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.36,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-PAY-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-CAP-002",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "FT-TIME-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl \u00a72 allows known() for this)",
-   "cex": {
-    "as_of": "2030-12-31",
-    "private.events.flextech_po_issued": "UNKNOWN"
-   },
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-WIN-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-002",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-003",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "ICAP-SEQ-004",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.02,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-EXCL-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.annual_energy_expenditure_usd": "0",
-    "private.building.customer_controls_hvac": true,
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.in_operation_more_than_1yr": true,
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.building.sector_for_flextech": "hospital",
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "Adult Education",
-    "private.coned_account.rolling12_avg_peak_kw": "100.5",
-    "private.coned_account.sbc_paid": true,
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_completion_submitted": "UNKNOWN",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.events.flextech_application_complete": "UNKNOWN",
-    "private.events.flextech_study_work_start": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[1]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "1",
-    "private.project.measures[0].cost_usd": "0",
-    "private.project.measures[0].quantity": "0",
-    "private.project.measures[0].rate_id": "envelope_gas",
-    "private.project.measures[0].scope_share": "0",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "UNKNOWN",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "UNKNOWN",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "UNKNOWN",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "private.study.first_time_flextech_participant": "UNKNOWN",
-    "private.study.service_type": "energy_study",
-    "private.study.study_cost_usd": "0",
-    "public.pluto.res_area": "0.5",
-    "private.events.coned_application_submitted (refined)": "2026-12-31",
-    "private.events.coned_completion_submitted (refined)": "2026-10-15",
-    "private.events.equipment_install_start (refined)": "1970-01-01"
-   },
-   "seconds": 0.37,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-CAP-001",
-   "mode": "CONSERVATIVE",
-   "status": "PROVED",
-   "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.38,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-SEQ-001",
-   "mode": "CONSERVATIVE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": "UNKNOWN",
-    "private.building.gut_renovation": true,
-    "private.building.is_multifamily_per_coned": "UNKNOWN",
-    "private.building.new_construction": "UNKNOWN",
-    "private.building.rentable_sf_residential": "UNKNOWN",
-    "private.building.rentable_sf_total": "UNKNOWN",
-    "private.coned_account.account_class": "UNKNOWN",
-    "private.coned_account.directly_metered": "UNKNOWN",
-    "private.coned_account.gas_service_class": "SC-14",
-    "private.coned_account.rolling12_avg_peak_kw": "UNKNOWN",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_completion_submitted": "UNKNOWN",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.dob_first_permit_issued": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.events.icap_preliminary_filed": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[1]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[2]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[3]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[4]": "UNKNOWN",
-    "private.project.requires_dob_permit": "UNKNOWN",
-    "public.borough": "UNKNOWN",
-    "public.pluto.gsf_total": "UNKNOWN",
-    "public.pluto.res_area": "UNKNOWN",
-    "public.zones.mn_south_of_59th_centerline": "UNKNOWN",
-    "public.zones.mn_south_of_96th_centerline": "UNKNOWN",
-    "private.events.dob_first_permit_issued (refined)": "1969-12-31",
-    "private.events.coned_application_submitted (refined)": "2026-01-01"
-   },
-   "seconds": 0.33,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "STK-TOT-001",
    "mode": "CONSERVATIVE",
    "status": "PROVED",
    "method": "exact",
@@ -2862,206 +2499,196 @@
   },
   {
    "theorem": "T5b",
-   "name": "CE-WIN-001",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-01-01"
-   },
-   "seconds": 0.0,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-TIME-001",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2026-10-16",
-    "private.events.coned_completion_submitted": "UNKNOWN",
-    "private.events.coned_completion_submitted (refined)": "2026-10-14"
-   },
-   "seconds": 0.01,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
-   "name": "CE-PAYE-001",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
-   "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.rolling12_avg_peak_kw": "101",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "0",
-    "private.project.measures[0].cost_usd": "UNKNOWN",
-    "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "envelope_gas",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "envelope_gas",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "envelope_gas",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "envelope_gas",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "public.pluto.res_area": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-12-31"
-   },
-   "seconds": 0.1,
-   "tier": "domain"
-  },
-  {
-   "theorem": "T5b",
    "name": "CE-PAYG-001",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "Adult Education",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "0",
-    "private.project.measures[0].cost_usd": "UNKNOWN",
-    "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "anti_sweat_control",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "0",
-    "private.project.measures[1].quantity": "0",
-    "private.project.measures[1].rate_id": "envelope_gas",
-    "private.project.measures[1].scope_share": "0",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "refrig_case_replace",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "0",
-    "private.project.measures[3].quantity": "0",
-    "private.project.measures[3].rate_id": "envelope_gas",
-    "private.project.measures[3].scope_share": "0",
-    "public.pluto.res_area": "0.5",
-    "private.events.coned_application_submitted (refined)": "2026-12-31"
-   },
-   "seconds": 0.05,
+   "detail": "",
+   "cex": {},
+   "seconds": 0.15,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "CE-PAY-001",
-   "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": true,
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.coned_account.account_class": "commercial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "negotiated",
-    "private.coned_account.rolling12_avg_peak_kw": "101",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[1]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[2]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[3]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[4]": "CONED_CI",
-    "private.project.measures (length)": "1",
-    "private.project.measures[0].cost_usd": "UNKNOWN",
-    "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "envelope_gas",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "envelope_gas",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "envelope_gas",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "envelope_gas",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "public.pluto.res_area": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-01-01"
-   },
-   "seconds": 0.32,
+   "detail": "",
+   "cex": {},
+   "seconds": 0.88,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "CE-NWS-004",
-   "mode": "UPSIDE",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.79,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-WIN-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-PAY-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-CAP-002",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.07,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-TIME-001",
+   "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
+   "detail": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl \u00a72 allows known() for this)",
    "cex": {
-    "as_of": "2027-01-01",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "1970-01-01"
+    "private.events.flextech_po_issued": "UNKNOWN"
    },
    "seconds": 0.0,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
-   "name": "CE-NWS-001",
-   "mode": "UPSIDE",
+   "name": "ICAP-WIN-001",
+   "mode": "CONSERVATIVE",
    "status": "PROVED",
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.35,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
-   "name": "FT-PAY-001",
+   "name": "ICAP-SEQ-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.04,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-002",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-003",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "ICAP-SEQ-004",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-EXCL-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.82,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-CAP-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.95,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-SEQ-001",
+   "mode": "CONSERVATIVE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.69,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "STK-TOT-001",
+   "mode": "CONSERVATIVE",
+   "status": "NOT APPLICABLE",
+   "method": "exact",
+   "detail": "unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to check (STK-TOT-001 fires unconditionally since gate D7)",
+   "cex": {},
+   "seconds": 0.18,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-WIN-001",
    "mode": "UPSIDE",
    "status": "PROVED",
    "method": "exact",
@@ -3072,7 +2699,7 @@
   },
   {
    "theorem": "T5b",
-   "name": "FT-CAP-002",
+   "name": "CE-TIME-001",
    "mode": "UPSIDE",
    "status": "PROVED",
    "method": "exact",
@@ -3083,13 +2710,100 @@
   },
   {
    "theorem": "T5b",
+   "name": "CE-PAYE-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.23,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAYG-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.13,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.82,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-004",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.02,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "CE-NWS-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.86,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-WIN-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.01,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-PAY-001",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.03,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
+   "name": "FT-CAP-002",
+   "mode": "UPSIDE",
+   "status": "PROVED",
+   "method": "exact",
+   "detail": "",
+   "cex": {},
+   "seconds": 0.06,
+   "tier": "domain"
+  },
+  {
+   "theorem": "T5b",
    "name": "FT-TIME-001",
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
    "detail": "relevance gate known(flextech_po_issued): the two-year note appears once a PO date exists (rule_dsl \u00a72 allows known() for this)",
    "cex": {
-    "as_of": "2030-12-31",
     "private.events.flextech_po_issued": "UNKNOWN"
    },
    "seconds": 0.0,
@@ -3114,7 +2828,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
@@ -3125,7 +2839,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3136,7 +2850,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
@@ -3147,68 +2861,18 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "STK-EXCL-001",
    "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.annual_energy_expenditure_usd": "0",
-    "private.building.customer_controls_hvac": true,
-    "private.building.existing_equipment_fully_operational": true,
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.in_operation_more_than_1yr": true,
-    "private.building.is_multifamily_per_coned": false,
-    "private.building.new_construction": false,
-    "private.building.sector_for_flextech": "safety_net_hospital",
-    "private.coned_account.account_class": "industrial",
-    "private.coned_account.directly_metered": true,
-    "private.coned_account.gas_service_class": "UNKNOWN",
-    "private.coned_account.rolling12_avg_peak_kw": "100.5",
-    "private.coned_account.sbc_paid": true,
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.events.flextech_application_complete": "UNKNOWN",
-    "private.events.flextech_study_work_start": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "1",
-    "private.prior_incentives.applied_or_received_same_project[0]": "CONED_CI",
-    "private.prior_incentives.applied_or_received_same_project[1]": "OTHER_UTILITY",
-    "private.prior_incentives.applied_or_received_same_project[2]": "NYSERDA_FLEXTECH",
-    "private.prior_incentives.applied_or_received_same_project[3]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[4]": "UNKNOWN",
-    "private.project.measures (length)": "3",
-    "private.project.measures[0].cost_usd": "UNKNOWN",
-    "private.project.measures[0].quantity": "UNKNOWN",
-    "private.project.measures[0].rate_id": "bas_gas",
-    "private.project.measures[0].scope_share": "UNKNOWN",
-    "private.project.measures[1].cost_usd": "UNKNOWN",
-    "private.project.measures[1].quantity": "UNKNOWN",
-    "private.project.measures[1].rate_id": "bas_gas",
-    "private.project.measures[1].scope_share": "UNKNOWN",
-    "private.project.measures[2].cost_usd": "UNKNOWN",
-    "private.project.measures[2].quantity": "UNKNOWN",
-    "private.project.measures[2].rate_id": "envelope_gas",
-    "private.project.measures[2].scope_share": "UNKNOWN",
-    "private.project.measures[3].cost_usd": "UNKNOWN",
-    "private.project.measures[3].quantity": "UNKNOWN",
-    "private.project.measures[3].rate_id": "envelope_gas",
-    "private.project.measures[3].scope_share": "UNKNOWN",
-    "private.study.first_time_flextech_participant": false,
-    "private.study.service_type": "ll97_decarbonization_plan",
-    "private.study.study_cost_usd": "0",
-    "public.pluto.res_area": "UNKNOWN",
-    "private.events.coned_application_submitted (refined)": "2026-12-31"
-   },
-   "seconds": 0.35,
+   "detail": "",
+   "cex": {},
+   "seconds": 0.88,
    "tier": "domain"
   },
   {
@@ -3219,60 +2883,27 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.37,
+   "seconds": 0.89,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "STK-SEQ-001",
    "mode": "UPSIDE",
-   "status": "COUNTEREXAMPLE",
+   "status": "PROVED",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of) reads an unreported event as 'not yet, today'",
-   "cex": {
-    "as_of": "2027-01-01",
-    "private.building.existing_equipment_fully_operational": "UNKNOWN",
-    "private.building.gut_renovation": "UNKNOWN",
-    "private.building.is_multifamily_per_coned": "UNKNOWN",
-    "private.building.new_construction": "UNKNOWN",
-    "private.building.rentable_sf_residential": "UNKNOWN",
-    "private.building.rentable_sf_total": "UNKNOWN",
-    "private.coned_account.account_class": "UNKNOWN",
-    "private.coned_account.directly_metered": "UNKNOWN",
-    "private.coned_account.gas_service_class": "UNKNOWN",
-    "private.coned_account.rolling12_avg_peak_kw": "UNKNOWN",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "private.events.coned_ntp_issued": "UNKNOWN",
-    "private.events.coned_piol_signed": "UNKNOWN",
-    "private.events.coned_pre_inspection_complete": "UNKNOWN",
-    "private.events.dob_first_permit_issued": "UNKNOWN",
-    "private.events.equipment_install_start": "UNKNOWN",
-    "private.events.icap_preliminary_filed": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project (length)": "UNKNOWN (list)",
-    "private.prior_incentives.applied_or_received_same_project[0]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[1]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[2]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[3]": "UNKNOWN",
-    "private.prior_incentives.applied_or_received_same_project[4]": "UNKNOWN",
-    "private.project.requires_dob_permit": "UNKNOWN",
-    "public.borough": "UNKNOWN",
-    "public.pluto.gsf_total": "UNKNOWN",
-    "public.pluto.res_area": "UNKNOWN",
-    "public.zones.mn_south_of_59th_centerline": "UNKNOWN",
-    "public.zones.mn_south_of_96th_centerline": "UNKNOWN",
-    "private.events.dob_first_permit_issued (refined)": "2029-04-01",
-    "private.events.coned_application_submitted (refined)": "2026-01-01"
-   },
-   "seconds": 0.34,
+   "detail": "",
+   "cex": {},
+   "seconds": 0.69,
    "tier": "domain"
   },
   {
    "theorem": "T5b",
    "name": "STK-TOT-001",
    "mode": "UPSIDE",
-   "status": "PROVED",
+   "status": "NOT APPLICABLE",
    "method": "exact",
-   "detail": "",
+   "detail": "unsat(valid_state and FALSE): the rule is never FALSE, so there is no FALSE->TRUE move to check (STK-TOT-001 fires unconditionally since gate D7)",
    "cex": {},
    "seconds": 0.21,
    "tier": "domain"
@@ -3283,15 +2914,15 @@
    "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE",
    "cex": {
-    "as_of": "2026-01-01",
+    "as_of": "2026-12-31",
     "private.events.coned_application_submitted": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
     "private.events.coned_application_submitted (refined)": "2027-01-01"
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3300,15 +2931,16 @@
    "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL)",
    "cex": {
-    "as_of": "2026-10-16",
-    "private.events.coned_completion_submitted": "UNKNOWN",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
-    "private.events.coned_completion_submitted (refined)": "1970-01-01"
+    "as_of": "2026-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.equipment_install_complete (refined)": "2026-10-17"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3319,7 +2951,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3341,7 +2973,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3352,7 +2984,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3363,7 +2995,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3374,7 +3006,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3385,7 +3017,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3407,7 +3039,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.02,
+   "seconds": 0.04,
    "tier": "domain"
   },
   {
@@ -3418,7 +3050,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.17,
+   "seconds": 0.35,
    "tier": "domain"
   },
   {
@@ -3429,7 +3061,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.06,
+   "seconds": 0.14,
    "tier": "domain"
   },
   {
@@ -3447,11 +3079,33 @@
    "theorem": "T5a",
    "name": "CE-NWS-002",
    "mode": "CONSERVATIVE",
-   "status": "PROVED",
+   "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.18,
+   "detail": "D12 per-measure gate: coalesce(m.replaces_operational_equipment, building answer) reads an unanswered measure flag as the building's answer; answering it the other way moves that measure in or out",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": "UNKNOWN",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].peak_kw_saved": "14.5",
+    "private.project.measures[0].rate_id": "bas_electric",
+    "private.project.measures[0].replaces_operational_equipment": true,
+    "private.project.measures[1].peak_kw_saved": "0.5",
+    "private.project.measures[1].rate_id": "elevator_modernization",
+    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[2].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[2].rate_id": "vfd_custom",
+    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].peak_kw_saved": "0",
+    "private.project.measures[3].rate_id": "elevator_modernization",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.building.gut_renovation (refined)": false,
+    "private.project.measures[1].replaces_operational_equipment (refined)": false,
+    "private.project.measures[2].replaces_operational_equipment (refined)": true
+   },
+   "seconds": 0.36,
    "tier": "domain"
   },
   {
@@ -3460,13 +3114,16 @@
    "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL); its application leg is an action window as above",
    "cex": {
-    "as_of": "2027-01-01",
+    "as_of": "2026-01-01",
     "private.events.coned_application_submitted": "UNKNOWN",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
-    "private.events.coned_application_submitted (refined)": "2026-12-30"
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.coned_application_submitted (refined)": "2027-01-01",
+    "private.events.equipment_install_complete (refined)": "2027-05-03"
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -3475,11 +3132,57 @@
    "theorem": "T5a",
    "name": "CE-NWS-001",
    "mode": "CONSERVATIVE",
-   "status": "PROVED",
+   "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.17,
+   "detail": "D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); the base resolving to FALSE withdraws the bonus. Also carries the D12 measure gate",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": "UNKNOWN",
+    "private.project.measures (length)": "4",
+    "private.project.measures[0].cost_usd": "0",
+    "private.project.measures[0].peak_kw_saved": "0",
+    "private.project.measures[0].rate_id": "elevator_modernization",
+    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].cost_usd": "0",
+    "private.project.measures[1].peak_kw_saved": "0",
+    "private.project.measures[1].rate_id": "envelope_gas",
+    "private.project.measures[1].replaces_operational_equipment": true,
+    "private.project.measures[2].cost_usd": "0",
+    "private.project.measures[2].peak_kw_saved": "0",
+    "private.project.measures[2].rate_id": "envelope_steam",
+    "private.project.measures[2].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[3].cost_usd": "0",
+    "private.project.measures[3].peak_kw_saved": "0",
+    "private.project.measures[3].rate_id": "custom_electric",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.total_project_cost_usd": "0",
+    "public.zones.coned_jamaica_network": true,
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "=> in:CE-NWS-001:CE-NWS-002.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-NWS-002.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAY-001.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-PAY-001.fires (refined)": "\"FALSE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.payout": "0",
+    "=> in:CE-NWS-001:CE-PAYE-001.payout (refined)": "0",
+    "=> in:CE-NWS-001:CE-PAYG-001.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-PAYG-001.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYG-001.payout": "-1",
+    "=> in:CE-NWS-001:CE-PAYG-001.payout (refined)": "-1",
+    "=> in:CE-NWS-001:CE-PAYE-001.eligible_cost": "0",
+    "=> in:CE-NWS-001:CE-PAYE-001.eligible_cost (refined)": "0",
+    "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost": "-1",
+    "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost (refined)": "-1",
+    "private.project.measures[3].replaces_operational_equipment (refined)": false,
+    "private.project.measures[0].replaces_operational_equipment (refined)": false,
+    "private.project.measures[2].replaces_operational_equipment (refined)": false
+   },
+   "seconds": 0.46,
    "tier": "domain"
   },
   {
@@ -3490,18 +3193,24 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
    "theorem": "T5a",
    "name": "FT-WIN-001",
    "mode": "CONSERVATIVE",
-   "status": "PROVED",
+   "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.0,
+   "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE",
+   "cex": {
+    "as_of": "2030-12-31",
+    "private.events.flextech_application_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.flextech_application_complete (refined)": "2031-01-01"
+   },
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3523,7 +3232,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3534,7 +3243,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -3556,7 +3265,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3567,7 +3276,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3578,15 +3287,14 @@
    "method": "exact",
    "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (the soft cap is 'may be limited', a warning)",
    "cex": {
-    "as_of": "2030-12-31",
     "private.study.entity_flextech_2yr_total_usd": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\"",
     "=> in:FT-CAP-002:FT-PAY-001.payout": "-1",
-    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "1000001",
-    "private.study.entity_flextech_2yr_total_usd (refined)": "0"
+    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "0",
+    "private.study.entity_flextech_2yr_total_usd (refined)": "2000001/2"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3597,12 +3305,11 @@
    "method": "exact",
    "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
    "cex": {
-    "as_of": "2030-12-31",
     "private.events.flextech_po_issued": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3613,7 +3320,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3633,15 +3340,18 @@
    "mode": "CONSERVATIVE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE (ICAP is trap-only, no dollars, but the trap's armed/sprung reading follows it)",
    "cex": {
     "as_of": "1970-01-01",
     "private.events.dob_first_permit_issued": "UNKNOWN",
+    "private.events.icap_preliminary_filed": "UNKNOWN",
+    "private.project.requires_dob_permit": true,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "private.events.dob_first_permit_issued (refined)": "2029-04-02"
+    "private.events.icap_preliminary_filed (refined)": "2029-03-02",
+    "private.events.dob_first_permit_issued (refined)": "2029-04-03"
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3652,15 +3362,15 @@
    "method": "exact",
    "detail": "coalesce(private, public proxy): better data replaces the PLUTO/DOF proxy by design; ICAP is trap-only, no payout",
    "cex": {
-    "private.building.rentable_sf_residential": "0",
+    "private.building.rentable_sf_residential": "2",
     "private.building.rentable_sf_total": "UNKNOWN",
     "public.pluto.gsf_total": "1",
-    "public.pluto.res_area": "2",
-    "=> pre (copy 1)": "\"TRUE\"",
-    "=> pre (copy 2)": "\"FALSE\"",
+    "public.pluto.res_area": "0",
+    "=> pre (copy 1)": "\"FALSE\"",
+    "=> pre (copy 2)": "\"TRUE\"",
     "private.building.rentable_sf_total (refined)": "1"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3671,7 +3381,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3682,16 +3392,15 @@
    "method": "exact",
    "detail": "not is_true / not is_false of an upstream rule: a warning shown while still possible, withdrawn once ruled out",
    "cex": {
-    "as_of": "2029-03-01",
     "private.project.requires_dob_permit": true,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
     "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires (refined)": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires": "\"PENDING\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"TRUE\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"PENDING\"",
     "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires": "\"PENDING\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"PENDING\""
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"TRUE\""
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -3715,7 +3424,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3726,7 +3435,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3759,7 +3468,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "private.building.taxable_assessed_value_usd (refined)": "5/3"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3774,7 +3483,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3785,7 +3494,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3796,7 +3505,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3832,7 +3541,7 @@
     "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"FALSE\"",
     "public.cbl.on_ll97_cbl (refined)": true
    },
-   "seconds": 0.01,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
@@ -3843,7 +3552,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3859,7 +3568,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3872,10 +3581,12 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3888,8 +3599,10 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -3915,10 +3628,12 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.elec_grid_kwh": "UNKNOWN",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3931,10 +3646,12 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.elec_grid_kwh": "UNKNOWN",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3956,7 +3673,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3967,7 +3684,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -3978,7 +3695,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -3989,7 +3706,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4025,7 +3742,7 @@
     "=> in:STK-INFO-001:LL97-COV-001.fires": "\"PENDING\"",
     "=> in:STK-INFO-001:LL97-COV-001.fires (refined)": "\"FALSE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4045,15 +3762,15 @@
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE",
    "cex": {
-    "as_of": "2027-01-01",
+    "as_of": "2026-01-01",
     "private.events.coned_application_submitted": "UNKNOWN",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
-    "private.events.coned_application_submitted (refined)": "2026-01-01"
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.coned_application_submitted (refined)": "2025-12-31"
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4062,13 +3779,14 @@
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL)",
    "cex": {
-    "as_of": "2026-10-15",
-    "private.events.coned_completion_submitted": "UNKNOWN",
+    "as_of": "2026-01-01",
+    "private.events.coned_completion_submitted": "2026-10-15",
+    "private.events.equipment_install_complete": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
-    "private.events.coned_completion_submitted (refined)": "2026-10-17"
+    "private.events.equipment_install_complete (refined)": "2026-10-16"
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -4081,7 +3799,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4092,7 +3810,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4103,7 +3821,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4114,7 +3832,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4125,7 +3843,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4147,7 +3865,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4169,7 +3887,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.04,
    "tier": "domain"
   },
   {
@@ -4180,7 +3898,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.19,
+   "seconds": 0.44,
    "tier": "domain"
   },
   {
@@ -4191,7 +3909,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.04,
+   "seconds": 0.18,
    "tier": "domain"
   },
   {
@@ -4209,11 +3927,34 @@
    "theorem": "T5a",
    "name": "CE-NWS-002",
    "mode": "UPSIDE",
-   "status": "PROVED",
+   "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.17,
+   "detail": "D12 per-measure gate: coalesce(m.replaces_operational_equipment, building answer) reads an unanswered measure flag as the building's answer; answering it the other way moves that measure in or out",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": true,
+    "private.building.gut_renovation": "UNKNOWN",
+    "private.project.measures (length)": "3",
+    "private.project.measures[0].peak_kw_saved": "0.5",
+    "private.project.measures[0].rate_id": "elevator_modernization",
+    "private.project.measures[0].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[1].rate_id": "envelope_oil",
+    "private.project.measures[1].replaces_operational_equipment": false,
+    "private.project.measures[2].peak_kw_saved": "14.5",
+    "private.project.measures[2].rate_id": "envelope_steam",
+    "private.project.measures[2].replaces_operational_equipment": true,
+    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[3].rate_id": "UNKNOWN",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.building.gut_renovation (refined)": false,
+    "private.project.measures[3].replaces_operational_equipment (refined)": false,
+    "private.project.measures[0].replaces_operational_equipment (refined)": false,
+    "private.project.measures[3].rate_id (refined)": "envelope_electric"
+   },
+   "seconds": 0.35,
    "tier": "domain"
   },
   {
@@ -4222,26 +3963,73 @@
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D11 outcome deadline: not is_true(install > deadline) passes an undated install; adding an install date after the deadline to a completion dated on or before it flips TRUE to FALSE (an inconsistent pair, completion before install, that intake flags as COMPLETION_BEFORE_INSTALL); its application leg is an action window as above",
    "cex": {
     "as_of": "2027-01-01",
-    "private.events.coned_application_submitted": "UNKNOWN",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
-    "private.events.coned_application_submitted (refined)": "2026-12-30"
+    "private.events.coned_application_submitted": "1970-01-01",
+    "private.events.coned_completion_submitted": "1970-01-01",
+    "private.events.equipment_install_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.equipment_install_complete (refined)": "2027-05-02"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
    "theorem": "T5a",
    "name": "CE-NWS-001",
    "mode": "UPSIDE",
-   "status": "PROVED",
+   "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.18,
+   "detail": "D8: not is_false(outputs.CE-PAY-001.fires) lets a PENDING base incentive through (the bonus keeps its own clock); the base resolving to FALSE withdraws the bonus. Also carries the D12 measure gate",
+   "cex": {
+    "as_of": "2026-01-01",
+    "private.building.existing_equipment_fully_operational": "UNKNOWN",
+    "private.building.gut_renovation": false,
+    "private.project.measures (length)": "3",
+    "private.project.measures[0].cost_usd": "UNKNOWN",
+    "private.project.measures[0].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[0].rate_id": "air_compressor",
+    "private.project.measures[0].replaces_operational_equipment": false,
+    "private.project.measures[1].cost_usd": "UNKNOWN",
+    "private.project.measures[1].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[1].rate_id": "hvac_fuel_switch",
+    "private.project.measures[1].replaces_operational_equipment": "UNKNOWN",
+    "private.project.measures[2].cost_usd": "0",
+    "private.project.measures[2].peak_kw_saved": "0",
+    "private.project.measures[2].rate_id": "air_compressor",
+    "private.project.measures[2].replaces_operational_equipment": true,
+    "private.project.measures[3].cost_usd": "UNKNOWN",
+    "private.project.measures[3].peak_kw_saved": "UNKNOWN",
+    "private.project.measures[3].rate_id": "UNKNOWN",
+    "private.project.measures[3].replaces_operational_equipment": "UNKNOWN",
+    "private.project.total_project_cost_usd": "0",
+    "public.zones.coned_jamaica_network": true,
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "=> in:CE-NWS-001:CE-NWS-002.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-NWS-002.fires (refined)": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAY-001.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-PAY-001.fires (refined)": "\"FALSE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-NWS-004.fires (refined)": "\"TRUE\"",
+    "=> in:CE-NWS-001:CE-PAYE-001.payout": "0",
+    "=> in:CE-NWS-001:CE-PAYE-001.payout (refined)": "0",
+    "=> in:CE-NWS-001:CE-PAYG-001.fires": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-PAYG-001.fires (refined)": "\"PENDING\"",
+    "=> in:CE-NWS-001:CE-PAYG-001.payout": "-1",
+    "=> in:CE-NWS-001:CE-PAYG-001.payout (refined)": "-1",
+    "=> in:CE-NWS-001:CE-PAYE-001.eligible_cost": "0",
+    "=> in:CE-NWS-001:CE-PAYE-001.eligible_cost (refined)": "0",
+    "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost": "-1",
+    "=> in:CE-NWS-001:CE-PAYG-001.eligible_cost (refined)": "-1",
+    "private.project.measures[3].replaces_operational_equipment (refined)": true,
+    "private.project.measures[3].rate_id (refined)": "elevator_modernization"
+   },
+   "seconds": 0.42,
    "tier": "domain"
   },
   {
@@ -4252,18 +4040,24 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
    "theorem": "T5a",
    "name": "FT-WIN-001",
    "mode": "UPSIDE",
-   "status": "PROVED",
+   "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "",
-   "cex": {},
-   "seconds": 0.02,
+   "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE",
+   "cex": {
+    "as_of": "2030-12-31",
+    "private.events.flextech_application_complete": "UNKNOWN",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.events.flextech_application_complete (refined)": "2031-01-01"
+   },
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4285,7 +4079,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4318,7 +4112,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4329,7 +4123,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.03,
    "tier": "domain"
   },
   {
@@ -4340,15 +4134,14 @@
    "method": "exact",
    "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it (the soft cap is 'may be limited', a warning)",
    "cex": {
-    "as_of": "2030-12-31",
     "private.study.entity_flextech_2yr_total_usd": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\"",
-    "=> in:FT-CAP-002:FT-PAY-001.payout": "1000001",
-    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "1000001",
-    "private.study.entity_flextech_2yr_total_usd (refined)": "0"
+    "=> in:FT-CAP-002:FT-PAY-001.payout": "-1",
+    "=> in:FT-CAP-002:FT-PAY-001.payout (refined)": "0",
+    "private.study.entity_flextech_2yr_total_usd (refined)": "1000001"
    },
-   "seconds": 0.02,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4359,12 +4152,11 @@
    "method": "exact",
    "detail": "known() relevance gate on a warning/info rule: FALSE means 'nothing to report yet', no payout reads it",
    "cex": {
-    "as_of": "2030-12-31",
     "private.events.flextech_po_issued": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.0,
    "tier": "domain"
   },
   {
@@ -4375,7 +4167,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4395,12 +4187,16 @@
    "mode": "UPSIDE",
    "status": "COUNTEREXAMPLE",
    "method": "exact",
-   "detail": "D11: coalesce(event, as_of): the outcome flips when the unreported event is filled with a date on the other side of the deadline from as_of",
+   "detail": "D9/D11 action window: an undated filing reads TRUE while as_of is on or before the deadline (there is still time to file); dating the filing after the deadline flips it to FALSE (ICAP is trap-only, no dollars, but the trap's armed/sprung reading follows it)",
    "cex": {
     "as_of": "1970-01-01",
     "private.events.dob_first_permit_issued": "UNKNOWN",
+    "private.events.icap_preliminary_filed": "UNKNOWN",
+    "private.project.requires_dob_permit": "UNKNOWN",
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
+    "private.project.requires_dob_permit (refined)": true,
+    "private.events.icap_preliminary_filed (refined)": "2029-03-02",
     "private.events.dob_first_permit_issued (refined)": "2029-04-02"
    },
    "seconds": 0.02,
@@ -4422,7 +4218,7 @@
     "=> pre (copy 2)": "\"TRUE\"",
     "private.building.rentable_sf_total (refined)": "1"
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4444,16 +4240,15 @@
    "method": "exact",
    "detail": "not is_true / not is_false of an upstream rule: a warning shown while still possible, withdrawn once ruled out",
    "cex": {
-    "as_of": "2029-03-01",
     "private.project.requires_dob_permit": true,
     "=> pre (copy 1)": "\"TRUE\"",
     "=> pre (copy 2)": "\"FALSE\"",
     "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-WIN-001.fires (refined)": "\"TRUE\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires": "\"FALSE\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"FALSE\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires": "\"PENDING\"",
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-001.fires (refined)": "\"TRUE\"",
     "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires": "\"PENDING\"",
-    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"TRUE\""
+    "=> in:ICAP-SEQ-001:ICAP-EXCL-002.fires (refined)": "\"PENDING\""
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -4488,7 +4283,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4503,7 +4298,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4516,12 +4311,12 @@
    "cex": {
     "private.building.taxable_assessed_value_usd": "UNKNOWN",
     "private.project.planned_capex_usd": "0",
-    "public.pluto.assessed_total_usd": "0",
-    "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\"",
-    "private.building.taxable_assessed_value_usd (refined)": "5/3"
+    "public.pluto.assessed_total_usd": "3.333333?",
+    "=> pre (copy 1)": "\"TRUE\"",
+    "=> pre (copy 2)": "\"FALSE\"",
+    "private.building.taxable_assessed_value_usd (refined)": "0"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4547,7 +4342,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4575,7 +4370,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4593,7 +4388,7 @@
     "=> in:LL97-COV-003:LL97-COV-002.covered_statutory": "\"PENDING\"",
     "=> in:LL97-COV-003:LL97-COV-002.covered_statutory (refined)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4620,7 +4415,7 @@
     "=> pre (copy 1)": "\"FALSE\"",
     "=> pre (copy 2)": "\"TRUE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4633,8 +4428,10 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -4649,8 +4446,10 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.property_uses (length)": "UNKNOWN (list)",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
    "seconds": 0.01,
    "tier": "domain"
@@ -4663,7 +4462,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4676,10 +4475,12 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.elec_grid_kwh": "UNKNOWN",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4692,10 +4493,12 @@
    "cex": {
     "as_of": "2024-01-01",
     "public.ll84.elec_grid_kwh": "UNKNOWN",
+    "public.ll84.report_year": "UNKNOWN",
     "=> pre (copy 1)": "\"FALSE\"",
-    "=> pre (copy 2)": "\"TRUE\""
+    "=> pre (copy 2)": "\"TRUE\"",
+    "public.ll84.report_year (refined)": "0"
    },
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4706,7 +4509,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4739,7 +4542,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4750,7 +4553,7 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   },
   {
@@ -4769,7 +4572,7 @@
     "=> in:STK-SEQ-001:CE-PAY-001.fires": "\"TRUE\"",
     "=> in:STK-SEQ-001:CE-PAY-001.fires (refined)": "\"TRUE\""
    },
-   "seconds": 0.0,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4786,7 +4589,7 @@
     "=> in:STK-INFO-001:LL97-COV-001.fires": "\"PENDING\"",
     "=> in:STK-INFO-001:LL97-COV-001.fires (refined)": "\"FALSE\""
    },
-   "seconds": 0.01,
+   "seconds": 0.02,
    "tier": "domain"
   },
   {
@@ -4797,17 +4600,18 @@
    "method": "exact",
    "detail": "",
    "cex": {},
-   "seconds": 0.0,
+   "seconds": 0.01,
    "tier": "domain"
   }
  ],
  "notes": {
   "T8-4 point": {
    "FT-PAY-001": "TRUE",
-   "payout": "262500.00",
+   "payout": "283333.3333333333333333333333",
    "bracket reading": "262500.00",
    "cost-share-cap reading": "283333.33",
-   "DAC hospital": "not expressible: the schema has public.zones.nys_disadvantaged_community but FT-PAY-001 reads no DAC leaf"
+   "reading adopted": "cost-share cap (gate D3)",
+   "DAC hospital": "expressible since D3: FT-PAY-001 reads public.zones.nys_disadvantaged_community for sector 'hospital' (B82)"
   }
  }
 }

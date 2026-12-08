@@ -68,5 +68,26 @@ the schema's "null = not yet / unknown", not from copying. Its disagreements are
 my rules are silent (D12) or the schema is (D13). That is the profile you would expect from an independent reading
 that inherits shared priors, not from a second copy of mine.
 
+## after the gate (2026-12-08, D3-D14 adopted): rerun of `python -m stackcheck.blind_diff`
+
+My rules now carry D8 (NWS on its own clock), D9/D11 (deadlines on their events, action windows vs outcome deadlines
+with the install lower bound), D12 (per-measure replacement gate) and D13 (CONED_CI in the list = the same
+application). The blind encoding is unchanged, so the diff now measures where the gate picks part from Gemini's
+first reading. The chain diff is still SAT in all 12 directions. Replaying each witness through both interpreters
+gives the same short list of first divergences. None is new:
+
+| first divergence | direction | why |
+|---|---|---|
+| CE-EXCL-002 | mine > blind (all 6 mine-pays-more witnesses) | D13 pick: CONED_CI in `applied_or_received_same_project` is this application; blind reads it as a prior award and excludes |
+| (D12 no longer appears) | — | the per-measure gate was blind's reading; mine now has it, so no witness diverges there first. Two witnesses carry `replaces_operational_equipment: false`; neither first diverges on those measures |
+| CE-TIME-001 / CE-NWS-004 PENDING vs TRUE | mine < blind | D11 pick: an undated completion is PENDING before the deadline; blind keeps `coalesce(event, as_of)` ("not yet, today" = in time) |
+| CE-ELIG-002 / scope share | either | reading kept from before (a building share is not a measure share) |
+| total project cost below the measure costs | either | D14: input intake now rejects it (`MEASURE_COST_EXCEEDS_PROJECT_COST`); Z3 still ranges over it |
+
+Local status diffs moved as expected: CE-NWS-003 is now equal (PROVED both modes; its window end was the D9 defect),
+CE-WIN-001 now differs (mine's action window vs blind's coalesce form), CE-TIME-001 and CE-NWS-004 differ in more
+patterns (the lower bound). So the blind run's earlier independence reading holds: its disagreements sit on the
+clauses the gate had to decide.
+
 **Superseded note (pre-Z3):** the Z3 rule-by-rule diff with upstream outputs as free shared variables (P4) can only find more of the
 first two classes; the representation classes need a normalisation (absent ≡ $0) before diffing.

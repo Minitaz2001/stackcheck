@@ -47,7 +47,18 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
   two sources only when both exist (LL97-COV-003).
 * `coalesce(a,b)` → a unless UNKNOWN, else b. Allowed only to fall back from one **data source** to another
   (e.g. `coalesce(public.cbl.dof_gsf, public.pluto.gsf_total)`), never to supply a literal default for an
-  unknown fact. Literal defaults exist only in `upside_assumptions`.
+  unknown fact. Literal defaults exist only in `upside_assumptions`, and in the one deadline form below.
+* **Deadlines (gates D9/D11, 2026-12-08).** A deadline is a precondition on the event it is about, never an
+  `effective_window` end and never `coalesce(event, as_of)` (which reads an unreported event as "not yet, today").
+  Two forms, chosen by who controls the event:
+  * *action window* (apply / file by D): `coalesce(private.events.E <= date(D), if(as_of <= date(D), true, null))`.
+    Dated → judged on its date whenever the run is. Undated → TRUE while `as_of <= D` (a planning assumption: you can
+    still do it), UNKNOWN after D (did you, in time?). Never FALSE for want of a date. This is the only literal default
+    outside `upside_assumptions`; T5a lists it as a planning assumption.
+  * *outcome deadline* (complete / ready by D): `private.events.E <= date(D) and not is_true(private.events.L > date(D))`,
+    where L is a known lower bound on E (installation complete before completion paperwork). TRUE only when E is dated
+    in time; FALSE when E is dated late or L already is; otherwise UNKNOWN, whatever `as_of` is.
+  LL97 compliance periods key on `public.ll84.report_year`, not on `as_of`.
 * `sum_over(list_path, var, expr)` → Σ expr for each element bound to `var`; UNKNOWN if any term is UNKNOWN; 0 for an
   empty list; UNKNOWN if the list itself is UNKNOWN. `x in []` is FALSE.
 * `factor('2030_2034', espm_type)` → decimal from rules/ll97_factors.yaml; UNKNOWN if the type is not in the table.
@@ -73,8 +84,8 @@ call    := 'min(' args ')' | 'max(' args ')' | 'known(' path ')' | 'coalesce(' e
 
 ## 3a. Rule evaluation, outputs, payouts and edges — mandatory
 
-* **effective_window** is when the rule's *text* is in force (for applications, filings, assessments), not the
-  compliance period it talks about. `as_of` outside [start, end] (null = open) → the rule is FALSE with reason
+* **effective_window** is when the rule's *text* is in force: the edition of the source that is law. It carries no
+  deadline (gates D9/D11: deadlines are event preconditions, §2), so in v0.1 every `end` is null. `as_of` outside [start, end] (null = open) → the rule is FALSE with reason
   `WINDOW_CLOSED`, and the dossier says so. LL97 2030-34 rules are in force now and project forward.
 * **Unknown amounts.** A rule whose preconditions and exceptions resolve to fire, but whose `payout_formula` or any cap
   evaluates UNKNOWN, is PENDING (its missing inputs are the UNKNOWN leaves of those expressions). TRUE always carries a

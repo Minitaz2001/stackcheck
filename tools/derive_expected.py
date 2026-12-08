@@ -96,6 +96,20 @@ def replaces_ok(m, b):
               CMP(b.get("gut_renovation"), "==", True))
 
 
+def action(ok, as_of, deadline):
+    """Gates D9/D11: an apply/file-by deadline on its own event. ok = the event-date comparison (None if undated).
+    Undated: TRUE while as_of <= deadline (you can still do it), UNKNOWN after (did you, in time?)."""
+    if ok is not None:
+        return ok
+    return True if as_of <= deadline else None
+
+
+def by_outcome(ev, deadline, lower):
+    """Gates D9/D11: a complete/ready-by deadline. TRUE when dated in time; FALSE when dated late or a known lower bound
+    (installation complete) is already past it; otherwise UNKNOWN, whatever as_of is."""
+    return AND(CMP(ev, "<=", deadline), not (lower is not None and lower > deadline))
+
+
 def tri(x):
     return {True: "TRUE", False: "FALSE", None: "PENDING"}[x]
 
@@ -152,8 +166,9 @@ def ll97(bs, x):
     fy = None if pw is None else (2024 if 0 in pw else 2026 if 1 in pw else 2035 if 2 in pw else None)
     x["outputs"]["LL97-PATH-001.article_320"] = a320
     uses = l84.get("property_uses")
-    for per, lim_id, emi_id, pen_id, maxyr, win in (("2024_2029", "LL97-LIM-001", "LL97-EMI-001", "LL97-PEN-001", 2029, ("2024-01-01", "2029-12-31")),
-                                                   ("2030_2034", "LL97-LIM-002", "LL97-EMI-002", "LL97-PEN-003", 2034, ("2024-01-01", "2034-12-31"))):
+    ry = l84.get("report_year")  # gate D9: the period rules key on the reporting year, not on as_of
+    for per, lim_id, emi_id, pen_id, maxyr, win in (("2024_2029", "LL97-LIM-001", "LL97-EMI-001", "LL97-PEN-001", 2029, ("2024-01-01", None)),
+                                                   ("2030_2034", "LL97-LIM-002", "LL97-EMI-002", "LL97-PEN-003", 2034, ("2024-01-01", None))):
         lim = None
         if uses is not None:
             parts = [dec(u["gfa_sf"]) * FACTOR[per][u["espm_type"]] if u["espm_type"] in FACTOR[per] and u.get("gfa_sf") is not None else None for u in uses]
@@ -163,7 +178,7 @@ def ll97(bs, x):
         x["outputs"][f"{lim_id}.limit_tco2e"] = lim
         x["outputs"][f"{emi_id}.emissions_tco2e"] = emi
         amt = None if (lim is None or emi is None) else max(D(0), emi - lim) * PENALTY
-        pre = AND(fires(cov1), a320, CMP(fy, "<=", maxyr))
+        pre = AND(fires(cov1), a320, CMP(fy, "<=", maxyr), CMP(ry, "<=", maxyr))
         o = outcome(as_of, win, pre, False, amt)
         x["rules"][pen_id] = o
         if o == "TRUE":
@@ -178,9 +193,9 @@ def coned(bs, x, upside=False):
     ca, b, pr, ev = pv["coned_account"], pv["building"], pv["project"], pv.get("events") or {}
     app = dd(ev.get("coned_application_submitted"))
     R = x["rules"]
-    R["CE-WIN-001"] = outcome(as_of, ("2026-01-01", None), AND(CMP(coalesce(app, as_of), ">=", date(2026, 1, 1)), CMP(coalesce(app, as_of), "<=", date(2026, 12, 31))))
-    comp = dd(ev.get("coned_completion_submitted"))
-    R["CE-TIME-001"] = outcome(as_of, ("2026-01-01", None), CMP(coalesce(comp, as_of), "<=", date(2026, 10, 15)))
+    R["CE-WIN-001"] = outcome(as_of, ("2026-01-01", None), action(AND(CMP(app, ">=", date(2026, 1, 1)), CMP(app, "<=", date(2026, 12, 31))), as_of, date(2026, 12, 31)))
+    comp, inst = dd(ev.get("coned_completion_submitted")), dd(ev.get("equipment_install_complete"))
+    R["CE-TIME-001"] = outcome(as_of, ("2026-01-01", None), by_outcome(comp, date(2026, 10, 15), inst))
     time_ok = True if (upside or R["CE-TIME-001"] == "TRUE") else None
     R["CE-ELIG-001"] = outcome(as_of, ("2026-01-01", None), AND(IN(ca.get("account_class"), ["commercial", "industrial"]), CMP(ca.get("directly_metered"), "==", True)))
     R["CE-EXCL-001"] = outcome(as_of, ("2026-01-01", None), CMP(b.get("is_multifamily_per_coned"), "==", True))
@@ -242,11 +257,14 @@ def coned(bs, x, upside=False):
         x["payouts"]["CE-PAY-001"] = ce_pay
     # NWS
     nws = (pub["zones"] or {}).get("coned_jamaica_network")
-    R["CE-NWS-004"] = outcome(as_of, ("2026-01-01", "2027-05-01"), CMP(coalesce(app, as_of), "<=", date(2026, 12, 31)))
+    ready = by_outcome(comp, date(2027, 5, 1), inst)
+    if upside:  # install_ready_not_known_late: ready in time unless a date already shows it is not
+        ready = ready is not False
+    R["CE-NWS-004"] = outcome(as_of, ("2026-01-01", None), AND(action(CMP(app, "<=", date(2026, 12, 31)), as_of, date(2026, 12, 31)), ready))
     cm = None if ms is None else [m for m in ms if RATES[m["rate_id"]][2] == "custom"]
     cg = None if cm is None else [replaces_ok(m, b) for m in cm]
     ckw = None if (cm is None or any(gt is None or (gt and m.get("peak_kw_saved") is None) for m, gt in zip(cm, cg)))         else sum((dec(m["peak_kw_saved"]) for m, gt in zip(cm, cg) if gt), D(0))
-    R["CE-NWS-002"] = outcome(as_of, ("2026-01-01", "2026-12-31"), CMP(ckw, ">=", D(15)))
+    R["CE-NWS-002"] = outcome(as_of, ("2026-01-01", None), CMP(ckw, ">=", D(15)))
     bonus = None
     if ms is not None:
         bonus = D(0)
@@ -271,7 +289,7 @@ def coned(bs, x, upside=False):
     ce_full = min(raw, D("0.5") * cost, D(1000000))
     amt = None if (bonus is None or tpc is None) else min(bonus, max(D(0), tpc - ce_full))
     pre = AND(fires(R["CE-PAYE-001"]), fires(R["CE-PAY-001"]) is not False, CMP(nws, "==", True), fires(R["CE-NWS-004"]))
-    o = outcome(as_of, ("2026-01-01", "2026-12-31"), pre, False, amt)
+    o = outcome(as_of, ("2026-01-01", None), pre, False, amt)
     x["_nws_live"] = o != "FALSE"
     st = edge_status(o != "FALSE", ev, "coned_nws_pre_mv_complete", "equipment_install_start", "<")
     x["edges"]["CE-NWS-001:coned_nws_pre_mv_complete<equipment_install_start:FATAL"] = st
@@ -288,10 +306,9 @@ def flextech(bs, x, upside=False):
     pv, as_of = bs["private"], dd(bs["as_of"])
     b, st, ca, ev = pv["building"], pv["study"], pv["coned_account"], pv.get("events") or {}
     R = x["rules"] if not upside else {}
-    win = ("", "2030-12-31")
-    w = (None, "2030-12-31")
+    w = (None, None)  # gate D9: 2030-12-31 is the application deadline (FT-WIN-001), not the rules' edition
     r = {}
-    r["FT-WIN-001"] = outcome(as_of, w, True)
+    r["FT-WIN-001"] = outcome(as_of, w, action(CMP(dd(ev.get("flextech_application_complete")), "<=", date(2030, 12, 31)), as_of, date(2030, 12, 31)))
     sec = b.get("sector_for_flextech")
     r["FT-ELIG-001"] = outcome(as_of, w, IN(sec, ["commercial", "industrial", "institutional", "multifamily_affordable", "multifamily_market_rate", "hospital", "safety_net_hospital"]))
     r["FT-ELIG-002"] = outcome(as_of, w, CMP(ca.get("sbc_paid"), "==", True))
@@ -332,7 +349,10 @@ def icap(bs, x):
     pl, z, b, pr, ev = pub["pluto"], pub["zones"] or {}, pv["building"], pv["project"], pv.get("events") or {}
     R = x["rules"]
     permit = dd(ev.get("dob_first_permit_issued"))
-    R["ICAP-WIN-001"] = outcome(as_of, (None, "2029-03-01"), AND(as_of <= date(2029, 3, 1), CMP(coalesce(permit, as_of), "<=", date(2029, 4, 1))))
+    prelim = dd(ev.get("icap_preliminary_filed"))  # gate D9: both deadlines on their own events
+    R["ICAP-WIN-001"] = outcome(as_of, (None, None), AND(action(CMP(prelim, "<=", date(2029, 3, 1)), as_of, date(2029, 3, 1)),
+                                                       OR(CMP(pr.get("requires_dob_permit"), "==", False),
+                                                          action(CMP(permit, "<=", date(2029, 4, 1)), as_of, date(2029, 4, 1)))))
     rr, rt = dec(b.get("rentable_sf_residential")), dec(b.get("rentable_sf_total"))
     def div(a, b):
         return None if (a is None or b is None or b == 0) else a / b
@@ -350,7 +370,7 @@ def icap(bs, x):
     R["ICAP-INFO-002"] = outcome(as_of, (None, None), AND(CMP(ex, ">=", at), CMP(at, ">", D(0))))
     pre = AND(fires(R["ICAP-WIN-001"]), CMP(pr.get("requires_dob_permit"), "==", True),
               NOT(fires(R["ICAP-EXCL-001"]) is True), NOT(fires(R["ICAP-EXCL-002"]) is True))
-    o = outcome(as_of, (None, "2029-03-01"), pre)
+    o = outcome(as_of, (None, None), pre)
     live = o != "FALSE"
     s1 = edge_status(live, ev, "icap_preliminary_filed", "dob_first_permit_issued", "<=")
     s2 = edge_status(live, ev, "icap_preliminary_filed", "dob_first_permit_issued", "<")
@@ -430,12 +450,13 @@ def more(bs, x, pays):
     O["LL97-PATH-001.mixed_pathways"] = AND(O["LL97-PATH-001.article_320"], OR(IN(3, pw), IN(4, pw)))
     uses_known = l84.get("property_uses") is not None
     R["LL97-ESPM-001"] = outcome(as_of, ("2024-01-01", None), uses_known)
-    R["LL97-LIM-001"] = outcome(as_of, ("2024-01-01", "2029-12-31"), uses_known)
-    R["LL97-LIM-002"] = outcome(as_of, ("2024-01-01", "2034-12-31"), uses_known)
+    ry = l84.get("report_year")
+    R["LL97-LIM-001"] = outcome(as_of, ("2024-01-01", None), AND(uses_known, CMP(ry, "<=", 2029)))
+    R["LL97-LIM-002"] = outcome(as_of, ("2024-01-01", None), AND(uses_known, CMP(ry, "<=", 2034)))
     R["LL97-LIM-003"] = "FALSE"  # A-LL97-OCC-MAP: disabled
     elec_known = l84.get("elec_grid_kwh") is not None
-    R["LL97-EMI-001"] = outcome(as_of, ("2024-01-01", "2029-12-31"), elec_known)
-    R["LL97-EMI-002"] = outcome(as_of, ("2024-01-01", "2034-12-31"), elec_known)
+    R["LL97-EMI-001"] = outcome(as_of, ("2024-01-01", None), AND(elec_known, CMP(ry, "<=", 2029)))
+    R["LL97-EMI-002"] = outcome(as_of, ("2024-01-01", None), AND(elec_known, CMP(ry, "<=", 2034)))
     gsf = coalesce(dec(cbl.get("dof_gsf")), dec(pl.get("gsf_total")))
     late = None if gsf is None else min(gsf * LATE, gsf * LATE * 12)
     o = outcome(as_of, ("2025-05-01", None), AND(fires(R["LL97-COV-001"]), CMP(O["LL97-PATH-001.article_320"], "==", True)), False, late)
@@ -444,7 +465,7 @@ def more(bs, x, pays):
         x["payouts"]["LL97-PEN-002"] = late
     E["LL97-PEN-002:ll97_report_filed<=ll97_report_due:RISK"] = edge_status(o != "FALSE", ev, "ll97_report_filed", "ll97_report_due", "<=")
     # ---- FlexTech ----
-    w = (None, "2030-12-31")
+    w = (None, None)
     ent = dec(st.get("entity_flextech_2yr_total_usd"))
     ftp = pays["FT-PAY-001"]
     R["FT-CAP-002"] = outcome(as_of, w, AND(ent is not None, CMP(None if (ent is None or ftp is None) else ent + ftp, ">", D(1000000))))
@@ -458,7 +479,7 @@ def more(bs, x, pays):
     O["CE-ELIG-002.eligible_scope_share"] = dec(b.get("commercial_share_of_mixed_use"))
     pk = dec(ca.get("rolling12_avg_peak_kw"))
     R["CE-INFO-001"] = outcome(as_of, cw, AND(CMP(pk, ">=", D(100)), CMP(pk, "<=", D(300)), CMP(ca.get("account_class"), "==", "commercial")))
-    R["CE-NWS-003"] = outcome(as_of, ("2026-01-01", "2026-12-31"), CMP(z.get("coned_jamaica_network"), "==", True))
+    R["CE-NWS-003"] = outcome(as_of, ("2026-01-01", None), CMP(z.get("coned_jamaica_network"), "==", True))
     O["CE-NWS-004.install_deadline"] = date(2027, 5, 1)
     O["CE-PAYE-001.eligible_cost"] = x["_ce_cost"]["elec"]
     O["CE-PAYG-001.eligible_cost"] = x["_ce_cost"]["gas"]
@@ -470,7 +491,7 @@ def more(bs, x, pays):
     E["CE-NWS-001:coned_nws_agreement_signed<equipment_install_start:RISK"] = edge_status(x["_nws_live"], ev, "coned_nws_agreement_signed", "equipment_install_start", "<")
     # ---- ICAP ----
     req = pr.get("requires_dob_permit")
-    o = outcome(as_of, (None, "2029-03-01"), AND(fires(R["ICAP-WIN-001"]), CMP(req, "==", False)))
+    o = outcome(as_of, (None, None), AND(fires(R["ICAP-WIN-001"]), CMP(req, "==", False)))
     R["ICAP-SEQ-002"] = o
     cs = dd(ev.get("construction_start"))
     O["ICAP-SEQ-002.letter_deadline"] = None if cs is None else cs + timedelta(days=30)
@@ -493,11 +514,11 @@ def more(bs, x, pays):
     O["ICAP-MIN-001.min_expenditure_deadline"] = None if pm is None else pm + timedelta(days=1461)
     # ---- stacking ----
     nwsf, cepf = fires(R["CE-NWS-001"]), fires(R["CE-PAY-001"])
-    R["STK-CAP-001"] = outcome(as_of, ("2026-01-01", "2026-12-31"), CMP(nwsf, "==", True))
+    R["STK-CAP-001"] = outcome(as_of, ("2026-01-01", None), CMP(nwsf, "==", True))
     tpc = dec(pr.get("total_project_cost_usd"))
     cp, np_ = pays["CE-PAY-001"], pays["CE-NWS-001"]
     O["STK-CAP-001.coned_total"] = None if (cp is None or np_ is None or tpc is None) else min(cp + np_, tpc)
-    R["STK-SEQ-001"] = outcome(as_of, ("2026-01-01", "2029-03-01"), AND(seq1 is not False, cepf is not False))
+    R["STK-SEQ-001"] = outcome(as_of, ("2026-01-01", None), AND(seq1 is not False, cepf is not False))
     R["STK-INFO-001"] = outcome(as_of, ("2024-01-01", None), fires(R["LL97-COV-001"]) is not False)
 
 
@@ -576,7 +597,8 @@ def missing(bs, x, pays):
             r.ref("LL97-COV-001", None)
         elif rid in ("LL97-PEN-001", "LL97-PEN-003"):
             if _pre_list(lambda: r.ref("LL97-COV-001", F["LL97-COV-001"]), lambda: r.ref("LL97-PATH-001", x["outputs"]["LL97-PATH-001.article_320"]),
-                         lambda: r.ref("LL97-PATH-001", True)) is not False:
+                         lambda: r.ref("LL97-PATH-001", True),
+                         lambda: CMP(g("public.ll84.report_year"), "<=", 2029 if rid == "LL97-PEN-001" else 2034)) is not False:
                 r.refs += ["LL97-EMI-001", "LL97-LIM-001"] if rid == "LL97-PEN-001" else ["LL97-EMI-002", "LL97-LIM-002"]
         elif rid == "LL97-PEN-002":
             r.ref("LL97-COV-001", None); r.ref("LL97-PATH-001", None)
@@ -584,6 +606,27 @@ def missing(bs, x, pays):
                 g("public.pluto.gsf_total")
             if g("public.cbl.dof_gsf") is None:  # cap re-reads the same coalesce
                 g("public.pluto.gsf_total")
+        elif rid == "FT-WIN-001":
+            g("private.events.flextech_application_complete")
+        elif rid == "CE-WIN-001":
+            g("private.events.coned_application_submitted")
+        elif rid == "CE-TIME-001":
+            c = dd(g("private.events.coned_completion_submitted"))
+            if CMP(c, "<=", date(2026, 10, 15)) is not False:
+                g("private.events.equipment_install_complete")
+        elif rid == "CE-NWS-004":
+            a = dd(g("private.events.coned_application_submitted"))
+            if action(CMP(a, "<=", date(2026, 12, 31)), dd(bs["as_of"]), date(2026, 12, 31)) is not False:
+                c = dd(g("private.events.coned_completion_submitted"))
+                if CMP(c, "<=", date(2027, 5, 1)) is not False:
+                    g("private.events.equipment_install_complete")
+        elif rid == "ICAP-WIN-001":
+            p_ = dd(g("private.events.icap_preliminary_filed"))
+            if action(CMP(p_, "<=", date(2029, 3, 1)), dd(bs["as_of"]), date(2029, 3, 1)) is not False:
+                if CMP(g("private.project.requires_dob_permit"), "==", False) is not True:
+                    g("private.events.dob_first_permit_issued")
+        elif rid in ("LL97-LIM-001", "LL97-LIM-002", "LL97-EMI-001", "LL97-EMI-002"):
+            g("public.ll84.report_year")  # reached only when the known() gate passed
         elif rid == "FT-ELIG-001":
             g("private.building.sector_for_flextech")
         elif rid == "FT-ELIG-002":

@@ -7,6 +7,10 @@ can refuse to present a number whose bound depends on the inputs agreeing. They 
 D14: CE-PAY-001 is capped by measure costs and CE-NWS-001 by total project cost. "CE-PAY-001 + CE-NWS-001 <= total
 project cost" (T2-NWS, T8-1) holds only when the measure costs fit inside the total project cost; the theorem suite
 states that as a named antecedent, and this check is where the antecedent is enforced.
+
+D11 x D14 (post-gate): the outcome deadlines CE-TIME-001 and CE-NWS-004 read a completion date with the install date
+as a lower bound. A completion dated before its own install is impossible, and on that pair alone the deadline can flip
+TRUE -> FALSE when the install date arrives (T5a). COMPLETION_BEFORE_INSTALL names it.
 """
 from __future__ import annotations
 
@@ -41,4 +45,14 @@ def check(building_state: dict) -> list[dict]:
                 "paths": ["private.project.total_project_cost_usd"]
                          + [f"private.project.measures[{i}].cost_usd" for i, _ in known],
             })
+    ev = ((building_state.get("private") or {}).get("events") or {})
+    comp, inst = ev.get("coned_completion_submitted"), ev.get("equipment_install_complete")
+    if isinstance(comp, str) and isinstance(inst, str) and comp < inst:  # ISO dates compare as strings
+        out.append({
+            "code": "COMPLETION_BEFORE_INSTALL", "severity": "error",
+            "message": (f"The ConEd completion is dated {comp}, before the equipment install ({inst}). A completion "
+                        "follows its install; the 2026-10-15 guarantee and the NWS ready-by date read the install as a "
+                        "lower bound, so their verdicts are not stable until the dates agree."),
+            "paths": ["private.events.coned_completion_submitted", "private.events.equipment_install_complete"],
+        })
     return out

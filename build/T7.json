@@ -1,5 +1,5 @@
 {
- "vectors": 116,
+ "vectors": 150,
  "vector_mismatches": {},
  "random_states": 10000,
  "by_kind": {
@@ -8,9 +8,9 @@
  },
  "random_mismatches": 0,
  "first_mismatches": [],
- "seconds": 463.9,
+ "seconds": 536.1,
  "rules_dir": null,
- "leaves": 109,
+ "leaves": 115,
  "K": {
   "private.project.measures": 4,
   "public.ll84.property_uses": 6,

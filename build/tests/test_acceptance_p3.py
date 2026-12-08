@@ -75,7 +75,7 @@ DISPUTE_SCOPE: dict[str, tuple[str, ...]] = {}
 
 
 def test_vector_count():
-    assert len(GOLDEN) == 124
+    assert len(GOLDEN) == 150
 
 
 @pytest.mark.parametrize("v", GOLDEN, ids=[v["id"] for v in GOLDEN])

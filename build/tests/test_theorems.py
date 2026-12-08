@@ -287,12 +287,18 @@ def test_k10_generator_reaches_the_guards(gen10):
 _LABEL_PATTERN = {T._KNOWN_GATE: r"known\(", T._PROXY: r"coalesce\(private\.[^,]+,\s*public\.", T._WARN: r"not is_(true|false)\("}
 
 
-@pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW) + sorted(T.T5A_D11))
+_GATE_PATTERN = {T._ACTION: r"if\(as_of <= date\(", T._OUTCOME: r"not is_true\(private\.events\.[a-z_]+ > date\(",
+                 T._D12: r"coalesce\(m\.replaces_operational_equipment,", T._D8: r"not is_false\(outputs\.CE-PAY-001\.fires\)"}
+
+
+@pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW) + sorted(T.T5A_GATE))
 def test_t5a_label_matches_rule_text(enc, rid):
     import re
     text = json.dumps({k: enc.solver.rules[rid].get(k) for k in ("let", "preconditions")}, default=str)
-    if rid in T.T5A_D11:
-        assert re.search(r"coalesce\(private\.events\.[a-z_]+,\s*as_of\)", text), text
+    if rid in T.T5A_GATE:
+        label = T.T5A_GATE[rid]
+        pat = next(p for prefix, p in _GATE_PATTERN.items() if label.startswith(prefix))
+        assert re.search(pat, text), f"{rid}: label '{label[:40]}' but text {text[:300]}"
         return
     label = T.T5A_ALLOW[rid]
     pat = next(p for prefix, p in _LABEL_PATTERN.items() if label.startswith(prefix))

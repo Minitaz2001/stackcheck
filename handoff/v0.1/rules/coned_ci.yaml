@@ -26,7 +26,7 @@ rules:
     kind: window
     title: "Program Year 2026 rates and conditions: applications first submitted 2026-01-01 .. 2026-12-31"
     effective_window: {start: 2026-01-01, end: null}
-    preconditions: ["coalesce(private.events.coned_application_submitted, as_of) >= date('2026-01-01')", "coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')"]
+    preconditions: ["coalesce(private.events.coned_application_submitted >= date('2026-01-01') and private.events.coned_application_submitted <= date('2026-12-31'), if(as_of <= date('2026-12-31'), true, null))"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -37,14 +37,14 @@ rules:
       - {doc_id: coned_ci_manual_2026, page: 1, section: "Cover", quote: "Submitted applications will be eligible for the rates and conditions in effect on the date of application to the program."}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-CE-PY-END]
-    notes: "Upper bound = end of Program Year 2026. A 2027 application is governed by the 2027 manual (not in corpus): the rule goes FALSE and the dossier says the 2026 terms no longer apply."
+    notes: "Action window (gates D9/D11, 2026-12-08): dated applications are judged on their date; with no application date the window is TRUE while as_of <= 2026-12-31 (planning assumption: you can still apply) and PENDING after it (did you apply in 2026?), never FALSE for want of a date. Upper bound = end of Program Year 2026. A 2027 application is governed by the 2027 manual (not in corpus): the rule goes FALSE and the dossier says the 2026 terms no longer apply."
 
   - rule_id: CE-TIME-001
     program: CONED_CI
     kind: window
     title: "Completion by 2026-10-15 to guarantee 2026 incentive rates"
     effective_window: {start: 2026-01-01, end: null}
-    preconditions: ["coalesce(private.events.coned_completion_submitted, as_of) <= date('2026-10-15')"]
+    preconditions: ["private.events.coned_completion_submitted <= date('2026-10-15') and not is_true(private.events.equipment_install_complete > date('2026-10-15'))"]
     exceptions: []
     payout_formula: null
     caps: []
@@ -55,7 +55,7 @@ rules:
       - {doc_id: coned_ci_manual_2026, page: 9, section: "1.5 Completion Deadlines", quote: "All projects must be completed (all documents received, and project is ready for post inspection) by October 15, 2026, to be guaranteed for 2026 incentive rates. Incentives for projects completed after this date may be reduced."}
     determinism_flag: HUMAN_REVIEW_REQUIRED
     ambiguity_refs: [A-CE-AFTER-OCT15]
-    notes: "FALSE does not void the incentive ('may be reduced', by an unpublished amount). CE-PAY-001 therefore goes PENDING when this is FALSE: $0 in the conservative stack, full rate in upside (upside assumption completion_reduction_not_applied). Window/door projects can request a guarantee through 2027-10-15 via a Project Installation Plan (not modelled)."
+    notes: "Outcome deadline (gates D9/D11, 2026-12-08): TRUE only when the completion is dated by 2026-10-15; FALSE when it is dated later or equipment installation (a lower bound on completion) is dated after 2026-10-15; otherwise PENDING, whatever as_of is. FALSE does not void the incentive ('may be reduced', by an unpublished amount). CE-PAY-001 therefore goes PENDING when this is FALSE: $0 in the conservative stack, full rate in upside (upside assumption completion_reduction_not_applied). Window/door projects can request a guarantee through 2027-10-15 via a Project Installation Plan (not modelled)."
 
   - rule_id: CE-ELIG-001
     program: CONED_CI
@@ -305,7 +305,7 @@ rules:
     program: CONED_CI
     kind: payout
     title: "NWS Neighborhood Program bonus: $2,000 per kW of summer coincident peak saved"
-    effective_window: {start: 2026-01-01, end: 2026-12-31}
+    effective_window: {start: 2026-01-01, end: null}
     let:
       raw_bonus: "sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'none', 0, if(rate(m.rate_id).nws == 'custom' and not is_true(outputs.CE-NWS-002.fires), 0, if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), min(m.peak_kw_saved * params.nws_bonus_usd_per_kw, m.cost_usd), 0))))"
     preconditions: ["outputs.CE-PAYE-001.fires == true", "not is_false(outputs.CE-PAY-001.fires)", "public.zones.coned_jamaica_network == true", "outputs.CE-NWS-004.fires == true"]
@@ -335,7 +335,7 @@ rules:
     program: CONED_CI
     kind: eligibility
     title: "Custom NWS measures need >= 15 kW peak demand savings"
-    effective_window: {start: 2026-01-01, end: 2026-12-31}
+    effective_window: {start: 2026-01-01, end: null}
     preconditions: ["sum_over(private.project.measures, m, if(rate(m.rate_id).nws == 'custom', if((coalesce(m.replaces_operational_equipment, private.building.existing_equipment_fully_operational) == true or private.building.gut_renovation == true), m.peak_kw_saved, 0), 0)) >= params.nws_custom_min_kw"]
     exceptions: []
     payout_formula: null
@@ -352,7 +352,7 @@ rules:
     program: CONED_CI
     kind: eligibility
     title: "NWS bonus network eligibility: Jamaica (Southeast Queens) network only in 2026"
-    effective_window: {start: 2026-01-01, end: 2026-12-31}
+    effective_window: {start: 2026-01-01, end: null}
     preconditions: ["public.zones.coned_jamaica_network == true"]
     exceptions: []
     payout_formula: null
@@ -369,8 +369,12 @@ rules:
     program: CONED_CI
     kind: window
     title: "Jamaica NWS bonus deadlines: apply by 2026-12-31, ready for post-inspection by 2027-05-01"
-    effective_window: {start: 2026-01-01, end: 2027-05-01}
-    preconditions: ["coalesce(private.events.coned_application_submitted, as_of) <= date('2026-12-31')"]
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      ready_in_time: "private.events.coned_completion_submitted <= date('2027-05-01') and not is_true(private.events.equipment_install_complete > date('2027-05-01'))"
+    preconditions: ["coalesce(private.events.coned_application_submitted <= date('2026-12-31'), if(as_of <= date('2026-12-31'), true, null))", "ready_in_time"]
+    upside_assumptions:
+      install_ready_not_known_late: {replace: "ready_in_time", with: "not is_false(private.events.coned_completion_submitted <= date('2027-05-01') and not is_true(private.events.equipment_install_complete > date('2027-05-01')))", basis: "Outcome deadline 2027-05-01 not yet evidenced; upside assumes the project is ready in time unless a date already shows it is not (parallel to CE-PAY-001's completion_reduction_not_applied)."}
     exceptions: []
     payout_formula: null
     caps: []
@@ -380,5 +384,6 @@ rules:
     citation:
       - {doc_id: coned_ci_manual_2026, page: 15, section: "1.9.4 NWS Neighborhood Bonus - Eligibility Updates", quote: "Project applications must be submitted to the C&I Program no later than December 31, 2026, and installed and ready for post-installation inspection no later than May 1, 2027, to be eligible."}
     determinism_flag: DETERMINISTIC
+    notes: "Two deadlines on their own events (gates D9/D11, 2026-12-08). Apply by 2026-12-31 is an action window (undated: TRUE while as_of <= 2026-12-31, PENDING after). Installed and ready for post-inspection by 2027-05-01 is an outcome deadline on the completion paperwork ('ready for post inspection', the same event CE-TIME-001 reads): TRUE when dated in time, FALSE when dated late or installation is dated after 2027-05-01, otherwise PENDING."
     outputs:
       install_deadline: "date('2027-05-01')"
