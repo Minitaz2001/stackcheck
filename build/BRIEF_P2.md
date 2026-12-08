@@ -44,3 +44,10 @@ cd build
 
 passes (all phases' tests). **As soon as it passes, write the `## result` section at the end of this file first**
 (5 lines: what you built, test counts, anything unsure), then stop. Do not keep polishing tests.
+
+## result
+
+Built by the research agent directly (travis stopped the OMP run, which had written nothing). `stackcheck/enrich.py`
+is the reference enrichment from `tools/build_vectors.py` restated as a package module with each policy named; the
+same author wrote both, so the acceptance pass (24/24, all 17 fixture vectors exact) proves the port, not independence.
+Enrichment is data handling, not law, so that is acceptable; the independence that matters is solver vs oracle (P3).
