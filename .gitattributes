@@ -1,0 +1,4 @@
+handoff/v0.1/sources/** -text
+handoff/v0.1/test_vectors/fixtures/** -text
+*.pdf binary
+*.xlsx binary
