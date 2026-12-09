@@ -306,6 +306,27 @@ def main():
     W("\none installer-year of 20 jobs (priors shared across the year, 5k reps): "
       f"p10 {money(pct(port, .1))}, median {money(pct(port, .5))}, p90 {money(pct(port, .9))}")
 
+    # size calibration: ConEd C&I Clean Energy Dashboard scorecard (Q3 2026 filing), programs CE-E/G-M-C-3N + 3N1,
+    # 2021-2025: $193.2M incentives and services over 2,346 participants acquired = $82.4k per participant. The six
+    # synthetic scopes realise a mean well above that, and forfeiture and mis-promise scale linearly with job size.
+    ced_mean = 82400.0
+    arch_mean = st.mean(float(j["clean"]["floor"]) for j in jobs)
+    k = ced_mean / arch_mean
+    cal = [(f * k, m * k, l) for f, m, l in sims]
+    ctot = [sum(s) for s in cal]
+    rng = random.Random(11)
+    cport = []
+    for _ in range(5000):
+        p = {kk: tri(rng, *v) for kk, v in PRIORS.items()}
+        cport.append(sum((lambda s: s[0] * k + s[1] * k + s[2])(job_savings(jobs[rng.randrange(len(jobs))], p))
+                         for _ in range(20)))
+    W(f"\n### scaled to ConEd's actual mean C&I incentive (${ced_mean/1000:.1f}k per participant, CED 2021-2025; "
+      f"synthetic scopes realise {money(arch_mean)}, so x{k:.2f})\n")
+    W(f"per job: p10 {money(pct(ctot, .1))}, median {money(pct(ctot, .5))}, mean {money(st.mean(ctot))}, "
+      f"p90 {money(pct(ctot, .9))}. installer-year: p10 {money(pct(cport, .1))}, median {money(pct(cport, .5))}, "
+      f"p90 {money(pct(cport, .9))}. The real book is right-skewed, so its median job is smaller than $82k and its "
+      "tail larger; a flat scale keeps the synthetic shape.")
+
     W("\n## which prior carries the band (swing: mean total with that prior pinned at low vs high)\n")
     W("| prior | low | high | swing |")
     W("|---|---|---|---|")

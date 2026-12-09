@@ -45,6 +45,10 @@ clean schedules with a violated edge: 0 (must be 0)
 
 one installer-year of 20 jobs (priors shared across the year, 5k reps): p10 $57,257, median $98,628, p90 $164,750
 
+### scaled to ConEd's actual mean C&I incentive ($82.4k per participant, CED 2021-2025; synthetic scopes realise $128,860, so x0.64)
+
+per job: p10 $1,128, median $2,910, mean $3,482, p90 $6,579. installer-year: p10 $38,936, median $65,537, p90 $107,711. The real book is right-skewed, so its median job is smaller than $82k and its tail larger; a flat scale keeps the synthetic shape.
+
 ## which prior carries the band (swing: mean total with that prior pinned at low vs high)
 
 | prior | low | high | swing |

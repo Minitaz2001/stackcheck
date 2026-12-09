@@ -3,6 +3,42 @@
 Every prior in `installer_savings.py` is listed here with what backs it. "No data" means I searched and found nothing
 better than judgement; those are the questions to ask installers at the 2027 update.
 
+## round 3: ConEd's own filings (12-09)
+
+- **Job size, calibrated.** CECONY Clean Energy Dashboard scorecard (Q3 2026 filing, xlsx), C&I programs
+  CE-E-M-C-3N, CE-G-M-C-3N, CE-E-M-C-3N1. Incentives & services / participants acquired:
+
+  | year | electric | gas | fuel-switch | total | participants | $/participant |
+  |---|---|---|---|---|---|---|
+  | 2021 | $32.3M | $10.8M | - | $43.1M | 637 | $68k |
+  | 2022 | $14.2M | $11.2M | $0.0M | $25.4M | 436 | $58k |
+  | 2023 | $26.8M | $5.9M | $0.4M | $33.2M | 571 | $58k |
+  | 2024 | $33.4M | $12.7M | $5.2M | $51.3M | 314 | $163k |
+  | 2025 | $32.0M | $6.4M | $1.8M | $40.2M | 388 | $104k |
+
+  2021-25: $193.2M over 2,346 participants = $82.4k mean (a customer on both fuels counts twice, so per-project
+  mean is somewhat higher). The six synthetic scopes realise $128.9k mean, so the audit now also prints the band
+  scaled x0.64. ConEd runs 300-640 C&I participants a year, not ~150 as the external review inferred from a $16.7M/yr
+  spend figure, which these numbers contradict (C&I spends $25-51M/yr).
+- ConEd SEEP 2019-2025 (filed 10/01/2024): C&I = >100 kW, 50% cap on eligible-measure cost, $1M/account/yr (now
+  $2.5M for PY2027); "typical project life cycles are under eight months", lengthening with custom/complex jobs and
+  supply chain; NTG for downstream C&I 72.7% (DNV PY2021-22); independent third-party QA/QC on-site/virtual
+  inspections for C&I; Better Factoring pilot (lower contractor factoring costs on utility incentives) paused Q3 2024.
+- ConEd 2026-2030 Non-LMI EE/BE Updated Implementation Plan (Mar 2026): C&I incentive budget $42.5M electric +
+  $8.4M gas in 2026, rising to $70.7M + $14.0M in 2030; delivered by an in-house ConEd team; customers 100-300 kW can
+  choose Small Biz instead.
+- ConEd/National Grid Multifamily manual (Mar 2026, v1.1): 5+ dwelling units per building; installation windows from
+  NTP of 3/6 months (EE prescriptive/custom), 12/24 (electrification), cancellation on a miss unless extended; 30-day
+  pre-inspection cure; no extensions past Dec 31 2030. Much harder clocks than C&I: material for a future MF channel.
+- DNV/NMR, Mass Save C&I Custom Pathway Process Study (Apr 2024, n=78 participants): ~94% of custom electric
+  applications are "small" (<250 MWh) while 50-60% of savings come from large ones (right skew confirmed); 29% of
+  projects originated in broken, failed or aging equipment (the failed-equipment gate is not an edge case);
+  timeline was the lowest-rated aspect. And: "some PAs require ... approval prior to purchasing and installing
+  equipment, while other PAs ... do not require authorization prior to purchase". Correction below.
+- Correction: the pre-approval forfeiture rule is common (ConEd, Focus, SFPUC, Pepco, MidAmerican, Ameren, PG&E), not
+  universal; some Mass Save PAs don't require it.
+- Misfiled upload: DocRefId {50089699-...} is NYSEG/RG&E's 2019-2025 SEEP (upstate), not ConEd's. Not used.
+
 ## revision after external review (12-09)
 
 - Mixed-use input error: 521 E 72 and 3119 Webster have PLUTO res_area > 0, so CE-ELIG-002 needs a per-measure
@@ -44,7 +80,7 @@ engine takes the narrower reading in every mode, including upside. Worth asking 
 
 ## forfeiture by sequencing
 
-- The rule is universal, not ConEd-specific: equipment ordered or installed before pre-approval is ineligible at Focus
+- The rule is common, not ConEd-specific (but not universal; see round 3): equipment ordered or installed before pre-approval is ineligible at Focus
   on Energy, SFPUC, Pepco, MidAmerican, Ameren Illinois and PG&E (their program manuals and terms). ConEd: the manual's
   Notice to Proceed and pre-inspection requirement.
 - Incidence, the only number found: Navigant/APPRISE/SERA, *Process Evaluation for Con Edison's C&I Incentive Programs
