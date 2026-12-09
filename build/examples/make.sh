@@ -28,3 +28,10 @@ sc solve examples/O3.json --top 8
 } > examples/EXAMPLES.md
 echo "wrote examples/EXAMPLES.md"
 $PY -m stackcheck solve examples/O4.json -f html -o examples/O4.html
+# contractor bid sheets (two printed pages; PDF needs headless Chrome/Edge)
+mkdir -p examples/contractor
+for v in O4 O3; do
+  $PY -m stackcheck solve examples/$v.json --audience contractor -o examples/contractor/$v.md
+  $PY -m stackcheck solve examples/$v.json --audience contractor -f html -o examples/contractor/$v.html
+  $PY -m stackcheck solve examples/$v.json --audience contractor -f pdf -o examples/contractor/$v.pdf || echo "no browser: skipped $v.pdf"
+done

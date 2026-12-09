@@ -39,8 +39,14 @@ cd build && ../.venv/Scripts/pip install -e .            # optional: puts `stack
 From `build/` (or anywhere, with the package installed):
 
 ```
-python -m stackcheck template -o lot.json                # blank BuildingState, every leaf null (= UNKNOWN)
-# fill in public.bbl and whatever you know; leave the rest null
+python -m stackcheck fetch "295 Madison Ave, Manhattan" -o lot.json --mn-zone south59
+                                                         # public records -> BuildingState, private UNKNOWN
+python -m stackcheck ingest lot.json --bill bill.pdf --quote quote.pdf -o draft.json
+                                                         # candidate private.* fields + a review table
+python -m stackcheck review draft.json --approve         # sign the extracted fields off (bound to the file's bytes)
+python -m stackcheck solve draft.json --audience contractor -f pdf -o bid.pdf
+                                                         # the two-page contractor bid sheet
+python -m stackcheck template -o lot.json                # or start blank: every leaf null (= UNKNOWN)
 python -m stackcheck check lot.json                      # schema + intake consistency (exit 1 on findings)
 python -m stackcheck solve lot.json                      # the dossier, markdown
 python -m stackcheck solve lot.json -f html -o lot.html  # ... or a standalone page, or -f json
@@ -54,6 +60,36 @@ python -m stackcheck verify                              # gates + tests; --full
 `--set PATH=VALUE` works on `solve`, `explain` and `whatif`. Paths are dotted, with list indices
 (`private.project.measures[0].replaces=operational`). VALUE is JSON when it parses (`true`, `null`), otherwise a
 string. Money stays a decimal string: `--set 'private.study.study_cost_usd="50000"'`.
+
+## From an address to a bid sheet
+
+**`fetch`** takes an address (GeoSearch finds the BBL) or a BBL, pulls the PLUTO row (pinned release 26v3; it warns
+on drift), the LL84 rows and the lot's rows of the pinned CBL 2026 workbook, and runs them through the same `enrich`
+the golden vectors use. The raw responses land beside the state (`lot.fetch.json`) and provenance points at them, so a
+fetched lot replays like a fixture. Zones are never guessed (POL-ZONES): `--mn-zone south59|59to96|north96` once you
+have looked at the map, `--jamaica yes|no` for Queens, `--dac`, `--icap-scaa`; outside Manhattan or Queens the
+definitional ones are FALSE, the rest stay UNKNOWN and are listed. Live on 295 Madison it reproduces golden vector O4's
+`public` block field for field.
+
+**`ingest`** reads a utility bill and a contractor quote (PDF text layer) and writes only candidate fields:
+`account_class`, `rolling12_avg_peak_kw` (mean of exactly 12 monthly kW readings), `gas_service_class`, the quote's
+line items as `measures[]` (`rate_id` by keyword, `quantity` only when it is in the rate's unit, `cost_usd`,
+`replaces`), and `total_project_cost_usd`. Every field keeps a page and a verbatim quote and is dropped unless the quote
+is on that page and the evidence for the value is in the quote. Two sources that disagree write neither. It never
+computes an incentive. The sidecar `draft.extract.json` holds the provenance, the dropped candidates, unmapped lines
+and the schema + intake check. `--extractor llm` lets a local model (the Qwen on :8096; `--spawn-llm` starts it for the
+pass and tears it down after) propose fields, which then face the same checks at confidence 0.5.
+
+**The review gate.** `solve --audience contractor` refuses an ingested state until `stackcheck review STATE --approve`
+has signed it; the approval is bound to the file's sha256, so any later edit needs a new one. `--draft` renders it
+anyway with a DRAFT stamp. The audit dossier is never gated.
+
+**The contractor sheet** (`--audience contractor`; the default stays `audit`) is two printed pages: the Bid Net Cost
+Summary when the quote has a total (gross, ConEd expected and upside, net range; FlexTech beside because it pays for
+the study, not the install; the 2030 LL97 fine at current energy use beside, never netted), the three columns as
+Secured Today / Expected (If Sequenced) / Upside Potential, a pre-start callout when the floor is $0 only because the
+program dates are open, what to send in plain English, and on page 2 the Do-Not-Forfeit Sequence Checklist ordered from
+the live FATAL/RISK edges. Every row names its rule. Samples: `build/examples/contractor/O4.pdf`, `O3.pdf`.
 
 ## What the dossier says
 
@@ -121,7 +157,8 @@ giving the strict reading. Without one, T9 and the fuzz will find it.
 
 ```
 handoff/v0.1/   the citation-pinned IR: sources, schema, rules, golden vectors, gates  (start at HANDOFF.md)
-build/          the engine: stackcheck/{dsl,solve,intake,dossier,cli}.py, the Z3 side z3enc/theorems/t7/t9fuzz,
+build/          the engine: stackcheck/{dsl,solve,intake,dossier,cli}.py, the intake pipeline fetch/enrich/ingest
+                and contractor labels, the Z3 side z3enc/theorems/t7/t9fuzz,
                 mutation and blind-diff tooling, tests/, and the result write-ups
 tools/          fetch/parse/fixture tools, the vector builder and the independent oracle
 review/         docs bundle (build_docs.py → docs.html)
@@ -134,6 +171,9 @@ review/         docs bundle (build_docs.py → docs.html)
 - LL97 uses LL84 as reported (NA fuels read as 0) and assumes today's energy use for 2030. Penalties are upper bounds.
 - ConEd's 100 kW test is per account and not knowable from public data; electric measures stay PENDING without bills.
 - Zones (Jamaica network, disadvantaged community) are hand-set or UNKNOWN.
+- `ingest` reads the PDF text layer only (no OCR), and its rules extractor knows the line shapes its synthetic fixtures
+  and common quotes use; on a real bill expect dropped candidates, which is the point of the review table. Only the
+  rules extractor is tested end to end; the LLM path is tested with a stub model.
 - ICAP is warnings only. The no-permit path is a RISK edge: the grammar has no deadline-offset edge.
 - ConEd C&I counts in planning only once a completion is dated on or before 2026-10-15; later or undated it is $0 in
   planning and full rate in upside (A-CE-AFTER-OCT15).

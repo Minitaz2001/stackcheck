@@ -98,11 +98,11 @@ FATAL edges: taking the later step before the earlier one forfeits the rule. OPE
 
 | rule | verdict | trap | source |
 |---|---|---|---|
-| ICAP-SEQ-001 | yes | TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work | rptl_489_cccccc p1: "No benefits pursuant to this title shall be granted for any construction work unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first bui |
+| ICAP-SEQ-001 | yes | TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work | rptl_489_cccccc p1: "No benefits pursuant to this title shall be granted for any construction work unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first…" |
 | ICAP-EXCL-003 | yes | Manhattan renovation areas (south of 59th St centerline incl. Lower Manhattan, Garment District): new construction ineligible; renovation benefit schedule not encoded | rptl_489_gggggg p1: "new commercial construction in a renovation area shall not be eligible for abatement benefits." |
 | ICAP-MIN-001 | yes | Minimum required expenditure: 30% of taxable AV within 4 years of the first permit; typical retrofits fall short | rptl_489_bbbbbb p1: "the minimum required expenditure is thirty percent of the property's taxable assessed value in the tax year with a taxable status date immediately preceding the issuance of the first building permit" |
-| ICAP-INFO-001 | yes | Abatement base = post-completion tax minus 115% of initial tax: if the work does not raise the assessment >15%, ICAP is worth $0 | rptl_489_bbbbbb p1: "the abatement base used to determine the amount of the abatement provided under this title shall be the amount by which the post-completion tax on a building or structure exceeds one hundred fifteen  |
-| STK-EXCL-001 | pending | Same-project clause: FlexTech study and ConEd C&I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech | coned_ci_manual_2026 p8: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility f |
+| ICAP-INFO-001 | yes | Abatement base = post-completion tax minus 115% of initial tax: if the work does not raise the assessment >15%, ICAP is worth $0 | rptl_489_bbbbbb p1: "the abatement base used to determine the amount of the abatement provided under this title shall be the amount by which the post-completion tax on a building or structure exceeds one hundred…" |
+| STK-EXCL-001 | pending | Same-project clause: FlexTech study and ConEd C&I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech | coned_ci_manual_2026 p8: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another…" |
 | STK-SEQ-001 | yes | Shared point of no return: the first DOB permit can kill ICAP while ConEd install still waits on NTP | rptl_489_cccccc p1: "unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first building permit for such work." |
 
 #### sequencing risks (not fatal)
@@ -125,7 +125,7 @@ FATAL edges: taking the later step before the earlier one forfeits the rule. OPE
 |---|---|---|---|
 | CE-PAY-001 | pending | DETERMINISTIC | coned_ci_manual_2026 p8: "Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost." |
 | CE-NWS-001 | no | HUMAN_REVIEW_REQUIRED | coned_ci_manual_2026 p11: "may receive the Neighborhood Bonus in the amount of $2,000/kW saved, up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&I Energy Efficiency Program" |
-| FT-PAY-001 | yes | HUMAN_REVIEW_REQUIRED | nyserda_pon4192_summary p3: "Multifamily - Market Rate 50%" |
+| FT-PAY-001 | yes | HUMAN_REVIEW_REQUIRED | nyserda_pon4192_summary p3: "Commercial 50-75%" |
 Recording the FlexTech application, and a study start after it, moves only the floor:
 
 ```
@@ -307,10 +307,10 @@ FATAL edges: taking the later step before the earlier one forfeits the rule. OPE
 
 | rule | verdict | trap | source |
 |---|---|---|---|
-| ICAP-SEQ-001 | yes | TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work | rptl_489_cccccc p1: "No benefits pursuant to this title shall be granted for any construction work unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first bui |
+| ICAP-SEQ-001 | yes | TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work | rptl_489_cccccc p1: "No benefits pursuant to this title shall be granted for any construction work unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first…" |
 | ICAP-MIN-001 | yes | Minimum required expenditure: 30% of taxable AV within 4 years of the first permit; typical retrofits fall short | rptl_489_bbbbbb p1: "the minimum required expenditure is thirty percent of the property's taxable assessed value in the tax year with a taxable status date immediately preceding the issuance of the first building permit" |
-| ICAP-INFO-001 | yes | Abatement base = post-completion tax minus 115% of initial tax: if the work does not raise the assessment >15%, ICAP is worth $0 | rptl_489_bbbbbb p1: "the abatement base used to determine the amount of the abatement provided under this title shall be the amount by which the post-completion tax on a building or structure exceeds one hundred fifteen  |
-| STK-EXCL-001 | yes | Same-project clause: FlexTech study and ConEd C&I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech | coned_ci_manual_2026 p8: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility f |
+| ICAP-INFO-001 | yes | Abatement base = post-completion tax minus 115% of initial tax: if the work does not raise the assessment >15%, ICAP is worth $0 | rptl_489_bbbbbb p1: "the abatement base used to determine the amount of the abatement provided under this title shall be the amount by which the post-completion tax on a building or structure exceeds one hundred…" |
+| STK-EXCL-001 | yes | Same-project clause: FlexTech study and ConEd C&I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech | coned_ci_manual_2026 p8: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another…" |
 | STK-SEQ-001 | yes | Shared point of no return: the first DOB permit can kill ICAP while ConEd install still waits on NTP | rptl_489_cccccc p1: "unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first building permit for such work." |
 
 #### sequencing risks (not fatal)
@@ -333,4 +333,4 @@ FATAL edges: taking the later step before the earlier one forfeits the rule. OPE
 |---|---|---|---|
 | CE-PAY-001 | yes | DETERMINISTIC | coned_ci_manual_2026 p8: "Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s) and 100% of each measure cost." |
 | CE-NWS-001 | no | HUMAN_REVIEW_REQUIRED | coned_ci_manual_2026 p11: "may receive the Neighborhood Bonus in the amount of $2,000/kW saved, up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&I Energy Efficiency Program" |
-| FT-PAY-001 | yes | HUMAN_REVIEW_REQUIRED | nyserda_pon4192_summary p3: "Multifamily - Market Rate 50%" |
+| FT-PAY-001 | yes | HUMAN_REVIEW_REQUIRED | nyserda_pon4192_summary p3: "Industrial 50%-75%" |

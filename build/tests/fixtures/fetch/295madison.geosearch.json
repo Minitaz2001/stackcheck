@@ -1,0 +1,53 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.979342,
+     40.751794
+    ]
+   },
+   "properties": {
+    "id": "165700",
+    "gid": "nycpad:venue:165700",
+    "layer": "venue",
+    "source": "nycpad",
+    "source_id": "165700",
+    "country_code": "US",
+    "name": "295 MADISON AVENUE",
+    "housenumber": "295",
+    "street": "MADISON AVENUE",
+    "postalcode": "10017",
+    "confidence": 0.8,
+    "match_type": "fallback",
+    "accuracy": "point",
+    "country": "United States",
+    "country_gid": "whosonfirst:country:85633793",
+    "country_a": "USA",
+    "region": "New York",
+    "region_gid": "whosonfirst:region:85688543",
+    "region_a": "NY",
+    "county": "New York County",
+    "county_gid": "whosonfirst:county:102081863",
+    "locality": "New York",
+    "locality_gid": "whosonfirst:locality:85977539",
+    "locality_a": "NYC",
+    "borough": "Manhattan",
+    "borough_gid": "whosonfirst:borough:421205771",
+    "neighbourhood": "Murray Hill",
+    "neighbourhood_gid": "whosonfirst:neighbourhood:85836095",
+    "label": "295 MADISON AVENUE, New York, NY, USA",
+    "addendum": {
+     "pad": {
+      "bbl": "1012750050",
+      "bin": "1035321",
+      "version": "26d"
+     }
+    }
+   }
+  }
+ ]
+}

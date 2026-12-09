@@ -1,6 +1,11 @@
 """stackcheck: verify an NYC building-incentive stack for one lot.
 
     stackcheck template [--as-of DATE] [-o state.json]     blank BuildingState, every leaf null (= UNKNOWN)
+    stackcheck fetch "ADDRESS|BBL" -o lot.json [--as-of DATE] [--mn-zone Z] [--jamaica yes|no] [--dac yes|no]
+                                                           public records for a lot -> BuildingState, private UNKNOWN
+    stackcheck ingest STATE --bill BILL.pdf --quote QUOTE.pdf -o draft.json
+                                                           candidate private.* fields from documents, with a review table
+    stackcheck review STATE --approve                      mark an ingested state's extracted fields as reviewed
     stackcheck check STATE                                 schema + intake findings (exit 1 on any)
     stackcheck solve STATE [--format md|html|json] [-o F]  the dossier: floor / planning / upside, what to learn next
     stackcheck explain STATE RULE [--mode floor|planning|upside|all]
@@ -124,6 +129,28 @@ def schema_errors(state: dict, handoff: Path) -> list[str]:
             for e in sorted(v.iter_errors(state), key=lambda e: list(map(str, e.absolute_path)))]
 
 
+def cmd_fetch(a):
+    from . import fetch as F
+    out = Path(a.out)
+    raw_path = out.with_name(out.stem + ".fetch.json")
+    cat = D.Catalogue(_handoff(a))
+    try:
+        state, fx, report = F.fetch(a.target, a.as_of or dt.date.today().isoformat(), cat.template,
+                                    _handoff(a) / "sources" / "raw" / "ll97_cbl26.xlsx", fixture_rel=raw_path.name,
+                                    mn_zone=a.mn_zone, jamaica=a.jamaica, dac=a.dac, icap_scaa=a.icap_scaa)
+    except F.FetchError as ex:
+        print(f"fetch: {ex}", file=sys.stderr)
+        return 2
+    raw_path.write_text(json.dumps(fx, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    print(F.summary(report, state))
+    errs = schema_errors(state, _handoff(a))
+    for e in errs:
+        print(f"schema  {e}")
+    print(f"wrote {out} (raw responses: {raw_path})", file=sys.stderr)
+    return 1 if errs else 0
+
+
 def cmd_check(a):
     from .intake import check
     state = _load(a.state)
@@ -147,11 +174,128 @@ def _guard(state, a):
         raise SystemExit(2)
 
 
+def find_browser() -> str | None:
+    """A Chromium-family browser for headless print-to-PDF ($STACKCHECK_BROWSER first)."""
+    import shutil
+    cands = [os.environ.get("STACKCHECK_BROWSER"),
+             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+             r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+             "/opt/pw-browsers/chromium", shutil.which("chromium"), shutil.which("google-chrome"),
+             shutil.which("chrome"), shutil.which("msedge")]
+    return next((c for c in cands if c and Path(c).exists()), None)
+
+
+def html_to_pdf(html_text: str, out: str) -> None:
+    import tempfile
+    exe = find_browser()
+    if not exe:
+        raise SystemExit("no Chromium-family browser found for --format pdf; set STACKCHECK_BROWSER, or render html "
+                         "and print it")
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "page.html"
+        src.write_text(html_text, encoding="utf-8")
+        cmd = [exe, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
+               f"--user-data-dir={Path(td) / 'profile'}", f"--print-to-pdf={Path(out).resolve()}", src.resolve().as_uri()]
+        subprocess.run(cmd, capture_output=True, timeout=120)
+    if not Path(out).exists():
+        raise SystemExit(f"the browser did not write {out}")
+    print(f"wrote {out}", file=sys.stderr)
+
+
+def review_status(state_path: str) -> str | None:
+    """None: not an ingested state. 'approved': `stackcheck review --approve` signed this exact file. Otherwise
+    'pending' (never reviewed, or the file changed after approval: the approval is bound to its sha256)."""
+    from .ingest import sha256, sidecar_path
+    if state_path == "-":
+        return None
+    side = sidecar_path(state_path)
+    if not side.exists():
+        return None
+    rv = json.loads(side.read_text(encoding="utf-8")).get("review") or {}
+    if rv.get("status") == "approved" and rv.get("state_sha256") == sha256(state_path):
+        return "approved"
+    return "pending"
+
+
+def cmd_ingest(a):
+    from . import ingest as I
+    from .intake import check
+    if not a.bill and not a.quote:
+        raise SystemExit("ingest needs --bill and/or --quote")
+    base = _load(a.state)
+    bill = I.pdf_pages(a.bill) if a.bill else None
+    quote = I.pdf_pages(a.quote) if a.quote else None
+    if a.extractor == "llm":
+        with I.llm_session(a.llm_url, spawn=a.spawn_llm) as llm:
+            draft, side = I.ingest(base, bill, quote, "llm", ask=llm.ask)
+    else:
+        draft, side = I.ingest(base, bill, quote)
+    out = Path(a.out)
+    side["state"] = out.name
+    side["base"] = str(a.state)
+    side["documents"] = {k: {"path": str(p), "sha256": I.sha256(p), "pages": len(pg)}
+                         for k, p, pg in (("bill", a.bill, bill), ("quote", a.quote, quote)) if p}
+    side["check"] = {"schema_errors": schema_errors(draft, _handoff(a)), "intake": check(draft)}
+    out.write_text(json.dumps(draft, indent=1), encoding="utf-8")
+    sp = I.sidecar_path(out)
+    sp.write_text(json.dumps(side, indent=1, default=str), encoding="utf-8")
+    print(I.review_table(side))
+    print(f"\nwrote {out} and {sp}. Review every row against the document, edit {out} where it is wrong, then\n"
+          f"  stackcheck review {out} --approve\nbefore a contractor PDF can be rendered without a DRAFT stamp.")
+    return 0
+
+
+def cmd_review(a):
+    from . import ingest as I
+    from .intake import check
+    sp = I.sidecar_path(a.state)
+    if not sp.exists():
+        raise SystemExit(f"{a.state} has no ingest sidecar ({sp.name}); nothing to review")
+    side = json.loads(sp.read_text(encoding="utf-8"))
+    state = _load(a.state)
+    side["check"] = {"schema_errors": schema_errors(state, _handoff(a)), "intake": check(state)}
+    print(I.review_table(side))
+    if a.approve:
+        if side["check"]["schema_errors"]:
+            raise SystemExit("the state fails the schema; fix it before approving")
+        side["review"] = {"status": "approved", "approved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                          "state_sha256": I.sha256(a.state), "intake_findings_at_approval": len(side["check"]["intake"])}
+        sp.write_text(json.dumps(side, indent=1, default=str), encoding="utf-8")
+        print(f"\napproved {a.state} (bound to its current contents; any later edit needs a new approval)")
+    else:
+        print(f"\nreview status: {review_status(a.state)}")
+    return 0
+
+
 def cmd_solve(a):
     state = apply_sets(_load(a.state), a.set)
     _guard(state, a)
     an = D.analyse(state, _solver(a))
-    _emit(_render(D.sections(an, top=a.top), a.format, an), a.out)
+    if a.format == "pdf" and not a.out:
+        raise SystemExit("--format pdf needs --out FILE.pdf")
+    if a.audience == "contractor":
+        draft = None
+        if review_status(a.state) == "pending" and a.format != "json":
+            if not a.draft:
+                raise SystemExit("this state came from `stackcheck ingest` and its extracted fields are not reviewed yet: "
+                                 "check the review table, then `stackcheck review STATE --approve` (or pass --draft "
+                                 "for a watermarked draft)")
+            draft = "extracted fields not yet reviewed by a person"
+        cat = D.Catalogue(_handoff(a))
+        S = D.contractor_sections(an, cat.describe, top=min(a.top, 8), draft=draft)
+        if a.format == "json":
+            text = json.dumps(D.jsonable(an), indent=2, ensure_ascii=False)
+        elif a.format in ("html", "pdf"):
+            text = D.to_html(S, "stackcheck bid sheet", css=D._PRINT_CSS)
+        else:
+            text = D.to_markdown(S)
+    else:
+        text = _render(D.sections(an, top=a.top), "html" if a.format == "pdf" else a.format, an)
+    if a.format == "pdf":
+        html_to_pdf(text, a.out)
+    else:
+        _emit(text, a.out)
     return 0
 
 
@@ -254,6 +398,26 @@ def build_parser():
     p = sub.add_parser("template", help="blank BuildingState");
     p.add_argument("--as-of"); out_opts(p, fmt=False); p.set_defaults(fn=cmd_template)
     p = sub.add_parser("check", help="schema + intake"); p.add_argument("state"); p.set_defaults(fn=cmd_check)
+    p = sub.add_parser("fetch", help="public records for a lot -> BuildingState (private UNKNOWN)")
+    p.add_argument("target", help='an address ("295 Madison Ave, Manhattan") or a BBL (1012750050 or 1-01275-0050)')
+    p.add_argument("--out", "-o", required=True); p.add_argument("--as-of")
+    p.add_argument("--mn-zone", choices=["south59", "59to96", "north96"], help="Manhattan: where the lot sits against the 59th/96th St centerlines")
+    yn = ["yes", "no"]
+    p.add_argument("--jamaica", choices=yn, help="Queens: ConEd confirmed the lot is on the Jamaica network")
+    p.add_argument("--dac", choices=yn, help="NYS disadvantaged community")
+    p.add_argument("--icap-scaa", choices=yn, help="inside the ICAP special commercial abatement area")
+    p.set_defaults(fn=cmd_fetch)
+    p = sub.add_parser("ingest", help="candidate private.* fields from a bill and a quote, for review")
+    p.add_argument("state", help="the lot's BuildingState (e.g. from `stackcheck fetch`)")
+    p.add_argument("--bill", help="utility bill PDF"); p.add_argument("--quote", help="contractor quote PDF")
+    p.add_argument("--out", "-o", required=True)
+    p.add_argument("--extractor", choices=["rules", "llm"], default="rules",
+                   help="rules: deterministic, offline (default); llm: a local OpenAI-compatible model proposes, the same checks verify")
+    p.add_argument("--llm-url", default="http://127.0.0.1:8096/v1")
+    p.add_argument("--spawn-llm", action="store_true", help="start the local model for this pass and shut it down after")
+    p.set_defaults(fn=cmd_ingest)
+    p = sub.add_parser("review", help="show an ingested state's review table; --approve to sign it off")
+    p.add_argument("state"); p.add_argument("--approve", action="store_true"); p.set_defaults(fn=cmd_review)
     for name, fn, h in (("solve", cmd_solve, "the dossier"), ("explain", cmd_explain, "trace one rule"),
                         ("whatif", cmd_whatif, "effect of learning facts")):
         p = sub.add_parser(name, help=h)
@@ -265,6 +429,12 @@ def build_parser():
         p.add_argument("--force", action="store_true", help="run even if the state fails the schema")
         if name == "solve":
             p.add_argument("--top", type=int, default=15, help="missing inputs to list")
+            p.add_argument("--audience", choices=["audit", "contractor"], default="audit",
+                           help="audit: the full dossier (default); contractor: a two-page bid attachment")
+            p.add_argument("--draft", action="store_true", help="contractor: render an unreviewed ingest as a watermarked draft")
+            p.add_argument("--format", "-f", choices=["md", "html", "json", "pdf"], default="md")
+            p.add_argument("--out", "-o"); p.set_defaults(fn=fn)
+            continue
         out_opts(p); p.set_defaults(fn=fn)
     p = sub.add_parser("diff", help="compare two states"); p.add_argument("a"); p.add_argument("b"); out_opts(p)
     p.set_defaults(fn=cmd_diff)
