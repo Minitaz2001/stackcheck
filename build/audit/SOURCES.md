@@ -1,0 +1,64 @@
+# sources for the installer savings audit
+
+Every prior in `installer_savings.py` is listed here with what backs it. "No data" means I searched and found nothing
+better than judgement; those are the questions to ask installers at the 2027 update.
+
+## is the engine wrong where it disagrees with the fact sheet?
+
+No. The fact-sheet ("brochure") figure is rate x quantity with the 50% cap and no eligibility checks. The gap to the
+engine's realised figure, attributed by switching gates off one at a time over the first 72-job run:
+
+| cause | $/job | source the engine cites |
+|---|---|---|
+| multifamily lots excluded from C&I | 27,167 | ConEd C&I manual 2026 p8: C&I accounts are non-residential "except for those associated with multifamily buildings" |
+| failed equipment not incentivised | 4,167 | manual p9 (gate D12): failed / non-functional equipment gets no C&I or NWS incentive unless gut renovation |
+| 50% cap measured on eligible-measure cost, not total project cost | 4,067 | manual p8: "cannot exceed 50% of the customer's project cost for eligible measure(s)" |
+| electric measures need an account over 100 kW | 1,900 | manual p9: account "over 100 kW average peak demand on a rolling 12- month basis" |
+
+The multifamily row was an audit error, not an engine error: those lots go to ConEd's Multifamily program, which the
+engine does not model, so they are now out of the portfolio. The cap-base row is a genuine reading choice: whether soft
+costs (general conditions, permits) count as "project cost for eligible measure(s)" is not settled by the text, and the
+engine takes the narrower reading in every mode, including upside. Worth asking ConEd at the 2027 update.
+
+## forfeiture by sequencing
+
+- The rule is universal, not ConEd-specific: equipment ordered or installed before pre-approval is ineligible at Focus
+  on Energy, SFPUC, Pepco, MidAmerican, Ameren Illinois and PG&E (their program manuals and terms). ConEd: the manual's
+  Notice to Proceed and pre-inspection requirement.
+- Incidence, the only number found: Navigant/APPRISE/SERA, *Process Evaluation for Con Edison's C&I Incentive Programs
+  2009-2011* (Dec 2013), p52-53. About 6% of applications discontinued (422 electric, 11 gas); "Project Already
+  Completed" = 19 electric + 6 gas, about 0.37% of the ~6,700 applications, which "prevents participation because there
+  could be no pre-installation inspection". This is a lower bound: a job that forfeited knowingly never applies.
+  -> `p_early_install` triangular(0.37%, 1.5%, 5%).
+- FlexTech study-before-application: no incidence data found (the 2014 FlexTech process evaluation PDF refused automated
+  download). -> `p_early_study` (0.5%, 3%, 8%), judgement.
+- Late completion: no incidence data. The same 2013 evaluation reports pre-installation to completion averaging 74
+  days (max 411), and trade allies asking for deadline flexibility, which ConEd says it grants. -> `p_late` and
+  `late_haircut` stay judgement; the manual says late projects "may be reduced" with no published amount.
+
+## paperwork errors (context, not a savings channel)
+
+NYS Clean Heat 2022 annual report: error rate on applications 47% in Q1 to 39% in Q4, 42% for the year (non-ConEd
+utilities); errors are corrected, not forfeited, and an uncorrected application is cancelled after the deadline.
+
+## what the engine cannot see
+
+- Offer vs paid: ConEd's application says the final incentive is set from inspection and may differ from the estimate.
+  Navigant's 2019 Large C&I evaluation (PY2017) found evaluated realization rates of 92% kWh, 80% kW, 74% therms. Those
+  are evaluation findings after payment, not payment haircuts, but they show claimed quantities run high. The engine
+  pays on the quantity entered, so neither it nor the brochure covers this; it is a risk on top of the band.
+- ICAP: abatement base = post-completion tax minus 115% of initial tax (19 RCNY 36-10, DOF rules adopted 2025-09-18
+  in the corpus), and the project must spend at least 30% of taxable assessed value (IBO, *An Evaluation of ICAP*,
+  Aug 2025). On the 11 lots only 2 of 66 jobs clear the 30% bar (the electrification scope on the two warehouses), and
+  a retrofit rarely raises the assessment 15%. ICAP is worth about $0 to energy-retrofit installers at these sizes;
+  the channel is real only for gut renovations.
+
+## labour
+
+BLS OEWS, cost estimators, New York metro: about $40/h median (May 2025, via Wagedex; 2017 BLS table $38.57 mean).
+Burdened x1.4-2.7 -> `rate_usd_h` (55, 75, 110). Hours saved per bid: no data.
+
+## installer share of a lost incentive
+
+No data. Contractor-risk guides say "net of rebate" pricing puts the shortfall on the contractor unless the contract
+says otherwise. This prior carries more of the band than any other; it is the first question for installers.

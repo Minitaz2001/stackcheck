@@ -50,6 +50,11 @@ for v in V:
     b = v["building_state"]["public"]["bbl"]
     if v.get("fixture") and b not in LOTS:
         LOTS[b] = v["building_state"]["public"]
+# ConEd's C&I program excludes multifamily (manual p8, CE-ELIG-001); those lots go to its Multifamily program, which
+# the engine does not model. Counting their $0 as a fact-sheet over-promise inflated the first run of this audit, so
+# they are out of the portfolio (listed in the report).
+RESIDENTIAL = {b: p.get("address") for b, p in LOTS.items() if (p["pluto"].get("bldgclass") or "")[:1] in "CDR"}
+LOTS = {b: p for b, p in LOTS.items() if b not in RESIDENTIAL}
 
 
 def sector(pub):
@@ -165,10 +170,12 @@ def replay(solver):
 
 # ---------------------------------------------------------------- assumptions (priors)
 
-PRIORS = {
+PRIORS = {  # sources and reasoning per prior: audit/SOURCES.md
     # P(mistake happens on a job, no tool). Per mistake family; low / mode / high.
-    "p_early_study": (0.03, 0.08, 0.15),      # study work starts before NYSERDA has the complete application
-    "p_early_install": (0.02, 0.06, 0.12),    # install starts before PIOL signed / pre-inspection / NTP
+    "p_early_study": (0.005, 0.03, 0.08),     # study work starts before NYSERDA has the complete application (no data)
+    # install before PIOL / pre-inspection / NTP. Floor = ConEd 2009-11 tracking: 25 of ~6,700 applications discontinued
+    # as "Project Already Completed" (0.37%), a survivorship-biased lower bound (a forfeiter who knows rarely applies)
+    "p_early_install": (0.0037, 0.015, 0.05),
     "p_early_other": (0.01, 0.03, 0.06),      # any other FATAL ordering slip
     "p_late": (0.05, 0.15, 0.30),             # completion slips past the program deadline
     "late_haircut": (0.0, 0.25, 0.60),        # ConEd "may reduce" a late project's incentive: unpublished, so a prior
@@ -176,8 +183,8 @@ PRIORS = {
     "installer_share": (0.20, 0.50, 1.00),    # share of a lost/mis-promised incentive the installer eats
     "p_brochure": (0.20, 0.45, 0.70),         # share of bids priced off the fact sheet
     "dispute_share": (0.10, 0.30, 0.60),      # share of a brochure over-promise that becomes a concession
-    "hours_saved": (1.0, 3.0, 6.0),           # bid-prep hours per job
-    "rate_usd_h": (75, 110, 150),
+    "hours_saved": (1.0, 3.0, 6.0),           # bid-prep hours per job (no data)
+    "rate_usd_h": (55, 75, 110),              # BLS NYC cost-estimator median ~$40/h, x1.4-2.7 burden
 }
 
 
@@ -238,12 +245,13 @@ def main():
     W = report.append
     W("# installer savings audit (PY2026 rules, frozen v0.1 engine)\n")
     W(f"{len(jobs)} jobs = {len(LOTS)} real lots x {len(ARCHETYPES)} synthetic scopes. Engine facts first, then the band.\n")
+    W("Excluded (residential class; ConEd C&I does not apply, its Multifamily program is out of scope): " + ", ".join(RESIDENTIAL.values()))
 
     # sanity: the clean schedule must violate nothing
     dirty = [(j["bbl"], j["arch"], j["violated_in_clean"]) for j in jobs if j["violated_in_clean"]]
     W(f"clean schedules with a violated edge: {len(dirty)} (must be 0)\n")
 
-    W("## engine facts per archetype (means over the 12 lots)\n")
+    W("## engine facts per archetype (means over the lots in the portfolio)\n")
     W("| scope | brochure promise | bid floor | bid planning | bid upside | realised (clean) | brochure over-promise | worst single mistake |")
     W("|---|---|---|---|---|---|---|---|")
     for arch in ARCHETYPES:
