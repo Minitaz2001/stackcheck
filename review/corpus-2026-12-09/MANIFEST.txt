@@ -1,0 +1,19 @@
+# corpus pinned 2026-12-09 (MF/AMEEP + KEDNY), sha256, fetched with plain curl
+
+b51d1205dc4315812f2cc010376c28f988ba2ef167934782c2c7d22fd61eb64a *kedny_2027_ip.pdf
+831015650d903ad5512feb0a385fc257e1754bbdec456eda8f5ffc316e4815aa *lmi_joint_ip.pdf
+26f5af8aef006f1ec3751417e03f8cc5df9cc490a748aed57ba6310215f97b5a *mf_factsheet.pdf
+daa34ba693b393e2838a171e2a816b60851fbb9a4dcc2ace050a81b17a2c16a3 *mf_manual_live.pdf
+51eac174afcec594eaedc92934a62e9a6bc10823f42891aec41d3e6fedf76fc1 *mf_manual_v11_dps.pdf
+a4ea4dadc4721bbec17020273c016edff622907cd58445ef85a02afcdaa6f63b *mf_techguide.pdf
+2f8a282afda9a3d970a2d66587aff35fdcb62873c634b4969d205d29b0c3b4ba *ngrid_gasdr_faq.pdf
+959c1888394c1938d9723123c7014604d2d5144c296436a2fb2b281763ac0a0e *rrwp_ip.pdf
+3cff0bef500e521901c25e293cbaef21546084297955df04e92b2b2ce5ceb1a5 *rrwp_roundtable.pdf
+
+notes:
+- mf_manual_live.pdf (coned.com) is byte-identical to the copy fetched earlier today; it is labelled "Version 1.1, March 31, 2026"
+  like mf_manual_v11_dps.pdf (the DPS docket copy), but differs: 52 vs 51 pages, adding Warranty (5-yr equipment, 1-yr
+  workmanship), Commissioning (missing O&M docs "may delay or disqualify incentive payment") and Scope of Work Changes
+  (out-of-scope work installed before approval is ineligible; no changes after post-inspection). Silent revision, no
+  version bump: diff by content, never by label.
+- ngrid_gasdr_faq.pdf: incentive "up to 15% of annual gas cost"; enrollment deadline 2026-09-30; no 50% EE match in it.
