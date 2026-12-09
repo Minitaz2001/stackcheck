@@ -82,7 +82,7 @@ ARCHETYPES = {  # synthetic scopes, sized like mid-market NYC retrofits; peak kW
     "A6 small account": dict(peak=70, study=25000, energy=120000, m=[M("vfd", "vfd_prescriptive", 60000, 30000),
                                                      M("oar", "boiler_oar", 3000, 9000)]),
 }
-SOFT = Decimal("1.15")  # general conditions etc. on top of measure costs -> total project cost
+SOFT = Decimal("1.18")  # non-install soft costs (design, bid/marketing, permits, QA) on installed cost: Cadmus 2024 VRF 18% (lighting ~31%)
 START = dt.date(2026, 1, 5)
 STEP = 10  # days between consecutive program events in the clean schedule
 NWS_EVENTS = ("coned_nws_agreement_signed", "coned_nws_pre_mv_complete")
@@ -183,8 +183,8 @@ PRIORS = {  # sources and reasoning per prior: audit/SOURCES.md
     "installer_share": (0.20, 0.50, 1.00),    # share of a lost/mis-promised incentive the installer eats
     "p_brochure": (0.20, 0.45, 0.70),         # share of bids priced off the fact sheet
     "dispute_share": (0.10, 0.30, 0.60),      # share of a brochure over-promise that becomes a concession
-    "hours_saved": (1.0, 3.0, 6.0),           # bid-prep hours per job (no data)
-    "rate_usd_h": (55, 75, 110),              # BLS NYC cost-estimator median ~$40/h, x1.4-2.7 burden
+    "hours_saved": (1.0, 3.0, 6.0),           # of ~42 h commercial bid prep (Cadmus 2024: $4,228 mean, IQR $1.0-6.0k)
+    "rate_usd_h": (75, 100, 120),             # Cadmus 2024 downstate burdened: admin $76, marketing/bid $101, design $109
 }
 
 

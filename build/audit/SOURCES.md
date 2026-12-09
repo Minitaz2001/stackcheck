@@ -30,6 +30,12 @@ engine takes the narrower reading in every mode, including upside. Worth asking 
   Completed" = 19 electric + 6 gas, about 0.37% of the ~6,700 applications, which "prevents participation because there
   could be no pre-installation inspection". This is a lower bound: a job that forfeited knowingly never applies.
   -> `p_early_install` triangular(0.37%, 1.5%, 5%).
+- The survivors the ConEd floor misses: Research Into Action, *Process Evaluation: Existing Facilities Program*
+  (NYSERDA, Feb 2012), s4.2. Among non-participant end users who knew the program (n=55), 25% rated "not aware of the
+  program at the time of installation" a primary or secondary barrier, and 31% "had not installed qualifying
+  equipment". So installing first and losing the incentive is common among people who never apply. It is not an
+  installer-run in-pipeline rate, though: these customers never engaged a program at all, which is why the high end
+  stays at 5% rather than 25%.
 - FlexTech study-before-application: no incidence data. Navigant, *Process Evaluation: FlexTech Program* (NYSERDA,
   2014; PY2011-12 pipeline, 67 qualitative interviews) has no forfeiture count. What it does say: under 2014 rules the
   consultant "may proceed" only once NYSERDA issues the purchase order (App. B-3); initiation "can take a few months or
@@ -59,10 +65,25 @@ utilities); errors are corrected, not forfeited, and an uncorrected application 
   a retrofit rarely raises the assessment 15%. ICAP is worth about $0 to energy-retrofit installers at these sizes;
   the channel is real only for gut renovations.
 
-## labour
+## labour and soft costs
 
-BLS OEWS, cost estimators, New York metro: about $40/h median (May 2025, via Wagedex; 2017 BLS table $38.57 mean).
-Burdened x1.4-2.7 -> `rate_usd_h` (55, 75, 110). Hours saved per bid: no data.
+Cadmus for NYSERDA, *Energy Efficiency and Electrification Soft Costs in the NY Market* (2024; 2019/2021 waves agree):
+- Downstate burdened labor rates (Table A-3/A-8): administrative $76/h, marketing and bid $101/h, design $110/h
+  (BLS NYC cost-estimator median ~$40/h unburdened agrees after the 66% downstate adjustment and overhead).
+  -> `rate_usd_h` (75, 100, 120), up from (55, 75, 110).
+- Commercial bid preparation (Table 35, VRF retrofit, n=69): mean $4,228, IQR $1,012-6,040, i.e. about 10-60 h, mean
+  ~42 h at $101. Building management systems (n=9): mean $8,269. Saving 1-6 h of that on the incentive arithmetic is
+  -> `hours_saved` (1, 3, 6), now a share of a measured total rather than a free guess.
+- Soft-cost multiplier. Cadmus counts installation labor as soft, so it doesn't map one-to-one. Non-install soft
+  costs (design, marketing/bid, permits, QA, hiring) on top of installed cost: VRF $28.4k on $154.2k = 18%; lighting
+  roughly 31% (smaller sample). -> `SOFT` 1.15 -> 1.18. This is also the size of the cap-base ambiguity: if ConEd
+  counts those costs in "project cost for eligible measure(s)", the 50% cap base grows 18-31%, not 15%.
+- Downstate permitting runs more than double upstate (VRF: $10.0k vs $4.6k).
+
+## no numbers, read anyway
+
+NYSERDA *Small Commercial Energy Efficiency Program Market and Process Evaluation* (2014): paperwork described as
+long and tedious for small owners; no cancellation or forfeiture counts (its sample dropped cancelled projects).
 
 ## installer share of a lost incentive
 
