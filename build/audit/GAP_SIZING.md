@@ -56,3 +56,60 @@ annual chance a non-participant has an eligible project tri(.04, .08, .15), anch
 NYPA netting (unverified), the small-site multiplier (pure guess), unlinked fuel records, propensity (analogy, no
 data), and the size haircut for non-participants (selection argument, no data). The single number that would
 collapse most of the band: ConEd's count of accounts >100 kW by service class, from a rate-case filing.
+
+# multifamily (ConEd): the absorption gap
+
+## universe: PLUTO (NYC Open Data 64uk-42ks), queried 2026-12-09
+- lots with 5+ residential units: 74,347 lots / 2.56M units (MN 22.7k/938k, BK 29.1k/680k, QN 12.0k/440k,
+  BX 9.8k/466k, SI 0.7k/33k). Rockaways are PSEG-LI electric, not netted here (small).
+- publicly owned (ownertype C/X/M/O): 5,422 lots / 519k units. NYCHA is NYPA-supplied, so mostly out of ConEd's
+  programs (it had its own scorecard line, $1.6M in 2021).
+- "Hard to Electrify" proxy (built before 1979 and 25+ units or 25k+ sf residential; steam not observable in PLUTO):
+  17,545 lots / 1.48M units, public included. The upper bound for the AMEEP-E hard-to-electrify tier.
+- LL84 (>=25k sf): 29,707 multifamily properties.
+
+## uptake: CED scorecard, ConEd multifamily programs (Clean Heat MF reported elsewhere after 2022)
+| year | spend (ex Clean Heat) | of which AMEEP | AMEEP participants (dwelling units) | market-rate MF participants |
+|---|---|---|---|---|
+| 2023 | $54.9M | $33.9M | ~85k | 2,227 |
+| 2024 | $113.0M | $74.0M | ~146k | 1,275 |
+| 2025 | $64.3M | $33.1M | ~126k | 1,456 |
+Market-rate MF participant counts are "customers": at $16k average they read as buildings or accounts, not units
+(AMEEP's $390 average reads as units). Against ~60-69k private 5+ unit lots that's ~1-5% a year: the thinnest
+penetration anywhere in the portfolio.
+
+## budgets: ConEd 2026-30 Non-LMI plan, Table 5 ($M total spend), + joint LMI plan Table 14 (AMEEP)
+| line | 2026 | 2030 |
+|---|---|---|
+| MF electrification (electric) | 49.0 | 51.0 |
+| MF other EE, electric + gas | 16.0 | 22.7 |
+| MF weatherization, electric + gas | 9.2 | 140.3 |
+| AMEEP (ConEd) | 53.0 | 107.9 |
+| **total** | **127.2** | **321.9** |
+AMEEP's plan is 126k units / 1,618 buildings (2026) rising to 155k / 1,991 (2030): ~$33k a building now, ~$54k later.
+
+## reading
+1. Like for like (non-electrification lines + AMEEP), 2026 is $78M against a 2023-25 average of $77M: on pace.
+   The cliff is 2028-30: $271M a year of non-electrification multifamily money against a $77M historical pace,
+   mostly the new weatherization program ($0.6M → $99M electric, $8.6M → $41M gas) and AMEEP doubling. At flat
+   uptake, ~$150-190M a year of MF budget has no taker by 2030.
+2. Unlike C&I's ~$14M, this isn't money buildings fail to claim. It's money the utility has to find takers for.
+   History says unfilled budget gets swept (2019-21 EE → Clean Heat), or stimulated: the 2026 MF fact sheet already
+   runs Limited Time Offers. So expect richer rates and LTOs in 2028-30: a buyer's market for owners and installers,
+   and a moving rate table, which is exactly the diff-the-manual case.
+3. Market-rate MF has the biggest pool of non-participants (tens of thousands of lots at 1-5% a year). AMEEP-E pays
+   $12-14.4k per unit for full-load electrification (+$2k per end use comprehensive), capped at $1M per project, so a
+   50-unit pre-war building is a ~$0.7-0.9M incentive. A handful of those outweighs the whole C&I non-participant gap.
+   But it's the electrification line, which is rationed (Clean Heat history), so there the value is speed again.
+4. Caveats: Clean Heat MF spend after 2022 isn't in this scorecard, so the electrification line has no historical
+   pace here. AMEEP eligibility needs regulated-affordable status (HPD/DHCR/LIHTC...), and how many private units
+   qualify is unknown; rent stabilization alone probably doesn't qualify (unverified). Participant units are mixed
+   across programs.
+
+## docket hunt (ConEd accounts over 100 kW)
+- Found: ConEd 2025-26 Outreach & Education Plan: 338,445 commercial electric customers (also 160,000 gas and
+  1,555 steam). No demand split. If 3-5% of commercial accounts exceed 100 kW (a national-pattern guess, not
+  sourced), that's 10-17k accounts, consistent with ~4.4k large buildings x multiple tenant accounts.
+- Not downloadable (the DPS case page is JavaScript-only): Case 25-E-0072 electric rate panel exhibits / ECOS
+  billing determinants (customers by SC 9 rate), and the ConEd potential-study appendix in Case 25-M-0248, if one
+  was filed.
