@@ -1,0 +1,36 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                   Page 120 of 141
+
+                      o For Article 321 buildings using the Performance-based Pathway, emissions are calculated using 2030
+                           coefficients.
+
+            iv. Finally, identify an offset purchase amount that is equal to or less than 10% of a building’s unadjusted emissions
+                  limit to be deducted from a building’s actual annual emissions;
+                      o NOTE: minimum purchase is one offset, after which the purchase amount may be in tenths of a tCO2e.
+
+             v. See item 8 below for an example offset purchase calculation.
+
+2. Once the amount of offsets for purchase has been determined, the purchaser visits NYCEEC’s AHRF website to download,
+    fill, sign and submit via email the Offset Purchase Application (the “Application”). The email address for submission is
+    NYCoffsets@nyceec.com.
+
+3. In Part 3 of the Application, multiple buildings can be entered. This is because one owner may purchase offsets for
+    several LL97 covered buildings under a single Application and AHRF wire transfer. Buildings not under the same owner
+    must be on separate Applications.
+             • If multiple buildings choose to submit a combined report without aggregated emissions, where each covered
+                  building submits its own calculations, each building should be listed separately on the Application.
+             • If multiple buildings choose to submit a combined report with aggregated emissions (allowed when the buildings
+                  share energy service, follow the same LL97 compliance pathway, have the same owner, and are on the same or
+                  adjacent tax lots), the maximum offset deduction is 10% of the group’s aggregated emissions limit and the
+                  purchase is treated as one building entry on the Application. The Application must include the BBL(s) as
+                  displayed on the LL97 Reporting Portal – no BIN or street address is required.
+             • Questions about combined reports may be emailed to BEAM_LL97@buildings.nyc.gov.
+
+4. NYCEEC will acknowledge initial receipt of the Application. After NYCEEC has completed due diligence (which may require
+    the purchaser to submit additional/revised information), it will send a confirmation that the Application has been approved
+    and provide wire transfer instructions to complete the offset purchase.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

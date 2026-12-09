@@ -1,0 +1,38 @@
+9
+§ 3. Paragraph (2) of subdivision (c) of section 103-14 of Subchapter C of Chapter 100 of
+Title 1 of the Rules of the City of New York is amended to read as follows:
+(2) The occupancy group for each space in a covered building must be determined
+according to the [property type in] Energy Star Portfolio Manager (ESPM) property type
+as set out in this rule, or any successor ESPM name for such property type, that most
+accurately describes the use of such space during the year for which building emissions
+are reported, provided that the ESPM property types “Other” and “Mixed Use” may not be
+assigned to any portion of a covered building. Such determination must be made by the
+registered design professional preparing the building emissions report.
+§ 4. The opening paragraph of subparagraph (i) of paragraph (3) of subdivision (c) of
+section 103-14 of Subchapter C of Chapter 100 of Title 1 of the Rules of the City of New York is
+amended to read as follows:
+(i) Except as provided in subparagraph (ii) of this paragraph, for the purposes of
+reporting for calendar years 2024 – 2029, the following emissions factors apply to
+the following Energy Star Portfolio Manager [(EPSM)] (ESPM) property types:
+§ 5. Subparagraph (ii) of paragraph (3) of subdivision (c) of section 103-14 of Subchapter
+C of Chapter 100 of Title 1 of the Rules of the City of New York is amended to read as follows:
+(ii) For purposes of reporting for calendar years 2024 and 2025, an owner may
+utilize a building emissions intensity limit for an occupancy group set forth in
+section 28-320.3.1 of the Administrative Code, provided such building emissions
+intensity limit is greater than the emissions factor assigned pursuant to
+subparagraph (i) for the ESPM property type that most accurately describes the
+use of the building or space, as determined in accordance with paragraph (2) of
+this subdivision. Building emissions must be calculated in accordance with either
+this subparagraph or subparagraph (i) of this paragraph, and may not be calculated
+by using a combination of such provisions.
+§ 6. The title of the equation in item 2 of clause b of subparagraph (v) of paragraph (3) of
+subdivision (d) of section 103-14 of Subchapter C of Chapter 100 of Title 1 of the Rules of the
+City of New York is amended to read as follows:
+������������������������
+= (������������������������������������∙������������������������������������)+(������������������������∙������������������������)
+������������������������������������+������������������������
+(Equation [103-14.10] 103-14.11)
+§ 7. The opening paragraph of subparagraph (vi) of paragraph (3) of subdivision (d) of
+section 103-14 of Subchapter C of Chapter 100 of Title 1 of the Rules of the City of New York is
+amended to read as follows:
+

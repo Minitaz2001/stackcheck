@@ -1,0 +1,64 @@
+Table 21: Portfolio- Level Program Participants (Buildings) Plan by Sector and Year by Program Administrator
+
+                                                                               2026            2027     2028            2029     2030     2031           2032            2033           2034     Grand
+                                                                                                                                                                                                 Total
+                                                                            -               -        -               -        -        -
+Program Administrator     Participants (Buildings)                          -               -        -               -        -        -
+                                                                            2,268           2,605    2,893           3,241    4,401    847
+1-4 Family Residential Sub-Portfolio                                        -               13       27              31       46       44                      0               0              0          0
+                                                                            -               70       188             318      627      346                                           -
+NYSERDA                   EmPower+                                          47              562      650             746      1,430    457      -                     -              -           -
+                                                                            -               8        25              12       -        -                                             -
+Multifamily Residential Sub-Portfolio                                       450             319      357             403      464      -        469                   -              -           16,723
+                                                                            1,168           1,267    1,352           1,434    1,527    -                                             -
+NYSERDA                   Housing Agency Partnerships (Direct Injection)    7               23       24              24       25       -        13                    -              -           174
+                                                                            596             343      270             274      281      -
+NYSERDA                   Affordable Multifamily Program Upstate (AMP Up)   -               -        -               -        -        -        292                   -              -           1,841
+                                                                            -               -        -               -        -        -                                             -
+NYSERDA                   Technical Assistance                              -               -        -               -        -        -        164                   -              -           4,056
+                                                                                                                                                                                     -
+NYSERDA                   Affordable New Construction                       2,268           2,605    2,893           3,241    4,401    847      -                     -              -           45
+                                                                                                                                                                                     -
+Con Edison - Electric     Affordable Multifamily Energy Efficiency Program                                                                      -                     -              -           1,993
+
+Con Edison - Gas          Affordable Multifamily Energy Efficiency Program                                                                      -                     -              -           6,748
+
+National Grid - KEDLI     Affordable Multifamily Energy Efficiency Program                                                                      -                     -                          103
+
+National Grid - KEDNY     Affordable Multifamily Energy Efficiency Program                                                                      -                     -                          1,764
+
+General Awareness and Education Sub-Portfolio *                                                                                                 -                     -                          -
+
+NYSERDA                DAC Engagement                                                                                                           -                     -                          -
+
+NYSERDA                General Marketing                                                                                                        -                     -                          -
+
+                  Total LMI Portfolio Participants (Buildings)                                                                                  469                   -                          16,723
+
+Table 22. NYSERDA Portfolio- Level Spending Planned by Budget Category and Year ($)
+
+NYSERDA Spending Incentives & Services                 Tools, Training &    Implementation  Marketing         Labor  Non-Labor Administration EM&V                CRF          Total
+                                                          Replication
+                                                                            3,164,115
+2026                   90,087,624                   2,296,811               11,365,720      179,689     9,359,908 2,100,586                     100,000        1,303,102 108,591,835
+                                                                            12,970,118      2,627,255
+2027                   107,204,982                  5,960,055               14,320,145      2,671,063   14,948,810 3,178,591                    2,080,000 1,789,863 149,155,276
+                                                                            17,646,606      2,719,201
+2028                   135,431,467                  6,027,036               11,206,427      2,729,188   16,711,831 3,611,022                    4,350,000 2,207,764 183,980,301
+                                                                            2,415,020       219,876
+2029                   151,024,221                  4,811,325               0               50,000      17,999,857 3,658,796                    4,675,000 2,419,537 201,628,081
+                                                                            0               0
+2030                   185,608,188                  4,525,321               73,088,152      0           18,551,770 3,418,366                    3,770,000 2,869,426 239,118,865
+                                                                                            11,196,272
+2031                   42,581,456                   2,170,978                                           13,949,869 2,337,480                    3,745,000 925,641        77,136,726
+
+2032                   21,507,150                   478,965                                             9,194,201 978,913                       3,200,000 459,404        38,283,653
+
+2033                   0                            0                                                   0            0                          1,380,000 16,761         1,396,761
+
+2034                   0                            0                                                   0            0                          700,000        8,502     708,502
+
+Total                  733,445,087                  26,270,490                                          100,716,246 19,283,754                  24,000,000 12,000,000 1,000,000,000
+
+                                                                                                                                                                                                 105
+

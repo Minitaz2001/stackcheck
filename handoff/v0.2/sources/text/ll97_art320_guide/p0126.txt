@@ -1,0 +1,35 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                 Page 125 of 141
+
+VI. Mediated resolution
+
+Code language
+
+        1 RCNY §103-14
+
+        (j) Enforcement. (…)
+                  (…)
+                  (3) Mediated resolution.
+                            i. The Department may offer a mediated resolution to an owner not in compliance with the annual building emissions
+                                 limits, provided that the Department shall offer such resolution only where (i) such owner has filed a report pursuant to
+                                 section 28-320.3.7 of the Administrative Code; (ii) such owner has demonstrated good faith efforts…and (iii) such
+                                 resolution would facilitate the building meeting such building’s annual emissions limit.
+                            ii. A mediated resolution is an agreement between the owner and the Department not to bring an enforcement proceeding
+                                 and may provide for terms and conditions determined by the Department, including but not limited to a plan to achieve
+                                 compliance with the building emissions limit set forth in section 28-320.3.1 of the Administrative Code. The terms of
+                                 such agreement may contain such provisions as may be agreed upon by the Department and the owner. The
+                                 Department shall provide guidance with respect to such plan, including examples of appropriate compliance plans.
+                            iii. Such agreement shall provide that an enforcement proceeding will be commenced and civil penalties may be imposed
+                                 for the violation of Article 320 of Title 28 of the Administrative Code where the owner fails to comply with the terms of
+                                 such mediated resolution. Where such agreement covers more than one year, the owner may be subject to an
+                                 enforcement proceeding and civil penalty pursuant to subdivision (h) of this section for each calendar year that such
+                                 owner is not in compliance with the annual building emissions limit during that time period.
+                            iv. A mediated resolution entered into between the department and the owner of a building may be transferred to a
+                                 subsequent owner of such building who consents to such transfer. Failure to comply with the terms of such mediated
+                                 resolution by a subsequent owner who consents to such transfer will result in an enforcement proceeding as set forth in
+                                 subparagraph (iii) of this paragraph.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

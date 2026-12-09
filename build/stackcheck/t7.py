@@ -333,7 +333,8 @@ def main():
     ap.add_argument("--rules", default=None)
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 2))
     a = ap.parse_args()
-    handoff = str(_P(__file__).resolve().parents[2] / "handoff" / "v0.1")
+    from .handoff import handoff_dir
+    handoff = str(handoff_dir())
     t0 = time.time()
     _init(handoff, a.rules)
     enc = _W["enc"]

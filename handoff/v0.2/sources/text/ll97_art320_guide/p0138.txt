@@ -1,0 +1,34 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                   Page 137 of 141
+
+Per 1 RCNY §103-14(i)(2)(iv)(a), a decarb plan must include the following components:
+         1. An ANSI/ASHRAE/ACCA Standard 211 energy audit, as defined in 1 RCNY §103-14(a) based on building size, that is
+             four years old or less on the date of decarb plan submission;
+         2. A detailed inventory of base building energy-using equipment – as per Section 5.1 of ASHRAE 211, excerpted
+             under “additional information” below – showing date of equipment installation;
+         3. Evidence of any ECMs / EEMs that resulted in at least a 10% reduction in building emissions and that were
+             completed on or after January 1, 2013; and
+         4. A list of proposed alterations and O&M changes to achieve timely LL97 compliance, with each item showing its
+             completion timeline, projected emissions reduction, and details on how it will be paid for.
+
+The timeline may need to be broken up into several components. One component would be a graph illustrating carbon
+emissions reduction over time – starting at present-day, stepping down through each LL97 reporting period, and finally reaching
+net zero by 2050. The graph should show the emissions reduction effect of individual EEMs; for example, in a bar chart, each
+bar could be subdivided into sections that each correspond to an EEM. A good example of how to visualize such information is
+the online LL97 Carbon Emissions Calculator tool by Building Energy Exchange.
+
+Another component of the timeline would show financing over time, i.e. funding available at any given moment minus the net
+implementation cost (i.e. utility incentives and government tax breaks are deducted) of the EEMs underway at that moment.
+This could be two separate graphs: one showing EEMs that are paid for out of a constantly modulating CapEx budget; the other
+showing EEMs that are paid for out of a fixed annual O&M, or operating expenses (“OpEx”), budget. Cost savings associated
+with the EEMs would be factored in, along with other relevant factors such as inflation, interest rates, compliance penalties,
+etc. And to illustrate why certain EEMs are practically feasible but not recommended for implementation in this particular
+building, alternate financing timelines can be shown – for example, a timeline showing that the payback period for window
+replacement is excessive.
+
+One suggestion for organizing the decarb plan is to use the following chapter headings:
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

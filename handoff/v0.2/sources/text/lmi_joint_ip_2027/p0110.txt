@@ -1,0 +1,28 @@
+Table 28: NYSERDA 1 -4 Family Residential EmPower+ (Moderate Income) Budget and Benefit Breakdown
+
+NYSERDA 1-4 Family Residential                        2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+EmPower+ - Moderate Income
+Program Budget Plan ($ 000s)                           6,482     8,643     8,643     8,643     8,643     2,161           0         0         0  43,213
+Incentives & Services                                  5,919     7,395     7,395     7,395     7,641     1,910           0         0         0  37,655
+Implementation                                                                                                           0         0         0    3,955
+Marketing                                                 303       851       851       851       879       220          0         0         0
+Tools, Training & Replication                              19        50        50        50        51        13          0         0         0      232
+Non-Program Budget Plan ($ 000s)                          241       347       347       347        71        18       708        72        36     1,372
+Admin - Labor                                             659    1,126     1,376     1,472     1,465     1,073        471          0         0    7,987
+Admin - Non-Labor                                         479       765       856       922       950       714        50          0         0    5,157
+EM&V                                                      108       163       185       187       175       120       164        71        36
+Cost Recovery                                                       106       223       239       193       192        24          1         0      987
+Annual MMBtu-e Energy Savings (000s)                         5       92       113       124       147        47          0         0         0    1,229
+Annual MWh Savings                                         67        29        29        29        29                    0         0         0
+Annual MMBtu Savings                                       30                                                  7         0         0         0      614
+Lifetime MMBtu-e Energy Savings (000s)                                 0         0         0         0         0         0         0         0      151
+Lifetime MWh Savings                                         0       28        28        28        28          7         0         0         0
+Lifetime MMBtu Savings                                     29       822       822       822       822       205          0         0         0         1
+Participants (Dwelling Units)                             864                                                  1         0         0         0      149
+Effective Useful Life: 28.8 years (gas) | 28.8 years                   3         3         3         3      203                                   4,356
+(electric)                                                   8      812       812       812       812       372                                       20
+                                                          836    1,492     1,492     1,492     1,492                                              4,288
+                                                       1,119                                                                                      7,459
+
+                                                                                                                                                          109
+

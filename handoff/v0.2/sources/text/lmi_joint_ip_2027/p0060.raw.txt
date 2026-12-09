@@ -1,0 +1,42 @@
+59
+determine any needed changes to the measure details. The program will also incorporate changes made in
+the NYS Technical Resources Manual that impact measure eligibility and/or requirements.
+Table 16. Measure Eligibility Categorization
+Measure Category Measure Example (Not Exhaustive)
+Building Envelope Insulation - Attic Cavity; Insulation - Wall; Window
+Replacement; Air Sealing Package
+Other/Gas & Electric
+Energy Efficiency
+Thermostatic Radiator Valves; Pipe Insulation; Refrigerators;
+Boiler/Furnace Tune Up
+Building Electrification Air Source Heat Pump; Heat Pump Water Heater; Ground Source
+Heat Pump
+3.4.5. Incentive Structure
+AMP Up offers concierge service and end-use incentives described above. Concierge services are
+provided at no cost to the building owner for approved scopes of work up to a cap. The end-use incentives
+are provided on a dollar-per-dwelling-unit basis and those incentive levels are based on the proposed
+measure types (prescriptive, weatherization, electrification or deep energy retrofits) in the scope of work.
+The incentives will be approved when the scope of work is approved. The aggregate project level
+incentives will be capped at 85 percent of the overall project costs for Low Rise Pathway projects and at
+70 percent for Larger Buildings Pathway projects.
+Comprehensive multifamily projects often span multiple years from application to project completion. To
+alleviate building owners or contractors carrying the burden of those total costs until the project is
+completed, NYSERDA offers payments associated with project milestones. Payments are issued at three
+project milestones: once the scope of work or proposed measures is approved, midpoint construction, and
+construction completion.
+3.4.6. Electrification
+The Commission authorized LMI Program Administrators to allocate up to 15 percent of LMI program
+budgets to support building electrification. As noted in the AMEEP Section 3.3.8 above, electrification in
+the existing affordable multifamily sector presents unique challenges for customers stemming from
+economic and institutional barriers. Examples include limited cash reserves and increased operating costs
+when switching from natural gas heating systems.
+NYSERDA’s AMP Up electrification offer adheres to principles outlined in the LMI Order by:
+• Requiring that buildings are weatherized and/or have undertaken necessary energy efficiency
+upgrades prior to the installation of building electrification measures.
+• Focusing on energy affordability by targeting conversion of delivered fuel customers and assessing
+energy affordability implications of building electrification installations prior to project approval (i.e.,
+not approving electrification measures when the TA analysis indicates that energy costs are expected
+to increase).
+• Expecting compliance with existing housing agency regulations (e.g., no heating cost shift to tenants)
+and reasonably demonstrating that operating costs will not increase post installation.
+

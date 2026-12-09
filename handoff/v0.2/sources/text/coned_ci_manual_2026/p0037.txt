@@ -1,0 +1,52 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+
+8.0 Glossary Acronyms & Abbreviations
+
+Building Automation Systems: The BAS/BMS comprises both hardware and software that provides complete
+integration of a building’s HVAC systems. The BAS/BMS can continuously and automatically monitor and
+through control of the HVAC mechanical and refrigeration systems—maintain desired ambient temperature,
+static pressure, relative humidity, indoor air quality, and energy management.
+
+Certificate of Insurance: A Certificate of Insurance (COI) is a document that verifies the existence and
+specifics of an insurance policy, commonly used in business settings to show proof of coverage to third parties.
+
+Custom Path: A project that includes custom measures. Custom measures are eligible measures that are not
+listed in the New York State Technical Resource Manual (TRM). Custom calculations are required to determine
+the amount of energy saving and incentive amount.
+
+Effective Useful Life: How long an energy efficiency measure is expected to remain effective before it needs
+to be replaced.
+
+Eligible Customer: Con Edison customer who has a commercial account for an existing commercial building
+with an average demand greater than 100K kW for electric or eligible gas account.
+
+Energy Conservation Measure: A technology or control strategy implemented to reduce energy consumption
+in a building or facility.
+
+Heating, Ventilation & Air Conditioning: HVAC is an integrated system or set of systems designed to control
+the temperature, humidity, airflow, and air quality within indoor spaces.
+
+Incentive Cap: The maximum incentive an energy efficiency measure or project is eligible to receive through
+the Commercial and Industrial Energy Efficiency Program.
+
+Measurement & Verification: A process used to quantify the energy savings resulting from energy
+conservation measures (ECMs). M&V is employed when projects involve high uncertainty in savings, new or
+unique technologies, or complex implementations. Its primary goal is to reduce program risk by providing
+accurate savings estimates through detailed metering and data collection.
+
+New York State Research and Development Authority: A New York State public-benefit corporation
+established in 1975. NYSERDA offers objective information and analysis, innovative programs, technical
+expertise, and support to help New Yorkers increase energy efficiency, save money, use renewable energy,
+and reduce reliance on fossil fuels.
+
+Non-Wires Solutions (NWS) Adder Incentive Program: Con Edison’s NWS program offers incentives for
+energy efficiency, storage, and advanced technologies in select neighborhoods to defer traditional infrastructure
+upgrades and enhance electric system reliability.
+
+2026 Version 1.1                                                            Page 37 of 42
+
+                  Con Edison Commercial & Industrial Energy Efficiency and
+                                          Electrification Program
+
+                                        Commercial@coned.com
+

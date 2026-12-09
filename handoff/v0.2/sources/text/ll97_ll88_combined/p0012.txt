@@ -1,0 +1,38 @@
+Critical facility. A critical facility means a facility the operation of which is critical to human life or
+safety, such as a hospital, dialysis clinic, or a facility that manufactures vaccines.
+
+Energy audit. An energy audit is a systematic process of identifying and developing modifications
+and improvements of the base building systems, including but not limited to alterations of such
+systems and the installation of new equipment, insulation, or other generally recognized energy
+efficiency technologies to optimize energy performance of the building and achieve energy
+savings.
+
+         For buildings 50,000 square feet and greater, such process shall not be less stringent than
+         the Level 2 energy audit in accordance with ANSI/ASHRAE/ACCA Standard 211-2018 –
+         Standard for Commercial Building Energy Audits.
+
+         For buildings below 50,000 square feet, such process shall not be less stringent than the
+         Level 1 energy audit in accordance with ANSI/ASHRAE/ACCA Standard 211-2018 –
+         Standard for Commercial Building Energy Audits.
+
+Gross floor area. Gross floor area is the total area in square feet of all floors and spaces in a
+covered building, as measured between the exterior surfaces of the enclosing fixed walls. Gross
+floor area includes vent shafts, elevator shafts, flues, pipe shafts, vertical ducts, stairwells, light
+wells, basement space, cellar space, mechanical/electrical rooms, and interior parking. Gross
+floor area does not include unroofed courtyards or unroofed light wells. For atria, gross floor area
+only includes the area of atrium floors. For the purposes of calculating gross floor area in tenant
+spaces, interior demising walls should be measured to the centerline of the wall.
+
+Qualified energy auditor. The term qualified energy auditor means a person who holds one of
+the following credentials in good standing:
+
+    (i) Certified Energy Manager (CEM), certified by the Association of Energy Engineers
+              (AEE);
+
+    (ii) Certified Energy Auditor (CEA), certified by AEE;
+    (iii) Certified Measurement and Verification Professional (CMVP), certified by AEE;
+    (iv) High Performance Building Design Professional (HBDP), certified by ASHRAE;
+    (v) Building Energy Assessment Professional (BEAP), certified by ASHRAE;
+
+                                                                      7
+

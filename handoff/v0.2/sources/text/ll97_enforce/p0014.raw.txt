@@ -1,0 +1,18 @@
+THE LL97 COVERED BUILDINGS LIST (CBL)
+▪If the gross square footage of the buildings on the lot is greater
+than 50,000 square feet, all buildings on the lot are covered
+buildings
+14
+Building 1
+(26,000 GSF –
+Covered)
+Building 2
+(15,000 GSF – Covered)
+Building 3
+(10,000 GSF –
+Covered)
+Total GSF on lot = 51,000
+51,000 > 50,000
+All buildings on lot
+are covered.
+

@@ -1,0 +1,53 @@
+requested at the discretion of the applicable Utility, with administrative support from the IC, and must be made
+available upon request.
+
+   8.1. Acceptable Documentation for Project Costs
+
+Invoices, AIA documents or progress payments are acceptable documentation for reporting project costs
+provided they include sufficient details such as itemized costs. See Section 8.2 on general invoice
+requirements, eligible costs, and notes on AIA documents.
+
+Contracts, budget estimates, purchase orders, job orders, and cost proposals are not accepted as substitutes
+for an invoice or progress payment. These documents do not serve as proof of paid installation costs.
+However, such documents can be used to support an invoice or progress payment that lacks sufficient detail –
+such as missing scope of work or project location – if the invoice can be clearly and directly mapped back to
+the original contract, estimate, or proposal, subject to Utility review and approval.
+
+   8.2. Invoicing Requirements
+
+ Project costs submitted to the program are subject to the Utilities’ review and may be capped for
+ incentive calculations at the Utilities’ sole discretion.
+
+General Requirements and Guidelines for Invoice Submissions
+      • Include the invoice date.
+      • Clearly reference the project, including the project address, and ensure all items correspond to
+           the approved scope of work. Any scope changes must be submitted for review and approval by
+           the applicable Utility, with support from the IC.
+      • Each line item must include a brief description. For example, include the equipment tag for an
+           air handler as “AHU 13B”, quantity and/or make and model number.
+      • To be considered eligible, costs associated with projects must directly contribute to the physical
+           implementation, installation, testing and/or commissioning of the submitted project.
+      • Include only eligible costs, meaning those that directly support the physical implementation,
+           installation, testing, or commissioning of the submitted project.
+      • Ensure the final version matches the invoice provided to the customer and aligns with the
+           Statement of Completion. If the amounts differ, clearly explain the reason (e.g., if the customer
+           version includes Program ineligible costs).
+           For custom projects that are part of a larger overall job, submit invoice(s) that isolate and
+           clearly identify the specific project description and elements, and costs that apply to the
+           program.
+
+Table 13: Eligible Project Costs
+
+      Eligible Costs                                         Description
+
+Startup Testing and   Costs directly related to the initial testing and commissioning of equipment or
+Commissioning         systems to ensure they are functioning correctly and meet project
+                      specifications are eligible. This includes activities necessary to bring the
+Mobilization          system online and confirm operational readiness.
+                      Costs incurred to prepare and transport labor, equipment, and materials to the
+                      project site are eligible. This may include site setup, temporary facilities, and
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 36 of 52
+

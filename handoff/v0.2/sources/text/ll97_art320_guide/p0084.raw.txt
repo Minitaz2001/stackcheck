@@ -1,0 +1,18 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 83 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+2. BC requirements for EV charging stations, including electrical capacity and minimum number, are listed here. NYC zoning
+allowances for EV charging stations are listed here.
+3. Financial incentives, best practices, and other info for EV charging installations are listed on NYSERDA’s website here.
+2. Cell towers – additional information
+1. For the initial compliance period (CY2024-29), electricity consumed by cell tower equipment may be excluded from a
+building’s total electricity use where:
+a. Such equipment provides service that is open and utilized by the public;
+b. Such equipment is sub-metered; and
+c. The building owner provides a report (guidance forthcoming) to the Department describing such equipment and its
+annual energy usage .
+2. Lots containing cell towers are generally designated on the DOF Property Information Portal (tax map) with the letter “R”.
+The R stands for Real Estate of Utility Corporation (“REUC”), which covers entities that are owned by utilities.
+

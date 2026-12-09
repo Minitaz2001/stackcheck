@@ -1,0 +1,53 @@
+• Applications must provide a justification for the NYSERDA cost-share request based on site-specific facility
+     descriptions and existing conditions, along with the potential solutions that will be investigated.
+
+• Projects must develop an energy use baseline based on existing site information and equipment operation.
+
+• Analysis that ensures adequate ventilation and filtration, that is compliant with applicable code requirements and
+     building system best practices, is encouraged.
+         o P-12 Priority Districts and Public Schools or Boards of Cooperative Educational Services (BOCES) Located in a
+               Disadvantaged Community: Studies and planning services that include building envelope and/or HVAC systems
+               are required to evaluate the impacts on infectious disease transmission related to the envelope and/or HVAC
+               improvements and the optimal strategies for mitigating infectious disease transmission in accordance with the
+               current ASHRAE Epidemic Task Force Core Guidance or ASHRAE Standard 241 (Control of Infectious Aerosols).
+
+• Project deliverables shall identify and quantify estimated energy impacts including savings expected as a result of all
+     evaluated measures.
+         o Rule of thumb assumptions and percentage savings calculations are not acceptable.
+         o Calculations used to quantify energy or carbon impacts must be based on site-specific existing conditions and
+               utility data. The calculations must be deemed satisfactory by NYSERDA staff, or the project may receive a reduced
+               cost-share or may not be reimbursed by NYSERDA.
+
+• Projects are required to evaluate climate resiliency components including flood-protection considerations to prevent
+     damage to and maintain operation of critical infrastructure. The project Scope of Work must include a Task for climate
+     resiliency which adheres to the requirements provided in the FlexTech Scope of Work Template
+     (https://www.nyserda.ny.gov/flextech-documents).
+
+• All final reports must adhere to the appropriate FlexTech Final Report Requirements:
+    www.nyserda.ny.gov/All-Programs/FlexTech-Program/FlexTech-Documents-and-Resources
+
+• NYSERDA is not committed to cost-sharing a project identified in an application until a Purchase Order (PO) is
+     issued. The commencement of work covered by the FlexTech Program by the FlexTech Consultant, the Independent
+     Service Provider or Customer prior to the issuance of a PO is at their own risk.
+
+• Completed FlexTech studies lacking recommended energy efficiency or process improvement opportunities or
+     quantified energy or carbon savings may receive a reduced cost-share or may not be reimbursed by NYSERDA.
+
+• NYSERDA reserves the right to add or modify technical assistance services areas and the associated cost-share from
+     0-100%. Funds may be used for technical assistance only and may not be used toward implementation, equipment
+     purchase (except for eligible metering expenses), or any labor costs outside of the technical assistance effort. At its
+     sole discretion, NYSERDA may limit the cost share associated with a study.
+
+• Travel costs are limited to 3% of the total project cost.
+
+• Unless otherwise negotiated, all work funded under this program must be completed within two (2) years of issuance
+     of the PO.
+
+• FlexTech provides cost-sharing for existing buildings. Facilities must be in operation for more than one year to be
+     eligible for funding under this solicitation, with the exception of select thermal energy network studies.
+
+• All service providers may be limited to five (5) open applications at any given time until they have demonstrated the
+     ability to meet program requirements and produce technically sound analysis. NYSERDA reserves the right to stop
+     accepting and/or cancel existing applications from service providers whose draft deliverables have unresolved and
+     significant deficiencies that have not been satisfactorily addressed through multiple rounds of technical review.
+

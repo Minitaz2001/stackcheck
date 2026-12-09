@@ -1,0 +1,33 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                 Page 138 of 141
+
+               • Executive Summary
+               • Facility Description
+               • Historical Energy Use and Emissions
+               • Interim Targets (2024-29 reporting period, 2030-34 reporting period, net zero by 2050)
+               • Recommendations
+               • Timeline
+               • Financing Plan
+               • Equipment Inventory
+               • Project Summary Spreadsheet
+
+Progress checks on decarb plans are due by May 1, 2027 and May 1, 2028 – the first check to substantiate that the building has
+completed work to bring its emissions in line with its 2024-29 emissions limit, and the second check to verify that there exist
+Department-approved work filings whose scope will bring the building in line with its 2030-34 emissions limit. If a building does
+not achieve results that are in line with its submitted decarb plan, it may become subject to retroactive penalties.
+
+Decarbonization plan – additional information
+
+        1. Fugitive emissions reduction is not yet explicitly addressed by LL97 but can be part of a decarb plan. It includes such
+            actions as: eliminating the use of refrigerant with positive global warming potential (“GWP”); fixing leaks in fuel gas, fire
+            suppression, and/or refrigerant piping; capturing produced aerosols such as smoke, dust, sulfates and nitrates (SOx and
+            NOx); eliminating production of aerosols; and calibrating industrial equipment/processes to mitigate the release of GHG.
+
+        2. The LL97 decarb plan requires an ASHRAE 211 Level 2 energy audit for buildings 50,000 sf or larger because that is the floor
+            area threshold for a covered building under LL87 (as outlined in §28-308.1), where a Level 2 energy audit is standard.
+            Buildings not covered under LL87, i.e. those smaller than 50,000 sf, only require a Level 1 energy audit for the LL97 decarb
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

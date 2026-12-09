@@ -1,0 +1,27 @@
+{
+ "pairs": 5000,
+ "by_kind": {
+  "random": {
+   "skipped": 764,
+   "ok": 413,
+   "rose": 5
+  },
+  "sequence": {
+   "ok": 1176,
+   "rose": 114
+  },
+  "forget+": {
+   "skipped": 472,
+   "ok": 702,
+   "rose": 121
+  },
+  "forget": {
+   "ok": 1114,
+   "rose": 119
+  }
+ },
+ "violations": 0,
+ "errors": 0,
+ "first": [],
+ "seconds": 8.1
+}

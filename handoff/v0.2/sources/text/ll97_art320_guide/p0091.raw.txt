@@ -1,0 +1,30 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 90 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+V(A). Beneficial electrification
+Code language
+§28-320.2 Advisory board. There shall be an advisory board convened…to provide advice and recommendations…to effectively reducing
+greenhouse gas emissions from buildings. Such recommendations shall include, but not be limited to:
+1. A report [that] shall include, but not be limited to: (…)
+1.2. A methodology that includes…credit for beneficial electrification…
+Local Law 97 Advisory Board Report
+3.0 Maximizing emissions reductions
+3.4 Incentivize Beneficial Electrification
+Beneficial electrification - or the use of high efficiency electrical equipment to replace direct fossil fuel use or very low efficiency
+electric equipment - is a key strategy in the push to decarbonize buildings. The Advisory Board recommends that as early as
+possible, the City make beneficial electrification a central component of LL97 implementation to reduce overall emissions in the
+short term, accelerate equipment development and manufacturing, and expand the labor market needed to install and maintain
+this equipment in the medium to long term. The Board’s recommendation supporting electrification and LL97 compliance
+considers simple and complex installations:
+• Deemed credit: credit simple installations with equipment under 100 tons of capacity, based on the capacity of the
+equipment.
+• Measured credit: credit complex installations of equipment over 100 tons of capacity, based on measured energy
+consumption.
+For equipment installed prior to January 1, 2027, the Advisory Board recommends that the beneficial electrification credit could be
+double either the capacity or actual savings, as applicable. For equipment installed on or after January 1, 2027, credit could equal
+the deemed or actual savings, as applicable. To qualify, equipment should have a Coefficient of Performance (COP) of 1.5 or
+higher, at 5 degrees Fahrenheit. As there was much debate on the COP, this value should be carefully monitored and adjusted as
+the market for heat pumps matures and availability increases.
+

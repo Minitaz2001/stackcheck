@@ -1,0 +1,55 @@
+6
+The Department’s authority for these rules is found in sections 643 and 1043(a) of the New York
+City Charter, Article 320 of Chapter 3 of Title 28 of the New York City Administrative Code, and
+Article 208 of Chapter 2 of Title 28.
+New material is underlined.
+[Deleted material is in brackets.]
+“Shall” and “must” denote mandatory requirements and may be used interchangeably in the rules
+of the Department, unless otherwise specified or unless the context clearly indicates otherwise.
+Section 1. Subdivision (a) of section 103-14 of Subchapter C of Chapter 100 of Title 1 of
+the Rules of the City of New York is amended to amend the definition of “gross floor area” and
+add new definitions in alphabetical order to read as follows:
+Beneficial electrification: “Beneficial electrification” means the installation and use of energy
+efficient electric-based heating, cooling and domestic hot water systems to displace the use of
+fossil fuel sources (e.g., fuel oil, natural gas, district steam) and/or less efficient electric-based
+heating systems. Qualifying equipment shall have a minimum efficiency as determined based on
+the reference test procedure associated with the equipment as follows:
+Equipment Type Minimum Efficiency Test Procedure
+Service hot water heat pumps
+with max current 24A at 250 V
+NA
+10 CFR Part 430, Subpart B, Appendix
+E; or
+other test procedure approved by the
+Department.
+Service hot water heat pumps with
+Input capacity > 12kW and ≤ 50kW
+NA
+AHRI 1300-2013; or
+ASHRAE 118.1-2012; or
+10 CFR Part 431.106, Subpart G,
+Appendix E; or
+other test procedure approved by the
+Department.
+Unitary heat pump equipment – air
+source only
+> 1.5 COP @ 5°F
+outdoor dry bulb
+(maximum heating
+capacity)
+AHRI 210/240-2023, or
+AHRI 340/360-2022, as applicable
+Variable refrigerant flow (VRF)
+multi-split heat pump – air source
+only
+AHRI 1230-2021
+Packaged terminal heat pumps AHRI 310/380-2017
+Single package vertical heat pumps
+AHRI 310/380-2017, or
+AHRI 390-2021, as applicable
+Note: Equipment and systems not listed in the table that otherwise meet the definition of
+beneficial electrification shall have a coefficient of performance (COP) for the system
+equivalent to greater than 1.5 when the outdoor dry bulb temperature is 5°F or lower,
+where the COP of the system is calculated based on the energy required for all parts of
+the system to deliver the peak capacity.
+

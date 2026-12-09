@@ -1,0 +1,38 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 73 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+ESPM Category ESPM Property Type BC Occupancy Group Suggested Property Type
+Banking/financial services
+Bank Branch B
+Financial Office B
+Education
+Adult Education B
+College/University B
+K-12 School E
+Pre-school/Daycare I-4
+Vocational School B
+Other - Education tbd
+Entertainment/public
+assembly*
+Aquarium A-3 Museum
+Bar/Nightclub A-2 Restaurant
+Bowling Alley A-3
+Casino A-2 Social/Meeting Hall
+Convention Center A-3 Social/Meeting Hall
+Fitness Center/Health Club/Gym A-3
+Ice/Curling Rink A-4 Fitness Center/Health Club/Gym
+Indoor Arena A-4 Fitness Center/Health Club/Gym
+Movie Theater A-1
+Museum A-3
+Performing Arts A-1
+Race Track A-5 Fitness Center/Health Club/Gym
+Roller Rink A-4 Bowling Alley
+Social/Meeting Hall A-3
+Stadium (Closed) A-4 Fitness Center/Health Club/Gym
+Stadium (Open) A-5 Fitness Center/Health Club/Gym
+Swimming Pool A-4 Fitness Center/Health Club/Gym
+Other - Entertainment/Public Assembly tbd
+Other - Recreation tbd
+

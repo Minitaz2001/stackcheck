@@ -28,7 +28,8 @@ from .z3enc import EDGE, FALSE, SV, TRUE, Encoder, boolv, num
 
 GRID = ["0", "0.01", "0.25", "0.5", "0.6", "0.75", "0.99", "1"]
 SHARE_LEAVES = ("scope_share", "commercial_share_of_mixed_use")
-HANDOFF = Path(__file__).resolve().parents[2] / "handoff" / "v0.1"
+from .handoff import handoff_dir
+HANDOFF = handoff_dir()
 
 
 # ---------------------------------------------------------------------------

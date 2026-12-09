@@ -23,7 +23,8 @@ import yaml
 
 from .solve import Solver
 
-HANDOFF = Path(__file__).resolve().parents[2] / "handoff" / "v0.1"
+from .handoff import handoff_dir
+HANDOFF = handoff_dir()
 
 LINES = [  # program dollar lines: the three rules STK-TOT-001 sums
     ("ConEd C&I incentive", "CE-PAY-001"),

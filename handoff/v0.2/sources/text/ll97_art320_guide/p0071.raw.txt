@@ -1,0 +1,25 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 70 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+have higher emissions factors than “Retail Store”, so they can be broken out as “Food Sales”, “Restaurant”, etc. instead of
+being lumped in with other retail tenants.
+ESPM property type boundaries may or may not line up with BC occupancy group divisions as listed on the TCO/CO. Multiple
+occupancy groups on a floor can be consolidated under one ESPM property type if their energy use pattern is similar, and
+conversely one occupancy group with multiple energy use patterns can be broken out into multiple ESPM property types.
+Note that a single building typology may fall under several ESPM property types depending on its physical configuration.
+Temporary emergency housing comes in many different forms, so the property type(s) chosen for LL97 reporting should reflect
+the energy use patterns of the space; “Hotel”, “Residence Hall/Dormitory”, or “Multifamily Housing” could all potentially apply.
+Selecting ESPM categories – additional information
+1. The ESPM property types of “Mixed use” and “Other (unspecified)” are not allowed for LL97 reporting because they are not
+specific enough. Similarly, no floor area within a building should be unassigned, including vacant space.
+2. For CY2024 and CY2025 reporting years only, BC occupancy groups are allowed to be used to determine emissions limits if
+it can be demonstrated that the limits calculated using BC occupancy groups are higher than the limits calculated using
+ESPM property types – in other words, the more lenient emissions limit applies. GFA allocations between differently-
+categorized spaces may vary between the two approaches, as discussed above; however one approach must be used for a
+single building (BC occupancy limits may not be mixed with ESPM limits).
+3. If it is unclear which property type applies to a space, there are official ESPM definitions and use details for each property
+type on the Energy Star website, along with an FAQ. Whenever ESPM guidance conflicts with Department guidance,
+Department guidance governs.
+

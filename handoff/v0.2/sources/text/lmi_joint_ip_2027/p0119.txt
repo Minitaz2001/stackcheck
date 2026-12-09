@@ -1,0 +1,62 @@
+Table 39: Sum of Utility Incentives and Services Budget
+
+Sum of Incentives & Services Budget                                            Year
+
+Sub-Program      PA                           2026             2027  2028            2029                2030  Grand Total
+                                                   -   $1,139,468                                 $4,325,895    $10,015,942
+Electrification  Con Edison                        -   $1,139,468    $1,777,570 $2,773,009        $4,325,895    $10,015,942
+                                                      $13,555,669                               $23,433,562     $79,334,725
+Electrification Total                 $7,122,020                     $1,777,570 $2,773,009                        $2,571,141
+                                          $76,729        $581,831                                   $678,091    $11,469,485
+                 Con Edison                            $2,385,051    $16,027,726 $19,195,747      $2,874,928    $93,375,351
+                                        $557,341      $16,522,552                               $26,986,581
+Other EE         KEDLI                $7,756,091      $55,877,999    $596,962        $637,527   $69,683,851    $287,381,177
+                                     $36,277,303       $2,826,268                                 $3,194,749    $12,920,219
+                 KEDNY                                $15,193,768    $2,815,610 $2,836,555      $12,352,032     $61,513,451
+                                        $852,752      $73,898,035                               $85,230,631
+          Other EE Total             $10,083,184      $91,560,055    $19,440,298 $22,669,829   $116,543,107    $361,814,847
+                                     $47,213,239                                                               $465,206,140
+                 Con Edison          $54,969,330                     $60,577,897 $64,964,127
+
+Weatherization   KEDLI                                               $2,966,051 $3,080,399
+
+                 KEDNY                                               $11,860,977 $12,023,490
+
+Weatherization Total                                                 $75,404,925 $80,068,017
+
+          Grand Total                                                $96,622,793 $105,510,855
+
+Table 40: Utility Direct Savings Targets (LMMBtu-e)
+
+Sum of Direct Savings Target (LMMBtu-e)                                        Year
+
+Sub-Program            PA                       2026         2027    2028            2029             2030     Grand Total
+                                         -            29,313                                   98,932          238,170
+Electrification        Con Edison        -            29,313         43,970          65,955    98,932          238,170
+                                         1,937,325    2,601,260                                3,541,966       14,104,471
+          Electrification Total          14,123       42,544         43,970          65,955    72,912          261,955
+                                         334,440      661,120                                  666,220         2,970,180
+                       Con Edison        2,285,888    3,304,924      2,857,616 3,166,305       4,281,098       17,336,606
+                                         10,852,316   8,670,798                                9,692,431       47,684,110
+                       KEDLI             54,148       288,699        63,947          68,428    242,864         1,043,018
+                                         1,496,340    1,493,540                                883,280         5,581,380
+Other EE               KEDNY             12,402,803   10,453,037     651,640         656,760   10,818,575      54,308,508
+                                         14,688,691   13,787,275                               15,198,606      71,883,284
+                 Other EE Total                                      3,573,202 3,891,493
+
+                       Con Edison                                    9,085,168 9,383,397
+
+                       KEDLI                                         223,924         233,384
+
+Weatherization         KEDNY                                         848,320         859,900
+
+          Weatherization Total                                       10,157,412 10,476,681
+
+                 Grand Total                                         13,774,584 14,434,128
+
+National Grid has increased its lifetime program targets from the PSC Authorized LMI Portfolio Savings Target for 2026-2030 in KEDNY.
+National Grid expects to attain greater than the originally projected savings because of increased uptake of Strategic building envelope measures
+with longer Effective Useful Life (EUL) than other gas energy efficiency offerings.
+
+                                                                                                                              118
+

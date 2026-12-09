@@ -1,0 +1,18 @@
+ARTICLE 320 PENALTIES
+
+▪ Penalty for Failure to Comply with Emissions Limits
+   ▪ “Such penalty shall be an amount equal to the difference between the building
+
+        emissions limit established for a calendar year and the actual emissions
+        reported for such calendar year in the building emissions report, multiplied by
+        $268.”
+
+2024 Annual Emission 2024 Emissions Limit   Difference Between                     Penalty
+                                           Actual Emissions and                  $59,723.80
+[tCO2e]  [tCO2e]                                                 Multiplier ($)
+                                               Emissions Limit         268
+1371.53  1148.68
+                                           222.85
+
+                                                                                             33
+

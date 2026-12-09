@@ -1,0 +1,39 @@
+12
+8. For spaces classified as occupancy group R-1: multiply the building emissions intensity
+limit of 0.00526 tCO2e/sf by the corresponding gross floor area (sf);
+9. For spaces classified as occupancy groups R-2: multiply the building emissions intensity
+limit of 0.00407 tCO2e/sf by the corresponding gross floor area (sf);
+10. For spaces classified as occupancy groups S and U: multiply the building emissions
+intensity limit of 0.00110 tCO2e/sf by the corresponding gross floor area (sf).
+§ 28-320.3.2.1 Greenhouse gas coefficients of energy consumption for calendar years 2030
+through 2034. For the purposes of calculating the annual building emissions of a covered
+building in accordance with this section, the amount of greenhouse gas emissions attributed to
+particular energy sources shall be determined by the commissioner and promulgated into rules of
+the department by no later than January 1, 2023. The commissioner shall consult with the advisory
+board required by this article to develop such greenhouse gas coefficients for utility electricity
+consumption. When developing such coefficient, the commissioner shall consider factors
+including, but not limited to, the best available New York state energy research and development
+authority and State Energy Plan forecasts for Zone J for the end of the compliance period and
+beneficial electrification.
+§ 28-320.3.4 Building emissions limits for calendar years 2035 through 2050. No later than
+January 1, 2023, the commissioner shall establish by rule annual building emissions limits and
+building emissions intensity limits applicable for calendar years 2035 through 2039 and building
+emissions limits and building emissions intensity limits applicable for calendar years 2040
+through 2049. Such limits shall be set to achieve an average building emissions intensity for all
+covered buildings of no more than 0.0014 tCO2e/sf/yr by 2050.
+§ 28-320.3.5 Building emissions limits on and after calendar year 2050. No later than January 1,
+2023 the commissioner shall establish by rule annual building emissions limits and building
+emissions intensity limits applicable for calendar years commencing on and after January 1, 2050.
+Such limits shall achieve an average building emissions intensity for all covered buildings of no
+more than 0.0014 tCO2e/sf/yr.
+§ 28-320.3.6 Deductions from reported annual building emissions. The department may
+authorize a deduction from the annual building emissions required to be reported by an owner
+pursuant to section 28-320.3 where the owner demonstrates the purchase of greenhouse gas
+offsets or renewable energy credits, or the use of clean distributed energy resources, in
+accordance with this section.
+§ 28-320.6.1 Deductions from reported annual building emissions for renewable energy credits.
+A deduction from the reported annual building emissions shall be authorized equal to the number
+of renewable energy credits purchased by or on behalf of a building owner, provided (i) the
+renewable energy resource that is the source of the renewable energy credits is considered by the
+New York independent system operator to be a capacity resource located in or directly deliverable
+

@@ -1,0 +1,36 @@
+13
+ii. must be separately metered or sub-metered by the owner in a manner
+that produces auditable data aligned with the reporting year; or
+iii. must be capable of and configured to produce data that records the
+electricity supplied to the equipment over the course of the reporting year
+by means of hardware and software integrated with the equipment.
+b. Deemed Electric Use: For installed electric equipment, qualifying as beneficial
+electrification, with a rated heating capacity of less than 1,200,000 btu/h, an owner
+may calculate electricity emissions based on the installed capacity of the
+equipment and using the coefficients for beneficial electrification as established in
+paragraph (3) of this subdivision. Only equipment that meets the requirements of
+the test procedures listed in the definition of beneficial electrification are eligible to
+calculate using deemed electric use; other equipment or systems whose test
+procedures are not listed in the definition of beneficial electrification shall
+determine beneficial electric use based on the requirements for Metered Electric
+Use. The deemed electric use shall be calculated based on the following:
+������������������������������������������������
+= � ������������������������
+3.412
+� × ( 1
+1.51
+× ������������ × ) (Equation 103-14.14)
+Where:
+ASde
+= Annual electric energy use associated with
+beneficial electrification for an air source heat pump (ASHP) used
+for space heating in units of kWh.
+HC = Heating capacity of ASHP equipment rated
+at an outside air temperature of 5°F, in units of kBtu per hour.
+EFLH = Equivalent full loaded hours for the
+occupancy type served by the ASHP pursuant to guidance issued
+by the Department.
+������������������������������������
+= (������������������������) × (14.2 × ) (Equation 103-14.15)
+Where:
+

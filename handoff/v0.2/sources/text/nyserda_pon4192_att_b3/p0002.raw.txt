@@ -1,0 +1,48 @@
+▪ The project’s NYSERDA Purchase Order number
+▪ The FlexTech project name exactly as listed on the NYSERDA Purchase Order
+▪ The invoice number and exact invoice amount
+▪ Copies of third-party service provider’s invoice(s), and subcontractor invoice(s) as applicable,
+including:
+• Labor and non-labor costs
+• Staff titles and hourly rates o If the Applicant is a Customer or Independent Service Provider,
+titles and hourly rates on invoices must match the titles and hourly rates in the NYSERDA
+approved Scope of Work and Budget.
+o If the Applicant is a FlexTech Consultant, titles, and hourly rates on invoices must match the approved rates in
+the executed FlexTech Consultant agreement, specifically the Exhibit E Rate Schedule.
+• Dates and hours for each task.
+• The amount that is being invoiced concurrently to the Customer.
+• If applicable and requested by NYSERDA, a copy of the Customer’s canceled check showing
+payment of their cost-share.
+NYSERDA payments may not be released prior to Customer contribution equal to or exceeding the requested payment
+amount, as applicable. Payment will be based on services provided as defined in the Scope of Work and Budget and as
+documented by approved deliverable(s), invoices and other documentation deemed necessary by NYSERDA.
+NYSERDA reserves the right to limit progress payments and withhold payment in cases where program deliverables are
+not being met.
+4. Customer Cost Share
+With the exception of projects that receive 100% funding, all projects must include cost-sharing in the form of matching
+cash support from the Customer.
+5. Changes in the Program
+The FlexTech Program and these Terms & Conditions may be changed by NYSERDA at any time without notice.
+Approved Project Applications, however, will be processed to completion under the Terms & Conditions in effect at the
+time of application to NYSERDA.
+6. Indemnification
+The Applicant and Customer shall protect, indemnify and hold harmless NYSERDA and the State of New York from
+and against all liabilities, losses, claims, damages, judgments, penalties, causes of action, costs and expenses
+(including, without limitation, attorneys’ fees and expenses) imposed upon or incurred by or asserted against
+NYSERDA or the State of New York resulting from, arising out of or relating to Applicant and Customer’s or its
+subcontractors’ performance of this Agreement. The obligations of the Applicant and Customer under this Article shall
+survive any expiration or termination of this Agreement and shall not be limited by any enumeration herein of required
+insurance coverage.
+7. No Warranties
+a. NYSERDA does not endorse, guarantee, or warrant any particular manufacturer or product, and NYSERDA
+provides no warranties, expressed or implied, for any product or services. The Applicant’s reliance on
+warranties is limited to any warranties that may arise from, or be provided by contractors, vendors, etc.
+b. The Applicant and Customer acknowledge that neither NYSERDA nor any of its contractors, including the
+FlexTech Consultants, are responsible for assuring that the design, engineering and construction of the Project
+is proper or complies with any particular laws (including patent laws), codes, or industry standards.
+NYSERDA does not make any representations of any kind regarding the results to be achieved by the Project
+or the adequacy or safety of such measures.
+8. Consultant Selection
+NYSERDA has the right to prohibit a vendor, contractor, or direct hire of the Applicant or Customer from participating
+in the Program.
+

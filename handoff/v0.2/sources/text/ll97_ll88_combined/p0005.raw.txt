@@ -1,0 +1,29 @@
+5
+Section of
+Law
+Classification Violation
+Description
+Cure Stipulation Standard
+Penalty
+Mitigated
+Penalty
+Default
+Penalty
+Aggravated I
+Penalty
+Aggravated
+I Default
+Penalty
+Aggravated II
+Penalty
+Aggravated II
+Default — Max
+Penalty
+1 RCNY
+103-
+18(e)(2)
+Class 3 Failure to
+install a
+sub-meter
+Yes Yes $500 Yes $500 $500 $500 $500 $500
+

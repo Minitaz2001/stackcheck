@@ -1,0 +1,46 @@
+Table 1. NYSERDA Authorized Budgets and Ordered Targets
+
+Fuel-Type       Sub-Portfolio (Funding)  PSC Authorized         PSC Authorized           PSC Authorized      PSC Authorized LMI
+ Funding                                 Average Annual      Average Annual LMI           LMI Portfolio        Portfolio Savings
+  Source                                  LMI Portfolio                                   Budget: 2026-        Target: 2026-2030
+                                                               Portfolio Savings                                  (LMMBtu-e)
+Electric/Gas    1-4 Residential               Budget                  Target                    2030                        65,652,257
+Total
+                Multifamily Residential          63,642,857       (LMMBtu-e)                    445,500,000                 65,652,257
+                General Awareness &              45,171,429                   9,378,894         316,200,000
+                Education
+                Workforce Development             7,471,429                   9,378,894          52,300,000
+
+                Administration                    4,285,714                                      30,000,000
+                                                 17,142,857                                     120,000,000
+                EM&V                              3,428,571                                      24,000,000
+                                                  1,714,286                                      12,000,000
+                Cost Recovery Fee               142,857,143                                  1,000,000,000
+
+Note: All NYSERDA Budgets and Benefits are assumed to be split 50/50 between electric and gas fuel-
+type funding sources. Average Annual figures are assessed for NYSERDA over seven years (2026-2032)
+acknowledging that contract commitments must be made within the five-year period of 2026-2030.
+
+Table 2. Downstate Utilities Authorized Budgets and Ordered Targets
+
+Fuel-Type Funding     Program            PSC Authorized      PSC Authorized              PSC Authorized      PSC Authorized
+        Source     Administrator         Average Annual      Average Annual               LMI Portfolio       LMI Portfolio
+                                          LMI Portfolio       LMI Portfolio               Budget: 2026-      Savings Target:
+   Electric        Con Edison                                Savings Target
+Electric Total                                Budget                                            2030             2026-2030
+                   Con Edison                                  (LMMBtu-e)
+   Gas               KEDLI                      $21,929,907              664,202              $109,649,536             3,321,012
+   Gas              KEDNY                       $21,929,907                                   $109,649,536             3,321,012
+   Gas                                                                   664,202
+Gas Total                                       $69,560,292                                   $347,801,458           24,344,553
+Grand Total                                                            4,868,911
+                                                 $3,872,840                                     $19,364,200            1,304,973
+                                                                         260,995
+                                                $18,345,734                                     $91,728,670            5,779,033
+                                                $91,778,866            1,155,807              $458,894,328          $31,428,559
+                                              $113,708,773                                    $568,543,864          $34,749,571
+                                                                     $6,285,713
+                                                                     $6,949,915
+
+                                                                                                             9
+

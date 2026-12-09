@@ -1,0 +1,31 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+2026 Version 1.1
+Page 18 of 42
+Con Edison Commercial & Industrial Energy Efficiency and
+Electrification Program
+Commercial@coned.com
+Phased Load Electrification: Consistent with the Con Edison Non-LMI EE/BE Implementation Plan, custom
+projects that do not electrify an entire building will be treated as Phased if they meet the following two
+conditions:
+1.Include new equipment that uses electricity and one or more of the following sources of heat:
+geothermal heat exchanger, air-source heat pump, or recovered waste heat.
+2. Permanently reduce fossil fuel or district steam use for space, water, or process heating.
+Projects may permanently reduce fossil fuel or district steam use, together [with] “legacy systems,”
+either by disabling or disconnecting the heating equipment or system, or through the application of
+controls.
+A sample listing of project types that do not electrify all of a building’s heating needs but which the Company
+considers Phased and Strategic is below:
+Phased Load Examples:
+1. Projects that electrify a specific area (e.g., floor, wing)
+2. Projects that electrify a specific system (e.g., space heating, DHW or ventilation only)
+3. Heat recovery systems
+4. Buildings with hydronic internal distribution systems for space heating that electrify a central legacy
+heating plant in stages. As a result, there will likely be heat pumps working to heat the hydronic loop
+alongside legacy fossil equipment.
+5. Ground-source heat pump projects that connect separate spaces to a shared bore field in stages.
+6. Projects that electrify less than 100% of a building’s domestic hot water heating load with a central
+plant.
+Domestic Hot Water Electrification (DHW): To qualify for full load incentives, DHW projects must be
+designed and sized to meet 100% of the DHW load within the project scope under design conditions. DHW
+projects that meet the Phased criteria, including using a central plant, are eligible for Phased incentives.
+

@@ -1,0 +1,54 @@
+          5.3.4.1. Additional AMEEP-E Requirements
+
+To be eligible for AMEEP-E buildings must be a regulated affordable housing building or an HDFC co-op, rent
+roll without an affordable housing agreement will not be accepted for AMEEP-E. AMEEP-E projects must meet
+the following requirements:
+
+    • Building Requirements:
+         o Must use oil for heating
+
+    • Scope Requirements:
+         o Attic cavity insulation is required if none currently exists
+         o Projects cannot be common area only
+         o Incentives are capped at 85% of project cost
+
+    • Affordability Requirements:
+         o Buildings cannot shift the cost of heating to tenants
+                   • Con Edison will inform the relevant housing agency (HPD or HCR) that the building is being
+                        electrified so that heating payment regulations will be enforced
+         o Buildings must demonstrate that building operating costs will not increase after installation of
+              electrification project as determined by Con Edison based on submitted documentation
+                   • Building will need to provide oil heating bills prior to commitment as part of the eligibility
+                        screening so that Con Edison can conduct an operating expense analysis
+
+      5.3.5. Service Adequacy Requirements
+
+All MFEEP-E and AMEEP-E building electrification projects need to be considered service adequate by Con
+Edison Energy Services before any incentive payment will be released. A Master Case ID (“MCID”) will be
+issued for each project submitted for this review.
+
+For more information on the Service Adequacy process, please refer to the Con Edison Blue Book on the Con
+Edison's Energy Services Resource website. You will be asked to share your MCID to track your service
+adequacy requests.
+
+To receive a Preliminary Incentive Offer Letter (“PIOL”), your project MCID and a preliminary service adequacy
+determination must be submitted. If the initial determination finds the service to be inadequate, any required
+service upgrades must be completed. The project will then need to pass a final inspection by Con Edison's
+Energy Services department before it can be energized, and payment is released. MCIDs must remain active
+during the duration of the project lifecycle. It is the responsibility of the Participating Contractor to work with the
+associated Electrician to ensure the MCID is active.
+
+6. Project Application and Review Requirements
+
+This section of the Program Manual outlines how projects should be submitted and how the Programs review
+and approve projects to be eligible for incentive payment. The companion MFEEP and AMEEP Technical and
+Inspections Guide provides technical details related to requirements for specific eligible equipment, custom
+application submissions, and measure-level documentation and inspection guidelines, and is incorporated by
+reference subject to this Program Manual. Project types and program tracks may have different application
+requirements, making it essential to identify the correct categories for each project. The definitions of these
+differences are the following:
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 23 of 52
+

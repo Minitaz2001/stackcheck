@@ -1,0 +1,43 @@
+41
+remediations for customers who apply to LMI EE/BE programs and are deferred from receiving program
+services due to H&S Conditions. The Program Administrators define “deferral” for purposes of this Plan
+to mean circumstances that impede or prevent implementation of an affordable multifamily EE/BE
+project or measure-specific installation.
+The Commission cautioned that ratepayer funds should not subsidize non-energy home improvements
+“without ample process and information, or compelling justification.”53 The Commission therefore
+directed the Program Administrators to track and report EE/BE project deferrals, including the reasons for
+those deferrals, the specific H&S Conditions encountered, and the number, nature, and cost of any
+activities or measures completed to remedy or resolve those Conditions. Together, these directives
+establish both the limited authority for affordable multifamily EE/BE programs to address qualifying
+H&S Conditions and, critically, the evidentiary discipline needed before Program Administrators should
+consider program design changes to do so.
+Consistent with this direction, the Program Administrators dedicated the 2026 program year to developing
+a foundational understanding of H&S Conditions within New York State's affordable multifamily building
+stock. As an initial step, the Program Administrators examined the prevalence of these Conditions, the
+circumstances under which they arise, and the extent to which they may defer EE/BE project or measure-
+specific implementation, if known. This work helps establish the initial information and data foundation
+necessary to evaluate H&S Conditions on a go forward basis.
+With support from a third-party vendor, the Program Administrators conducted a statewide assessment of
+H&S Conditions in affordable multifamily buildings (H&S Assessment). The H&S Assessment
+incorporates both quantitative and qualitative analysis with an overarching goal to support development
+of an evidence-based framework to define, characterize, and evaluate H&S Conditions that may defer
+EE/BE project or measure-specific implementation in affordable multifamily buildings.
+Sources that substantially contributed to this work include AMEEP pre-inspection reports, NYSERDA
+Integrated Physical Needs Assessments (IPNA) reports, the NYSERDA Statewide Multifamily Building
+Study,54 HPD’s Online Code Violation database,55 ACEEE’s Weatherization Readiness Funding
+Analysis,56 and the National Laboratory of the Rockies’s Standard Work Specifications.57 Qualitative
+research included 13 interviews with AMEEP and NYSERDA participating contractors operating across
+New York State to provide additional context on how contractors identify, document, and address H&S
+Conditions in pre-implementation building assessments and/or during EE/BE project or measure-specific
+implementation.
+The H&S Assessment yielded three principal takeaways:
+53 Case 25-M-0249 In the Matter of the 2026-2030 Low- to Moderate-Income Energy Efficiency and Building
+Electrification Portfolio, Order Authorizing Low- to Moderate-Income Energy Efficiency and Building
+Electrification Portfolio for 2026-2030 (filed on May 15, 2025)
+54 NYSERDA. Statewide Multifamily Building Study, https://www.nyserda.ny.gov/About/Publications/Evaluation-
+Reports/Building-Stock-and-Potential-Studies/Statewide-Multifamily-Building-Study
+55NYC Housing Preservation and Development. HPD Online. https://hpdonline.nyc.gov/hpdonline/
+56 Farrell, Dan, Jasmine Mah, Reuven Sussman, and Mike Specian. Estimating the Impacts of Weatherization
+Readiness Funding. ACEEE. June 2025. https://www.aceee.org/sites/default/files/pdfs/b2504.pdf
+57 National Laboratory of the Rockies. Standard Work Specifications. https://sws.nlr.gov
+

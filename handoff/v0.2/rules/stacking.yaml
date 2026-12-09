@@ -1,0 +1,118 @@
+program: STACK
+description: >
+  Cross-program interactions. Only interactions a source states are encoded; the solver adds no ordering or
+  exclusion of its own. Two stacks are always reported: CONSERVATIVE (stricter reading of every open ambiguity,
+  PENDING rules = $0) and UPSIDE (looser reading, only where an upside_assumption covers the gap). LL97 penalties are
+  reported beside the stack, never netted into it.
+params: {}
+param_citations: {}
+
+rules:
+  - rule_id: STK-EXCL-001
+    program: STACK
+    kind: trap
+    title: "Same-project clause: FlexTech study and ConEd C&I measures counted as distinct projects; confirm with ConEd in writing before filing FlexTech"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions: ["outputs.FT-PAY-001.fires == true", "outputs.CE-PAY-001.fires == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_ci_manual_2026, page: 8, section: "1.4 Customer Eligibility, General Requirements", quote: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility for the same project."}
+      - {doc_id: nyserda_pon4192_summary, page: 5, section: "Cost-share terms", quote: "Funds may be used for technical assistance only and may not be used toward implementation"}
+      - {doc_id: nyserda_pon4192_summary, page: 1, section: "I. Program Summary", quote: "Implementation of these recommendations may lead to lower annual utility costs"}
+      - {doc_id: coned_ci_manual_2026, page: 8, section: "1.4 Customer Eligibility, Incentive caps", quote: "Prescriptive and custom incentives cannot exceed 50% of the customer's project cost for eligible measure(s)"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-STACK-FLEXTECH-CONED]
+    notes: >
+      Gate decision 2026-12-08 (A-STACK-FLEXTECH-CONED flipped): a FlexTech study (technical assistance, never
+      implementation) and the ConEd measures it recommends are distinct projects, so both count in CONSERVATIVE and
+      UPSIDE (STK-TOT-001). This trap keeps the residual risk visible: the clause says "applied for", so the owner should
+      get ConEd's written confirmation before filing FlexTech. Guardrail: FlexTech-reimbursed study fees never enter
+      ConEd's 50% cap base, which is "project cost for eligible measure(s)"; CE-PAY-001.eligible_cost sums measure costs
+      only. NYSERDA capital (implementation) incentives remain excluded by CE-EXCL-002.
+
+  - rule_id: STK-CAP-001
+    program: STACK
+    kind: cap
+    title: "NWS bonus plus all C&I offers may not exceed 100% of total project cost"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions: ["outputs.CE-NWS-001.fires == true"]
+    exceptions: []
+    payout_formula: null
+    caps:
+      - {expr: "private.project.total_project_cost_usd", basis: "100% of the total project cost, including all offers through the C&I Energy Efficiency Program", citation_ref: 0}
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_ci_manual_2026, page: 11, section: "1.9 NWS Neighborhood Program Bonus Eligibility", quote: "up to 100% of each measure cost, and 100% of the total project cost, including all offers through the C&I Energy Efficiency Program"}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      coned_total: "min(outputs.CE-PAY-001.payout + outputs.CE-NWS-001.payout, private.project.total_project_cost_usd)"
+    notes: "Already enforced inside CE-NWS-001's cap; restated here so verifier T2 (payout <= caps) checks it at the stack level."
+
+  - rule_id: STK-SEQ-001
+    program: STACK
+    kind: trap
+    title: "Shared point of no return: the first DOB permit can kill ICAP while ConEd install still waits on NTP"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions: ["not is_false(outputs.ICAP-SEQ-001.fires)", "not is_false(outputs.CE-PAY-001.fires)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(5)(a)(i)(A) Building permit", quote: "unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first building permit for such work."}
+      - {doc_id: coned_ci_manual_2026, page: 6, section: "1.1 Program Process, step 4", quote: "To be eligible for incentives work may not begin until this pre-inspection has been completed and a Notice to Proceed has been sent by Con Edison."}
+    determinism_flag: DETERMINISTIC
+    notes: >
+      No new edge: this rule only makes the dossier render the two existing FATAL edges (ICAP-SEQ-001, CE-PAY-001) on
+      one timeline, because the permit is pulled by the GC early and silently. The solver never orders permit vs ConEd
+      milestones itself; no source links them.
+
+  - rule_id: STK-INFO-001
+    program: STACK
+    kind: info
+    title: "LL97 penalty exposure is reported beside the incentive stack, never netted"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["not is_false(outputs.LL97-COV-001.fires)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6 Penalties", quote: "shall be liable for a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year"}
+      - {doc_id: nyserda_pon4192_summary, page: 6, section: "IV. Program Parameters", quote: "Cost-sharing may be available to support the development of Local Law 97 decarbonization plans, until funds are exhausted."}
+    determinism_flag: DETERMINISTIC
+    notes: "The penalty is a ceiling ('not more than'), so netting it against incentives would present a maximum as a certainty. FlexTech can cost-share an LL97 decarbonization plan (FT-INFO-001)."
+
+  - rule_id: STK-TOT-001
+    program: STACK
+    kind: payout
+    title: "Incentive stack total (evaluated once per mode: CONSERVATIVE as written, UPSIDE with upside_assumptions applied)"
+    effective_window: {start: null, end: null}
+    let:
+      ce: "if(is_true(outputs.CE-PAY-001.fires), outputs.CE-PAY-001.payout, 0) + if(is_true(outputs.CE-NWS-001.fires), outputs.CE-NWS-001.payout, 0)"
+      ft: "if(is_true(outputs.FT-PAY-001.fires), outputs.FT-PAY-001.payout, 0)"
+    preconditions: ["true"]
+    exceptions: []
+    payout_formula: "ce + ft"
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_ci_manual_2026, page: 8, section: "1.4 Customer Eligibility, General Requirements", quote: "The customer, or any other entity, must not have applied for or received an incentive from the New York State Energy Research and Development Authority (NYSERDA), Con Edison or another utility for the same project."}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      coned_usd: "ce"
+      flextech_usd: "ft"
+      icap_usd: "0"
+    notes: >
+      No window and no as_of test (gate D7, 2026-12-08): the total is arithmetic over the programs that fire, and each
+      program's own rules already gate it by date. ICAP contributes $0 by scope decision (trap-only). LL97 penalties are never netted (STK-INFO-001). FlexTech and
+      ConEd C&I both count in both modes (gate decision on A-STACK-FLEXTECH-CONED; residual risk is the STK-EXCL-001
+      trap).

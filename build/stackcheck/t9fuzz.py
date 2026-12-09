@@ -147,7 +147,8 @@ def main():
     ap.add_argument("--out", default="T9FUZZ.json")
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 2))
     a = ap.parse_args()
-    handoff = str(Path(__file__).resolve().parents[2] / "handoff" / "v0.1")
+    from .handoff import handoff_dir
+    handoff = str(handoff_dir())
     t0 = time.time()
     with mp.Pool(a.workers, initializer=_init, initargs=(handoff,)) as pool:
         rows = pool.map(_job, range(a.n), chunksize=50)

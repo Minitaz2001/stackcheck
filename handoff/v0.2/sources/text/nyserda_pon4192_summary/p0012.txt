@@ -1,0 +1,22 @@
+elements of the proposal. Additionally, customized due diligence may be conducted by internal or external staff or contractors
+based on questions on any proposal raised by NYSERDA staff and/or the Scoring Committee. Due diligence may include (but
+is not limited to): interviews of independent references and background checks of team members; assessment of prior business
+experience of any team member associated with a proposal; research on intellectual property claims; customer and partner
+reference checks; market research on the applicants’ target market and any other related or possibly competitive technology or
+market area; research to validate any assumptions on current or future revenues, costs, capital needs, and financing prospects
+for Applicants’ business, including similar (or unrelated) technologies, processes, or competitive solutions; or any other
+research that could reasonably inform the evaluation of a proposal, or the prospects for commercial success of the Applicants’
+business (whether directly related to, or unrelated to the specific elements in a proposal). Due diligence may include discussions
+with Applicants’ former and current business partners, employees, investors, customers, and competitors. Due diligence may
+be conducted by NYSERDA personnel or contractors including members of the scoring committee, before, during, or after a
+scoring process, and prior to finalization of a contract award, any information gleaned in diligence may be used to score or re-
+score a proposal or apply a program policy factor.
+
+VII. ATTACHMENTS
+
+• Attachment A:    Salesforce Application User Guide
+• Attachment B-1:  Report Requirements
+• Attachment B-2:  Project Summary Sheet
+• Attachment B-3:  Terms and Conditions
+• Attachment B-4:  DOE SEP BIL Subcontractor Flowdown Exhibit
+

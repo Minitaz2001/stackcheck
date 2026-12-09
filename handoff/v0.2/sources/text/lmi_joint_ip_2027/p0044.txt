@@ -1,0 +1,60 @@
+Over time, this data will inform consideration of potential program design changes, including the possible
+deployment of end-use incentives to remedy or resolve specific conditions where the record supports such
+action. The Program Administrators will evaluate any such considerations in accordance with any further
+Commission or DPS Staff guidance.
+
+Implementation Schedule and Milestones
+
+Timing Topic               Activity
+
+Q1 2027   Data             Interpret H&S Assessment findings to align on standardized data
+          Standardization  elements, reporting criteria, and related program design
+          and Program      considerations.
+          Design
+
+Q2 2027   Data Collection Begin real-time data collection using standardized criteria and the
+                                 established framework.
+
+Q3 2027   Implementation Reflect, on a preliminary basis, the status of data collection
+
+          Plan Updates     activities and related early learnings in the Implementation Plan, as
+
+                           needed.
+
+Q4 2027–  Findings Update Integrate data collected beginning in 2027 with the initial H&S
+Q1 2028                          Assessment to build on preliminary findings related to deferrals,
+                                 resolution activities, and associated costs.
+
+Q2 2028   Program Design Consider whether further program design changes or updates may
+
+          Updates          be appropriate based on the expanded record, findings update, and
+
+                           any further Commission or DPS Staff guidance.
+
+3.2. Program Offering: Technical Assistance
+
+       3.2.1. Program Description
+
+One of the first steps that multifamily building owners can take to optimize building performance and
+control energy costs is to understand how their building is operating and what can be improved. For
+multifamily buildings, TA services provide building owners with the information they need to understand
+their energy usage, help them make key decisions to retrofit and improve their building’s conditions, and
+enable them to make informed investment decisions to save money and reduce greenhouse gas emissions.
+
+NYSERDA’s standalone LMI Technical Assistance offering is provided through the NYSERDA FlexTech
+program, with a focus on ensuring that TA services facilitate building owners’ participation in an end-use
+incentive program (AMEEP) while also meeting buildings’ broader needs and enabling roadmaps to
+improve building efficiency, reduce energy costs, and implement affordable electrification. NYSERDA’s
+AMP Up (Affordable Multifamily Program Upstate) offers integrated technical assistance for affordable
+multifamily building owners upstate participating in this program.
+
+       3.2.2. Eligibility Criteria
+
+Eligible customers include existing affordable multifamily residential buildings with five or more units.
+To qualify, at least 25 percent of the units must be occupied, or can be reasonably expected to be
+occupied, by households earning not more than 80 percent of the AMI or SMI, whichever of the two is
+greater. Naturally Occurring Affordable Housing as well as regulated and/or subsidized affordable
+multifamily buildings, can participate in technical assistance.
+
+                                                                                                           43
+

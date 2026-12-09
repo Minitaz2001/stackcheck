@@ -1,0 +1,34 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 79 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+ESPM Property Type
+(served by same ancillary space)
+GFA
+(sf)
+Emissions factor
+(tCO2e/sf)
+Emissions limit
+(tCO2e)
+Ancillary space allocation
+Based on floor area Based on emissions
+Food Service 1,000 0.01181 11.81 20% 23%
+Social/Meeting Hall 4,000 0.00987 39.48 80% 77%
+Gross floor area – additional information
+1. As noted at the end of Section I(A) of this Guide, the DOF GSF differs from LL97 GFA. GSF is used to determine whether a lot
+is subject to LL97, while GFA is used to determine a building’s emissions limit. GSF and GFA will rarely be identical; in
+general, measured GFA will be larger than GSF as recorded by DOF in the Property Information Portal, resulting in
+a higher emissions limit for a building. Simply restating DOF’s GSF number as GFA, without further consideration of
+appropriate other documentation, may result in non-compliance.
+2. LL97 GFA differs from the definition of “conditioned space” in the Energy Conservation Code (“ECC”), the concept of
+“modeled floor area” as used in energy models, the definition of “floor area, gross” in the BC, and other floor area metrics
+that can be used in property calculations such as “exterior gross area” and “construction gross area”. For instance, LL97
+GFA includes roofed parking garage levels and exterior wall thickness but does not deduct shafts or structure and does not
+include exterior space on balconies.
+3. ZFA follows the definition of “floor area” in the NYC Zoning Resolution and is not the same as LL97 GFA.
+4. For buildings where the exterior architectural features change in depth as they go from floor to ceiling (i.e. a canted wall),
+plan cuts are generally taken at 4’ above the finish floor.
+5. As noted in Section IV(A) of this Guide, the official ESPM FAQ describes how to measure GFA for ESPM purposes. Whenever
+ESPM guidance conflicts with Department guidance, Department guidance governs.
+

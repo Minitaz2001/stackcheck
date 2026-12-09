@@ -1,0 +1,46 @@
+(ii) Buildings with multiple occupancy groups. The building emissions limit for a covered building with
+multiple occupancy groups or property types must be calculated as the sum of the emissions factor for
+each occupancy group or property type multiplied by the floor area of each occupancy group or
+property type in the covered building:
+������ = ∑ ������������
+∙ ������������ (Equation 103-14.1)
+Where:
+B = the total building emissions limit for a covered building with multiple occupancy groups.
+������������ = the emissions factor of each given occupancy group or property type, k, as specified in
+Article 320 or in this rule, in tCO2
+e per square foot.
+������������= the total floor area in square feet of each property type or occupancy group, k, in a
+covered building.
+(3) Greenhouse gas coefficients of energy consumption. Greenhouse gas coefficients for energy consumption
+shall be determined in accordance with this paragraph (3):
+(i) Greenhouse gas coefficients for certain fuels combusted or consumed on premises for calendar years
+2024 - 2034. For building emissions reports for calendar years 2024 - 2034, the GHG coefficients for
+fuel types combusted or consumed on premises provided in section 28-320.3.1.1 of the Administrative
+Code apply, except as provided in this subparagraph (i) or in subparagraph (ii) of this paragraph.
+a. For the following fuel types combusted or consumed on premises, greenhouse gas emissions must
+be calculated as generating the following amounts of tCO2
+e per kBtu:
+Fuel Emissions Coefficient
+(tCO2e per kBtu)
+Butane 0.00006502
+Butylene 0.00006897
+Diesel 0.00007421
+Distillate Fuel Oil No. 1 0.00007350
+Ethane 0.00005985
+Ethylene 0.00006621
+Gasoline 0.00007047
+Isobutane 0.00006519
+Isobutylene 0.00006911
+Kerosene 0.00007769
+Naphtha (< 401 deg F) 0.00006827
+Other Oil (> 401 deg F) 0.00007647
+Pentanes Plus 0.00007027
+Propane 0.00006425
+Propylene 0.00006802
+Special Naphtha 0.00007259
+Coke Oven Gas 0.00004689
+Fuel Gas 0.00005925
+Biofuel 0.00007389
+b. Exceptions. Notwithstanding any other provision of this subparagraph, for building emissions
+reports for calendar years 2030 – 2034:
+

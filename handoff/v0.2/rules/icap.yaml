@@ -1,0 +1,268 @@
+program: ICAP
+description: >
+  NYC Industrial & Commercial Abatement Program (RPTL Title 2-F, sec. 489-aaaaaa..). v0.1 scope decision (travis,
+  2026-12-08): ICAP is a TRAP / WARNING layer only. No rule here computes or contributes dollars. The rules exist
+  so the dossier can (a) warn before a point of no return that would forfeit ICAP forever (the preliminary
+  application must precede the first DOB permit), and (b) say plainly when ICAP is structurally out of reach
+  (residential share, Manhattan location, minimum expenditure, 115% abatement base, fully exempt lot).
+  Full abatement math (3(a)(i) schedule, 3(d) renovation-area schedule, retail/industrial variants) is deferred.
+params:
+  min_expenditure_share: "0.30"
+  residential_bar_share: "0.20"
+  residential_deminimis_share: "0.05"
+  abatement_base_multiplier: "1.15"
+param_citations:
+  min_expenditure_share: {doc_id: rptl_489_bbbbbb, page: 1, section: "489-bbbbbb(3)(a)(ii) Minimum required expenditure", quote: "For commercial construction work, the minimum required expenditure is thirty percent of the property's taxable assessed value"}
+  residential_bar_share: {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(a) Residential", quote: "twenty percent or more of the total rentable square footage of such property is or will be dedicated to residential purposes"}
+  residential_deminimis_share: {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(a) Residential", quote: "where less than five percent of a property's rentable square footage is or will be dedicated to residential purposes, that use shall be considered de minimus"}
+  abatement_base_multiplier: {doc_id: rptl_489_bbbbbb, page: 1, section: "489-bbbbbb(2)(a) Calculation of abatement base", quote: "the amount by which the post-completion tax on a building or structure exceeds one hundred fifteen percent of the initial tax levied on a building or structure"}
+
+rules:
+  - rule_id: ICAP-WIN-001
+    program: ICAP
+    kind: window
+    title: "Preliminary applications accepted until 2029-03-01; no benefits for work under permits issued after 2029-04-01"
+    effective_window: {start: null, end: null}
+    let:
+      prelim_in_time: "coalesce(private.events.icap_preliminary_filed <= date('2029-03-01'), if(as_of <= date('2029-03-01'), true, null))"
+      permit_in_time: "coalesce(private.events.dob_first_permit_issued <= date('2029-04-01'), if(as_of <= date('2029-04-01'), true, null))"
+    preconditions: ["prelim_in_time", "private.project.requires_dob_permit == false or permit_in_time"]
+    floor_assumptions:
+      undated_prelim_not_counted: {replace: "prelim_in_time", with: "private.events.icap_preliminary_filed <= date('2029-03-01')", basis: "Strict floor: only a dated filing counts; 'you can still file' is a planning reading (D9/D11)."}
+      undated_permit_not_counted: {replace: "permit_in_time", with: "private.events.dob_first_permit_issued <= date('2029-04-01')", basis: "Strict floor: an undated permit is not known to fall before the cutoff."}
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "continuing until March first, two thousand twenty-nine; building permit issued after April first, two thousand twenty-nine"
+    citation:
+      - {doc_id: rptl_489_dddddd, page: 1, section: "489-dddddd(1)(a) Application", quote: "may be made immediately following the effective date of a local law enacted pursuant to this title and continuing until March first, two thousand twenty-nine."}
+      - {doc_id: rptl_489_dddddd, page: 1, section: "489-dddddd(3)(a)", quote: "No benefits authorized pursuant to this title shall be granted for construction work performed pursuant to a building permit issued after April first, two thousand twenty-nine."}
+      - {doc_id: dof_icap_rules_2025, page: 5, section: "19 RCNY 36-03(b)(3) as amended", quote: "The preliminary application deadline for ICAP benefits is March 1, [2019] 2029."}
+    determinism_flag: DETERMINISTIC
+    notes: "Two action windows (gates D9/D11, 2026-12-08), each on its own event: the preliminary application (by 2029-03-01) and the first permit (by 2029-04-01). Dated on time -> TRUE whenever the run is; undated -> TRUE while as_of is on or before that deadline, PENDING after it. Work that needs no permit cannot fail the permit cutoff."
+
+  - rule_id: ICAP-SEQ-001
+    program: ICAP
+    kind: trap
+    title: "TRAP: ICAP preliminary application must be filed before the first DOB building permit is issued, or ICAP is lost for that work"
+    effective_window: {start: null, end: null}
+    preconditions: ["outputs.ICAP-WIN-001.fires == true", "private.project.requires_dob_permit == true", "not is_true(outputs.ICAP-EXCL-001.fires)", "not is_true(outputs.ICAP-EXCL-002.fires)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - {before: icap_preliminary_filed, after: dob_first_permit_issued, relation: "<=", severity: FATAL, effect: "No ICAP benefits for any construction work whose first building permit issued before the preliminary application was filed (statute: 'on or before'). Irreversible."}
+      - {before: icap_preliminary_filed, after: dob_first_permit_issued, relation: "<", severity: RISK, effect: "DOF's page says 'prior to obtaining a building permit': file at least a day before the permit."}
+    operator_text: "on or before the date of issuance of the first building permit (statute); prior to obtaining a building permit (DOF page)"
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(5)(a)(i)(A) Building permit", quote: "No benefits pursuant to this title shall be granted for any construction work unless the applicant filed a preliminary application for such benefits on or before the date of issuance of the first building permit for such work."}
+    conflicts:
+      - {doc_id: dof_icap_page, page: 1, section: "How to apply", quote: "To apply for ICAP, you must submit the ICAP Preliminary Application prior to obtaining a building permit.", resolution: "statute governs the FATAL edge ('<='); DOF's 'prior to' is a RISK edge ('<'), so same-day filing warns but is not forfeited. See A-ICAP-PRELIM-SAMEDAY."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-ICAP-PRELIM-SAMEDAY]
+    missing_input_prompt: "Has any DOB permit already been issued for this scope of work? If so, on what date?"
+    notes: "The DOB permit is a SHARED point of no return: it also commonly precedes ConEd install start. The dossier must surface this edge whenever a permit-requiring project is being planned, even though ICAP contributes $0 in v0.1."
+
+  - rule_id: ICAP-SEQ-002
+    program: ICAP
+    kind: trap
+    title: "TRAP: no-permit work needs a notarized architect/engineer letter within 30 days of construction start"
+    effective_window: {start: null, end: null}
+    preconditions: ["outputs.ICAP-WIN-001.fires == true", "private.project.requires_dob_permit == false"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - {before: construction_start, after: icap_no_permit_letter_filed, relation: "<=", severity: RISK, effect: "Letter must follow commencement and land within 30 calendar days (deadline output below)."}
+    operator_text: "within thirty calendar days of the commencement of construction"
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(5)(a)(i)(B) No building permit required", quote: "a notarized letter from the project's architect or engineer notifying the department of this fact shall be filed within thirty calendar days of the commencement of construction."}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      letter_deadline: "add_days(private.events.construction_start, 30)"
+
+  - rule_id: ICAP-SEQ-003
+    program: ICAP
+    kind: info
+    title: "Final application within one year of first permit; benefits withheld until filed"
+    effective_window: {start: null, end: null}
+    preconditions: ["outputs.ICAP-SEQ-001.fires == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - {before: icap_preliminary_filed, after: icap_final_filed, relation: "<", severity: RISK, effect: "Late final application delays benefits at DOF's discretion; it does not by itself forfeit them."}
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(5)(a)(ii) Final application", quote: "Applicants shall file a final application for benefits no later than one year from the date of issuance of the first building permit for construction work"}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(5)(a)(ii) Final application", quote: "the department may delay the granting of such benefits, at the department's discretion, to investigate the reason for the late filing."}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      final_application_target: "add_days(private.events.dob_first_permit_issued, 365)"
+
+  - rule_id: ICAP-EXCL-001
+    program: ICAP
+    kind: trap
+    title: "Residential share of rentable SF >= 20% bars ICAP entirely; < 5% is ignored"
+    effective_window: {start: null, end: null}
+    let:
+      res_share: "coalesce(private.building.rentable_sf_residential / private.building.rentable_sf_total, public.pluto.res_area / public.pluto.gsf_total)"
+    preconditions: ["res_share >= params.residential_bar_share"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "twenty percent or more of the total rentable square footage"
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(a) Residential", quote: "No abatement benefits under this title shall be granted for construction work for residential purposes, or for work on a structure or building where twenty percent or more of the total rentable square footage of such property is or will be dedicated to residential purposes"}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(a)(i)", quote: "For purposes of this paragraph, \"property\" means the real property contained by an individual tax lot."}
+    conflicts:
+      - {doc_id: dof_icap_page, page: 1, section: "III. Limitations", quote: "Residential: No more than 20% of the total rentable square footage can be dedicated to residential purposes. If so, apportionment is required.", resolution: "statute (bar at >= 20%) applied; DOF page wording is ambiguous and reads as apportionment. See A-ICAP-RES."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-ICAP-RES, A-ICAP-RES-PROXY]
+    missing_input_prompt: "Rentable square footage: total, and the part that is or will be residential (from the rent roll)."
+    outputs:
+      residential_share: "res_share"
+      deminimis: "res_share < params.residential_deminimis_share"
+    notes: "Exactly 20.0% is barred ('or more'). PLUTO res_area/gsf is gross, not rentable, and is a policy-labelled fallback (POL-ICAP-RES-PROXY)."
+
+  - rule_id: ICAP-EXCL-002
+    program: ICAP
+    kind: trap
+    title: "Manhattan commercial exclusion area (south of 96th St centerline, outside renovation areas = 59th-96th): commercial work ineligible"
+    effective_window: {start: null, end: null}
+    preconditions: ["public.borough == 'MN'", "public.zones.mn_south_of_96th_centerline == true", "public.zones.mn_south_of_59th_centerline == false"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_gggggg, page: 1, section: "489-gggggg(4) Commercial exclusion area", quote: "Commercial construction projects in the commercial exclusion area shall not be eligible to receive tax abatements pursuant to this title."}
+      - {doc_id: rptl_489_gggggg, page: 1, section: "489-gggggg(4) Commercial exclusion area", quote: "any area in the borough of Manhattan lying south of the center line of 96th Street, other than: (a) the areas designated renovation areas by subdivision three of this section"}
+      - {doc_id: dof_icap_page, page: 1, section: "I. Location", quote: "Commercial renovations: Anywhere in the city except for between 59th Street and 96th Street, including the north side of 59th Street and south side of 96th Street."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-SPATIAL-MN]
+    notes: "Industrial construction is exempt from the location bars (489-gggggg(5)); v0.1 treats every vector as commercial."
+
+  - rule_id: ICAP-EXCL-003
+    program: ICAP
+    kind: trap
+    title: "Manhattan renovation areas (south of 59th St centerline incl. Lower Manhattan, Garment District): new construction ineligible; renovation benefit schedule not encoded"
+    effective_window: {start: null, end: null}
+    preconditions: ["public.borough == 'MN'", "public.zones.mn_south_of_59th_centerline == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_gggggg, page: 1, section: "489-gggggg(3) Renovation areas", quote: "new commercial construction in a renovation area shall not be eligible for abatement benefits."}
+      - {doc_id: rptl_489_gggggg, page: 1, section: "489-gggggg(3)(c)", quote: "the area in the borough of Manhattan south of the center line of 59th street"}
+      - {doc_id: dof_icap_rules_2025, page: 5, section: "19 RCNY 36-02(c)(3) as amended", quote: "The area in Manhattan south of the center line of 59th Street, other than the areas (i) designated renovation areas by Paragraphs (1) and (2) of this subdivision"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-SPATIAL-MN, A-ICAP-RENOV-AREA]
+    outputs:
+      new_construction_barred: "private.building.new_construction == true"
+
+  - rule_id: ICAP-EXCL-004
+    program: ICAP
+    kind: info
+    title: "Other non-permissible uses bar ICAP: utility property, restricted activity, self-storage, parking facility, storage warehouse"
+    effective_window: {start: null, end: null}
+    preconditions: ["known(private.project.planned_capex_usd)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(b) Utility property", quote: "No abatement benefits under this title shall be provided for utility property."}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(c) Restricted activity", quote: "No benefits pursuant to this title shall be granted for construction work on property any part of which is to be used for a restricted activity."}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(d) Self-storage facilities", quote: "No benefits shall be granted pursuant to this title for construction work on real property where any portion of such property is to be used as a self-storage facility."}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(e) Parking facility", quote: "No benefits shall be granted pursuant to this title for construction work on real property where any portion of such property is to be used as a parking facility"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Is any part of the property a licensed parking garage/lot, self-storage, licensed storage warehouse, utility property, or used for a restricted activity?"
+    notes: "Any-portion bars: a single licensed parking level disqualifies the whole lot. Asked, never inferred from PLUTO."
+
+  - rule_id: ICAP-MIN-001
+    program: ICAP
+    kind: trap
+    title: "Minimum required expenditure: 30% of taxable AV within 4 years of the first permit; typical retrofits fall short"
+    effective_window: {start: null, end: null}
+    let:
+      av: "coalesce(private.building.taxable_assessed_value_usd, public.pluto.assessed_total_usd)"
+      threshold: "params.min_expenditure_share * av"
+    preconditions: ["private.project.planned_capex_usd < threshold"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "no later than four years from the date of issuance of the first building permit"
+    citation:
+      - {doc_id: rptl_489_bbbbbb, page: 1, section: "489-bbbbbb(3)(a)(ii) Minimum required expenditure", quote: "the minimum required expenditure is thirty percent of the property's taxable assessed value in the tax year with a taxable status date immediately preceding the issuance of the first building permit"}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(1)(a)", quote: "No later than four years from the date of issuance of the first building permit, or if no permit was required, the commencement of construction."}
+      - {doc_id: dof_icap_page, page: 1, section: "II. Improvements", quote: "You must spend at least 30% of the property's taxable assessed value no later than four years from the date the building permit was issued"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-ICAP-AV]
+    missing_input_prompt: "Planned total capital spend on the project, and the lot's taxable assessed value from the latest DOF Notice of Property Value."
+    outputs:
+      min_expenditure_usd: "threshold"
+      shortfall_usd: "max(0, threshold - private.project.planned_capex_usd)"
+      min_expenditure_deadline: "add_days(private.events.dob_first_permit_issued, 1461)"
+    notes: "PLUTO assesstot is ACTUAL AV, generally >= taxable (transitional) AV for class 4, so the fallback overstates the bar: conservative for a 'you probably don't qualify' warning, never used to promise eligibility. 1461 days = 4 years incl. one leap day; exact anniversary arithmetic is preferred by the solver when the permit date is known (A-ICAP-AV notes)."
+
+  - rule_id: ICAP-INFO-001
+    program: ICAP
+    kind: trap
+    title: "Abatement base = post-completion tax minus 115% of initial tax: if the work does not raise the assessment >15%, ICAP is worth $0"
+    effective_window: {start: null, end: null}
+    preconditions: ["known(private.project.planned_capex_usd)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_bbbbbb, page: 1, section: "489-bbbbbb(2)(a) Calculation of abatement base", quote: "the abatement base used to determine the amount of the abatement provided under this title shall be the amount by which the post-completion tax on a building or structure exceeds one hundred fifteen percent of the initial tax levied on a building or structure."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-ICAP-RENOV-AREA]
+    notes: "Energy retrofits rarely move DOF market value; the dossier states the mechanism and does not estimate a reassessment. Renovation-area projects may use a different base (3(e) exception referenced in 2(a), not captured)."
+
+  - rule_id: ICAP-INFO-002
+    program: ICAP
+    kind: trap
+    title: "Fully exempt lot: nothing to abate unless a taxable lessee/purchaser co-applies"
+    effective_window: {start: null, end: null}
+    preconditions: ["public.pluto.exempt_total_usd >= public.pluto.assessed_total_usd", "public.pluto.assessed_total_usd > 0"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_bbbbbb, page: 1, section: "489-bbbbbb(3)(a)", quote: "shall be eligible for an abatement of real property taxes"}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(5)(b)(ii) Who may file", quote: "the record owner or lessee of property that is exempt from real property taxation who has entered into an agreement to sell or lease such property to another person."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-ICAP-EXEMPT]
+
+  - rule_id: ICAP-SEQ-004
+    program: ICAP
+    kind: info
+    title: "Complete construction within 5 years of first permit or lose inflation protection"
+    effective_window: {start: null, end: null}
+    preconditions: ["outputs.ICAP-SEQ-001.fires == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(2) Time limit for completion of construction", quote: "Construction of buildings or structures for which benefits have been approved shall be completed no later than five years from the date of issuance of the first building permit"}
+    determinism_flag: DETERMINISTIC

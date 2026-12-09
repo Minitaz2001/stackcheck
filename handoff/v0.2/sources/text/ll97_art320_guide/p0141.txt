@@ -1,0 +1,36 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                   Page 140 of 141
+
+             i. 5.3.6, Identify Potential EEM Capital Recommendations (i.e. CapEx; prioritized as in the previous item, but also
+                  including projected return on investment, or “ROI”)
+
+             j. 5.3.7, Review EEMs with Owner’s Representative
+
+4. Sections of ASHRAE 211 applicable only to Level 2 include:
+             o 5.4.1, Energy Cost Component Breakdown (with differentiation between use cost and demand cost, i.e. average
+                  vs. instantaneous)
+             o 5.4.2, Facility Site Survey (in-depth review of all building systems, including testing)
+             o 5.4.3, Review of Current O&M Procedures (solicitation of suggestions from staff, review of O&M records and
+                  budgets, review of building automation and control systems, discussion of what has worked or not in the past)
+             o 5.4.4, Determine Key Operating Parameters (i.e. temperature set points, lighting levels, ventilation and humidity
+                  levels, operating schedules including warm-up and cool-down, equipment efficiencies, and losses through
+                  inefficient/malfunctioning equipment and components)
+             o 5.4.5, Conduct End-Use Breakdown (end-use categories as defined in the Standard, with analysis based on
+                  calculations, modeling, or submetering; normalized for ten-year average weather)
+                      ▪ 5.4.5.4, Distributed and Renewable Energy Resource Opportunity (including at least one site-specific
+                           suggestion for each)
+             o 5.4.6, Initial Measures List (including calculations of savings and costs, differentiation between recommended
+                  and practical measures)
+             o 5.4.7, Calculate Energy Savings (including impact per energy source type, calculation methodology, grouping of
+                  interactive improvements, seasonal efficiencies, marginal energy prices)
+             o 5.4.8, Estimate EEM Costs (fully loaded costs of design, permitting, procurement, installation, commissioning,
+                  project management, and other line items as listed in the Standard; may use RSMeans)
+             o 5.4.9, Conduct Economic Analysis (including applicable government/utility incentives and tax credits, simple
+                  payback, simple ROI, ancillary benefits, benefit-cost analysis)
+             o 5.4.10, Quality Assurance Review
+             o 5.4.11, Review EEMs with Owner’s Representative (soliciting comments and making revisions as needed)
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

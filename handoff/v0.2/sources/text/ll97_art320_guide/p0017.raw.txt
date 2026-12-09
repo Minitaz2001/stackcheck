@@ -1,0 +1,35 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 16 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+(3) Multiple buildings that do not share energy service. [see “Shared energy service” section of this Guide]
+(4) Multiple buildings that share energy service. [see “Shared energy service” section of this Guide]
+(5) New buildings. An owner of a new covered building for which a Certificate of Occupancy [“CO”] or a Temporary Certificate of
+Occupancy [“TCO”] is issued on or after January 1, 2023, must begin reporting for such building for the first full calendar year
+following the year that such Certificate of Occupancy or Temporary Certificate of Occupancy is issued.
+(6) Buildings with change in ownership. Notwithstanding any other provision of this section, for any covered building for which title
+is transferred to a new owner during a calendar year, such new owner is not required to submit a building emissions report for
+such building for such calendar year, provided the new owner is a subsequent bona fide purchaser of the covered building
+pursuant to Department rules.
+(7) Full demolition of a covered building. An owner of a covered building for which a full demolition permit has been issued is not
+required to submit a building emissions report for the calendar year during which demolition work has commenced, provided
+that, no later than May 1 of the following year, the owner submits a written certification by a registered design professional that
+one or more energy-related systems within such building have been compromised and legal occupancy is not possible prior to
+January 1 of such following year.
+(…)
+(g) Penalty for failing to file a building emissions report. An owner of a covered building shall be liable for a civil penalty for failing to file a
+building emissions report within 60 days of the reporting deadline or by the date of any extension deadline granted by the Department
+pursuant to this rule.
+(1) Calculation. Such penalty shall be an amount equal to the gross floor area of such building, multiplied by $0.50, for each month
+such report is not submitted within the 12 months following May 1 of each year, including the 60 days following the deadline.
+(2) Extension of time to file. An owner who is unable to file the building emissions report by the reporting deadline despite such
+owner’s good faith efforts may apply for an extension in accordance with section 28-320.3.7.1 of the Administrative Code and
+this paragraph. An application for an extension must be filed with accompanying documentation no earlier than 30 days before
+and no later than 60 days after May 1 of each year. For purposes of this subdivision, an owner demonstrates good faith efforts
+for consideration of an extension where:
+(i) The registered design professional hired for purposes of completing the building emissions report could not complete
+such report by the reporting deadline. For purposes of this paragraph, acceptable documentation in support of such
+extension request includes a contract between the owner and the registered design professional executed no later than
+February 1 of the year such report is required to be filed and an affidavit signed by the owner and the registered design
+

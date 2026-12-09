@@ -1,0 +1,40 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 50 of 141
+
+         what options they have for provision of on-site energy and the City should consider whether additional rulemaking is necessary to
+         reflect the changing energy grid and the role that DERs play. (…)
+
+1 RCNY §103-14
+(a) Definitions. (…)
+
+         (…)
+         Critical facility. A critical facility means a facility the operation of which is critical to human life or safety, such as
+         a hospital, dialysis clinic, or a facility that manufactures vaccines.
+         (…)
+         Qualified generation facility. A qualified generation facility is any combined heat and power system, permitted
+         prior to September 1, 2024, that (i) operates at a minimum annual average efficiency as established by this rule, (ii)
+         emits levels of Nitrogen Oxide (NOx) below the limits established by this rule, (iii) is not owned by a utility, and
+         (iv) meets the requirements of the New York City Air Pollution Control Code.
+         (…)
+(d) Calculations. (…)
+         (…)
+         (3) Greenhouse gas coefficients of energy consumption. (…)
+
+                   (…)
+                   (vi) GHG coefficients for distributed energy resources. For the purposes of this subparagraph, all distributed energy
+
+                        resources must be separately metered or sub-metered in a manner that produces data for the year being reported.
+                        Notwithstanding any other provision of this section, the GHG coefficient for the distributed energy resources described
+                        in this subparagraph may be determined as follows:
+
+                                  (…)
+                                  e. GHG coefficients for qualified generation facilities. For the purposes of reporting emissions, an owner of a
+
+                                       qualified generation facility may utilize the coefficients listed in section 28-320.3.1.1 of the Administrative
+                                       Code for electricity and district steam where such owner is able to demonstrate in a form and manner
+                                       established by the Department that such co-generation plant operates as a qualified generation facility. For
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

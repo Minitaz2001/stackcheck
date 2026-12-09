@@ -1,0 +1,35 @@
+10
+5. For spaces classified as occupancy group F: multiply the building emissions intensity
+limit of 0.00574 tCO2e/sf by the corresponding gross floor area (sf);
+6. For spaces classified as occupancy groups B civic administrative facility for emergency
+response services, B non-production laboratory, Group B ambulatory health care
+facility, H, I-2 and I-3: multiply the building emissions intensity limit of 0.02381 tCO2e/sf
+by the corresponding gross floor area (sf);
+7. For spaces classified as occupancy group M: multiply the building emissions intensity
+limit of 0.01181 tCO2e/sf by the corresponding gross floor area (sf);
+8. For spaces classified as occupancy group R-1: multiply the building emissions intensity
+limit of 0.00987 tCO2e/sf by the corresponding gross floor area (sf);
+9. For spaces classified as occupancy group R-2: multiply the building emissions intensity
+limit of 0.00675 tCO2e/sf by the corresponding gross floor area (sf);
+10. For spaces classified as occupancy groups S and U: multiply the building emissions
+intensity limit of 0.00426 tCO2e/sf by the corresponding gross floor area (sf).
+§ 28-320.3.1.1 Greenhouse gas coefficient of energy consumption for calendar years 2024
+through 2029. The annual building emissions of a covered building in accordance with this
+section, greenhouse gas emissions shall be calculated as follows for calendar years 2024 through
+2029:
+1. Utility electricity consumed on the premises of a covered building that is delivered to the
+building via the electric grid shall be calculated as generating 0.000288962 tCO2e per
+kilowatt hour, provided, however, that the department, in consultation with the office of
+long term planning and sustainability, shall promulgate rules governing the calculation of
+greenhouse gas emissions for campus-style electric systems that share on-site generation
+but make use of the utility distribution system and for buildings that are not connected to
+the utility distribution system.
+2. Natural gas combusted on the premises of a covered building shall be calculated as
+generating 0.00005311 tCO2e per kbtu.
+3. #2 fuel oil combusted on the premises of a covered building shall be calculated as
+generating 0.00007421 tCO2e per kbtu.
+4. #4 fuel oil combusted on the premises of a covered building shall be calculated as
+generating 0.00007529 tCO2e per kbtu.
+5. District steam consumed on the premises of a covered building shall be calculated as
+generating 0.00004493tCO2e per kbtu.
+

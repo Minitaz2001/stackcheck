@@ -1,0 +1,27 @@
+Sustainability Covered Buildings List (Filing Year 2026)
+2026-03-01 00:00:00
+This Covered Buildings List (CBL) reflects the current records of the Department of Buildings (DOB) at the time it is published on DOB’s website and is provided for reference only. Owners should review the data shown for their buildings and notify DOB if it does not accurately reflect the building’s characteristics or compliance pathway. Building owners and their authorized representatives are responsible for determining whether a building is covered by any law herein and for verifying the accuracy of all information used for compliance and reporting. The presence or absence of any property on this list, or any information displayed about a building, does not relieve a building owner of legal obligations under Local Law 97 or any other applicable law.
+To update a building record, submit Ticket #1 in the LL97 Reporting Portal (BEAM) for DOB review and approval. 
+Any change submitted by an owner and approved by DOB within the filing year will appear on the LL97 Reporting Portal (BEAM).  
+Column Name | Column Description
+BBL | BBL (Borough, Block, and Lot): Reflects the Department of Finance (DOF) 10-digit identifier provided to DOB to identify tax lots containing buildings that meet the size threshold in the applicable law.
+BIN | BIN (Building Identification Number): A 7-digit identifier unique to each building in New York City. 
+On LL97 CBL (Y/N) | A covered building under Local Law 97 of 2019 as amended.
+LL97 Compliance Pathway | Displayed as number only (0–4), representing the building’s LL97 compliance pathway (CP).
+CP0: The building is subject to Article 320 of Local Law 97 beginning January 1, 2024, with the first report due May 1, 2025.
+CP1: Properties subject to Article 320 pursuant to § 28-320.3.10.1 (2026 Rent Regulated Properties). The building is subject to LL97 beginning January 1, 2026, with the first report due May 1, 2027.
+CP2: Properties subject to Article 320 pursuant to § 28-320.3.9 (2035 Income Restricted Properties). The building is subject to LL97 beginning January 1, 2035, with the first report due May 1, 2036.
+CP3: Properties that are subject to Article 321 (Certain Categories of Affordable Housing and Houses of Worship). The building is subject to the compliance requirements of Article 321 of Chapter 3 of Title 28 of the NYC Administrative Code.
+CP4: A building that has been identified by the Department of Citywide Administrative Services (DCAS) as owned by the city or for which the city regularly pays all of the annual energy bills.
+OR
+A building that has been identified by the New York City Housing Authority (NYCHA).
+On LL84 CBL (Y/N) | Required to submit benchmarking in accordance with Local Law 84 of 2009 as amended.
+Required to Report DEP Water (Y/N) | Required to report automated water data from DEP in accordance with Local Law 84 of 2009 as amended.
+On LL88 CBL (Y/N) | At least one building on this lot is a covered building under Local Law 88 of 2009 as amended. 
+On LL87 CBL (Y/N) | At least one building on this lot is a covered building under Local Law 87 of 2009 as amended.
+DOF BBL Address | Reflects the Department of Finance (DOF) records for the building’s BBL as provided to DOB. 
+DOF BBL Zip Code | Reflects the Department of Finance (DOF) records for the building’s BBL as provided to DOB. 
+DOF BBL Building Count | Reflects the Department of Finance (DOF) records for the building’s BBL as provided to DOB. 
+DOF BBL Gross Square Footage (GSF) | Reflects the Department of Finance (DOF) records for the total BBL Gross Square Footage (GSF) as provided to DOB. 
+DOF records are viewable on the Property Information Portal (PiP): https://propertyinformationportal.nyc.gov
+This Excel file contains two tabs: the "data dictionary" tab (current) and the CBL tab. To view the CBL, click on the tab labeled as "Sustainability CBL" on the bottom left corner.

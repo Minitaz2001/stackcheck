@@ -1,0 +1,32 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                    Page 5 of 141
+
+                               Definitions of "covered building"                                           General exceptions
+                                                                                                           (for more specific exceptions, see the law)
+                               - Single building > 25,000 GSF;
+                               - Multiple buildings, either on the same tax lot or governed by             - Certain utilities;
+                               the same board of managers, which are in aggregate > 50,000
+                               GSF (even if individual buildings are < 25,000 GSF).
+
+Article 320 / 1 RCNY §103-14,  Not covered until CY2026:                                                   - Certain garden-style apartments;
+Building Energy and            - Buildings with at least one, but no more than 35%, rent-
+Emissions Limits               regulated dwelling units.                                                   - City buildings, except for the eleven CUNY
+(Local Law 97)                                                                                             senior (4-year) colleges;
+                               Not covered until CY2035:
+                               - Certain types of affordable housing not subject to Article 321,           - Buildings covered under Article 321.
+                               as per the rightmost (green) column in this flowchart.
+
+                               Annual CBL here.
+
+Article 321 / 1 RCNY §103-17,  Buildings meeting the same size thresholds as Article 320 that:             - Certain utilities;
+Energy Conservation                                                                                        - Certain garden-style apartments.
+Measure Requirements for       - Are certain types of affordable housing; or
+Certain Buildings              - Have verified more than 50% of the space is used for the
+(Local Law 97)                 purpose of worship (as explained here).
+
+                               Annual CBL here.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

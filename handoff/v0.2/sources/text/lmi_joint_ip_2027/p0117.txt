@@ -1,0 +1,37 @@
+Table 35: NYSERDA Awareness & Engagement (DAC Engagement, Energy Equity Collaborative) Budget Breakdown
+
+NYSERDA Awareness & Engagement               2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+DAC Engagement: Energy Equity Collaborative
+Program Budget Plan ($ 000s)                        0      200       200       200       200          0         0         0         0      800
+Incentives & Services                               0         0         0         0         0         0         0         0         0         0
+Implementation                                      0                                                 0         0         0         0
+Marketing                                           0      200       200       200       200          0         0         0         0      800
+Tools, Training & Replication                       0         0         0         0         0         0         0         0         0         0
+Non-Program Budget Plan ($ 000s)                  12          0         0         0         0       20        13          1         1         0
+Admin - Labor                                       9                                               13          9         0         0
+Admin - Non-Labor                                   2       21        25        27        27          2         1         0         0      148
+EM&V                                                0       14        16        17        18          4         3         1         1        95
+Cost Recovery                                       1                                                 1         0         0         0        18
+                                                              3         3         3         3                                                23
+                                                              2         4         4         4                                                11
+                                                              2         2         2         3
+
+Table 36: NYSERDA Awareness & Engagement (DAC Engagement, Disadvantaged Community Consultant Pool) Budget
+Breakdown
+
+NYSERDA Awareness & Engagement               2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+DAC Engagement: Disadvantaged Community
+Consultant Pool                                   25        59       233       291       291       102          0         0         0    1,000
+Program Budget Plan ($ 000s)                      25        59       233       291       291       102          0         0         0    1,000
+Incentives & Services                                                                                           0         0         0
+Implementation                                      0         0         0         0         0         0         0         0         0         0
+Marketing                                           0         0         0         0         0         0         0         0         0         0
+Tools, Training & Replication                       0         0         0         0         0         0       16          2         1         0
+Non-Program Budget Plan ($ 000s)                  15        26        32        34        34        25        11          0         0      185
+Admin - Labor                                     11        18        20        21        22        17          1         0         0      119
+Admin - Non-Labor                                   2         4         4         4         4         3         4         2         1        23
+EM&V                                                0         2         5         6         4         4         1         0         0        28
+Cost Recovery                                       2         2         3         3         3         1                                      14
+
+                                                                                                                                                 116
+

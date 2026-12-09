@@ -1,0 +1,46 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 26 of 52
+sheets before submission. Electrification projects must also include the following equipment
+specification sheets:
+o NEEP Cold Climate Air Source Heat Pump List product information sheet, if equipment is
+NEEP- listed. For NEEP-listed equipment, the heating capacity shall be based on the
+equipment’s NEEP certificate maximum heating capacity values, while the cooling capacity shall
+be based on the equipment’s NEEP certificate minimum cooling capacity values. Project
+applications shall include the NEEP specification sheet with the corresponding version number
+of the NEEP equipment requirements, as applicable at the time of installation.
+o AHRI certificate, where the product is not NEEP-listed.
+o Manufacturer engineering documentation, where the product is not NEEP-listed.
+o Manufacturer-developed software that can assign equipment capacity at entered design heating
+and cooling temperature, in accordance with ACCA Manual S, Standard 183, or other code-
+approved equivalent computational procedure.
+Final equipment eligibility is determined by the applicable Utility based on the documentation submitted.
+• Affordable Housing Documentation (for AMEEP projects only): See Table 3 for the list of accepted
+documentation
+• Supplemental Documents: Any other measure-specific documentation (e.g. satellite images to
+validate square footage) listed in the MFEEP & AMEEP Technical and Inspections Guide, in
+guidance documents specific to the technology, or requested to confirm savings calculations.
+• Statement of Work. A detailed description of the intended project, including existing and proposed
+equipment, estimated energy savings impact, and any additional assumptions.
+• Custom Energy Savings Calculations. Many custom measures have an existing savings calculations
+tool in Excel format that may be submitted to meet this requirement or can be directly input into the IC’s
+project management portal. The following lists the measures that are custom and have available
+templates and upload formats:
+o Via direct input into IC’s project management portal: Custom Energy Management Systems
+(EMS); EC Motor Replacements; VFD Controls
+o Via Excel tool: Building Management Systems (BMS); Boiler and DHW Controls; Chiller
+Replacements; Cooling Towers; Custom/Non-Linear Pipe Insulation; Pump Replacements;
+Smart TREs; Ventilation Overhaul
+For Custom Other measures and measures without existing energy savings calculation tools, the
+submission should provide evidence for calculations, including but not limited to assumptions for
+calculations and/or any metering conducted for baseline energy usage. Please reference the below
+Section 7.4 Building Energy Modeling Requirements and Section 7.5 for Baseline Guidance for more
+requirements to assist in custom energy savings calculation submission. In addition to the modeling
+requirements, all Custom Other measures will require a custom report to accompany the submission,
+which at the minimum must include: project address; units; vintage; detailed description of scope of
+work, including existing conditions, proposed upgrades and conditions; modeling calculation
+assumptions; and any other information relevant to the scope and savings methodology proposed.
+• Cost Estimate for Proposed Work Applicants shall submit a cost estimate for the proposed work with
+its initial application. Eligible project costs can be found in Table 13.
+• MCID All projects (except PTHP projects where existing heating was provided from electric resistance)
+require the building to be ruled “service adequate”. A MCID is required prior to project commitment and
+

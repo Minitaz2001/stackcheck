@@ -1,0 +1,61 @@
+                HPD, which uses a deemed savings approach and assumptions vetted by an independent, qualified
+                third-party to estimate the emissions reductions for such projects.
+
+          (iv) The AHRF will be used to finance qualifying building electrification projects at buildings subject to
+                affordable housing regulatory agreements in New York City. In order to qualify, such projects must
+                demonstrate the following principles of environmental integrity:
+
+                a. Additionality: The projects are not otherwise required to be completed in order to reduce
+                     emissions by international, federal or local law;
+
+                b. Unique: The projects allow for tracking of each offset to ensure that such offset corresponds to one
+                     tCO2e reduced;
+
+                c. Real and quantifiable: Emissions reductions accomplished through the project represent genuine
+                     impact that is replicable in accordance with a credible, transparent methodology determined by
+                     HPD and vetted by an independent, qualified third party in consultation with HPD;
+
+                d. Validation and verification: The project designs are validated and verified by an independent,
+                     qualified third party in consultation with HPD;
+
+                e. Permanence of greenhouse gas benefits: The projects replace fossil fuel equipment, thereby
+                     resulting in permanent emissions reductions; and
+
+                f. Robust baselines: The baselines for such projects are verified by an independent, qualified third
+                     party to ensure that only incremental emissions reductions are counted in order to avoid over-
+                     crediting.
+
+          (v) A building owner may purchase offsets from the fund administrator as described by the Department
+                   in guidance. The fund administrator shall provide confirmation of a building owner’s offset
+                   purchase.
+
+          (vi) The price for an offset representing one tCO2e will be set by the fund administrator, in consultation
+                   with the Department and HPD, taking into consideration the cost of compliance with this rule and
+                   the cost of the work associated with the offset projects.
+
+          (vii) AHRF offsets may be applied to reduce a building’s annual emissions up to a maximum of 10
+                   percent of a building’s annual building emissions limit.
+
+          (viii) The fund administrator will maintain a registry to track each offset purchase, the assignment of each
+                   offset to a specific project, the retirement of each offset, and the emissions reductions corresponding
+                   to each offset.
+
+(f) Adjustments. An adjustment to the annual building emissions limits for a covered building may be requested
+     by an owner in accordance with Article 320 of Chapter 3 of the Administrative Code and this subdivision.
+
+     (1) Where an owner has been granted an adjustment to their building emissions limit pursuant to Section 28-
+          320.8 of the Administrative Code for any calendar year between 2024 – 2029, or has been granted an
+          extension of such an adjustment, the adjustment expires where the special circumstance justifying the
+          adjustment no longer exists. The owner must certify that the special circumstance justifying an adjustment
+          continues, as part of any annual emissions report in which the adjustment is sought after it is initially
+          granted.
+
+     (2) Where an owner has been granted an adjustment to their building emissions limit pursuant to section 28-
+          320.9 of the Administrative Code for any calendar year between 2024 – 2034, the adjustment expires on
+          January 1 of the calendar year following the date on which the building ceases being classified as a not-for-
+          profit hospital, not-for-profit health center, or a not-for-profit HIP center.
+
+     (3) Where an owner has been granted an adjustment to their building emissions limit pursuant to § 28-320.7(1)
+          of the Administrative Code, the adjustment expires no later than January 1 of the calendar year three years
+          following the first year covered by the building’s adjustment.
+

@@ -1,0 +1,41 @@
+58
+Concierge Service
+NYSERDA heard from stakeholders that, to support pipeline building, AMP Up should offer services that
+support applications and shepherd projects through to completion. NYSERDA launched a concierge
+service to support projects as they submit applications and move through the program in response to
+stakeholder feedback.
+Qualified contractor(s) provide the following concierge services to the building owner throughout the life
+of the project: submit a project application; provide technical assistance (described in Section 3.1.2
+above), such as audits or assessments, develop the project scope of work; and provide supportive services,
+such as project planning, funding guidance, construction management and commissioning.
+Note that not all buildings are expected to require this level of service. Owners of larger buildings and
+portfolio managers can offer many of these services in-house. In which case, those projects would forego
+the Concierge Service.
+3.4.4. Measure Eligibility
+NYSERDA aims to make energy conservation measure selection flexible to allow selection across
+measure categories instead of offering rigid measure packages. All AMP Up projects are required to
+complete TA (described in Section 3.1.2 above), which will be the basis for determining the selection of a
+project’s energy conservation measures.
+The AMP Up program will feature three distinct measure73 types:
+• Prescriptive: These measures include appliance upgrades, occupancy sensors, simple controls, pipe
+insulation, basic air sealing, and other simple measures that are minimally disruptive.74 Gas appliance
+upgrades are not eligible measures.
+• Weatherization: These measures include insulation for attic, wall, rim/band joist, and foundation
+walls, and air sealing and window replacement.
+• Electrification and deep energy retrofits: These measures include heat pumps for heating and
+domestic hot water, ventilation, energy recovery systems, and building envelope improvements, such
+as overclad. New gas combustion equipment is excluded from the program, but controls for existing
+gas combustion equipment that will improve the efficiency of the equipment are permissible.
+Measure eligibility is aligned with the Strategic Measure Framework. Measures defined as non-strategic
+are not eligible for AMP Up incentives. Below is a preliminary, but not exhaustive, list of eligible
+measures in AMP Up. Note, the list of eligible measures or the measure requirements may change over
+the course of the program, and the AMP Up Program Manual will be reviewed at least annually to
+73 All measures supported by AMP UP are “strategic” per the January 2026 Technical Resource Manual plan, except
+for refrigerators, low flow shower heads, low flow faucet aerators, pipe insulation, thermostatic shower restriction
+valves, boiler, furnace and unit heater, tune ups for boiler or furnace, smart thermostatic radiator enclosure, and
+thermostatic radiator valve. These measures are considered “neutral” when installed in LMI building as part of a
+package of measures.
+74 Per the Order Authorizing Low-to Moderate- Income Energy Efficiency and Building Electrification Portfolio for
+2026-2030 (issued May 15, 2025), refrigerators are considered neutral in LMI buildings where the installation of the
+refrigerator improves energy affordability for the household.
+

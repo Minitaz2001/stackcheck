@@ -1,0 +1,34 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                   Page 117 of 141
+
+The price of one AHRF offset was determined using the same approach that determined the cost of LL97 penalties. As such,
+the offset price is the same as the penalty price ($268 per tCO2e). Offsets are reflected in a public registry (the “Offset
+Registry") maintained by NYCEEC and are simultaneously generated and retired as soon as a purchase clears and NYCEEC
+sends a confirmation certificate to the purchaser. AHRF purchases are non-refundable and non-transferable.
+
+When implemented effectively, offsets spur impactful investment – however, many offset programs have been criticized for a
+lack of “integrity”: actions are reversed; emissions avoidance over-estimated; offset purchasers disincentivized to take internal
+action. In response, AHRF offsets are designed to demonstrate aspects of environmental integrity as described in the federal
+Voluntary Carbon Markets Joint Policy Statement and Principles, published in 2024:
+
+   a. ADDITIONAL
+             Additionality means that an offsetting activity would not have occurred in the absence of the incentives of the
+             crediting mechanism and is not required by law or regulation.
+                  o AHRF invests in projects that are not already required to reduce emissions under state, national, or
+                      international regulations. Specifically, it serves REDi-eligible projects in buildings that do not need to electrify
+                      to comply with LL97 – either because they are smaller than the covered building size threshold or because
+                      they are Article 321 covered buildings eligible for the Prescriptive Pathway.
+
+   b. UNIQUE
+             Uniqueness means that one offset corresponds to one tCO2e of avoided emissions and is not double-counted.
+                  o The life-cycle information tracked in the Offset Registry ensures that AHRF offsets are not double-issued or
+                      double-claimed. At the point of purchase, the LL97 covered building redeems the offsets and the total
+                      number of offsets are recorded. After going through a funding allocation process, the offsets are encumbered
+                      to specific projects and prevented from being double-assigned to other projects. Finally, the project’s
+                      emissions are measured over time and cumulatively recorded in the Offset Registry to substantiate that one
+                      AHRF offset corresponds to one tCO2e avoided over a period of 20 years.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,59 @@
+Con Edison electric account is required for weatherization incentives. Account requirements may differ by
+Utility, measure type, and project pathway, and are subject to verification and approval by the applicable Utility.
+
+3. SUBMIT AN APPLICATION PACKAGE
+An application package must be submitted to the IC, primarily through the IC’s Online Portal, unless
+otherwise directed by the Utilities or the IC. In limited circumstances:
+
+    • Con Edison customers may submit applications via email to ConEdMultifamily@willdan.com
+    • National Grid customers may submit applications via email to NationalGridLMI@willdan.com
+
+Table 10: Application Package Requirements
+
+Requirement                 All Projects    Energy Efficiency     Building                           AMEEP
+                                                   Custom      Electrification                  Comprehensive
+Program Application           Required            Required
+                              Required            Required        Required                           Required
+W-9                           Required            Required                                           Required
+Cut Sheets                                                        Required                           Required
+Affordable Housing          AMEEP only          AMEEP only        Required                           Required
+Documentation                                                                                       As needed
+Supplemental Documents       As needed           As needed      AMEEP only
+                                                                                                         —
+Statement of Work           —               Required             As needed
+                                                                 Required if                             —
+Custom Energy Savings       —                Required          custom scope
+Calculations                                 Required            Required if                         Required
+                                            If applicable      custom scope                              —
+Cost Estimate for Proposed  —                                    Required if                             —
+Work                                                           custom scope
+                                                                  Required                         If applicable
+Design Drawings             —                                  Required (with                        Required
+                                                                 exceptions)                             —
+Load Calculations           —               If applicable         Required
+
+MCID                        If applicable   If applicable              —
+                                  —               —              Required if
+Comprehensive Excel Tool                                       custom scope
+Building Electrification          —               —
+Space Heat Calculator
+
+“—” indicates that the document is not required for that project type unless otherwise requested by the
+applicable Utility or IC. All documentation requirements are subject to Utility review and approval.
+
+• Program Application: The applicant’s name and account number must match the applicable Utility
+    account holder for the building address, unless otherwise approved by the Utility. All sections must be
+    filled out and signed as directed.
+
+• W-9s: (incentive recipient and where applicable, utility account holder). Form W-9 must be latest
+    version available on IRS website and must match the payee indicated on the Program Application. The
+    Form W-9 must be signed and dated in the current year. National Grid customers must provide the
+    utility account holder W-9 in addition to the payee indicated on the Program Application.
+
+• Cut sheets (product specification data sheets) are required for all measures included in the project
+    scope. Specific model(s) of the measure being used in the project must be highlighted on the cut
+
+                 Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                                                Page 25 of 52
+

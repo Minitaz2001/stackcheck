@@ -1,0 +1,34 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 60 of 141
+
+(d) Calculations. (…)
+         (…)
+         (2) Building emissions limits.
+                   (i) Buildings with a single occupancy group. The building emissions limit for a covered building with a single occupancy
+                        group or property type must be calculated as the gross floor area multiplied by the emissions factor for the building’s
+                        occupancy group or property type.
+                   (ii) Buildings with multiple occupancy groups. The building emissions limit for a covered building with multiple occupancy
+                        groups or property types must be calculated as the sum of the emissions factor for each occupancy group or property
+                        type multiplied by the floor area of each occupancy group or property type in the covered building:
+                                                                                                                                      [refer to Rule for Equation 103-14.1]
+         (3) Greenhouse gas coefficients of energy consumption. Greenhouse gas coefficients for energy consumption shall be determined
+              in accordance with this paragraph (3):
+                   (i) Greenhouse gas coefficients for certain fuels combusted or consumed on premises for calendar years 2024 - 2034. For
+                        building emissions reports for calendar years 2024 - 2034, the GHG coefficients for fuel types combusted or consumed
+                        on premises provided in section 28-320.3.1.1 of the Administrative Code apply, except as provided in this subparagraph
+                        (i) or in subparagraph (ii) of this paragraph, provided that for any fuel type with a biogenic blend, the owner may propose
+                        an alternate coefficient pursuant to clause c of this subparagraph.
+                             a. For the following fuel types combusted or consumed on premises, greenhouse gas emissions must be
+                                  calculated as generating the following amounts of tCO2e per kBtu:
+                                                                                   [refer to Rule for list of emissions coefficients for 18 uncommon bulk fuels]
+                             b. Exceptions. Notwithstanding any other provision of this subparagraph, for building emissions reports for
+                                  calendar years 2030 – 2034:
+                                                                                       [refer to Rule for 2030-2034 emissions coefficients for #2 and #4 fuel oil]
+                             c. For any fuel type that is combusted or consumed on site, not listed in this subparagraph or section 28-320.3.1.1
+                                  of the Administrative Code and not prohibited by applicable rule or law, the owner must propose a carbon
+                                  coefficient, in tCO2e per kBtu, that serves the public interest of reducing GHG emissions…
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

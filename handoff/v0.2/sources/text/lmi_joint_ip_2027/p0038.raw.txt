@@ -1,0 +1,47 @@
+37
+Table 13. NYSERDA Multifamily Residential Budgets, Participants and Savings Plan*
+NYSERDA Multifamily Residential 2026 2027 2028 2029 2030 2031 2032 Total
+Program Budget Plan ($ 000s) 30,418 32,561 49,970 61,198 96,419 23,683 21,951 316,200
+Housing Agency Partnerships (Direct Injection) 28,937 21,869 29,119 27,869 24,619 611 579 133,600
+Affordable Multifamily Program Upstate (AMP Up) 3 4,826 12,083 19,984 43,502 17,658 18,343 116,400
+Technical Assistance 1,479 4,533 6,700 9,148 19,898 5,414 3,029 50,200
+Affordable New Construction 0 1,334 2,069 4,197 8,400 0 0 16,000
+Lifetime MMBtu-e Energy Savings (000s) 450 3,697 5,606 7,601 15,250 8,703 3,856 45,163
+Housing Agency Partnerships (Direct Injection) 0 603 1,300 1,533 2,206 2,085 637 8,365
+Affordable Multifamily Program Upstate (AMP Up) 0 301 808 1,364 2,693 1,485 1,253 7,904
+Technical Assistance 450 2,793 3,497 4,247 8,069 2,670 1,692 23,418
+Affordable New Construction 0 0 0 456 2,282 2,463 274 5,476
+Participants (Dwelling Units) 4,018 30,338 41,199 46,453 70,591 37,272 20,297 250,168
+Housing Agency Partnerships (Direct Injection) 0 625 1,348 1,589 2,286 2,161 661 8,670
+Affordable Multifamily Program Upstate (AMP Up) 0 912 2,448 4,134 8,159 4,499 3,797 23,949
+Technical Assistance 4,018 27,401 33,028 39,005 60,146 30,612 15,839 210,049
+Affordable New Construction 0 1,400 4,375 1,725 0 0 0 7,500
+Participants (Buildings) 47 653 890 1,107 2,103 847 469 6,116
+Housing Agency Partnerships (Direct Injection) 0 13 27 31 46 44 13 174
+Affordable Multifamily Program Upstate (AMP Up) 0 70 188 318 627 346 292 1,841
+Technical Assistance 47 562 650 746 1,430 457 164 4,056
+Affordable New Construction 0 8 25 12 0 0 0 45
+*NYSERDA's metrics forecasts are based on historic project costs.
+Additional details on budgets and benefits plans, including budget categories, non-program cost
+considerations, and annual and lifetime energy savings breakdowns can be found in Appendix C.
+Table 14. Downstate Utility Multifamily Residential Budgets, Participants and Savings Plan
+Utility Multifamily Residential 2026 2027 2028 2029 2030 Grand Total
+AMEEP Program Budget Plan ($) $ 66,964,352 $ 103,394,074 $ 108,458,743 $ 118,194,540 $ 130,254,807 $ 527,266,516
+Con Edison $ 53,042,994 $ 78,378,597 $ 86,967,202 $ 96,356,087 $ 107,860,278 $ 422,605,159
+KEDLI $ 1,189,482 $ 3,989,518 $ 4,170,860 $ 4,352,201 $ 4,505,417 $ 18,207,477
+KEDNY $ 12,731,877 $ 21,025,959 $ 17,320,681 $ 17,486,252 $ 17,889,112 $ 86,453,880
+AMEEP Lifetime MMBTu-e Savings $ 14,688,691 $ 13,787,275 $ 13,774,584 $ 14,434,128 $ 15,198,606 $ 71,883,284
+Con Edison 12,789,641 11,301,371 11,986,754 12,615,656 13,333,329 62,026,751
+KEDLI 68,271 331,243 287,870 301,812 315,777 1,304,973
+KEDNY 1,830,780 2,154,660 1,499,960 1,516,660 1,549,500 8,551,560
+AMEEP Sum of Participants (Dwelling
+Units) 140,649 145,651 150,942 161,137 173,687 772,066
+Con Edison 126,177 123,691 133,302 143,257 155,327 681,754
+KEDLI 168 1,380 1,440 1,440 1,500 5,928
+KEDNY 14,304 20,580 16,200 16,440 16,860 84,384
+AMEEP Sum of Participants
+(Projects/buildings) 2,221 1,952 2,003 2,135 2,297 10,607
+Con Edison 1,618 1,586 1,709 1,837 1,991 8,740
+KEDLI 7 23 24 24 25 103
+KEDNY 596 343 270 274 281 1,764
+

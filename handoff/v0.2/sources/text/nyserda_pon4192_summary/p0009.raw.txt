@@ -1,0 +1,44 @@
+• Applicant invoices to NYSERDA must be submitted to https://services.nyserda.ny.gov/Invoices/ and meet the following
+requirements:
+o The invoice should be a single PDF and include the following:
+ The project’s NYSERDA Purchase Order number
+ The FlexTech project name exactly as listed on the NYSERDA Purchase Order
+ The invoice number and exact invoice amount
+ Copies of third-party service provider’s invoice(s), and subcontractor invoice(s) as applicable,
+including:
+• Labor and non-labor costs
+• Staff titles and hourly rates
+o If the Applicant is a Customer or Independent Service Provider, titles and hourly
+rates on invoices must match the titles and hourly rates in the NYSERDA
+approved Scope of Work and Budget.
+o If the Applicant is a FlexTech Consultant, titles, and hourly rates on invoices must
+match the approved rates in the executed FlexTech Consultant agreement,
+specifically the Exhibit E Rate Schedule.
+• Dates and hours for each task.
+• The amount that is being invoiced concurrently to the Customer.
+• If applicable and requested by NYSERDA, a copy of the Customer’s canceled check
+showing payment of their cost-share.
+NYSERDApayments may not be released prior to Customer contribution equal to or exceeding the requested payment amount,
+as applicable. Payment will be based on services provided as defined in the Scope of Work and Budget and as documented by
+approved deliverable(s), invoices and other documentation deemed necessary by NYSERDA. NYSERDA reserves the right
+to limit progress payments and withhold payment in cases where program deliverables are not being met.
+VI. GENERAL CONDITIONS
+Proprietary Information - Careful consideration should be given before confidential information is submitted to
+NYSERDA as part of the application and/or program deliverable submission. Review should include whether confidential
+information is critical for adhering to program requirements, and whether general, non-confidential information, may be
+adequate.
+The NYS Freedom of Information Law, Public Officers law, Article 6, provides for public access to information NYSERDA
+possesses. Public Officers Law, Section 87(2)(d) provides for exceptions to disclosure for records or portions thereof that "are
+trade secrets or are submitted to an agency by a commercial enterprise or derived from information obtained from a commercial
+enterprise and which if disclosed would cause substantial injury to the competitive position of the subject enterprise."
+Information submitted to NYSERDA that the proposer wishes to have treated as proprietary, and confidential trade secret
+information, should be identified and labeled "Confidential" or "Proprietary" on each page at the time of disclosure. This
+information should include a written request to except it from disclosure, including a written statement of the reasons why the
+information should be excepted. See Public Officers Law, Section 89(5) and the procedures set forth in 21 NYCRR Part 501
+https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/About/Contact/NYSERDARegulations.ashx. However,
+NYSERDA cannot guarantee the confidentiality of any information submitted.
+Omnibus Procurement Act of 1992 - It is the policy of New York State to maximize opportunities for the participation of
+New York State business enterprises, including minority- and women-owned business enterprises, as bidders, subcontractors,
+and suppliers on its procurement Agreements.
+Information on the availability of New York subcontractors and suppliers is available from:
+

@@ -1,0 +1,737 @@
+doc_id: ll97_rule_103_14
+description: ESPM property-type emissions factors (tCO2e per sf of that use's gross
+  floor area), parsed from 1 RCNY 103-14 subdivision (c)(3).
+section: 1 RCNY 103-14(c)(3)
+periods:
+  '2024_2029':
+    row_count: 60
+    rows:
+      Adult Education:
+        factor_tco2e_per_sf: '0.00758'
+        page: 5
+      Ambulatory Surgical Center:
+        factor_tco2e_per_sf: '0.01181'
+        page: 5
+      Automobile Dealership:
+        factor_tco2e_per_sf: '0.00675'
+        page: 5
+      Bank Branch:
+        factor_tco2e_per_sf: '0.00987'
+        page: 5
+      Bowling Alley:
+        factor_tco2e_per_sf: '0.00574'
+        page: 5
+      College/University:
+        factor_tco2e_per_sf: '0.00987'
+        page: 5
+      Convenience Store without Gas Station:
+        factor_tco2e_per_sf: '0.00675'
+        page: 5
+      Courthouse:
+        factor_tco2e_per_sf: '0.00426'
+        page: 5
+      Data Center:
+        factor_tco2e_per_sf: '0.02381'
+        page: 5
+      Distribution Center:
+        factor_tco2e_per_sf: '0.00574'
+        page: 5
+      Enclosed Mall:
+        factor_tco2e_per_sf: '0.01074'
+        page: 5
+      Financial Office:
+        factor_tco2e_per_sf: '0.00846'
+        page: 5
+      Fitness Center/Health Club/Gym:
+        factor_tco2e_per_sf: '0.00987'
+        page: 5
+      Food Sales:
+        factor_tco2e_per_sf: '0.01181'
+        page: 5
+      Food Service:
+        factor_tco2e_per_sf: '0.01181'
+        page: 5
+      Hospital (General Medical & Surgical):
+        factor_tco2e_per_sf: '0.02381'
+        page: 5
+      Hotel:
+        factor_tco2e_per_sf: '0.00987'
+        page: 5
+      K-12 School:
+        factor_tco2e_per_sf: '0.00675'
+        page: 5
+      Laboratory:
+        factor_tco2e_per_sf: '0.02381'
+        page: 5
+      Library:
+        factor_tco2e_per_sf: '0.00675'
+        page: 5
+      Lifestyle Center:
+        factor_tco2e_per_sf: '0.00846'
+        page: 5
+      Mailing Center/Post Office:
+        factor_tco2e_per_sf: '0.00426'
+        page: 5
+      Manufacturing/Industrial Plant:
+        factor_tco2e_per_sf: '0.00758'
+        page: 5
+      Medical Office:
+        factor_tco2e_per_sf: '0.01074'
+        page: 5
+      Movie Theater:
+        factor_tco2e_per_sf: '0.01181'
+        page: 5
+      Multifamily Housing:
+        factor_tco2e_per_sf: '0.00675'
+        page: 5
+      Museum:
+        factor_tco2e_per_sf: '0.01181'
+        page: 5
+      Non-Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.00426'
+        page: 6
+      Office:
+        factor_tco2e_per_sf: '0.00758'
+        page: 6
+      Other - Education:
+        factor_tco2e_per_sf: '0.00846'
+        page: 6
+      Other - Entertainment/Public Assembly:
+        factor_tco2e_per_sf: '0.00987'
+        page: 6
+      Other - Lodging/Residential:
+        factor_tco2e_per_sf: '0.00758'
+        page: 6
+      Other - Mall:
+        factor_tco2e_per_sf: '0.01074'
+        page: 6
+      Other - Public Services:
+        factor_tco2e_per_sf: '0.00758'
+        page: 6
+      Other - Recreation:
+        factor_tco2e_per_sf: '0.00987'
+        page: 6
+      Other - Restaurant/Bar:
+        factor_tco2e_per_sf: '0.02381'
+        page: 6
+      Other - Services:
+        factor_tco2e_per_sf: '0.01074'
+        page: 6
+      Other - Specialty Hospital:
+        factor_tco2e_per_sf: '0.02381'
+        page: 6
+      Other - Technology/Science:
+        factor_tco2e_per_sf: '0.02381'
+        page: 6
+      Outpatient Rehabilitation/Physical Therapy:
+        factor_tco2e_per_sf: '0.01181'
+        page: 6
+      Parking:
+        factor_tco2e_per_sf: '0.00426'
+        page: 6
+      Performing Arts:
+        factor_tco2e_per_sf: '0.00846'
+        page: 6
+      Personal Services (Health/Beauty, Dry Cleaning, etc.):
+        factor_tco2e_per_sf: '0.00574'
+        page: 6
+      Pre-school/Daycare:
+        factor_tco2e_per_sf: '0.00675'
+        page: 6
+      Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.00987'
+        page: 6
+      Repair Services (Vehicle, Shoe, Locksmith, etc.):
+        factor_tco2e_per_sf: '0.00426'
+        page: 6
+      Residence Hall/Dormitory:
+        factor_tco2e_per_sf: '0.00758'
+        page: 6
+      Residential Care Facility:
+        factor_tco2e_per_sf: '0.01138'
+        page: 6
+      Restaurant:
+        factor_tco2e_per_sf: '0.01181'
+        page: 6
+      Retail Store:
+        factor_tco2e_per_sf: '0.00758'
+        page: 6
+      Self-Storage Facility:
+        factor_tco2e_per_sf: '0.00426'
+        page: 6
+      Senior Care Community:
+        factor_tco2e_per_sf: '0.01138'
+        page: 6
+      Social/Meeting Hall:
+        factor_tco2e_per_sf: '0.00987'
+        page: 6
+      Strip Mall:
+        factor_tco2e_per_sf: '0.01181'
+        page: 6
+      Supermarket/Grocery Store:
+        factor_tco2e_per_sf: '0.02381'
+        page: 6
+      Transportation Terminal/Station:
+        factor_tco2e_per_sf: '0.00426'
+        page: 6
+      Urgent Care/Clinic/Other Outpatient:
+        factor_tco2e_per_sf: '0.01181'
+        page: 6
+      Vocational School:
+        factor_tco2e_per_sf: '0.00574'
+        page: 6
+      Wholesale Club/Supercenter:
+        factor_tco2e_per_sf: '0.01138'
+        page: 6
+      Worship Facility:
+        factor_tco2e_per_sf: '0.00574'
+        page: 6
+  '2030_2034':
+    row_count: 60
+    rows:
+      Adult Education:
+        factor_tco2e_per_sf: '0.003565528'
+        page: 6
+      Ambulatory Surgical Center:
+        factor_tco2e_per_sf: '0.008980612'
+        page: 6
+      Automobile Dealership:
+        factor_tco2e_per_sf: '0.002824097'
+        page: 6
+      Bank Branch:
+        factor_tco2e_per_sf: '0.004036172'
+        page: 6
+      Bowling Alley:
+        factor_tco2e_per_sf: '0.003103815'
+        page: 6
+      College/University:
+        factor_tco2e_per_sf: '0.002099748'
+        page: 7
+      Convenience Store without Gas Station:
+        factor_tco2e_per_sf: '0.003540032'
+        page: 7
+      Courthouse:
+        factor_tco2e_per_sf: '0.001480533'
+        page: 7
+      Data Center:
+        factor_tco2e_per_sf: '0.014791131'
+        page: 7
+      Distribution Center:
+        factor_tco2e_per_sf: '0.000991600'
+        page: 7
+      Enclosed Mall:
+        factor_tco2e_per_sf: '0.003983803'
+        page: 7
+      Financial Office:
+        factor_tco2e_per_sf: '0.003697004'
+        page: 7
+      Fitness Center/Health Club/Gym:
+        factor_tco2e_per_sf: '0.003946728'
+        page: 7
+      Food Sales:
+        factor_tco2e_per_sf: '0.005208880'
+        page: 7
+      Food Service:
+        factor_tco2e_per_sf: '0.007749414'
+        page: 7
+      Hospital (General Medical & Surgical):
+        factor_tco2e_per_sf: '0.007335204'
+        page: 7
+      Hotel:
+        factor_tco2e_per_sf: '0.003850668'
+        page: 7
+      K-12 School:
+        factor_tco2e_per_sf: '0.002230588'
+        page: 7
+      Laboratory:
+        factor_tco2e_per_sf: '0.026029868'
+        page: 7
+      Library:
+        factor_tco2e_per_sf: '0.002218412'
+        page: 7
+      Lifestyle Center:
+        factor_tco2e_per_sf: '0.004705850'
+        page: 7
+      Mailing Center/Post Office:
+        factor_tco2e_per_sf: '0.001980440'
+        page: 7
+      Manufacturing/Industrial Plant:
+        factor_tco2e_per_sf: '0.001417030'
+        page: 7
+      Medical Office:
+        factor_tco2e_per_sf: '0.002912778'
+        page: 7
+      Movie Theater:
+        factor_tco2e_per_sf: '0.005395268'
+        page: 7
+      Multifamily Housing:
+        factor_tco2e_per_sf: '0.003346640'
+        page: 7
+      Museum:
+        factor_tco2e_per_sf: '0.005395800'
+        page: 7
+      Non-Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.000883187'
+        page: 7
+      Office:
+        factor_tco2e_per_sf: '0.002690852'
+        page: 7
+      Other - Education:
+        factor_tco2e_per_sf: '0.002934006'
+        page: 7
+      Other - Entertainment/Public Assembly:
+        factor_tco2e_per_sf: '0.002956738'
+        page: 7
+      Other - Lodging/Residential:
+        factor_tco2e_per_sf: '0.001901982'
+        page: 7
+      Other - Mall:
+        factor_tco2e_per_sf: '0.001928226'
+        page: 7
+      Other - Public Services:
+        factor_tco2e_per_sf: '0.003808033'
+        page: 7
+      Other - Recreation:
+        factor_tco2e_per_sf: '0.004479570'
+        page: 7
+      Other - Restaurant/Bar:
+        factor_tco2e_per_sf: '0.008505075'
+        page: 7
+      Other - Services:
+        factor_tco2e_per_sf: '0.001823381'
+        page: 7
+      Other - Specialty Hospital:
+        factor_tco2e_per_sf: '0.006321819'
+        page: 7
+      Other - Technology/Science:
+        factor_tco2e_per_sf: '0.010446456'
+        page: 7
+      Outpatient Rehabilitation/Physical Therapy:
+        factor_tco2e_per_sf: '0.006018323'
+        page: 7
+      Parking:
+        factor_tco2e_per_sf: '0.000214421'
+        page: 7
+      Performing Arts:
+        factor_tco2e_per_sf: '0.002472539'
+        page: 7
+      Personal Services (Health/Beauty, Dry Cleaning, etc.):
+        factor_tco2e_per_sf: '0.004843037'
+        page: 7
+      Pre-school/Daycare:
+        factor_tco2e_per_sf: '0.002362874'
+        page: 7
+      Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.002852131'
+        page: 7
+      Repair Services (Vehicle, Shoe, Locksmith, etc.):
+        factor_tco2e_per_sf: '0.002210699'
+        page: 7
+      Residence Hall/Dormitory:
+        factor_tco2e_per_sf: '0.002464089'
+        page: 7
+      Residential Care Facility:
+        factor_tco2e_per_sf: '0.004893124'
+        page: 7
+      Restaurant:
+        factor_tco2e_per_sf: '0.004038374'
+        page: 7
+      Retail Store:
+        factor_tco2e_per_sf: '0.002104490'
+        page: 7
+      Self-Storage Facility:
+        factor_tco2e_per_sf: '0.000611830'
+        page: 7
+      Senior Care Community:
+        factor_tco2e_per_sf: '0.004410123'
+        page: 7
+      Social/Meeting Hall:
+        factor_tco2e_per_sf: '0.003833108'
+        page: 7
+      Strip Mall:
+        factor_tco2e_per_sf: '0.001361842'
+        page: 7
+      Supermarket/Grocery Store:
+        factor_tco2e_per_sf: '0.006755190'
+        page: 7
+      Transportation Terminal/Station:
+        factor_tco2e_per_sf: '0.000571669'
+        page: 7
+      Urgent Care/Clinic/Other Outpatient:
+        factor_tco2e_per_sf: '0.005772375'
+        page: 8
+      Vocational School:
+        factor_tco2e_per_sf: '0.004613122'
+        page: 8
+      Wholesale Club/Supercenter:
+        factor_tco2e_per_sf: '0.004264962'
+        page: 8
+      Worship Facility:
+        factor_tco2e_per_sf: '0.001230602'
+        page: 8
+  '2035_2039':
+    row_count: 60
+    rows:
+      Adult Education:
+        factor_tco2e_per_sf: '0.002674146'
+        page: 8
+      Ambulatory Surgical Center:
+        factor_tco2e_per_sf: '0.006735459'
+        page: 8
+      Automobile Dealership:
+        factor_tco2e_per_sf: '0.002118072'
+        page: 8
+      Bank Branch:
+        factor_tco2e_per_sf: '0.003027129'
+        page: 8
+      Bowling Alley:
+        factor_tco2e_per_sf: '0.002327861'
+        page: 8
+      College/University:
+        factor_tco2e_per_sf: '0.001236322'
+        page: 8
+      Convenience Store without Gas Station:
+        factor_tco2e_per_sf: '0.002655024'
+        page: 8
+      Courthouse:
+        factor_tco2e_per_sf: '0.001110400'
+        page: 8
+      Data Center:
+        factor_tco2e_per_sf: '0.011093348'
+        page: 8
+      Distribution Center:
+        factor_tco2e_per_sf: '0.000549637'
+        page: 8
+      Enclosed Mall:
+        factor_tco2e_per_sf: '0.002987852'
+        page: 8
+      Financial Office:
+        factor_tco2e_per_sf: '0.002772753'
+        page: 8
+      Fitness Center/Health Club/Gym:
+        factor_tco2e_per_sf: '0.002960046'
+        page: 8
+      Food Sales:
+        factor_tco2e_per_sf: '0.003906660'
+        page: 8
+      Food Service:
+        factor_tco2e_per_sf: '0.005812060'
+        page: 8
+      Hospital (General Medical & Surgical):
+        factor_tco2e_per_sf: '0.004654044'
+        page: 8
+      Hotel:
+        factor_tco2e_per_sf: '0.002640017'
+        page: 8
+      K-12 School:
+        factor_tco2e_per_sf: '0.001488109'
+        page: 8
+      Laboratory:
+        factor_tco2e_per_sf: '0.019522401'
+        page: 8
+      Library:
+        factor_tco2e_per_sf: '0.001663809'
+        page: 8
+      Lifestyle Center:
+        factor_tco2e_per_sf: '0.003529387'
+        page: 8
+      Mailing Center/Post Office:
+        factor_tco2e_per_sf: '0.001485330'
+        page: 8
+      Manufacturing/Industrial Plant:
+        factor_tco2e_per_sf: '0.000975993'
+        page: 8
+      Medical Office:
+        factor_tco2e_per_sf: '0.001683565'
+        page: 8
+      Movie Theater:
+        factor_tco2e_per_sf: '0.004046451'
+        page: 8
+      Multifamily Housing:
+        factor_tco2e_per_sf: '0.002692183'
+        page: 8
+      Museum:
+        factor_tco2e_per_sf: '0.004046850'
+        page: 8
+      Non-Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.000568051'
+        page: 8
+      Office:
+        factor_tco2e_per_sf: '0.001652340'
+        page: 8
+      Other - Education:
+        factor_tco2e_per_sf: '0.001867699'
+        page: 8
+      Other - Entertainment/Public Assembly:
+        factor_tco2e_per_sf: '0.002250122'
+        page: 8
+      Other - Lodging/Residential:
+        factor_tco2e_per_sf: '0.001329089'
+        page: 8
+      Other - Mall:
+        factor_tco2e_per_sf: '0.001006426'
+        page: 8
+      Other - Public Services:
+        factor_tco2e_per_sf: '0.002856025'
+        page: 8
+      Other - Recreation:
+        factor_tco2e_per_sf: '0.003359678'
+        page: 8
+      Other - Restaurant/Bar:
+        factor_tco2e_per_sf: '0.006378806'
+        page: 8
+      Other - Services:
+        factor_tco2e_per_sf: '0.001367536'
+        page: 8
+      Other - Specialty Hospital:
+        factor_tco2e_per_sf: '0.004741365'
+        page: 8
+      Other - Technology/Science:
+        factor_tco2e_per_sf: '0.007834842'
+        page: 8
+      Outpatient Rehabilitation/Physical Therapy:
+        factor_tco2e_per_sf: '0.004513742'
+        page: 8
+      Parking:
+        factor_tco2e_per_sf: '0.000104943'
+        page: 8
+      Performing Arts:
+        factor_tco2e_per_sf: '0.001399345'
+        page: 8
+      Personal Services (Health/Beauty, Dry Cleaning, etc.):
+        factor_tco2e_per_sf: '0.003632278'
+        page: 9
+      Pre-school/Daycare:
+        factor_tco2e_per_sf: '0.001772155'
+        page: 9
+      Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.002139098'
+        page: 9
+      Repair Services (Vehicle, Shoe, Locksmith, etc.):
+        factor_tco2e_per_sf: '0.001658024'
+        page: 9
+      Residence Hall/Dormitory:
+        factor_tco2e_per_sf: '0.001332459'
+        page: 9
+      Residential Care Facility:
+        factor_tco2e_per_sf: '0.004027812'
+        page: 9
+      Restaurant:
+        factor_tco2e_per_sf: '0.003028780'
+        page: 9
+      Retail Store:
+        factor_tco2e_per_sf: '0.001216050'
+        page: 9
+      Self-Storage Facility:
+        factor_tco2e_per_sf: '0.000404901'
+        page: 9
+      Senior Care Community:
+        factor_tco2e_per_sf: '0.003336443'
+        page: 9
+      Social/Meeting Hall:
+        factor_tco2e_per_sf: '0.002874831'
+        page: 9
+      Strip Mall:
+        factor_tco2e_per_sf: '0.000600493'
+        page: 9
+      Supermarket/Grocery Store:
+        factor_tco2e_per_sf: '0.004256103'
+        page: 9
+      Transportation Terminal/Station:
+        factor_tco2e_per_sf: '0.000428752'
+        page: 9
+      Urgent Care/Clinic/Other Outpatient:
+        factor_tco2e_per_sf: '0.004329281'
+        page: 9
+      Vocational School:
+        factor_tco2e_per_sf: '0.003459842'
+        page: 9
+      Wholesale Club/Supercenter:
+        factor_tco2e_per_sf: '0.003198721'
+        page: 9
+      Worship Facility:
+        factor_tco2e_per_sf: '0.000866921'
+        page: 9
+  '2040_2049':
+    row_count: 60
+    rows:
+      Adult Education:
+        factor_tco2e_per_sf: '0.001782764'
+        page: 9
+      Ambulatory Surgical Center:
+        factor_tco2e_per_sf: '0.004490306'
+        page: 9
+      Automobile Dealership:
+        factor_tco2e_per_sf: '0.001412048'
+        page: 9
+      Bank Branch:
+        factor_tco2e_per_sf: '0.002018086'
+        page: 9
+      Bowling Alley:
+        factor_tco2e_per_sf: '0.001551907'
+        page: 9
+      College/University:
+        factor_tco2e_per_sf: '0.000180818'
+        page: 9
+      Convenience Store without Gas Station:
+        factor_tco2e_per_sf: '0.001770016'
+        page: 9
+      Courthouse:
+        factor_tco2e_per_sf: '0.000740266'
+        page: 9
+      Data Center:
+        factor_tco2e_per_sf: '0.007395565'
+        page: 9
+      Distribution Center:
+        factor_tco2e_per_sf: '0.000123568'
+        page: 9
+      Enclosed Mall:
+        factor_tco2e_per_sf: '0.001991901'
+        page: 9
+      Financial Office:
+        factor_tco2e_per_sf: '0.001848502'
+        page: 9
+      Fitness Center/Health Club/Gym:
+        factor_tco2e_per_sf: '0.001973364'
+        page: 9
+      Food Sales:
+        factor_tco2e_per_sf: '0.002604440'
+        page: 9
+      Food Service:
+        factor_tco2e_per_sf: '0.003874707'
+        page: 9
+      Hospital (General Medical & Surgical):
+        factor_tco2e_per_sf: '0.002997851'
+        page: 9
+      Hotel:
+        factor_tco2e_per_sf: '0.001465772'
+        page: 9
+      K-12 School:
+        factor_tco2e_per_sf: '0.000809607'
+        page: 9
+      Laboratory:
+        factor_tco2e_per_sf: '0.013014934'
+        page: 9
+      Library:
+        factor_tco2e_per_sf: '0.001109206'
+        page: 9
+      Lifestyle Center:
+        factor_tco2e_per_sf: '0.002352925'
+        page: 9
+      Mailing Center/Post Office:
+        factor_tco2e_per_sf: '0.000990220'
+        page: 9
+      Manufacturing/Industrial Plant:
+        factor_tco2e_per_sf: '0.000508346'
+        page: 9
+      Medical Office:
+        factor_tco2e_per_sf: '0.000407851'
+        page: 9
+      Movie Theater:
+        factor_tco2e_per_sf: '0.002697634'
+        page: 9
+      Multifamily Housing:
+        factor_tco2e_per_sf: '0.002052731'
+        page: 9
+      Museum:
+        factor_tco2e_per_sf: '0.002697900'
+        page: 9
+      Non-Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.000163152'
+        page: 10
+      Office:
+        factor_tco2e_per_sf: '0.000581893'
+        page: 10
+      Other - Education:
+        factor_tco2e_per_sf: '0.000839571'
+        page: 10
+      Other - Entertainment/Public Assembly:
+        factor_tco2e_per_sf: '0.001355610'
+        page: 10
+      Other - Lodging/Residential:
+        factor_tco2e_per_sf: '0.000762093'
+        page: 10
+      Other - Mall:
+        factor_tco2e_per_sf: '0.000067983'
+        page: 10
+      Other - Public Services:
+        factor_tco2e_per_sf: '0.001904017'
+        page: 10
+      Other - Recreation:
+        factor_tco2e_per_sf: '0.002239785'
+        page: 10
+      Other - Restaurant/Bar:
+        factor_tco2e_per_sf: '0.004252537'
+        page: 10
+      Other - Services:
+        factor_tco2e_per_sf: '0.000911691'
+        page: 10
+      Other - Specialty Hospital:
+        factor_tco2e_per_sf: '0.003160910'
+        page: 10
+      Other - Technology/Science:
+        factor_tco2e_per_sf: '0.005223228'
+        page: 10
+      Outpatient Rehabilitation/Physical Therapy:
+        factor_tco2e_per_sf: '0.003009161'
+        page: 10
+      Parking:
+        factor_tco2e_per_sf: '0'
+        page: 10
+      Performing Arts:
+        factor_tco2e_per_sf: '0'
+        page: 10
+      Personal Services (Health/Beauty, Dry Cleaning, etc.):
+        factor_tco2e_per_sf: '0.002421519'
+        page: 10
+      Pre-school/Daycare:
+        factor_tco2e_per_sf: '0.001181437'
+        page: 10
+      Refrigerated Warehouse:
+        factor_tco2e_per_sf: '0.001426066'
+        page: 10
+      Repair Services (Vehicle, Shoe, Locksmith, etc.):
+        factor_tco2e_per_sf: '0.001105349'
+        page: 10
+      Residence Hall/Dormitory:
+        factor_tco2e_per_sf: '0.000528616'
+        page: 10
+      Residential Care Facility:
+        factor_tco2e_per_sf: '0.002272629'
+        page: 10
+      Restaurant:
+        factor_tco2e_per_sf: '0.002019187'
+        page: 10
+      Retail Store:
+        factor_tco2e_per_sf: '0.000176040'
+        page: 10
+      Self-Storage Facility:
+        factor_tco2e_per_sf: '0.000132282'
+        page: 10
+      Senior Care Community:
+        factor_tco2e_per_sf: '0.002277912'
+        page: 10
+      Social/Meeting Hall:
+        factor_tco2e_per_sf: '0.001916554'
+        page: 10
+      Strip Mall:
+        factor_tco2e_per_sf: '0.000038512'
+        page: 10
+      Supermarket/Grocery Store:
+        factor_tco2e_per_sf: '0.002030027'
+        page: 10
+      Transportation Terminal/Station:
+        factor_tco2e_per_sf: '0.000285834'
+        page: 10
+      Urgent Care/Clinic/Other Outpatient:
+        factor_tco2e_per_sf: '0.002886187'
+        page: 10
+      Vocational School:
+        factor_tco2e_per_sf: '0.002306561'
+        page: 10
+      Wholesale Club/Supercenter:
+        factor_tco2e_per_sf: '0.002132481'
+        page: 10
+      Worship Facility:
+        factor_tco2e_per_sf: '0.000549306'
+        page: 10

@@ -1,0 +1,35 @@
+                                                                                                                                                                                                       Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                      Page 71 of 141
+
+               • Note that because ESPM encourages consolidating multiple spaces under a single property type while LL97 does
+                   not, the portions of the ESPM definitions beginning with “Gross Floor Area should include…” can be disregarded for
+                   LL97 reporting.
+
+               • A specific ESPM definition that does not apply to LL97 reporting is the sentence under “Hotel” that says “Hotel does
+                   not apply to properties where more than 50% of the floor area is occupied by fractional ownership units such as
+                   condominiums or vacation timeshares.” In NYC, condo and hotel uses located within the same building should
+                   always be categorized as separate ESPM property types, regardless of the specific mix.
+
+               • Non-GFA-related details within the ESPM definitions can be helpful for categorization, such as:
+                          o “Properties whose primary business revenues are generated from the sale of food should be entered using
+                              one of the Restaurant property uses, even if there is a Bar.”
+                          o “Energy use associated with outside areas…should be included with the total energy use for the building(s),
+                              but the square footage associated with these outdoor areas should not be included in [GFA].”
+                          o “Conference facilities located within a Hotel should be included along with your Hotel property use details,
+                              rather than added as a separate Convention Center property use. Conference facilities primarily serving
+                              smaller meetings should be entered as Social/Meeting Hall.”
+                          o “Data Center is intended for sophisticated computing and server functions; it should not be used to
+                              represent a server closet or computer training area.”
+                          o “Food Sales refers to buildings used for the sales of food on either a retail or wholesale basis, but which do
+                              not meet the definition of Supermarket/Grocery Store [or] Convenience Store…For example, specialty food
+                              sales like a cheese shop or butcher.”
+                          o “Food Service refers to buildings used for preparation and sale of food and beverages, but which do not
+                              meet the definition of Restaurant or Bar/Nightclub. For example, a bakery or coffee shop.”
+                          o “Lifestyle centers have an open-air design, unlike traditional enclosed malls, and often include landscaped
+                              pedestrian areas, as well as streets and vehicle parking.”
+                          o “Personal Services refers to buildings used to sell services rather than physical goods.”
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

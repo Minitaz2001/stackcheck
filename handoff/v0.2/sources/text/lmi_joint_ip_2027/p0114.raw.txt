@@ -1,0 +1,25 @@
+113
+Table 32: NYSERDA Multifamily Residential Technical Assistance Budget and Benefit Breakdown
+NYSERDA Multifamily Residential
+Technical Assistance
+2026 2027 2028 2029 2030 2031 2032 2033 2034 Total
+Program Budget Plan ($ 000s) 1,479 4,533 6,700 9,148 19,898 5,414 3,029 0 0 50,200
+Incentives & Services 848 2,567 4,507 6,687 16,458 3,231 2,570 0 0 36,867
+Implementation 184 544 771 1,039 2,019 761 460 0 0 5,778
+Marketing 6 0 0 0 0 0 0 0 0 6
+Tools, Training & Replication 442 1,422 1,422 1,422 1,422 1,422 0 0 0 7,550
+Non-Program Budget Plan ($ 000s) 765 1,308 1,599 1,710 1,702 1,247 823 83 42 9,279
+Admin - Labor 557 889 994 1,071 1,103 830 547 0 0 5,990
+Admin - Non-Labor 125 189 215 218 203 139 58 0 0 1,147
+EM&V 6 124 259 278 224 223 190 82 42 1,427
+Cost Recovery 78 106 131 144 171 55 27 1 1 714
+Annual MMBtu-e Energy Savings (000s) 30 177 224 274 528 169 113 0 0 1,514
+Annual MWh Savings 0 2 3 4 8 2 2 0 0 21
+Annual MMBtu Savings 28 169 213 261 503 161 107 0 0 1,443
+Lifetime MMBtu-e Energy Savings (000s) 450 2,793 3,497 4,247 8,069 2,670 1,692 0 0 23,418
+Lifetime MWh Savings 7 35 45 56 114 33 25 0 0 315
+Lifetime MMBtu Savings 427 2,674 3,343 4,054 7,682 2,558 1,606 0 0 22,344
+Participants (Dwelling Units) 4,018 27,401 33,028 39,005 60,146 30,612 15,839 0 0 210,049
+Participants (Buildings) 47 562 650 746 1,430 457 164 0 0 4,056
+Weighted Effective Useful Life: 15.5 years (gas) | 15.1 years (elec)
+

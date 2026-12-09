@@ -1,0 +1,28 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 47 of 141
+
+7. If the buildings served by the campus-style system are not sufficiently submetered, then they will have to follow the
+    reporting guidelines for shared energy service as outlined in Section III(C) of this Guide.
+
+8. The most straightforward way to submeter campus buildings is in a parallel configuration, where separate branch lines
+    connect the central plant with each building served and a submeter is installed on each branch line:
+
+                        Central                          Building 1                         Building 2                        Building 3
+                         plant
+                                                         m 100 kBtu/hr                                     100 kBtu/hr                 m 100 kBtu/hr
+                                     25 tons
+
+9. Certain energy types, such as water loops, do not always run along separate branch lines and must be submetered in a
+    series configuration. In such cases, if a shared energy service emissions report is not possible or desired, the campus
+    energy consumption of each building in the series will have to be derived mathematically; T&D losses may end up being
+    attributed to the preceding building in the series:
+
+               Central      M                            Building 1                            m           Building 2            m     Building 3
+                plant   25 tons (300 kBtu/hr)
+                                                                                              190                                85
+                                                                                            kBtu/hr                           kBtu/hr
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area       IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution     VI(A). Good faith efforts  VI(B). Decarb plan
+

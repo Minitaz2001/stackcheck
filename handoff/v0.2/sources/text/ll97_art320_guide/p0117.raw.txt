@@ -1,0 +1,28 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 116 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+f. Robust baselines: The baselines for such projects are verified by an independent, qualified third party to ensure that
+only incremental emissions reductions are counted in order to avoid over-crediting.
+(iv) A building owner may purchase offsets from the fund administrator as described by the Department in guidance. The fund
+administrator shall provide confirmation of a building owner’s offset purchase.
+(v) The price for an offset representing one tCO2e will be set by the fund administrator, in consultation with the Department
+and HPD, taking into consideration the cost of compliance with this rule and the cost of the work associated with the offset
+projects.
+(vi) AHRF offsets may be applied to reduce a building’s annual emissions up to a maximum of 10 percent of a building’s annual
+building emissions limit.
+(vii) The fund administrator will maintain a registry in which it will track each offset purchase, the assignment of each offset to a
+specific project, the retirement of each offset, and the emissions reductions corresponding to each offset.
+Offsets – summary
+In accordance with 1 RCNY §103-14(e)(3), the only GHG offsets valid for LL97 compliance are those purchased through the
+Affordable Housing Reinvestment Fund (AHRF). Also known as the GreenHOUSE Fund, the AHRF is a collaboration between the
+Department and HPD, and administered by the NYC Energy Efficiency Corporation (“NYCEEC”), an independent non-profit
+corporation and regional green bank.
+The AHRF uses money from offset sales to fund renovations at qualifying affordable housing buildings in NYC through the
+framework established by HPD’s Resilient & Equitable Decarbonization Initiative (“REDi”). REDi, previously known as the
+Retrofit Electrification Pilot, is a joint initiative of HPD and NYSERDA that provides funding and technical assistance to replace
+combustion-based equipment with high-efficiency electric equipment in buildings that are eligible per HPD guidelines.
+Purchasing AHRF offsets improves housing conditions in NYC, directly contributes to local emissions reduction, supports
+statewide Disadvantaged Communities (“DAC”) investment goals, and has high transparency and high accountability.
+

@@ -1,0 +1,36 @@
+                                                                                                                                                                                                   Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                  Page 22 of 141
+
+                        ▪ Manhattan blocks go from 1 to 2255; Bronx blocks go from 2260 to 5958, with block 9999 used for various
+                            green spaces; Brooklyn blocks go from 1 to 8955; Queens blocks go from 1 to 16350; and Staten Island blocks
+                            go from 1 to 8050.
+
+                        ▪ Leading zeros are used in the BBL if the block number is fewer than five digits long (e.g. Block 1 = 00001).
+
+         C. The last four digits of the BBL are the lot number.
+                  ▪ Most lot numbers are one or two digits, beginning on each block at 1; lots created through plan subdivisions
+                      are three digits since they generally add multiples of 100 to the original lot number.
+                  ▪ Condo lot numbers start at 1000. Multiple condo lots within a single building are grouped under a single
+                      “billing lot” number, which is four digits beginning with 75 (e.g. 7501).
+                  ▪ When the upper portion of a building is subdivided off as an “air lot” for tax purposes, it receives a four-digit
+                      lot number beginning with 9 (e.g. 9001). Similarly, when the below-grade portion of a building is subdivided off
+                      as a “subterranean lot”, it receives a four-digit lot number beginning with 8 (e.g. 8001). Air and subterranean
+                      lot floor areas must be combined with base building floor area for LL97 reporting, even if they are under
+                      different ownership – similar to condo lot reporting.
+                  ▪ Leading zeros are used in the BBL if the lot number is fewer than four digits long (e.g. Lot 1 = 0001).
+
+2. Condo building records are sometimes kept under the original pre-condo lot number, which can be found by zooming into
+    the official NYC Property Information Portal (aka DOF tax map) and locating the crossed-out number next to the “C”.
+    Meanwhile, the condo billing lot number (“75XX”) is the one shown on the official NYC Zoning and Land Use Map ("ZoLA");
+    the Department’s Property File database uses the condo billing lot number.
+
+3. Zoning lot boundaries can be different from tax lot boundaries in that one zoning lot might encompass multiple tax lots.
+    Zoning lots and the related concept of zoning floor area (“ZFA”) generally do not factor into LL97 compliance.
+
+4. For more information on what happens to BBLs in special situations, such as when they are merged or cut through with new
+    streets, see the Department of City Planning (“DCP”)’s Geosupport help page on BBLs.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

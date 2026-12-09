@@ -1,0 +1,50 @@
+Table 12. NYSERDA LMI 1-4 Program Participation (Number of Projects Completed by
+Utility Service Areas)
+
+Electric Utility Territory     2020    2021    2022    2023     2024   2025                                      Total
+Central Hudson Gas & Electric    228     259     206     477      697    387                                       2,254
+Consolidated Edison                                                                                               15,427
+Municipal Electric             1,089   1,752   2,225   2,691    5,128  2,542                                       2,568
+National Grid                    155     217     280     649      827    440                                      38,259
+NYS Electric & Gas                                                                                                17,582
+Orange & Rockland              4,071   4,829   5,285   8,537   10,309  5,228                                       7,958
+PSEG Long Island               1,935   2,290   2,356   3,835    4,707  2,459                                       1,998
+Rochester Gas & Electric                       1,876   2,185    1,850                                             16,976
+                                 499     580                             968
+                                 184     418     274     319      321    482
+                               1,553   1,802   2,009   3,689    4,960  2,963
+
+Natural Gas Utility Territory   1,520   1,678   1,965   3,310   3,936   2,137                                     14,546
+National Fuel Gas                  34     105     127     121     165     177                                        729
+National Grid (KEDLI)             764
+National Grid (KEDNY)                   1,130   1,774   1,917   3,827   1,850                                     11,262
+Total                          12,032  15,060  18,377  27,730  36,727  19,633                                    129,559
+
+Note: Customers who are served by a different electric & gas utility are included on both tables
+
+      To directly address any issue of disproportionate program participation as determined by this analysis in
+      the 2026-2030 period, NYSERDA will introduce a system for application review that aligns with the
+      marketing and outreach strategy described earlier in Section 2.2.10. which will prioritize applications
+      based on utility referrals, participation in an EAP program, geographic DAC, and location in a
+      traditionally under-served region. Further, NYSERDA will work directly with local stakeholders,
+      community groups, Hubs, and the utilities to study region-specific barriers to entry, and develop pilot
+      strategies to overcome them.
+
+              2.2.13. Program Administrative Model
+
+      NYSERDA manages the EmPower+ program through the use of implementation contractors.
+      Implementation contractors manage application intake, income verification, work scope review and
+      approval, review of completed project documentation, and submittal of incentive invoices to NYSERDA
+      for payment. Contractors seeking assistance with the program can contact contractor support by phone at
+      1-800-284-9069 or chat, meetings and emails through https://hpwescontractorsupport.com/. Customers
+      seeking assistance can call 1-877-697-6287.
+
+      NYSERDA’s Quality and Market Standards (QMS) team employs a contractor to perform quality
+      assurance inspections on a sample of completed projects using industry best practices for quality
+      management systems. The quality assurance inspections are the basis of NYSERDA’s Quality Home
+      Contractor (QHC) designation under the NYS Quality Energy Contractor Designation program.
+      NYSERDA also coordinates with PSEG-LI and LIPA in areas where LMI program service territories
+      overlap on Long Island.
+
+                                                                                  34
+

@@ -16,7 +16,8 @@ from pathlib import Path
 
 import yaml
 
-HANDOFF = Path(__file__).resolve().parents[2] / "handoff" / "v0.1"
+from .handoff import handoff_dir
+HANDOFF = handoff_dir()
 FILES = ["ll97.yaml", "flextech.yaml", "coned_ci.yaml", "icap.yaml", "stacking.yaml"]
 
 # (rule, mutant) -> (class, reason); a mutant prefix ending in '*' matches any mutant starting with it

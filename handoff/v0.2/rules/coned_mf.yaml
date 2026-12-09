@@ -1,0 +1,116 @@
+program: CONED_MF
+description: >
+  v0.2 (2026-12-09). ConEd / National Grid multifamily programs (MFEEP market rate, AMEEP affordable, AMEEP-E
+  affordable electrification): eligibility and routing only. No payouts yet: the 2027 rate tables land 2026-12-15, and
+  multifamily dollars stay out of STK-TOT-001 until they do. Sources: the live coned.com manual (labelled V1.1 but
+  silently revised; see sources.lock note), the October 2026 fact sheet, and the joint LMI implementation plan.
+params: {}
+param_citations: {}
+
+rules:
+  - rule_id: MF-ELIG-001
+    program: CONED_MF
+    kind: eligibility
+    title: "Multifamily program building eligibility: existing building, five or more dwelling units in each participating building"
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      units: "if(public.pluto.num_buildings == 1, public.pluto.units_res, private.multifamily.min_units_per_building)"
+    preconditions: ["public.pluto.units_res >= 5", "units >= 5"]
+    exceptions: ["private.building.new_construction == true"]
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "five (5) or more residential dwelling units in each participating building"
+    citation:
+      - {doc_id: coned_mf_manual_2026, page: 9, section: "2. Eligibility, Building Eligibility", quote: "The project must be an existing multifamily building(s) with five (5) or more residential dwelling units in each participating building."}
+      - {doc_id: coned_mf_manual_2026, page: 9, section: "2. Eligibility, Building Eligibility", quote: "New Construction is not eligible for the Program."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "How many residential units are in the smallest building in the project (each participating building needs five or more)? Is any of it new construction?"
+    notes: >
+      The lot-level PLUTO count is a necessary condition only (a lot under five units cannot have a qualifying
+      building), so it runs first. On a one-building lot the PLUTO count is the building's count; only multi-building
+      lots ask the owner (no coalesce: an owner figure never overrides a decided public one, so T5a holds). Commercial facilities (hotels, dorms, nursing homes) are a utility discretion call, not encoded.
+
+  - rule_id: MF-ELIG-002
+    program: CONED_MF
+    kind: eligibility
+    title: "AMEEP affordable-housing eligibility: a Table 3 proxy (regulatory agreement, HDFC deed...) or a rent roll with at least 25% of units at or below 80% AMI"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "outputs.MF-ELIG-001.fires == true"
+      - "private.multifamily.affordable_proxy_documented == true or private.multifamily.hdfc_coop == true or private.multifamily.rent_roll_share_units_le_80ami >= 0.25"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "Twenty-five percent of the units must have a calculated household income no more than 80% of the State or area median income"
+    citation:
+      - {doc_id: coned_mf_manual_2026, page: 10, section: "2. Eligibility, Affordable Housing Requirements", quote: "Affordable housing is defined as projects in which at least 25% of the units are, or are expected to be, occupied by households earning not more than 80% of the area or State median income, whichever is higher."}
+      - {doc_id: coned_mf_manual_2026, page: 10, section: "2. Eligibility, Affordable Housing Requirements, Rent Roll", quote: "Rent Roll: This type of qualification may be used by projects that do not meet the proxy requirements. Twenty-five percent of the units must have a calculated household income no more than 80% of the State or area median income, whichever is higher, based on the assumption that 30% of household income is applied to housing costs (i.e., rent)."}
+      - {doc_id: coned_mf_manual_2026, page: 12, section: "Table 3, NYCHPD-Regulated Affordable Housing", quote: "Properties with loans, mortgages, or deeds of purchase (HDFC incorporation) from NYCHPD or other local housing agencies"}
+      - {doc_id: lmi_joint_ip_2027, page: 48, section: "3.3.2 Eligibility Criteria (AMEEP)", quote: "Buildings not covered under either a regulatory agreement or HSTPA rent stabilization law may provide evidence of their affordability status by submitting rent roll using an AMEEP Administrator approved tool."}
+      - {doc_id: lmi_joint_ip_2027, page: 48, section: "3.3.2 Eligibility Criteria (AMEEP)", quote: "Unregulated and/or unsubsidized multifamily buildings, also referred to as NOAH, as well as regulated and/or subsidized affordable multifamily buildings, can participate in AMEEP."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Does the building hold an affordable-housing regulatory agreement or other Table 3 proxy (HUD, DHCR contract, LIHTC, HPD loan or HDFC deed, Mitchell-Lama...)? If not, run the AMEEP rent-roll screener: what share of units have rents implying household income at or below 80% of AMI?"
+    notes: >
+      Rent stabilization alone is not a proxy, but a stabilized building qualifies through the rent roll when the
+      screener clears 25%. The equality point (exactly 0.25) qualifies ("Twenty-five percent ... no more than 80%").
+
+  - rule_id: MF-ELIG-003
+    program: CONED_MF
+    kind: eligibility
+    title: "AMEEP-E (affordable electrification): regulated affordable or HDFC co-op only (rent roll alone not accepted), and oil heat"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions:
+      - "outputs.MF-ELIG-002.fires == true"
+      - "private.multifamily.affordable_proxy_documented == true or private.multifamily.hdfc_coop == true"
+      - "private.multifamily.heating_fuel == 'oil'"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_mf_manual_2026, page: 23, section: "5.3.4.1 Additional AMEEP-E Requirements", quote: "To be eligible for AMEEP-E buildings must be a regulated affordable housing building or an HDFC co-op, rent roll without an affordable housing agreement will not be accepted for AMEEP-E."}
+      - {doc_id: coned_mf_manual_2026, page: 23, section: "5.3.4.1 Additional AMEEP-E Requirements, Building Requirements", quote: "Must use oil for heating"}
+    conflicts:
+      - {doc_id: coned_mf_factsheet_2026, page: 5, section: "Affordable Building Electrification Measures (AMEEP-E)", quote: "regulated unsubsidized buildings (25% affordable), and co-ops", resolution: "manual governs (stricter): rent-roll-only buildings excluded; see A-MF-AMEEPE-SCOPE"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-MF-AMEEPE-SCOPE]
+    missing_input_prompt: "Is the building under an affordable-housing regulatory agreement or an HDFC co-op, and does it heat with oil today?"
+    notes: "Dual-fuel (oil and gas) buildings read as not oil here (stricter reading); see A-MF-AMEEPE-SCOPE."
+
+  - rule_id: MF-TRAP-001
+    program: CONED_MF
+    kind: trap
+    title: "Routing trap: an AMEEP-eligible building filed under market-rate MFEEP gives up the affordable cap (85% vs 70% of project cost) and comprehensive pathway"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions: ["outputs.MF-ELIG-002.fires == true", "private.multifamily.applying_program == 'MFEEP'"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_mf_factsheet_2026, page: 2, section: "Energy Efficiency Measures, footnote 1", quote: "All MFEEP (market rate) project incentives will be capped at 70% of the project cost and all AMEEP (affordable housing) project incentives will be capped at 85% of project cost."}
+      - {doc_id: coned_mf_manual_2026, page: 10, section: "2. Eligibility, Affordable Housing Requirements", quote: "Only affordable multifamily housing properties are eligible for the AMEEP Program."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Which multifamily track is the application filed (or planned) under: MFEEP (market rate) or AMEEP (affordable)?"
+
+  - rule_id: MF-INFO-001
+    program: CONED_MF
+    kind: info
+    title: "Rent-roll-only affordable building: AMEEP-E is closed to it; electrification falls to market-rate MFEEP-E rates and caps"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions: ["outputs.MF-ELIG-002.fires == true", "private.multifamily.affordable_proxy_documented == false", "private.multifamily.hdfc_coop == false"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_mf_manual_2026, page: 23, section: "5.3.4.1 Additional AMEEP-E Requirements", quote: "rent roll without an affordable housing agreement will not be accepted for AMEEP-E."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "Is the building under an affordable-housing regulatory agreement, or an HDFC co-op?"

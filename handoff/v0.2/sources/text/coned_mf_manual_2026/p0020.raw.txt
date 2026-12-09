@@ -1,0 +1,71 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 20 of 52
+to be installed as part of a Building Electrification project:
+Table 6. MFEEP-E Measures
+Former
+Category
+Pathway Measure Name Eligible Technologies
+2C
+Prescriptive
+(5-100
+dwelling units)
+Prescriptive Space Heating:
+Full Building Load
+Electrification
+• Cold Climate Air-to-Air Mini-Split Heat Pumps
+• Cold Climate Air-to-Air Single Packaged Heat
+Pumps
+• Air-to-Air Large Commercial Unitary Heat Pumps
+(single packaged or split system)
+• Air Source Variable Refrigerant Flow Heat Pumps
+• Packaged Terminal Heat Pumps (PTHP)
+4 Custom
+Custom Space Heating:
+Full Building Load
+Electrification
+• Space Heating Air Source Heat Pumps
+Technologies above
+• Heat Recovery Chillers and Heat Pump Chillers
+• Heat Pump Dedicated Outdoor Air Systems (HP-
+DOAS)
+• Energy Recovery Ventilators (ERVs)
+• Heat Recovery Ventilators (HRVs)
+6 Custom
+Custom Domestic Hot
+Water
+Electrification (“DHW”)
+• Heat Pump Water Heaters (HPWH) for
+domestic/service water heating
+• Air‑to‑Water HPWHs for domestic/service water
+heating
+6A Prescriptive
+Prescriptive Domestic Hot
+Water Electrification
+(“DHW”)
+• Full load Air‑to‑Water HPWHs for domestic/service
+water heating where hot water serves in-unit use
+only.
+10 Custom
+Space Heating: Phased
+Load Electrification
+• Technologies listed above that add new electric heat
+equipment and permanently reduce fossil fuel or
+district steam heating but do not meet 100% of the
+building’s heating load
+Please note that central ASHPs and ductless or partially ducted mini-split heat pumps must be on the
+Northeast Energy Efficiency Partnership (“NEEP”) Cold Climate Air Source Heat Pump (ccASHP) Product List
+to be eligible for incentives (https://ashp.neep.org/#!/product_list/). Eligibility is determined by the applicable
+Utility at the time of application.
+Please note the following technology and building system configurations are not eligible: Heat pump systems
+used for space heating must be designed for either heating-only operations or both heating and cooling
+operations; cooling-only systems are not eligible.
+• Window Heat Pump Units
+• Ground Source Heat Pumps are eligible through Con Edison’s Commercial and Industrial Program,
+please reach out to commercial@coned.com to learn more.
+• Technologies using refrigerants prohibited or scheduled for phase-out under applicable federal, state,
+or local law at the time of installation
+Learn more about the technology specifications here in the Con Edison Energy Efficiency Program Guidelines
+Building Electrification
+5.3.2. Non-Heat Pump HVAC Replacement – Fuel Switching
+Fuel Switching is defined as any measure that replaces existing oil, or natural gas HVAC equipment with
+

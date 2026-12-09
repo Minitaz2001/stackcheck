@@ -1,0 +1,32 @@
+                                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                                 Page 95 of 141
+
+Beneficial electrification – additional information
+
+        1. For illustrative statistics showing the impact of BE on both individual building emissions and overall NYC emissions, see the
+            NYC Accelerator page here.
+
+        2. A webinar covering beneficial electrification is available on ASHRAE NY’s YouTube channel here, with presentation slides
+            available here.
+
+        3. New construction meeting LL154‘s requirements for all-electric buildings (effective dates from January 1, 2024 to
+            December 31, 2027, depending on building configuration) may not take the BE deduction, as equipment in new buildings is
+            not replacing or displacing existing equipment.
+
+        4. COP describes the useful heat added to (or removed from) a system divided by the work required to do so. When only one
+            COP is listed, it usually refers to heating.
+
+        5. Representative lists of available heat pumps that can function effectively in a climate like NYC may be found at Energy Star
+            Cold Climate Heat Pumps and Northeast Energy Efficiency Partnerships (NEEP) Cold Climate Heat Pumps.
+
+        6. CoCs – formerly called and still colloquially referred to as Equipment Use Permits (“EUPs”) – are certified before a filing is
+            signed off. The process for doing so is described here, and instructions for printing a CoC are here.
+
+        7. As required by LL154, MOCEJ’s PowerUp NYC report (2023) studies the holistic effects of building electrification including
+            heat pump technology, impact on residents’ energy bills, and ramifications for the NYC electrical grid. The section titled
+            “Beneficial Electrification & Building Upgrades” starts here.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

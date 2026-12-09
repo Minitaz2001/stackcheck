@@ -1,0 +1,28 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 67 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+IV(A). Selecting ESPM categories
+Code language
+§28-320.3 Building emissions limits. (…)
+§28-320.3.1 Annual building emissions limits 2024-2029.
+(…) For the purposes of such calculation the department shall provide a method for converting categories of uses under the United
+States environmental protection agency Portfolio Manager tool to the equivalent uses and occupancy groups set forth in this
+section. (…)
+§28-320.3.2 Building emissions limits for calendar years 2030 through 2034.
+(…) For the purposes of such calculation, the department shall provide a method for converting categories of uses under the United
+States environmental protection agency Portfolio Manager tool to the equivalent uses and occupancy groups set forth in this
+section. (…)
+Local Law 97 Advisory Board Report
+1.0 Calculating and Reporting GHG Emissions
+1.1 Metric of Measure and GHG Emissions Limits Changes
+1.1.1 Align Emissions Limits with Energy Star Portfolio Manager (ESPM)
+LL97 sets annual building GHG emissions limits for calendar years 2024-2029 and 2030-2034, with limits based on Building
+Code occupancy categories. After discussing the effectiveness and practical impact of using Building Code occupancy
+categories, the Advisory Board recommends that the City revise emissions limits to align with the United States Environmental
+Protection Agency Portfolio Manager (ESPM) property types. The ESPM categorization is more reflective of energy use patterns
+(e.g., hours of operation, process loads, etc.), leading to more accurate reporting as well as a more equitable distribution of
+carbon reduction responsibility. While the law already directs DOB to provide a method for converting to ESPM categorization,
+the Board supports the change. (…)
+

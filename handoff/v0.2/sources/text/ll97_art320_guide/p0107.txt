@@ -1,0 +1,31 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                   Page 106 of 141
+
+When the Host is the only Off-taker, LL97 describes the system as “on-site / onsite”; when at least one Off-taker is different
+from the Host, LL97 describes the system as “off-site / offsite”. Host and Off-taker(s) do not all have to be LL97 covered
+buildings, nor do they all need to be in NYC. However, only electricity that is delivered to Off-takers located within Zone J (New
+York City) may be counted towards deductions, and only buildings located within Zone J may take deductions. See below:
+
+                              Zone J                                                                                                Zone J not Zone J
+
+               40,000 kWh                                                                                  40,000 kWh
+               generated                                                                                   generated
+
+               Host                                                                          Host
+
+                        Off-taker A                      Off-taker B                        30,000 kWh                        Off-taker A                    Off-taker B
+                                                                                             deduction
+                          30,000 kWh                       10,000 kWh                                                           30,000 kWh
+                           deduction                        deduction                                                            deduction
+
+NOTE: Solar/storage deductions are currently only available during the initial compliance period (CY2024-29).
+
+Solar generation – additional information
+
+        1. The most straightforward solar deduction is calculated using the total electricity output of a solar array (that feeds into Zone
+            J) in a given reporting year. This net output number, in kWh, can first be deducted from the Host’s electricity consumption in
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,32 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 21 of 141
+
+III(A). Building-level compliance
+
+Code language
+
+        n/a
+
+Building-level compliance – summary
+
+        Owner submission of LL97 compliance reports, as well as issuance of associated penalties by the Department, takes place at
+        the level of an individual building (or “BIN”, Building Information Number), even though the identifying information in the CBLs
+        is at the level of the tax lot (or “BBL”, Borough-Block-Lot).
+
+        Eligibility for adjustments and exceptions applies to individual buildings, not to entire lots. For this and other reasons, when
+        more than one building exists on a lot it is up to the owner(s) to demonstrate LL97 compliance status for each building
+        individually; see Section III(B) of this Guide.
+
+Lots / BBLs – additional information
+
+        1. Every official tax lot in the City has a unique ten-digit BBL assigned by the Department of Finance (“DOF”) for recordkeeping.
+
+                 A. The first digit of the BBL is the borough code.
+                          ▪ Manhattan = 1, Bronx = 2, Brooklyn = 3, Queens = 4, Staten Island = 5.
+
+                 B. The next five digits of the BBL are the block number.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

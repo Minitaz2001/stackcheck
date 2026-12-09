@@ -1,0 +1,41 @@
+2
+Statement of Basis and Purpose
+The Department of Buildings (“DOB” or “Department”) is amending section 103-14 to establish
+penalties for noncompliance with Article 320 of Chapter 3 of Title 28 of the New York City
+Administrative Code requiring annual greenhouse gas (GHG) emissions limits for buildings and
+to establish a credit for beneficial electrification.
+Background and Overview of Rule
+This rule implements Article 320 of Title 28 of the Administrative Code of the City of New York.
+First, it sets forth the framework for assessing penalties and issuing mediated resolutions under
+Article 320. Second, it establishes credits for owners who undertake beneficial electrification.
+Third, it establishes the emission factor for certain natural gas fuel cells, and makes various
+technical amendments.
+Article 320 Penalties
+Local Law No. 97 of 2019 (“Local Law No. 97” or the “Law”) was enacted in 2019 to achieve New
+York City’s urgent goal of reducing GHG emissions from the city’s largest buildings (25,000 gross
+square feet or more). The law establishes annual GHG emissions limits for each type of building
+and requires the owners of such buildings to report the building’s actual GHG emissions to the
+Department each year for the preceding calendar year beginning on May 1, 2025. If a building
+exceeds applicable annual GHG emissions limits, an owner may be subject to civil penalties. To
+achieve compliance with the law, owners of buildings subject to the law must calculate their
+building emissions during the calendar year; identify when the building will exceed the emissions
+limit; plan any work that is necessary to achieve emissions reductions; assemble service providers
+to perform the work; finance the work by identifying and attaining available funding; and implement
+the work.
+The Law directs that “good faith efforts” undertaken to comply with the law be considered when
+determining the appropriate penalty for non-compliance. This provision reflects the Law’s
+recognition that compliance with the emissions limits requires significant investments of time and
+other resources. While nearly half of all buildings that were projected in 2019 to be out of
+compliance with the Law’s 2024 emissions limit are now in compliance based on recent
+benchmarking data submitted pursuant to Local Law 84 of 2009, DOB also recognizes that
+buildings that remain out of compliance vary greatly in terms of the kinds of work that will be
+necessary to comply with the Law. Further, DOB recognizes that the years since the enactment
+of Local Law 97 included the pandemic and a period of necessary implementation activity by the
+Department.
+In line with the Law’s direction to consider “good faith efforts,” this rule provides a definition of
+“good faith efforts” for the 2024-2029 compliance period. Owners who have not yet accomplished
+the level of work necessary to comply with the emissions limit, may submit a decarbonization plan
+no later than May 1, 2025, setting forth a path for compliance, provided they meet the additional
+eligibility criteria set forth in the rule. In addition, owners who have received approval from the
+Department for the work necessary to comply with the emissions limit and owners that
+

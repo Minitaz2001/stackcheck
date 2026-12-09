@@ -1,0 +1,41 @@
+25
+2.2.2. Eligibility Criteria
+EmPower+ incorporated the updated definition of low and moderate income from the LMI Order, into the
+program eligibility criteria beginning March 18, 2026. The new definition of low-income as 60 percent
+AMI or 60 percent SMI, whichever is higher, will increase the number of households eligible for low-
+income incentives. Moderate income will continue to be defined as 80 percent AMI or SMI, whichever is
+higher.
+2.2.3. Program Design
+Since the December 2018 Commission Order Adopting Accelerated Energy Efficiency Targets,38
+NYSERDA has focused its LMI programming to ensure that weatherization measures like insulation and
+air sealing reduce heating-related energy consumption and enable homes to convert to all electric systems
+with reasonable utility costs. In the 2026-2030 period, NYSERDA will further simplify the enrollment
+process to the EmPower+ program, beyond the implementation strategies and resources developed and
+tested under the CEF (e.g., streamlined application and project approval systems and processes, measure
+packages, and using a standardized simulation for calculating energy savings) to meet the Commission’s
+objective to reduce energy consumption and cost, and maximize the impacts of ratepayer funds.
+Customers can apply to the EmPower+ program through the Joint Customer Platform39 or through a mail-
+in application. Income verification for program-eligibility is completed by NYSERDA with support from
+an implementation contractor, and the customer is then handed off to a participating contractor to
+complete a no-cost energy assessment.
+The participating contractor proposes a work scope to NYSERDA by submitting the project specifications
+and proposed scope of work through the New York Home Energy Portal (NYHEP). NYHEP allows
+contractors to submit work scopes, photos, and required documents to the program while applying the
+applicable TRM calculations to estimate energy savings for the project. Upon review and approval of the
+project work scope, the participating contractor installs the approved measures, performs appropriate tests
+to verify the measures were properly installed, and submits the final paperwork through the portal.
+Finally, the implementation contractor reviews the project file with the final paperwork for program
+compliance and submits an invoice to NYSERDA for payment of the project incentive to the participating
+contractor.
+2.2.4. Incentive Structure
+The incentives for the EmPower+ program are intended to enable low-income and moderate-income
+households to receive comprehensive efficiency improvements to their homes at little or no cost. For low-
+income customers, the program will cover 100 percent of the project costs up to a maximum incentive
+amount. Certain measures, such as Heat Pump Water Heaters and Air Source Heat Pumps, may not be
+fully covered depending on program budget. For moderate income customers, the program will cover up
+to 50 percent of the project cost up to a maximum incentive amount.
+38 Case 18-M-0084 - In the Matter of a Comprehensive Energy Efficiency Initiative, Order Adopting Accelerated
+Energy Efficiency Targets (issued December 13, 2018)
+39 www.myenergy.ny.gov is the current platform serving Single Family Residential and the Appliance Upgrade
+Program
+

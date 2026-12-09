@@ -26,8 +26,10 @@ import yaml
 from stackcheck.dsl import UNKNOWN
 from stackcheck.solve import Solver
 
-HANDOFF = Path(__file__).resolve().parents[2] / "handoff" / "v0.1"
-RULE_FILES = ["ll97.yaml", "flextech.yaml", "coned_ci.yaml", "icap.yaml", "stacking.yaml"]
+from .handoff import handoff_dir
+HANDOFF = handoff_dir()
+RULE_FILES = [f for f in ["ll97.yaml", "flextech.yaml", "coned_ci.yaml", "icap.yaml", "stacking.yaml", "coned_mf.yaml"]
+              if (HANDOFF / "rules" / f).exists()]
 EXPR_FIELDS = ("preconditions", "exceptions", "payout_formula", "caps", "let", "outputs")
 
 REL = re.compile(r"<=|>=|==|!=|<|>")

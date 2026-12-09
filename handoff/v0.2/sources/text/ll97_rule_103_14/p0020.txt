@@ -1,0 +1,57 @@
+X   = the total building emissions for a covered building, for the calendar
+
+    year reported, in tCO2e.
+
+mn  = the energy consumed for each energy source or fuel type, ������, in kBtu
+
+    for the year reported.
+
+gn  = the GHG carbon coefficient for the year reported for each energy
+
+    source or fuel type, ������, in tCO2e per kBtu.
+
+(ii) Energy consumption to be included. All energy consumed by a covered building, including fuels used
+     for normal testing of emergency or stand-by power generators, must be included in the calculation of
+     the annual building emissions for such covered building, provided, however:
+
+a. Energy used for unidirectional charging of electric vehicles may be deducted where separately
+     metered or sub-metered pursuant to guidance issued by the Department.
+
+b. Energy consumed during a local state of emergency declared pursuant to section 24 of the NYS
+     Executive Law or a state of emergency declared pursuant to sections 28 of the New York State
+     Executive Law, where such state of emergency has an impact on building emissions, such as a
+     state of emergency resulting from severe thunderstorms or flooding.
+
+(iii) GHG emissions generated under beneficial electrification. An owner may utilize the beneficial
+     electrification coefficient in calculating GHG emissions resulting from the use of qualifying electric
+     equipment as set forth in subparagraph (vii) of paragraph 3 of this subdivision. The annual electric
+     energy use for beneficial electrification shall be determined based on either (a) Metered Electric Use or
+     (b) Deemed Electric Use approach as described in this subparagraph. GHG emission savings accrued
+     from beneficial electrification may be banked for future use for the covered building in which the
+     qualifying equipment was installed as described herein.
+
+a. Metered electric use. An owner may calculate electricity emissions based on the measured annual
+     electricity use of the qualifying installed electric equipment using the coefficients for beneficial
+     electrification as established in paragraph (3) of this subdivision. Such owner must be able to
+     document hourly records, monthly energy consumption, and total annual electricity consumption
+     for such equipment. Such documentation may be requested by the Department. Records should be
+     retained for a minimum of six years. The installation must meet at least one of the following to
+     qualify for use of a beneficial electrification coefficient for metered electric use:
+
+i. must be separately metered by the utility; or
+ii. must be separately metered or sub-metered by the owner in a manner that produces auditable
+
+     data aligned with the reporting year; or
+iii. must be capable of and configured to produce data that records the electricity supplied to the
+
+     equipment over the course of the reporting year by means of hardware and software integrated
+     with the equipment.
+
+b. Deemed Electric Use: For installed electric equipment, qualifying as beneficial electrification,
+     with a rated heating capacity of less than 1,200,000 btu/h, an owner may calculate electricity
+     emissions based on the installed capacity of the equipment and using the coefficients for beneficial
+     electrification as established in paragraph (3) of this subdivision. Only equipment that meets the
+     requirements of the test procedures listed in the definition of beneficial electrification are eligible
+     to calculate using deemed electric use; other equipment or systems whose test procedures are not
+     listed in the definition of beneficial electrification shall determine beneficial electric use based on
+

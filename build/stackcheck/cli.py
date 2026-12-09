@@ -40,7 +40,8 @@ MODE_OF = {"floor": "FLOOR", "planning": "CONSERVATIVE", "conservative": "CONSER
 
 
 def _handoff(a) -> Path:
-    return Path(a.handoff or os.environ.get("STACKCHECK_HANDOFF") or D.HANDOFF)
+    p = Path(a.handoff or os.environ.get("STACKCHECK_HANDOFF") or D.HANDOFF)
+    return p if p.is_absolute() or p.exists() else ROOT / p  # relative paths: cwd first, then the repo root
 
 
 def _solver(a):
@@ -360,19 +361,23 @@ def cmd_rules(a):
 
 def cmd_verify(a):
     py = sys.executable
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    steps = [("gates G0-G8", [py, "gates.py"], ROOT / "handoff" / "v0.1"),
+    hd = _handoff(a).resolve()
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", STACKCHECK_HANDOFF=str(hd))
+    print(f"handoff: {hd}")
+    tag = "" if hd == (ROOT / "handoff" / "v0.1").resolve() else "_" + hd.name.replace(".", "")  # v0.1 keeps its files
+    steps = [("gates G0-G8", [py, "gates.py"], hd),
              ("pytest", [py, "-m", "pytest", "-q"], BUILD),
-             ("T9 fuzz, 5000 refinements", [py, "-m", "stackcheck.t9fuzz", "--n", "5000", "--out", "T9FUZZ.json"], BUILD)]
+             ("T9 fuzz, 5000 refinements", [py, "-m", "stackcheck.t9fuzz", "--n", "5000", "--out", f"T9FUZZ{tag}.json"], BUILD)]
     if a.full:
-        steps += [("theorems T1-T9", [py, "-m", "stackcheck.theorems", "--out", "THEOREMS.json"], BUILD),
-                  ("T7 exactness, 2000 states", [py, "-m", "stackcheck.t7", "--n", "2000", "--out", "T7.json"], BUILD)]
+        steps += [("theorems T1-T9", [py, "-m", "stackcheck.theorems", "--out", f"THEOREMS{tag}.json"], BUILD),
+                  ("T7 exactness, 2000 states", [py, "-m", "stackcheck.t7", "--n", "2000", "--out", f"T7{tag}.json"], BUILD)]
     if a.mutation:
-        steps += [("mutation analysis", [py, "-m", "stackcheck.mutate", "--out", "MUTATION_latest.json"], BUILD)]
+        steps += [("mutation analysis", [py, "-m", "stackcheck.mutate", "--out", f"MUTATION_latest{tag}.json"], BUILD)]
     failed = 0
     for name, cmd, cwd in steps:
         t = time.time()
-        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        e = env if name != "pytest" else {k: v for k, v in env.items() if k != "STACKCHECK_HANDOFF"}  # tests pin their own versions
+        p = subprocess.run(cmd, cwd=cwd, env=e, capture_output=True, text=True, encoding="utf-8", errors="replace")
         ok = p.returncode == 0
         failed += not ok
         tail = [l for l in (p.stdout + p.stderr).strip().splitlines() if l.strip()][-1:] or [""]

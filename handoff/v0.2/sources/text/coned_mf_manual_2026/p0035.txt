@@ -1,0 +1,51 @@
+Acceptance of any modeling software or methodology is subject to review and approval by the applicable
+Utility.
+
+   7.5. Baseline Guidance
+
+The standard method for determining baseline conditions is to reference the applicable local energy code, and
+energy savings are generated based on exceeding code compliance. Eligible Affordable buildings are allowed
+to claim existing conditions of the building’s current equipment and systems as the project’s baseline
+conditions. Affordable buildings must submit documentation such as boiler name plate and/or specification
+sheets. If the customer is unable to provide this information, then an alternative option is to provide the age of
+the equipment (e.g.: equipment vintage to the building) and the IC, on behalf of the applicable Utility, will apply
+the energy code in effect at time of equipment installation. If the customer cannot submit information for either
+option, then the ICs will resort to the current energy code to determine the baseline.
+
+Acceptable proof of existing efficiencies include:
+    1. Combustion Test Record – combustion efficiency will be accepted for measures that require thermal
+         efficiency in the savings calculation; this will require a NYC DOB/DEP official record dated within the
+         last two years
+    2. Nameplate Efficiency with Degradation – maintenance records required for a minimum of three years.
+    3. Nameplate to include a picture of nameplate with efficiency or a submittal/email from the manufacturer
+         stating the efficiency
+    4. NYC ECC – if legacy data is unavailable the year of the make/model and/or installation can be used to
+         determine the minimal code compliant value from that year to use as the baseline
+
+For projects undertaking a custom review or requiring measurement & verification (“M&V”), the most accurate
+data source identified will be used. In any case that nameplate efficiency or combustion efficiency cannot be
+verified, code will be used as the baseline.
+
+Additional savings calculations must be submitted with the application package if, for example, the applicant is
+looking to apply degradation factors, modify operating hours or equivalent full load hours (EFLH). If the
+applicant can provide annual professional maintenance information on the equipment, a degradation factor as
+outlined below should be followed. The degradation factor cutoff will be 10%.
+
+EFFbaseline,degraded = (EFFbaseline) x (1-M)age
+Where age is the equipment age, in years. M = 1% degradation for AC units and 0.5% for heating equipment.
+
+Source: NREL: Building America Performance Analysis Procedures for Existing Homes –
+Link: https://www.nrel.gov/docs/fy06osti/38238.pdf
+
+Application of degradation factors is subject to review and approval by the applicable Utility.
+
+8. Project Costs and Invoicing Requirements
+
+Final invoices are required for all projects with Building Electrification measures, Weatherization measures, or
+projects utilizing custom calculations. Final invoices are not required for project closeout on other projects that
+use the New York State Technical Resource Manual to calculate energy savings. However, invoices may be
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 35 of 52
+

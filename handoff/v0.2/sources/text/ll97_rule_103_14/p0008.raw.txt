@@ -1,0 +1,53 @@
+Urgent Care/Clinic/Other Outpatient 0.005772375
+Vocational School 0.004613122
+Wholesale Club/Supercenter 0.004264962
+Worship Facility 0.001230602
+(iv) For the purposes of reporting for calendar years 2035 – 2039, the following emissions factors apply to
+the following Energy Star Portfolio Manager property types:
+ESPM Property Type 2035 – 2039 Emissions Factor in
+tCO2
+e per sf
+Adult Education 0.002674146
+Ambulatory Surgical Center 0.006735459
+Automobile Dealership 0.002118072
+Bank Branch 0.003027129
+Bowling Alley 0.002327861
+College/University 0.001236322
+Convenience Store without Gas Station 0.002655024
+Courthouse 0.001110400
+Data Center 0.011093348
+Distribution Center 0.000549637
+Enclosed Mall 0.002987852
+Financial Office 0.002772753
+Fitness Center/Health Club/Gym 0.002960046
+Food Sales 0.003906660
+Food Service 0.005812060
+Hospital (General Medical & Surgical) 0.004654044
+Hotel 0.002640017
+K-12 School 0.001488109
+Laboratory 0.019522401
+Library 0.001663809
+Lifestyle Center 0.003529387
+Mailing Center/Post Office 0.001485330
+Manufacturing/Industrial Plant 0.000975993
+Medical Office 0.001683565
+Movie Theater 0.004046451
+Multifamily Housing 0.002692183
+Museum 0.004046850
+Non-Refrigerated Warehouse 0.000568051
+Office 0.001652340
+Other - Education 0.001867699
+Other - Entertainment/Public Assembly 0.002250122
+Other - Lodging/Residential 0.001329089
+Other - Mall 0.001006426
+Other - Public Services 0.002856025
+Other - Recreation 0.003359678
+Other - Restaurant/Bar 0.006378806
+Other - Services 0.001367536
+Other - Specialty Hospital 0.004741365
+Other - Technology/Science 0.007834842
+Outpatient Rehabilitation/Physical
+Therapy 0.004513742
+Parking 0.000104943
+Performing Arts 0.001399345
+

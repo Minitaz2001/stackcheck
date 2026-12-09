@@ -1,0 +1,33 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 12 of 141
+
+         • Lots that may be eligible for the 2035 Income Restricted extension pathway are flagged under the green “CP2”
+             column on the LL97 CBL. Properties in this category will automatically be noted within the LL97 reporting portal as
+             not needing to submit annual reports for CY2024 through CY2034.
+
+         • Lots that are not flagged under the CP2 column may still be eligible for the 2035 pathway if supporting
+             documentation, as listed in the Department’s CBL Matrix, is provided and approved per the process described in the
+             CBL FAQ under How do I dispute my building’s compliance pathway, as listed on one or more of the LL97 CBLs?
+
+More specifically, the 2035 Income Restricted extension pathway covers:
+         1) buildings in the Mitchell-Lama program, aka Public Housing Finance Law (“PHFL”) Article II, that are not also subject
+             to Article 321 or the 2026 pathway; and
+         2) buildings (that are not also subject to Article 321 or the 2026 pathway) with at least one income-restricted unit,
+             whether through an agreement with HPD or through a DOF tax exemption such as 420-c or PHFL Article IV, Article V,
+             or Article XI.
+
+Note that if a building loses all of its income-restricted units or leaves the Mitchell-Lama program through privatization, then it
+will fall out of the 2035 pathway and become subject to annual LL97 reports beginning with the first full calendar year following
+the status change.
+
+E. Article 320 typical pathway
+
+        If an Article 320 building does not fall into any of the categories listed in items A through D above, then it will have to file an
+        annual emissions report that reflects performance in CY2024 (i.e. its initial annual report would use 2024 benchmarking data
+        and would be due May 1, 2025), as outlined in §28-320.3.7 and 1 RCNY §103-14(b). Most Article 320 buildings fall under this
+        typical pathway.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

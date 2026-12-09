@@ -1,0 +1,50 @@
+Table 15. AMEEP Measure Eligibility Categorization
+
+Measure Category             Measure Example (Not Exhaustive)
+Building Envelope            Insulation - Attic Cavity; Insulation - Wall; Insulation- Above
+                             Deck Roof; Window Replacement; Air Sealing Package
+Other Gas & Electric Energy  Energy Management System; Smart Thermostatic Radiator
+Efficiency                   Enclosure; Pipe Insulation; Domestic Hot Water Controls;
+                             Refrigerators
+Natural Gas Devices          Boiler and/or Boiler Burner or Furnace Replacement
+Building Electrification     Air Source Heat Pump, Heat Pump Water Heater
+
+       3.3.7. Natural Gas Combustion Equipment
+
+The LMI Order offers allowances for gas combustion equipment as neutral measures in multifamily
+buildings if such measures are combined with comprehensive building controls and can justify a
+significant efficiency gain over the minimum required standard at replacement. The LMI Order further
+directs that the level of funding to support incentives for new gas combustion equipment shall not exceed
+the proportional level they occupied in the previous funding period.
+
+To meet the standard of “significant efficiency gain” the AMEEP Administrators will require that
+equipment must be at least five percent more efficient than required by code and meet criteria related to
+building characteristics to be eligible for incentives for new gas combustion equipment.
+
+A building that meets all three of the following criteria would be eligible for incentives for new gas
+combustion equipment:
+
+    • Built before 1979;
+    • Uses steam for internal distribution of space heating;
+    • Has at least 25 apartments or 25,000 square feet of conditioned space.
+
+Alternatively, a building may demonstrate that it has specific limitations (e.g. spatially or structurally) that
+prevent it from adopting full-load space heating technology. Infrastructure limitations may include:
+
+    • Inadequate electrical service capacity at the building level or the grid level for increased electric
+         demand (e.g., space for additional transformers or switchgear) that cannot be addressed in a
+         timely (within 18 months) manner or in a cost-effective manner such as when infrastructure cost
+         required of the customers exceeds an excessive amount of the proposed retrofit cost net any
+         rebates or incentives. Electrified equipment options that have extensive lead times that exceed 18
+         months (e.g. custom-made electric equipment).
+
+    • Operational expense challenges with electric alternatives such as when the resultant normalized
+         first-year forecasted electric utility expense is an excessive amount higher than the prior year's
+         combined normalized electric utility costs.
+
+Buildings that meet the criteria as eligible for incentives for new gas combustion equipment will also be
+eligible for incentives that support systems that provide Phased electrification solutions even if they do
+not meet the full design day space heating requirements.
+
+                                                                                                                   50
+

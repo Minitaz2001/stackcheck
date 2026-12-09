@@ -1,0 +1,43 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+2026 Version 1.1
+Page 19 of 42
+Con Edison Commercial & Industrial Energy Efficiency and
+Electrification Program
+Commercial@coned.com
+2.2 Heating, Ventilation, & Air Conditioning (HVAC) and HVAC Control
+Measures
+The Con Edison C&I Program offers the following incentives for equipment upgrades related to HVAC. Measure
+categories are based on equipment descriptions listed on the submitted specification sheets. Please refer to
+section 2.1.2 for more information on building electrification incentives.
+AHRI Certifications must be submitted to Con Edison with the project application.
+2.2.1 Building Automation Systems (BAS) and Controls
+The following is the minimum information required for energy conservation measures (ECM’s) related to
+building controls. Repair or replacement of broken BAS and retro commissioning are not eligible for incentives.
+Installation of software or programming only are not eligible for program incentives.
+Measure Incentive
+Building Automation Systems (BAS)
+$0.35 per kWh
+$80 per Mlbs of Con Edison Steam4
+$5 per therm
+$10 per Gal of Fuel Oil44
+Required Project Documentation
+All projects must provide the following documentation.
+1. A detailed scope of work that contains all equipment in the proposed measure and includes existing
+system operation.
+• Provide the existing system operation, including unit name, capacity, electrical power requirements,
+hours of operation, etc.
+• Indicate the extent of work to be done. For example, does the scope of work consist of only
+software/programming upgrades, installation of VFD’s or control sensors?
+• Provide a list of all new or modified control points
+• Provide both material and labor costs to implement the proposed control strategies
+• Annual Consumption data for all fuel types that are saving energy for your submitted project.
+2. Mechanical Equipment Schedule – sequence of operation for equipment
+• Schedule should identify mechanical equipment controlled, including Air Handlers, Chillers, Pumps,
+Cooling Towers, and Heat Exchangers, and associated control parameters, such as capacities, flow
+rates, and set points. This is to properly determine baseline of equipment.
+3. The control sequence of operation from the controls vendor describing controlled parameters, such as
+set point ranges, etc.
+4. An engineering analysis of the estimated energy savings based on implementation of the proposed
+4 See the eligibility requirements for secondary steam and secondary oil savings to determine if your project is eligible for this incentive, Secondary Steam or Fuel Oil
+Incentives.
+

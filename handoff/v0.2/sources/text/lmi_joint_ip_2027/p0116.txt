@@ -1,0 +1,18 @@
+Table 34: NYSERDA Awareness & Engagement (DAC Engagement, Regional Clean Energy Hubs) Budget Breakdown
+
+NYSERDA Awareness & Engagement              2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+DAC Engagement: Regional Clean Energy Hubs
+Program Budget Plan ($ 000s)                       0   1,450    11,150    13,650    15,950           0         0         0         0  42,200
+Incentives & Services                              0   1,450    11,150    13,650    15,950           0         0         0         0  42,200
+Implementation                                     0                                                 0         0         0         0
+Marketing                                          0         0         0         0         0         0         0         0         0         0
+Tools, Training & Replication                      0         0         0         0         0         0         0         0         0         0
+Non-Program Budget Plan ($ 000s)                643          0         0         0         0   1,048        692        70        35          0
+Admin - Labor                                   468    1,100     1,344     1,438     1,430        697       460          0         0    7,800
+Admin - Non-Labor                               105       747       836       900       928       117        49          0         0    5,036
+EM&V                                               5      159       181       183       171       187       160        69        35       964
+Cost Recovery                                    65       104       217       234       188        46        23          1         0    1,200
+                                                           89       110       121       143                                               600
+
+                                                                                                                                                115
+

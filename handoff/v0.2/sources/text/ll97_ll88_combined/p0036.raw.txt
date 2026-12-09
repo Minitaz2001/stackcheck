@@ -1,0 +1,33 @@
+8
+not present, they must be installed. For steam distribution systems, this
+requirement may be satisfied by the use of wireless temperature sensors that
+provide feedback to the boiler or heating system control, provided that such
+sensors have been installed in a minimum of 25% of dwelling units and are in good
+working order.
+(ii) Documentation:
+(A) A screenshot or other output from a digital control system showing that
+sensors are connected and in good working order and showing sufficient
+information to identify the covered building; or,
+(B) Proof of completion of a utility program to install such indoor/outdoor
+temperature sensors and/or controls; or,
+(C) The location of such temperature sensors and controls, attestation that
+they were in good working order at the time of inspection, and the date of
+completion of the inspection.
+(8) Functioning steam traps.
+(i) Inspection: The RCx agent must inspect radiators to confirm that each has a
+steam trap or orifice plate in good working order no earlier than January 1, 2022,
+and no later than December 31, 2024. Proper inspection of steam traps must
+include the RCx agent surveying the supply equipment and distribution lines for
+each heating system serving a covered building and confirming the presence of
+properly functioning steam traps, in accordance with the following requirements for
+each distribution system type:
+(A) Two-pipe steam systems. For two-pipe steam distribution systems, all
+steam traps must be inspected, or tested to identify areas where the system
+is not functioning properly. The Department shall provide guidance with
+respect to such testing. All steam traps found to be functioning improperly
+must be replaced, repaired, or rebuilt. Steam traps are not required on
+radiators where functioning TRVs are installed with orifice plates and both
+are found to be in good working order.
+(B) High-pressure steam systems. For high-pressure steam distribution
+systems, all high-pressure steam traps operating above 15 PSI of pressure
+

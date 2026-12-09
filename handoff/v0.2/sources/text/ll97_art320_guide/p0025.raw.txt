@@ -1,0 +1,28 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 24 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+4. Unfortunately, the Department’s Property File database will not recognize a BIN listed in DCP’s Geosupport database
+unless there is an address range associated with that BIN.
+• This is evident when creating a new filing in the DOB Now: Build system, as the only option for building identification
+is to input an address – the BIN then populates automatically based on the address.
+• To issue violations on a building without an address, the Department sometimes creates a dummy BIN where the
+second digit is an “8”. Dummy BINs only exist in the Department’s Property File database, not in Geosupport, and
+cannot be used for LL97 reporting purposes. Dummy BINs can be obsoleted by submitting a DOB NOW helpdesk
+ticket; any “Actions” associated with a dummy BIN within the Department’s Buildings Information System (“BIS”)
+may need to be transferred to a non-dummy BIN.
+5. To associate an address range to a BIN, DCP must receive a House Number Certification from the corresponding borough’s
+Topographical Bureau (“Topo”). The certification process differs slightly in each borough, but generally requires the services
+of an RDP and takes about 1-3 months after submission of the application.
+• The building owner is responsible for applying to Topo. After certification, Topo will forward official house numbers to
+DCP, or the owner can speed things up by emailing DCP’s GR Unit directly.
+• DCP updates Geosupport on a quarterly basis with bi-weekly lot-level updates in between. The Department’s
+Property File database then pulls address ranges from the updated Geosupport, activating BINs (that did not
+previously have address ranges) for filing purposes.
+• Information on Manhattan Topo’s application process is here; Bronx’s is here; Brooklyn’s is here; Queens’ is here;
+and Staten Island’s is here.
+6. For more background on how BINs are useful, see DCP’s Geosupport help page on BINs.
+7. To see a map of all BINs in the city keyed to their specific footprint (including those without address ranges) you can open
+NYCityMap and turn on the “Building” data type. Then, click on a shape outline to see the associated BIN.
+
