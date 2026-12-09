@@ -30,8 +30,14 @@ engine takes the narrower reading in every mode, including upside. Worth asking 
   Completed" = 19 electric + 6 gas, about 0.37% of the ~6,700 applications, which "prevents participation because there
   could be no pre-installation inspection". This is a lower bound: a job that forfeited knowingly never applies.
   -> `p_early_install` triangular(0.37%, 1.5%, 5%).
-- FlexTech study-before-application: no incidence data found (the 2014 FlexTech process evaluation PDF refused automated
-  download). -> `p_early_study` (0.5%, 3%, 8%), judgement.
+- FlexTech study-before-application: no incidence data. Navigant, *Process Evaluation: FlexTech Program* (NYSERDA,
+  2014; PY2011-12 pipeline, 67 qualitative interviews) has no forfeiture count. What it does say: under 2014 rules the
+  consultant "may proceed" only once NYSERDA issues the purchase order (App. B-3); initiation "can take a few months or
+  more" and slow approval is participants' "biggest frustration" (s3.2.2), i.e. the pressure to start early is real;
+  application-to-report runs about 10 months (4 for PLCPs, 15 for feasibility by independent providers); partial
+  participants all blamed their own capital or timelines, none the program. -> `p_early_study` (0.5%, 3%, 8%) stays
+  judgement. Note the 2014 trigger (PO) differs from the current gate the engine encodes; the engine follows the
+  current PON, not this report.
 - Late completion: no incidence data. The same 2013 evaluation reports pre-installation to completion averaging 74
   days (max 411), and trade allies asking for deadline flexibility, which ConEd says it grants. -> `p_late` and
   `late_haircut` stay judgement; the manual says late projects "may be reduced" with no published amount.
