@@ -26,6 +26,29 @@ def _dec(x):
         return None
 
 
+# Manual Table 4 (p16): one row per end use, scored once ("each measure counted once per end use"). Several v0.3 rate
+# records are variants of one row; the rules sum points over every listed measure, so listing two variants (or the
+# same measure twice) would double-count. Reading of which records share a row: build/audit/POINT_STUFFING_ARB.md.
+MF_END_USE = {
+    "wall": ["mf_wall_cavity"], "window": ["mf_window"],
+    "attic_roof": ["mf_attic_gas_none", "mf_attic_prewar_degraded", "mf_attic_oil_none", "mf_roof_spf", "mf_roof_rigid"],
+    "boiler_furnace": ["mf_steam_boiler", "mf_furnace"], "chiller": ["mf_pts_chiller"],
+    "ventilation": ["mf_pts_ventilation_overhaul"], "dhw_heater": ["mf_storage_wh", "mf_instant_wh"],
+    "cooling_tower": ["mf_pts_cooling_tower"], "elevator": ["mf_elevator"], "smart_tre": ["mf_pts_smart_tre"],
+    "hrv_erv": ["mf_pts_hrv_erv"], "bms": ["mf_pts_bms", "mf_bas_secondary_steam", "mf_bas_secondary_oil"],
+    "ems": ["mf_pts_ems", "mf_ems_10_19", "mf_ems_20_40", "mf_ems_41_99", "mf_ems_100_249", "mf_ems_therm"],
+    "hydronic_pumps": ["mf_pts_hydronic_pumps"], "dhw_pumps": ["mf_pts_dhw_pumps"], "air_handlers": ["mf_pts_air_handlers"],
+    "vfd": ["mf_vfd_prescriptive", "mf_vfd_custom", "mf_vfd_booster"], "ec_motors": ["mf_ecm"],
+    "exhaust_fans": ["mf_pts_exhaust_fans", "mf_exhaust_fan_motor"], "steam_traps": ["mf_pts_steam_traps"],
+    "air_sealing": ["mf_air_sealing"], "orifice_plates": ["mf_pts_orifice_plates"], "boiler_burner": ["mf_pts_boiler_burner"],
+    "low_flow": ["mf_pts_low_flow"], "master_venting": ["mf_pts_master_venting"], "trv": ["mf_pts_trv"],
+    "dhw_controls": ["mf_pts_dhw_controls"], "smart_thermostats": ["mf_adv_thermostat"],
+    "equipment_insulation": ["mf_pts_equipment_insulation", "mf_pipe_lt2", "mf_pipe_ge2"],
+    "refrigerators": ["mf_pts_refrigerators"],
+}
+MF_GROUP_OF = {rid: g for g, rids in MF_END_USE.items() for rid in rids}
+
+
 def check(building_state: dict) -> list[dict]:
     """Findings, each {"code", "severity", "message", "paths"}. Empty when nothing is inconsistent."""
     out = []
@@ -72,4 +95,21 @@ def check(building_state: dict) -> list[dict]:
                                 "multifamily verdicts."),
                     "paths": ["public.pluto.units_res", f"private.multifamily.{leaf}"],
                 })
+    ms = mf.get("measures") or []
+    seen: dict[str, list[int]] = {}
+    for i, m in enumerate(ms):
+        rid = m.get("rate_id") if isinstance(m, dict) else None
+        g = MF_GROUP_OF.get(rid) if rid else None
+        if g:
+            seen.setdefault(g, []).append(i)
+    for g, idx in seen.items():
+        if len(idx) > 1:
+            out.append({
+                "code": "MF_MEASURE_SAME_END_USE", "severity": "error",
+                "message": (f"{len(idx)} multifamily measures are the same end use ({g}: "
+                            + ", ".join(str(ms[i].get('rate_id')) for i in idx) + "). ConEd scores each end use once "
+                            "(manual Table 4), but the comprehensive and AMEEP-E points rules add every listed measure, "
+                            "so the points and the tier are overstated until the duplicates are merged."),
+                "paths": [f"private.multifamily.measures[{i}].rate_id" for i in idx],
+            })
     return out

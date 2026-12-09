@@ -11,6 +11,8 @@ dependencies = ["pyyaml", "jsonschema", "z3-solver"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+opt = ["ortools>=9.15"]   # stackcheck.opt (CP-SAT bundle search)
+geo = ["shapely>=2.1"]    # stackcheck.geo (offline zone polygons)
 
 [project.scripts]
 stackcheck = "stackcheck.cli:main"
