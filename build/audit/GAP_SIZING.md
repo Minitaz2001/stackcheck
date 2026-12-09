@@ -142,3 +142,34 @@ so the selection haircut matters more here; read $14-21M as the central range. A
 Side datum, NWS Q3 2026 (Jamaica network, with adders): 3 C&I projects vs 2,201 small businesses and 62
 multifamily buildings, the same stall as the citywide 6 C&I participants through Q3 2026. That nudges the reading
 toward a real 2026 C&I slowdown rather than Q4 bunching; one area, so not settled.
+
+# update: AMEEP eligibility for rent-stabilized buildings (verified against pinned PDFs, 12-09)
+
+- **Standard AMEEP (efficiency): yes, via rent roll.** Manual (coned.com copy, pinned) p10-11: "Rent Roll: ... may
+  be used by projects that do not meet the proxy requirements. Twenty-five percent of the units must have a calculated
+  household income no more than 80% of the State or area median income, whichever is higher, based on the assumption
+  that 30% of household income is applied to housing costs". Owner submits annual rent, size and occupancy per
+  apartment. The joint LMI plan §3.3.2 names "a building with rent stabilized units covered under ... HSTPA" as a
+  rent-roll case, and says unregulated NOAH buildings can participate too.
+- **AMEEP-E (electrification, $12-18.4k/unit): no.** Manual §5.3.4.1: "buildings must be a regulated affordable
+  housing building or an HDFC co-op, rent roll without an affordable housing agreement will not be accepted for
+  AMEEP-E", and "Must use oil for heating"; no cost shift of heat to tenants, and HPD/HCR are notified. The fact
+  sheet's "regulated unsubsidized buildings (25% affordable)" wording is looser; the manual governs. So a
+  rent-stabilized rent-roll building gets AMEEP efficiency rates (comprehensive up to $2,600/unit, 85% cap), and
+  for electrification falls to MFEEP-E ($5k/unit space heat, $1k/unit DHW, 50% cap).
+- **Pool size.** At 2026 HPD figures (100% AMI $118.8k 1-person, $152.7k 3-person) the 30%-of-80%-AMI rent ceiling is
+  roughly $2,400-3,050 a month (my arithmetic, not HUD's adjusted low-income table). Typical stabilized rents sit
+  well below that, so nearly every stabilized building passes the 25% test. RGB's 2026 I&E sample alone covers
+  ~17.8k buildings with ~805k stabilized units: the AMEEP-efficiency pool is most of the pre-war private stock, not
+  ~0.5M regulated units. Against AMEEP's plan of 126-155k units a year, that's ~7-12% a year of a ~1.2-1.8M-unit pool.
+- **AMEEP-E pool is small.** LL84 (>=25k sf): 3,063 MF properties burn oil, 1,815 are oil-dominant (gas <20% of oil;
+  973 MN, 528 BX, 202 QN, 108 BK). Intersect with regulated/HDFC: likely hundreds of buildings, not thousands. That
+  corrects the earlier line here: "one 50-unit pre-war AMEEP-E project outweighs the C&I gap" holds only for
+  oil-heated regulated or HDFC buildings.
+- **Routing-gap channel (new, for stackcheck):** a rent-stabilized or NOAH building filing efficiency work under
+  market-rate MFEEP when it would pass rent roll leaves AMEEP's premium on the table (85% vs 70% cap; comprehensive
+  points bonus). Market-rate MF runs ~1.3-2.2k participants a year; how many would pass rent roll is unmeasured, but
+  outside luxury Manhattan likely most. A rule worth encoding: `rent_roll_pct_units_le_80ami >= 0.25` → AMEEP-EE
+  eligible; AMEEP-E additionally requires a regulatory agreement or HDFC, plus oil heat.
+- Side confirmation for gas routing: joint LMI plan fn 60: ConEd provides electric and gas in Queens, National Grid gas
+  in Brooklyn and Queens. Queens is mixed; borough alone can't route gas.
