@@ -113,3 +113,32 @@ AMEEP's plan is 126k units / 1,618 buildings (2026) rising to 155k / 1,991 (2030
 - Not downloadable (the DPS case page is JavaScript-only): Case 25-E-0072 electric rate panel exhibits / ECOS
   billing determinants (customers by SC 9 rate), and the ConEd potential-study appendix in Case 25-M-0248, if one
   was filed.
+
+# update: the denominator from ConEd's own rate case (Case 25-E-0072, filed 2025-01-31)
+
+Exhibit ERP-3, Schedule 5 (2023 bill-frequency distribution by monthly kWh), via `sc9bands.py`. Exhibit ERP-2
+Schedule 7 agrees on class sizes (SC 9 Rate I 1,558,434 bills; Rate II 8,286; Rate III 54,968, on a 2023 base).
+
+| SC 9 rate (≥10 kW demand-billed) | accounts | ≥30k kWh/mo | ≥40k | ≥50k | ≥100k |
+|---|---|---|---|---|---|
+| Rate I low tension | 131,658 | 7,776 | 5,737 | 4,485 | 1,886 |
+| Rate I high tension | 58 | 30 | 26 | 24 | 14 |
+| Rate II (mandatory TOD, >1,500 kW) LT+HT | 694 | 672 | 670 | 670 | 664 |
+| Rate III (voluntary TOD) LT+HT | 4,695 | 820 | 673 | 577 | 343 |
+| **total** | **137k** | **9.3k** | **7.1k** | **5.8k** | **2.9k** |
+
+100 kW peak = 29.2k / 36.5k / 47.5k kWh a month at load factor 0.40 / 0.50 / 0.65, so **ConEd has ~5.8-9.3k
+accounts over 100 kW, ~7.8k central**. These are ConEd's own customers; NYPA delivery customers are a separate
+schedule, so the public-building netting is already done (the NWS Q3 2026 report's 17 NYPA-partnership projects
+fit that). Consistent with the LL84 estimate (~4.4k large private buildings x1.1-1.6) once multi-tenant accounts are
+counted. The total of 338k commercial accounts includes ~132k SC 9.
+
+C&I reach becomes ~400-450 participants on ~7.8k accounts = ~5-6% a year, 5-yr reach tri(.18, .25, .35).
+**Re-run: non-participant accounts p10 4.8k / p50 5.6k / p90 6.4k; unclaimed $13M / $21M / $33M a year.** Higher
+than the building-based $9-22M because accounts outnumber buildings. Tenant accounts can't do base-building work,
+so the selection haircut matters more here; read $14-21M as the central range. Against the plan's headroom ($12M in
+2026, rising to ~$46M), the EE pool stays undersubscribed: the conclusion holds.
+
+Side datum, NWS Q3 2026 (Jamaica network, with adders): 3 C&I projects vs 2,201 small businesses and 62
+multifamily buildings, the same stall as the citywide 6 C&I participants through Q3 2026. That nudges the reading
+toward a real 2026 C&I slowdown rather than Q4 bunching; one area, so not settled.
