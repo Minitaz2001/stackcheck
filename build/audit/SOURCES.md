@@ -3,6 +3,28 @@
 Every prior in `installer_savings.py` is listed here with what backs it. "No data" means I searched and found nothing
 better than judgement; those are the questions to ask installers at the 2027 update.
 
+## revision after external review (12-09)
+
+- Mixed-use input error: 521 E 72 and 3119 Webster have PLUTO res_area > 0, so CE-ELIG-002 needs a per-measure
+  scope_share; the audit left it null and the engine paid $0. That, not multifamily, was most of the old $30k gap.
+  Now scope_share = PLUTO non-residential floor share (0.72, 0.92). Gap: $30.2k -> $14.0k per job.
+- Cap base settled from the manual already in the corpus (pp30-31, "Project Costs and Invoicing Requirements"):
+  eligible = materials, equipment, direct contracted labor, mobilization, startup testing/commissioning,
+  decommissioning/demolition; ineligible = design, permits, project management, warranty, separate training,
+  in-house labor, shipping (unless in scope), taxes. The engine's narrow reading is correct; the Cadmus 18-31% is
+  the size of the fact-sheet user's error, not an ambiguity. (The PY2027 webinar footnote says "50% of total project
+  cost"; the manual's definition governs.)
+- Inspection true-up: Con Edison-VGS-0107 (June 2023, PY2021 impact evaluation): realization 93% MWh, 98% MW, 97%
+  MMBtu; non-lighting electric 96% MWh / 97% MW. And these are portfolio-level ex-post adjustments after payment,
+  not cuts to a contractor's check. Dropped as a proposed channel; real check cuts come from inspection mismatches
+  and unapproved scope changes, for which no rate exists.
+- PY2027 (ConEd C&I launch webinar, Oct 2026): 2027 rates guaranteed for completion by Oct 15 2027; a Project
+  Completion Plan can request the 2027 rates through Oct 15 2029 ("for consideration", not automatic); account cap
+  $1M -> $2.5M; simplified electrification up to 186%; Scope of Work Change Form + new NTP before any changed work.
+  Under PY2027 the late channel becomes "failed to file or get a PCP", so p_late / late_haircut are PY2026-only.
+- Clean Heat 2025 Annual Report: for 2026-2030 Clean Heat is 1-4 family only; larger multifamily and commercial heat
+  pumps go to utility programs (ConEd C&I).
+
 ## is the engine wrong where it disagrees with the fact sheet?
 
 No. The fact-sheet ("brochure") figure is rate x quantity with the 50% cap and no eligibility checks. The gap to the

@@ -92,10 +92,19 @@ def private_for(pub, arch):
     a = ARCHETYPES[arch]
     cost = sum(Decimal(m["cost_usd"]) for m in a["m"])
     mf = sector(pub).startswith("multifamily")
+    # mixed-use lot (PLUTO res_area > 0): CE-ELIG-002 scales each measure by the share serving the C&I portion and pays
+    # $0 while it is unanswered. The first runs left it unanswered, which zeroed ConEd on 521 E 72 and 3119 Webster and
+    # inflated the fact-sheet gap. Proxy: the lot's non-residential floor share from PLUTO.
+    res, gsf = Decimal(pub["pluto"].get("res_area") or 0), Decimal(pub["pluto"].get("gsf_total") or 0)
+    share = str((1 - res / gsf).quantize(Decimal("0.01"))) if res > 0 and gsf > 0 else None
+    measures = copy.deepcopy(a["m"])
+    if share:
+        for m in measures:
+            m["scope_share"] = share
     return {
         "coned_account": {"account_class": "multifamily" if mf else "commercial", "directly_metered": True,
                           "rolling12_avg_peak_kw": str(a["peak"]), "gas_service_class": "SC-2", "sbc_paid": True},
-        "building": {"is_multifamily_per_coned": mf, "commercial_share_of_mixed_use": None, "in_operation_more_than_1yr": True,
+        "building": {"is_multifamily_per_coned": mf, "commercial_share_of_mixed_use": share, "in_operation_more_than_1yr": True,
                      "customer_controls_hvac": True, "existing_equipment_fully_operational": True, "gut_renovation": False,
                      "new_construction": False, "rentable_sf_total": None, "rentable_sf_residential": None,
                      "taxable_assessed_value_usd": None, "sector_for_flextech": sector(pub),
@@ -103,7 +112,7 @@ def private_for(pub, arch):
         "study": {"planned": True, "study_cost_usd": str(a["study"]), "service_type": "ll97_decarbonization_plan",
                   "first_time_flextech_participant": None, "entity_flextech_2yr_total_usd": None},
         "project": {"total_project_cost_usd": str((cost * SOFT).quantize(Decimal(1))), "requires_dob_permit": True,
-                    "planned_capex_usd": None, "measures": copy.deepcopy(a["m"])},
+                    "planned_capex_usd": None, "measures": measures},
         "prior_incentives": {"applied_or_received_same_project": []},
         "events": {},
     }

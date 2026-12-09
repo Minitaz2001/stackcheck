@@ -283,19 +283,19 @@
   "bid": {
    "floor": "0",
    "planning": "30000.00",
-   "upside": "30000.00"
+   "upside": "141600.0000"
   },
   "clean": {
-   "floor": "30000.00",
-   "planning": "30000.00",
-   "upside": "30000.00"
+   "floor": "141600.0000",
+   "planning": "141600.0000",
+   "upside": "141600.0000"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
-   "early:flextech_study_work_start": "30000.00",
-   "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "early:equipment_install_start": "111600.0000",
+   "early:flextech_study_work_start": "30000.0000",
+   "early:dob_first_permit_issued": "0.0000",
+   "late:completion_after_oct15": "111600.0000"
   }
  },
  {
@@ -306,19 +306,19 @@
   "bid": {
    "floor": "0",
    "planning": "15000.00",
-   "upside": "15000.00"
+   "upside": "53880.0000"
   },
   "clean": {
-   "floor": "15000.00",
-   "planning": "15000.00",
-   "upside": "15000.00"
+   "floor": "53880.0000",
+   "planning": "53880.0000",
+   "upside": "53880.0000"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
-   "early:flextech_study_work_start": "15000.00",
-   "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "early:equipment_install_start": "38880.0000",
+   "early:flextech_study_work_start": "15000.0000",
+   "early:dob_first_permit_issued": "0.0000",
+   "late:completion_after_oct15": "38880.0000"
   }
  },
  {
@@ -329,19 +329,19 @@
   "bid": {
    "floor": "0",
    "planning": "40000.00",
-   "upside": "40000.00"
+   "upside": "227200.00"
   },
   "clean": {
-   "floor": "40000.00",
-   "planning": "40000.00",
-   "upside": "40000.00"
+   "floor": "227200.00",
+   "planning": "227200.00",
+   "upside": "227200.00"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
+   "early:equipment_install_start": "187200.00",
    "early:flextech_study_work_start": "40000.00",
    "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "late:completion_after_oct15": "187200.00"
   }
  },
  {
@@ -352,19 +352,19 @@
   "bid": {
    "floor": "0",
    "planning": "25000.00",
-   "upside": "25000.00"
+   "upside": "122200.00"
   },
   "clean": {
-   "floor": "25000.00",
-   "planning": "25000.00",
-   "upside": "25000.00"
+   "floor": "122200.00",
+   "planning": "122200.00",
+   "upside": "122200.00"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
+   "early:equipment_install_start": "97200.00",
    "early:flextech_study_work_start": "25000.00",
    "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "late:completion_after_oct15": "97200.00"
   }
  },
  {
@@ -375,19 +375,19 @@
   "bid": {
    "floor": "0",
    "planning": "20000.00",
-   "upside": "20000.00"
+   "upside": "52400.0000"
   },
   "clean": {
-   "floor": "20000.00",
-   "planning": "20000.00",
-   "upside": "20000.00"
+   "floor": "52400.0000",
+   "planning": "52400.0000",
+   "upside": "52400.0000"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
-   "early:flextech_study_work_start": "20000.00",
-   "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "early:equipment_install_start": "32400.0000",
+   "early:flextech_study_work_start": "20000.0000",
+   "early:dob_first_permit_issued": "0.0000",
+   "late:completion_after_oct15": "32400.0000"
   }
  },
  {
@@ -398,19 +398,19 @@
   "bid": {
    "floor": "0",
    "planning": "12500.00",
-   "upside": "12500.00"
+   "upside": "14660.00"
   },
   "clean": {
-   "floor": "12500.00",
-   "planning": "12500.00",
-   "upside": "12500.00"
+   "floor": "14660.00",
+   "planning": "14660.00",
+   "upside": "14660.00"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
+   "early:equipment_install_start": "2160.00",
    "early:flextech_study_work_start": "12500.00",
    "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "late:completion_after_oct15": "2160.00"
   }
  },
  {
@@ -1387,19 +1387,19 @@
   "bid": {
    "floor": "0",
    "planning": "30000.00",
-   "upside": "30000.00"
+   "upside": "172600.0000"
   },
   "clean": {
-   "floor": "30000.00",
-   "planning": "30000.00",
-   "upside": "30000.00"
+   "floor": "172600.0000",
+   "planning": "172600.0000",
+   "upside": "172600.0000"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
-   "early:flextech_study_work_start": "30000.00",
-   "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "early:equipment_install_start": "142600.0000",
+   "early:flextech_study_work_start": "30000.0000",
+   "early:dob_first_permit_issued": "0.0000",
+   "late:completion_after_oct15": "142600.0000"
   }
  },
  {
@@ -1410,19 +1410,19 @@
   "bid": {
    "floor": "0",
    "planning": "15000.00",
-   "upside": "15000.00"
+   "upside": "64680.0000"
   },
   "clean": {
-   "floor": "15000.00",
-   "planning": "15000.00",
-   "upside": "15000.00"
+   "floor": "64680.0000",
+   "planning": "64680.0000",
+   "upside": "64680.0000"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
-   "early:flextech_study_work_start": "15000.00",
-   "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "early:equipment_install_start": "49680.0000",
+   "early:flextech_study_work_start": "15000.0000",
+   "early:dob_first_permit_issued": "0.0000",
+   "late:completion_after_oct15": "49680.0000"
   }
  },
  {
@@ -1433,19 +1433,19 @@
   "bid": {
    "floor": "0",
    "planning": "40000.00",
-   "upside": "40000.00"
+   "upside": "279200.00"
   },
   "clean": {
-   "floor": "40000.00",
-   "planning": "40000.00",
-   "upside": "40000.00"
+   "floor": "279200.00",
+   "planning": "279200.00",
+   "upside": "279200.00"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
+   "early:equipment_install_start": "239200.00",
    "early:flextech_study_work_start": "40000.00",
    "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "late:completion_after_oct15": "239200.00"
   }
  },
  {
@@ -1456,19 +1456,19 @@
   "bid": {
    "floor": "0",
    "planning": "25000.00",
-   "upside": "25000.00"
+   "upside": "149200.00"
   },
   "clean": {
-   "floor": "25000.00",
-   "planning": "25000.00",
-   "upside": "25000.00"
+   "floor": "149200.00",
+   "planning": "149200.00",
+   "upside": "149200.00"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
+   "early:equipment_install_start": "124200.00",
    "early:flextech_study_work_start": "25000.00",
    "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "late:completion_after_oct15": "124200.00"
   }
  },
  {
@@ -1479,19 +1479,19 @@
   "bid": {
    "floor": "0",
    "planning": "20000.00",
-   "upside": "20000.00"
+   "upside": "61400.0000"
   },
   "clean": {
-   "floor": "20000.00",
-   "planning": "20000.00",
-   "upside": "20000.00"
+   "floor": "61400.0000",
+   "planning": "61400.0000",
+   "upside": "61400.0000"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
-   "early:flextech_study_work_start": "20000.00",
-   "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "early:equipment_install_start": "41400.0000",
+   "early:flextech_study_work_start": "20000.0000",
+   "early:dob_first_permit_issued": "0.0000",
+   "late:completion_after_oct15": "41400.0000"
   }
  },
  {
@@ -1502,19 +1502,19 @@
   "bid": {
    "floor": "0",
    "planning": "12500.00",
-   "upside": "12500.00"
+   "upside": "15260.00"
   },
   "clean": {
-   "floor": "12500.00",
-   "planning": "12500.00",
-   "upside": "12500.00"
+   "floor": "15260.00",
+   "planning": "15260.00",
+   "upside": "15260.00"
   },
   "violated_in_clean": [],
   "mistakes": {
-   "early:equipment_install_start": "0.00",
+   "early:equipment_install_start": "2760.00",
    "early:flextech_study_work_start": "12500.00",
    "early:dob_first_permit_issued": "0.00",
-   "late:completion_after_oct15": "0.00"
+   "late:completion_after_oct15": "2760.00"
   }
  }
 ]

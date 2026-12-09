@@ -9,54 +9,54 @@ clean schedules with a violated edge: 0 (must be 0)
 
 | scope | brochure promise | bid floor | bid planning | bid upside | realised (clean) | brochure over-promise | worst single mistake |
 |---|---|---|---|---|---|---|---|
-| A1 BAS+VFD office | $198,500 | $0 | $30,000 | $160,909 | $156,818 | $41,682 | $132,273 |
-| A2 gas controls | $78,720 | $0 | $15,000 | $61,227 | $59,182 | $19,538 | $46,909 |
-| A3 electrification | $300,000 | $0 | $40,000 | $258,182 | $252,727 | $47,273 | $220,000 |
-| A4 steam envelope | $160,000 | $0 | $25,000 | $138,864 | $135,455 | $24,545 | $115,000 |
-| A5 mixed, one failed unit | $92,800 | $0 | $20,000 | $59,545 | $56,818 | $35,982 | $40,455 |
-| A6 small account | $26,900 | $0 | $12,500 | $16,659 | $14,955 | $11,945 | $12,500 |
+| A1 BAS+VFD office | $198,500 | $0 | $30,000 | $184,018 | $179,927 | $18,573 | $149,927 |
+| A2 gas controls | $78,720 | $0 | $15,000 | $69,278 | $67,233 | $11,487 | $52,233 |
+| A3 electrification | $300,000 | $0 | $40,000 | $296,945 | $291,491 | $8,509 | $251,491 |
+| A4 steam envelope | $160,000 | $0 | $25,000 | $158,991 | $155,582 | $4,418 | $130,582 |
+| A5 mixed, one failed unit | $92,800 | $0 | $20,000 | $66,255 | $63,527 | $29,273 | $43,527 |
+| A6 small account | $26,900 | $0 | $12,500 | $17,106 | $15,402 | $11,498 | $12,500 |
 
 ## dollars a single mistake forfeits (engine fact), across all jobs where it can happen
 
 | mistake | jobs where it costs > $0 | mean loss when it bites | max |
 |---|---|---|---|
 | dob_first_permit_issued (early) | 0/66 | — | $0 |
-| equipment_install_start (early) | 54/66 | $108,667 | $260,000 |
+| equipment_install_start (early) | 66/66 | $105,110 | $260,000 |
 | flextech_study_work_start (early) | 66/66 | $23,750 | $40,000 |
-| completion_after_oct15 (late) | 54/66 | $108,667 | $260,000 |
+| completion_after_oct15 (late) | 66/66 | $105,110 | $260,000 |
 
 ## bid accuracy (engine fact): error of each bid figure against the realised clean incentive
 
 | bid figure | mean abs error | mean over-promise | jobs over-promised by > $25k |
 |---|---|---|---|
-| brochure (fact sheet, no gates) | $30,161 | $30,161 | 19/66 |
+| brochure (fact sheet, no gates) | $13,960 | $13,960 | 15/66 |
 | engine upside | $3,239 | $3,239 | 0/66 |
-| engine planning | $88,909 | $0 | 0/66 |
-| engine floor | $112,659 | $0 | 0/66 |
+| engine planning | $105,110 | $0 | 0/66 |
+| engine floor | $128,860 | $0 | 0/66 |
 
 ## the band: installer savings per job (Monte Carlo, 20k draws over jobs x priors)
 
 | channel | p10 | median | mean | p90 |
 |---|---|---|---|---|
-| forfeiture avoided | $234 | $1,963 | $3,228 | $8,073 |
-| mis-promise avoided | $0 | $900 | $2,593 | $6,796 |
+| forfeiture avoided | $318 | $2,603 | $3,733 | $8,514 |
+| mis-promise avoided | $0 | $845 | $1,199 | $2,838 |
 | bid labour saved | $193 | $320 | $327 | $473 |
-| **total** | **$1,593** | **$4,601** | **$6,149** | **$12,201** |
+| **total** | **$1,575** | **$4,371** | **$5,260** | **$10,097** |
 
-one installer-year of 20 jobs (priors shared across the year, 5k reps): p10 $66,299, median $114,294, p90 $191,496
+one installer-year of 20 jobs (priors shared across the year, 5k reps): p10 $57,257, median $98,628, p90 $164,750
 
 ## which prior carries the band (swing: mean total with that prior pinned at low vs high)
 
 | prior | low | high | swing |
 |---|---|---|---|
-| installer_share | $2,029 | $8,945 | $6,916 |
-| late_haircut | $3,205 | $6,606 | $3,401 |
-| dispute_share | $3,265 | $6,658 | $3,393 |
-| p_late | $3,678 | $6,039 | $2,362 |
-| p_brochure | $3,491 | $5,753 | $2,262 |
-| p_early_install | $4,195 | $5,945 | $1,750 |
-| catch | $3,950 | $4,891 | $942 |
-| p_early_study | $4,370 | $5,127 | $757 |
-| hours_saved | $4,422 | $4,922 | $500 |
-| rate_usd_h | $4,547 | $4,682 | $135 |
-| p_early_other | $4,622 | $4,622 | $0 |
+| installer_share | $1,736 | $7,481 | $5,745 |
+| late_haircut | $2,215 | $6,236 | $4,020 |
+| p_late | $2,774 | $5,566 | $2,792 |
+| p_early_install | $3,386 | $5,454 | $2,068 |
+| dispute_share | $3,262 | $4,833 | $1,570 |
+| catch | $3,112 | $4,202 | $1,090 |
+| p_brochure | $3,367 | $4,414 | $1,047 |
+| p_early_study | $3,638 | $4,395 | $757 |
+| hours_saved | $3,690 | $4,190 | $500 |
+| rate_usd_h | $3,815 | $3,950 | $135 |
+| p_early_other | $3,890 | $3,890 | $0 |
