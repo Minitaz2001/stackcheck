@@ -1,0 +1,27 @@
+5
+identified in section 28-321.2.2 of the Administrative Code was fully implemented at
+the covered building prior to January 1, 2025. The RCx agent must maintain all
+documentation and information used in preparing such report, including records of
+inspections conducted, for a minimum of 6 years. Such documentation and information
+must be submitted to the Department upon request. The report required by this
+paragraph must include:
+(i) Building address(es);
+(ii) Building owner and contact information;
+(iii) Name, affiliation, contact information, experience, and relevant
+certifications for the qualified RCx agent and supervised staff performing
+the PECM inspections;
+(iv) Name, affiliation, and contact information for the facility manager for the
+building;
+(v) For each building, an inventory of all HVAC equipment, domestic hot
+water equipment, electrical equipment, lighting, and conveyance
+equipment serving the building, including the date of installation of such
+equipment. Where applicable, the report must indicate where equipment
+serves multiple buildings; and
+(vi) For each PECM, documentation as required in subdivision (c) of this
+section.
+(c) Inspection and documentation for prescriptive energy conservation measures. PECMs must
+be inspected and documented by the RCx agent in accordance with this subdivision.
+Documentation of such inspection required by this subdivision must be included with the PECM
+report required by subdivision (b) of this section.
+(1) Temperature set points.
+

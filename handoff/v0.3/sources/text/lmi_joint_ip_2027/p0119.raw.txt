@@ -1,0 +1,37 @@
+118
+Table 39: Sum of Utility Incentives and Services Budget
+Sum of Incentives & Services Budget Year
+Sub-Program PA 2026 2027 2028 2029 2030 Grand Total
+Electrification Con Edison - $1,139,468 $1,777,570 $2,773,009 $4,325,895 $10,015,942
+Electrification Total - $1,139,468 $1,777,570 $2,773,009 $4,325,895 $10,015,942
+Other EE
+Con Edison $7,122,020 $13,555,669 $16,027,726 $19,195,747 $23,433,562 $79,334,725
+KEDLI $76,729 $581,831 $596,962 $637,527 $678,091 $2,571,141
+KEDNY $557,341 $2,385,051 $2,815,610 $2,836,555 $2,874,928 $11,469,485
+Other EE Total $7,756,091 $16,522,552 $19,440,298 $22,669,829 $26,986,581 $93,375,351
+Weatherization
+Con Edison $36,277,303 $55,877,999 $60,577,897 $64,964,127 $69,683,851 $287,381,177
+KEDLI $852,752 $2,826,268 $2,966,051 $3,080,399 $3,194,749 $12,920,219
+KEDNY $10,083,184 $15,193,768 $11,860,977 $12,023,490 $12,352,032 $61,513,451
+Weatherization Total $47,213,239 $73,898,035 $75,404,925 $80,068,017 $85,230,631 $361,814,847
+Grand Total $54,969,330 $91,560,055 $96,622,793 $105,510,855 $116,543,107 $465,206,140
+Table 40: Utility Direct Savings Targets (LMMBtu-e)
+Sum of Direct Savings Target (LMMBtu-e) Year
+Sub-Program PA 2026 2027 2028 2029 2030 Grand Total
+Electrification Con Edison - 29,313 43,970 65,955 98,932 238,170
+Electrification Total - 29,313 43,970 65,955 98,932 238,170
+Other EE
+Con Edison 1,937,325 2,601,260 2,857,616 3,166,305 3,541,966 14,104,471
+KEDLI 14,123 42,544 63,947 68,428 72,912 261,955
+KEDNY 334,440 661,120 651,640 656,760 666,220 2,970,180
+Other EE Total 2,285,888 3,304,924 3,573,202 3,891,493 4,281,098 17,336,606
+Weatherization
+Con Edison 10,852,316 8,670,798 9,085,168 9,383,397 9,692,431 47,684,110
+KEDLI 54,148 288,699 223,924 233,384 242,864 1,043,018
+KEDNY 1,496,340 1,493,540 848,320 859,900 883,280 5,581,380
+Weatherization Total 12,402,803 10,453,037 10,157,412 10,476,681 10,818,575 54,308,508
+Grand Total 14,688,691 13,787,275 13,774,584 14,434,128 15,198,606 71,883,284
+National Grid has increased its lifetime program targets from the PSC Authorized LMI Portfolio Savings Target for 2026-2030 in KEDNY.
+National Grid expects to attain greater than the originally projected savings because of increased uptake of Strategic building envelope measures
+with longer Effective Useful Life (EUL) than other gas energy efficiency offerings.
+

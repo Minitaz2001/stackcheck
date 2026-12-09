@@ -1,0 +1,41 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 52 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+40%
+45%
+50%
+55%
+60%
+65%
+70%
+75%
+80%
+85%
+90%
+95%
+100%
+0.00016000 0.00021000 0.00026000 0.00031000 0.00036000 0.00041000
+CHP Min. Average Annual Efficiency
+Grid Electricity Coefficient (tCO2e/kWh)
+and/or steam separately. On-site CHP can compensate for fluctuations in the local electrical grid and can even support
+standby loads during a complete electrical outage if configured to run in “island mode”. For these and other reasons, CHP
+installation has been incentivized since at least the 2000s; in fact the Department published its own guide to CHP in 2010.
+However, now that LL97 is making decarbonization as important as energy efficiency, fossil fuel combustion – including CHP –
+must be tapered off. To evaluate the ongoing usefulness of CHP within the long-term framework of decarbonization, the
+Department convened a months-long CHP-focused working group with technical experts and industry stakeholders, resulting
+in additions to 1 RCNY §103-14 that outline a methodology for the LL97-compliant use of CHP.
+The revised Rule allows favorable calculations for CHP systems meeting the definition of a “qualified generation facility”,
+meaning that a permit was issued by the Department prior to September 1, 2024 and all of the following apply:
+i) The system operates at a minimum annual average efficiency, which at the time of this Guide is set at 55%.
+MOCEJ (2023):
+0.0003699 tCO2e/kWh
+55% efficiency
+LL97 (2024 - 2029):
+0.000288962 tCO2e/kWh
+67% efficiency
+Peak CHP efficiency:
+0.00021 to 0.00025 tCO2e/kWh
+75% to 85%
+

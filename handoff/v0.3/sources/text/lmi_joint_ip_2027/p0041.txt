@@ -1,0 +1,50 @@
+improvements will be incorporated, as applicable, into the Business and Technical Requirements
+described above, which will be used to update the Scope of Work.
+
+In sum, by the end of 2026, the Program Administrators will have initiated a preliminary bi-directional
+lead-intake and project tracking process wherein NYSERDA and the AMEEP Administrators will intake,
+share, and track project information via a secure file sharing procedure. In Q1 2027, NYSERDA will be
+prepared to leverage its existing TA database infrastructure to provide the AMEEP Administrators with TA
+project details and statuses in real-time. The Program Administrators will administer this effort in
+coordination with the larger NYSERDA and Utility EE/BE TA Working Group.
+
+Stakeholder Engagement
+
+As a subsequent step, the Program Administrators will engage, as appropriate, with key stakeholders,
+including but not limited to HCR and NYC Housing Preservation and Development. Throughout
+implementation, the Program Administrators will coordinate with DPS Staff to provide status updates
+aligned with completion of each phase. This coordination will include opportunities for DPS Staff to
+provide feedback, which the Program Administrators will consider as the Business and Technical
+Requirements and Scope of Work are finalized prior to implementation.
+
+Implementation Schedule and Milestones
+
+Timing   Topic                          Activity
+
+Q4 2026 Scope Definition                Finalize the Scope of Work, including an
+                                        implementation schedule, phased implementation
+                                        approach, and preliminary budget considerations, as
+                                        applicable
+
+Q1 2027  Stakeholder Engagement         Participate in stakeholder roundtables with housing
+                                        agencies and other organizations as applicable to
+                                        discuss alignment of program requirements and
+                                        prospective data elements
+
+Q1 2027 Program Updates                 Identify and document next steps related to
+                                        implementation
+
+Q2 2027  Multifamily Platform and       Initial launch of multifamily platform and database
+         Database Launch                consistent with the Scopes of Work
+
+Q4 2027  Multifamily Platform and       Assess potential enhancements to processes and
+         Database Performance           procedures and share findings with DPS Staff.
+         Assessment
+
+       3.1.2. Pre-Weatherization Health & Safety
+In the LMI Order, the Commission recognized pre-weatherization health and safety conditions (H&S
+Conditions or Conditions) as potential barriers to participation in EE/BE programs. The Commission
+authorized Program Administrators to spend up to 10 percent of LMI EE/BE program budgets on
+
+                                                                                                                   40
+

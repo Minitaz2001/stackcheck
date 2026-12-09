@@ -1,0 +1,56 @@
+the requirements for Metered Electric Use. The deemed electric use shall be calculated based on
+
+the following:
+
+                ������������������������  = ( ������������ )   × ( 1 × ������������������������)  (Equation 103-14.14)
+
+                                3.412       1.51
+
+Where:
+
+ASde = Annual electric energy use associated with beneficial electrification for an air
+
+                source heat pump (ASHP) used for space heating in units of kWh.
+
+HC = Heating capacity of ASHP equipment rated at an outside air temperature of
+             5°F, in units of kBtu per hour.
+
+EFLH = Equivalent full loaded hours for the occupancy type served by the ASHP
+             pursuant to guidance issued by the Department.
+
+                          ������������������������ = (������������������) × (14.2 × ������������)             (Equation 103-14.15)
+
+Where:          Annual electric energy use associated with beneficial electrification for a heat
+     WHde =     pump water heater (HPWH) used for water heating in units of kWh.
+                Daily hot water usage in gallons per day (GPD) based on heat pump water
+     GPD =      heater usage rates pursuant to guidance issued by the Department.
+                Heating capacity of HPWH as per Equation 103-14.16.
+     CF =
+
+                          ������������ = (������/������������)                (Equation 103-14.16)
+
+Where:          = HPWH Capacity Factor. The ratio of installed HPWH capacity to peak service
+     CF              hot water load, limited to a maximum value of 1.0.
+
+     C          = The aggregate capacity of HPWH equipment in units of kBtu/h.
+     PL         = Peak load factor multiplied by the associated occupancy metric (i.e., 1,000
+
+                     square feet, number of people, number of dwelling units, number of students,
+                     etc.) from Peak Service Hot Water Load Table
+
+Occupancy                 Peak Service Hot Water Load
+                                  Peak Load factor Occupancy Metric
+ Assembly
+ Community College                     0.310              per 1,000 square feet
+ Dormitory                             0.084              per person
+ Elementary School
+ Fast Food Restaurant                  0.759              per resident
+ Full-Service Restaurant
+ Grocery                               0.022              per student
+
+                                       22.07              per restaurant
+
+                                       110.4              per restaurant
+
+                                       0.151              per 1,000 square feet
+

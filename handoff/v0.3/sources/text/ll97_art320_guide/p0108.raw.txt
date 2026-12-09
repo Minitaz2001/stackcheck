@@ -1,0 +1,31 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 107 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+their LL97 compliance report. Then, each Off-taker who receives that output can use an emissions coefficient of zero for the
+received solar-generated electricity, so that such electricity is effectively deducted from their emissions calculations.
+a. If the Host chooses to register the generated solar kWh as LL97-eligible RECs (as described in Section V of this
+Guide), there can be neither a Host deduction nor an Off-taker deduction. Otherwise, if the registered RECs are not
+LL97-eligible (which is most RECs), there can still be a Host deduction and/or Off-taker deduction(s).
+Host
+Off-taker A Off-taker B
+40,000 kWh
+generated
+40,000 kWh
+deduction 30,000 kWh
+deduction
+10,000 kWh
+deduction
+or, 40 RECs
+Host
+40,000 kWh
+generated
+no deduction if
+RECsare forLL97
+Off-takers
+no deduction if
+RECsare forLL97
+2. An alternate type of solar deduction uses a TOU approach, matching hourly solar production with corresponding hourly
+emissions coefficients. TOU deductions are taken against emissions, not against electricity use.
+

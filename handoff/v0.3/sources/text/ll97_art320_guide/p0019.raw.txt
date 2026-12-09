@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 18 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+NOTE: As outlined in this service notice, for the first reporting year (2025) only, extension requests may be submitted until
+August 29th instead of June 30th. The extended reporting deadline then becomes December 31st instead of August 29th.
+Certain building statuses may affect reporting and are elaborated upon in 1 RCNY §103-14:
+• Condominiums (“condos”)
+• Multiple buildings on one lot
+• Newly constructed buildings
+• Ownership changes
+• Fully demolished buildings
+Condos are single structures that have been subdivided into condo lots, individual units that can each be under separate
+ownership. Condo units can be stacked or otherwise agglomerated, and they often share egress and life safety systems with
+other condo units. Department-related matters in condos are generally handled by the property manager and/or condo board.
+Multiple buildings on one lot have unique reporting requirements, especially when the buildings follow different compliance
+pathways and/or share energy service. These topics are covered in Sections III(B) and III(C) of this Guide.
+New buildings (“NBs”) are obligated to report emissions beginning with the first full calendar year following the building’s initial
+Temporary Certificate of Occupancy (“TCO”). The entire building – not just the areas under TCO – must be accounted for in
+GFA, emissions limit, and energy use calculations. If unoccupied areas of the building temporarily have to use energy types
+other than the utility-provided energy types used in the rest of the building, those must be noted in the LL97 report.
+Ownership changes for an existing building exempt such building from LL97 reporting for the entire calendar year in which the
+sale/transfer was closed (e.g. a building sold in April 2026 would not need to submit a CY2026 emissions report by May 1st,
+2027). The submitted documentation would need to show that the “owner is a subsequent bona fide purchaser” as described
+

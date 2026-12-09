@@ -1,0 +1,39 @@
+Table 37: NYSERDA Awareness & Engagement (General Marketing) Budget Breakdown
+
+NYSERDA Awareness & Engagement                     2026        2027        2028      2029      2030      2031      2032      2033      2034      Total
+General Marketing
+Program Budget Plan ($ 000s)                              0     2,075       2,075     2,075     2,075           0         0         0         0    8,300
+Incentives & Services                                     0           0           0         0         0         0         0         0         0         0
+Implementation                                            0           0           0         0         0         0         0         0         0         0
+Marketing                                                 0                                                     0         0         0         0
+Tools, Training & Replication                             0     2,075       2,075     2,075     2,075           0         0         0         0    8,300
+Non-Program Budget Plan ($ 000s)                       127            0           0         0         0      206       136        14          7         0
+Admin - Labor                                           92                                                   137        90          0         0
+Admin - Non-Labor                                       21         216         264       283       281        23        10          0         0    1,534
+EM&V                                                      1        147         164       177       182        37        31        14          7      990
+Cost Recovery                                           13          31          36        36        34          9         5         0         0      190
+                                                                    20          43        46        37                                               236
+                                                                    18          22        24        28                                               118
+
+Table 38: Weighted Measure Life by Year for Downstate Utilities
+
+Weighted Measure Life by Utility             2026  2027  2028  2029  2030
+                                             32.9  30.2  29.4  28.5  27.3
+            Electric EUL                     26.9  25.6  25.4  25.3  25.0
+                                             N/A   N/A   N/A   N/A   N/A
+Con Edison  Gas EUL                          24.9  25.5  25.3  25.9  26.5
+                                             N/A   N/A   N/A   N/A   N/A
+            Electric EUL                     20.0  20.0  20.0  20.0  20.0
+                                             32.9  30.2  29.4  28.5  27.3
+KEDLI       Gas EUL                          25.4  24.3  24.6  24.5  24.3
+
+            Electric EUL
+
+KEDNY       Gas EUL
+
+            Electric EUL
+
+Utility Total Weighted Measure Life Gas EUL
+
+                                                                                                                                                           117
+

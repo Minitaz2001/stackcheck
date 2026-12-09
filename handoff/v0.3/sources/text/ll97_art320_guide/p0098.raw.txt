@@ -1,0 +1,25 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 97 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+estimate of energy use, based on equipment capacity and average user demand, that precludes the need for
+separately metering equipment. Deemed electric use is only allowed for smaller equipment with an individual
+heating capacity of less than 1,200,000 BTU/h (100 tons). Additionally, only certain system types may follow the
+deemed approach, and such equipment must have test results following the procedures listed in the Rule.
+b. Metered electric use is for individual equipment whose capacity is over 100 tons, as well as for equipment whose
+test procedures are not listed in the Rule (e.g. water-source heat pumps, heat pump chillers). A metered electric use
+methodology requires equipment to have its energy supply separately measured on an hourly / monthly / annual
+basis using revenue-grade meters or energy tracking software.
+Deemed electric use – calculations
+1 RCNY §103-14(d)(4)(iii)(b) explains how to derive deemed annual electricity use for air-source heat pumps (“ASHPs”) and
+heat pump water heaters (“HPWHs”). Certain terms in the equations point to guidance outside the Rule, as outlined below:
+• ASHPs are addressed in Equation 103-14.14.
+o EFLH, or Equivalent full-load hours for the year, may be taken from tables in the NYS Department of Public Service
+(“DPS”) Technical Resource Manual (“TRM”), Appendix G.
+▪ The TRM is updated every January 1st; a link to Appendix G in the 2023 edition of the TRM is here. For CY2024
+reporting, the TRM effective January 1st, 2025 will need to be used.
+▪ Heating EFLH should be used for BE calculations, as it is heating equipment that is under consideration.
+▪ Definitions for occupancy groups, including the thresholds between Large/Small and High-rise/Low-rise, are
+in TRM Appendix A (link to 2023 Appendix A here).
+

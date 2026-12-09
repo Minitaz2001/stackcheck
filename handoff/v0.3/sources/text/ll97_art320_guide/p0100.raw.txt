@@ -1,0 +1,37 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 99 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+• Equipment whose test procedures are not explicitly cited in the table under the definition of BE in 1 RCNY §103-14(a) may
+not use the deemed approach and must instead use the metered electric use approach. Listed below are some examples
+of such equipment; such equipment must be separately metered (or tracked) to be eligible for the BE deduction.
+Test procedure reference in BE table Exclusions Test procedure for excluded equipment
+10 CFR Part 430, Subpart B, Appendix E n/a n/a
+AHRI 1300-2013
+"...heat pumps or water heaters covered
+in…ISO Standard 13256-1 & 2…AHRI
+Standard 1160 or…AHRI Standard 870 [or]
+Air-Cooled or Water-Cooled Heat Reclaim
+Condensers covered in…AHRI Standard
+550/590..."
+ISO 13256-1 & 13256-2 (to be replaced by AHRI 600)
+AHRI 1160
+AHRI 870
+AHRI 550/590
+ASHRAE 118.1-2012 [only certain gas-fired equipment] n/a
+10 CFR Part 431.106, Subpart G, Appendix
+E
+n/a n/a
+AHRI 210/240-2023
+"Heat operated air-conditioning/heat pump
+equipment...
+Room air-conditioners/heat pumps...
+Water-source Heat Pumps, Ground Water-
+source Heat Pumps, or ground-source
+closed-loop Heat Pumps as defined in
+ISO...Standards 13256-1 and 13256-2...
+Units equipped with desuperheater/water
+heating devices in operation..."
+ISO 13256-1 & 13256-2 (to be replaced by AHRI 600)
+

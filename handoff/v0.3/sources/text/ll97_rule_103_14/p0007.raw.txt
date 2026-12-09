@@ -1,0 +1,55 @@
+College/University 0.002099748
+Convenience Store without Gas Station 0.003540032
+Courthouse 0.001480533
+Data Center 0.014791131
+Distribution Center 0.000991600
+Enclosed Mall 0.003983803
+Financial Office 0.003697004
+Fitness Center/Health Club/Gym 0.003946728
+Food Sales 0.005208880
+Food Service 0.007749414
+Hospital (General Medical & Surgical) 0.007335204
+Hotel 0.003850668
+K-12 School 0.002230588
+Laboratory 0.026029868
+Library 0.002218412
+Lifestyle Center 0.004705850
+Mailing Center/Post Office 0.001980440
+Manufacturing/Industrial Plant 0.001417030
+Medical Office 0.002912778
+Movie Theater 0.005395268
+Multifamily Housing 0.003346640
+Museum 0.005395800
+Non-Refrigerated Warehouse 0.000883187
+Office 0.002690852
+Other - Education 0.002934006
+Other - Entertainment/Public Assembly 0.002956738
+Other - Lodging/Residential 0.001901982
+Other - Mall 0.001928226
+Other - Public Services 0.003808033
+Other - Recreation 0.004479570
+Other - Restaurant/Bar 0.008505075
+Other - Services 0.001823381
+Other - Specialty Hospital 0.006321819
+Other - Technology/Science 0.010446456
+Outpatient Rehabilitation/Physical
+Therapy 0.006018323
+Parking 0.000214421
+Performing Arts 0.002472539
+Personal Services (Health/Beauty, Dry
+Cleaning, etc.) 0.004843037
+Pre-school/Daycare 0.002362874
+Refrigerated Warehouse 0.002852131
+Repair Services (Vehicle, Shoe,
+Locksmith, etc.) 0.002210699
+Residence Hall/Dormitory 0.002464089
+Residential Care Facility 0.004893124
+Restaurant 0.004038374
+Retail Store 0.002104490
+Self-Storage Facility 0.000611830
+Senior Care Community 0.004410123
+Social/Meeting Hall 0.003833108
+Strip Mall 0.001361842
+Supermarket/Grocery Store 0.006755190
+Transportation Terminal/Station 0.000571669
+

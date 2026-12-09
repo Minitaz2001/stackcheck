@@ -1,0 +1,24 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 4 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+there are any perceived discrepancies with the CBL. (For more context, a webinar describing CBL-related issues is available on
+ASHRAE NY’s YouTube channel here, with presentation slides available here.
+Because the CBL is compiled at tax lot level, the entire lot gets flagged even if individual buildings within it may be excepted or
+follow alternative compliance pathways. Each building must show compliance with the specific LL97 compliance pathway, or
+exception, that applies to them – see Section III(A) of this Guide for more details. Combined reports covering more than one
+building are possible in certain cases – see Section III(B)(7) of this Guide.
+Covered buildings that require upgrades to improve efficiency and reduce emissions may be eligible for various types of
+incentives, financing, and technical assistance. NYC Accelerator has a list of financing options here. The New York State Energy
+Research and Development Authority (“NYSERDA”) lists financial and technical support options here.
+GSF vs. GFA:
+• GSF = Gross Square Feet or Gross Square Footage, as defined in 1 RCNY §103-06, is the “total square footage as
+provided in Department of Finance records.” As noted above, it is GSF that determines whether a building is
+“covered” under LL97. DOF recorded GSF is not affected if a different GFA number is submitted to the Department
+for LL97 reporting purposes; GSF can only be revised via specific petition to DOF.
+• GFA = Gross Floor Area, as defined in 1 RCNY §103-06, 1 RCNY §103-14(a), and Section 202 of the NYC Building
+Code (“BC”), includes “all floors and spaces in a covered building” and is most likely different from the building’s
+DOF recorded GSF. GFA must be verified by an RDP; see Section IV(B) of this Guide for more details. Only GFA is
+valid for LL97 reporting purposes.
+

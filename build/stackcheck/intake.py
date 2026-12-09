@@ -55,4 +55,21 @@ def check(building_state: dict) -> list[dict]:
                         "lower bound, so their verdicts are not stable until the dates agree."),
             "paths": ["private.events.coned_completion_submitted", "private.events.equipment_install_complete"],
         })
+    # v0.3: MF-ELIG-001 reads PLUTO's unit count on a one-building lot and never lets an owner figure override it (that
+    # keeps T5a). A legal conversion PLUTO hasn't caught up with would be masked, so the disagreement is surfaced here.
+    pl = ((building_state.get("public") or {}).get("pluto") or {})
+    mf = ((building_state.get("private") or {}).get("multifamily") or {})
+    pu = _dec(pl.get("units_res"))
+    if pl.get("num_buildings") == 1 and pu is not None:
+        for leaf in ("min_units_per_building", "dwelling_units_in_project"):
+            ou = _dec(mf.get(leaf))
+            if ou is not None and (ou >= 5) != (pu >= 5):
+                out.append({
+                    "code": "UNIT_COUNT_CONFLICTS_WITH_PLUTO", "severity": "error",
+                    "message": (f"The owner reports {ou} dwelling units ({leaf}) but PLUTO has {pu} on this one-building "
+                                "lot, on the other side of the five-unit multifamily line. The engine follows PLUTO; "
+                                "confirm the count (a recent conversion, or a PLUTO lag) before relying on the "
+                                "multifamily verdicts."),
+                    "paths": ["public.pluto.units_res", f"private.multifamily.{leaf}"],
+                })
     return out

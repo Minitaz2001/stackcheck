@@ -1,0 +1,25 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 110 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+3. Filing requirements for energy storage systems (“ESS”) in NYC are described in Buildings Bulletin 2019-002 and will be
+expanded upon in the proposed 1 RCNY §101-19 and 1 RCNY §3616-07.
+4. Documentation submitted to the Department in support of Host storage deductions should include:
+• Storage system capacity, in kWh
+• Metered data for battery electricity discharged, in kWh/yr
+• Description of grid interconnection if applicable, including participation in the Value Stack (see item #8 above)
+• BINs of Off-takers if applicable, along with electricity sent to each one
+5. Documentation submitted to the Department in support of Off-taker storage deductions should include:
+• Metered data for battery electricity consumed, in kWh/yr
+• BIN of Host
+Total emissions spread – additional information
+1. Under the TES methodology, the size of the possible emissions deduction for on-site energy storage systems (where the
+Host is the only Off-taker) is determined using Equation 103-14.17 from 1 RCNY §103-14:
+������������������ = ������������������ ∗ ������������������ ∗ ������������������
+Where:
+������������������ = The GHG deduction from the energy storage system, in tCO2e
+������������������ = The rated capacity of the system, in kWh
+������������������ = A constant that is published by the Department for the year preceding the reporting year (see below)
+������������������ = Round-trip efficiency (also known as “RTE” or “η”), defined as 85% for CY2024-29
+

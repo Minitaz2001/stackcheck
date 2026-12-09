@@ -1,0 +1,61 @@
+             WHde                   =      Annual electric energy use
+
+             associated with beneficial electrification for a heat pump water
+
+             heater (HPWH) used for water heating in units of kWh.
+
+             GPD =           Daily hot water usage in gallons per day (GPD)
+
+             based on heat pump water heater usage rates pursuant to
+
+             guidance issued by the Department.
+
+             CF              =      Heating capacity of HPWH as per Equation
+
+             103-14.16.
+
+                                 = (/)              (Equation 103-14.16)
+
+             Where:
+
+             CF =            HPWH Capacity Factor. The ratio of installed HPWH
+
+             capacity to peak service hot water load, limited to a maximum
+
+             value of 1.0.
+
+             C=              The aggregate capacity of HPWH equipment in units
+
+             of kBtu/h.
+
+             PL =            Peak load factor multiplied by the associated
+
+             occupancy metric (i.e., 1,000 square feet, number of people,
+
+             number of dwelling units, number of students, etc.) from Peak
+
+             Service Hot Water Load Table
+
+Occupancy    Peak Service Hot Water Load
+                            Peak Load factor Occupancy Metric
+
+Assembly                            0.310         per 1,000 square feet
+
+Community College                   0.084         per person
+
+Dormitory                           0.759         per resident
+Elementary School                   0.022         per student
+Fast Food Restaurant                22.07         per restaurant
+
+Full-Service Restaurant             110.4         per restaurant
+
+Grocery                             0.151         per 1,000 square feet
+
+High School & Middle School         0.084         per person
+
+Hospital                            2.403         per 1,000 square feet
+
+Hotel/Motel                         2.010         per 1,000 square feet
+
+                                14
+

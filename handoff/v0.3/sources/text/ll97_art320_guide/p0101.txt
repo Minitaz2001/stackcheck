@@ -1,0 +1,44 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                 Page 100 of 141
+
+AHRI 340/360-2022                                "...individual assemblies, such as                        ISO 13256-1 (to be replaced by AHRI 600)
+                                                 condensing units or coils, for separate                   AHRI 470
+AHRI 1230-2021                                   use...                                                    AHRI 365
+AHRI 310/380-2017                                Water-Source Heat Pumps as defined
+AHRI 390-2021                                    in...ISO Standard 13256-1...                              ISO 13256-1 (to be replaced by AHRI 600)
+                                                 units equipped with desuperheater/water                   AHRI 470
+                                                 heating devices (as defined in...AHRI                     AHRI 365
+                                                 Standard 470) in operation...
+                                                 Commercial and industrial unitary air-                    CSA C368.1
+                                                 conditioning condensing units with a                      ISO 13256-1 (to be replaced by AHRI 600)
+                                                 capacity greater than 135,000 Btu/h as
+                                                 defined in...AHRI Standard 365..."                        AHRI 840
+                                                                                                           AHRI 1360
+                                                 "Individual assemblies, such as separate
+                                                 condensing units or indoor units...
+                                                 Water-source Heat Pumps (with the
+                                                 exception of Multi-split Systems) as defined
+                                                 in...ISO Standard 13256-1...
+                                                 Units equipped with desuperheater/water
+                                                 heating devices as defined in AHRI
+                                                 Standard 470;
+                                                 Commercial and Industrial Condensing
+                                                 units with a capacity greater than 135,000
+                                                 Btu/h as defined in AHRI Standard 365..."
+
+                                                 "heat-operated air-conditioning/heat pump
+                                                 equipment or room air-conditioners/heat
+                                                 pumps, as defined in...CSA-C368.1...
+                                                 water-to-air and brine-to-air heat pumps,
+                                                 as defined in...[ISO] 13256-1…
+
+                                                 "...Unit Ventilators as defined in AHRI
+                                                 Standard 840…
+                                                 Computer and Data Processing Room Air-
+                                                 conditioners as defined in AHRI Standard
+                                                 1360…"
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

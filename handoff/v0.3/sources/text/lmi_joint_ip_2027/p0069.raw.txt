@@ -1,0 +1,40 @@
+68
+3.6.3. Program Design
+The Affordable New Construction TA program supporting early-stage design was launched in Q3 2026
+with the program name, “New Efficient Homes New York: Enhanced Design Support” (PON 6236). In
+Q2 2027, NYSERDA intends to launch an enhanced commissioning offer to support high-performance
+operation of all-electric systems. Projects that meet or exceed local and/or State code requirements are
+eligible to apply for technical assistance. Technical assistance services shall focus on high-performance
+buildings and all-electric systems.
+3.6.3.1. Program Services
+This program will provide services in two categories:
+Enhanced Design Support
+Technical assistance to support the design of high-performance, energy efficient buildings. Eligible TA
+includes energy and economic modeling and analysis; design and specification development; research
+into novel technologies and solutions; the development of cleaning, operational and maintenance manuals
+so that building managers and owners have comprehensive understanding of best practices for operations
+and maintenance of building systems; Third-party certification approvals; as well as support for an
+integrated design and construction project.
+Enhanced System Commissioning
+Cost-share funding for post-construction enhanced commissioning and optimization to ensure energy
+systems are operating as designed. While “commissioning” is a standard practice for the new construction
+industry, this service is intended to support buildings that have performed traditional commissioning and
+still have challenges with building operations. This could be due to time-lag between system
+commissioning and building lease-out, lack of climate zone specific system guidance, or due to
+challenges identified but not addressed in the commissioning process.
+While the industry has made great progress in designing and delivering high-performance affordable
+housing, there are still issues that arise due to a myriad of factors. The Enhanced System Commissioning
+offer is intended to provide targeted support so that high-performance buildings can overcome any
+unexpected operational and maintenance challenges and realize the full benefits of high performance
+buildings – increased comfort and system longevity as well as reduced operational costs.
+3.6.4. Incentive Structure
+For Enhanced Design Support, incentives will be provided on a per square foot basis for eligible
+multifamily projects, at incentive amounts specified by market sector (low-to-mid scale multifamily and
+large-scale multifamily). Incentives will be capped at $250,000 per project, with a maximum of 5 projects
+per Applicant per year.
+3.6.5. Financing and Leveraged Funds
+NY Green Bank provides creative financing solutions for efficiency and electrification measures across
+the New York State building sector, inclusive of affordable new construction projects that align with
+affordability eligibility criteria required by NYSERDA’s Affordable New Construction offering. Through
+RFP 18: Financing Arrangements for High-Performance Affordable Housing, NYGB invites property
+

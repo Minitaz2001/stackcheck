@@ -1,0 +1,29 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 45 of 141
+
+2. When utility electricity and/or district steam are mixed in with campus energy resources before distribution, a blended
+    campus GHG coefficient must be created – this is described in Equations 103-14.8 and 103-14.11 in the Rule:
+
+                        Plant input                      M  Central                         M                                        Blended
+                          energy                                                                                                    electricity
+                                                            plant
+
+                                                                                                                        M
+
+                        Utility electricity
+
+3. But, when utility electricity and/or district steam are mixed in with campus energy resources at an individual building, it is
+    possible to separately meter utility-provided energy vs. central plant-produced energy. Here the emissions from utility-
+    provided energy can be calculated using their published coefficients and the emissions from campus energy resources can
+    be calculated using non-blended campus GHG coefficients (Equations 103-14.7 and 103-14.10 in the Rule):
+
+                        Utility electricity
+
+                        Central                          Building 1                         Building 2                              Building 3
+                         plant
+                                                                 m                                                                          m
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

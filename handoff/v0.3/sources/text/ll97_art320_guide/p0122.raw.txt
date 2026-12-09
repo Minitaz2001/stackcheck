@@ -1,0 +1,33 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 121 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+5. The purchaser wires payment to the AHRF bank account administered by NYCEEC and then notifies NYCEEC that payment
+has been sent via email at NYCoffsets@nyceec.com.
+6. Following receipt and clearance of funds, NYCEEC will finalize the AHRF purchase(s) in the Offset Registry and email a
+certificate to the purchaser that lists: amount of offsets purchased; date of offset generation/retirement; and any
+associated covered building BIN(s) and BBL(s).
+7. All LL97 offset purchases will be exported directly from the Offset Registry to the LL97 reporting portal on a weekly basis. As
+long as the BIN and BBL (or BBL only in the case of aggregate reports) match, offset deductions will be automatically
+reflected in a building’s LL97 reporting portal emissions profile.
+• If the offsets are not automatically reflected in the LL97 reporting portal within one week, then there may be a BIN
+or BBL discrepancy. In such cases supporting documentation can be emailed to the Department at
+BEAM_LL97@buildings.nyc.gov; the Department will verify the discrepancy and contact NYCEEC.
+• Purchasers should not contact NYCEEC directly for matters related to the LL97 reporting portal.
+8. Below is a sample calculation of an offset purchase amount:
+SCENARIO: Multi-family & Retail (mixed-use) building, 30,000 sf
+Annual Emissions
+Fuel type
+2024-2029
+Emissions Coefficient
+2024 Annual fuel use
+2024 Annual emissions
+(tCO2e)
+Natural Gas 0.00005311 (tCO2e/kBtu) 1,560,000 (kBtu) 82.8516
+No. 2 Fuel Oil 0.00007421 (tCO
+2
+e/kBtu) 950,000 (kBtu) 70.4995
+Utility Electricity 0.000288962 (tCO2e/kWh) 250,000 (kWh) 72.2405
+225.6
+

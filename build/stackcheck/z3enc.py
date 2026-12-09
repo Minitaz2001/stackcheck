@@ -28,7 +28,8 @@ from .solve import STATE_ROOTS, TOTAL_RULE, Solver
 
 EPOCH = date(1970, 1, 1)
 K_DEFAULT = {"private.project.measures": 4, "public.ll84.property_uses": 6, "public.cbl.compliance_pathways": 5,
-             "private.prior_incentives.applied_or_received_same_project": 5, "public.cbl.bins": 2}
+             "private.prior_incentives.applied_or_received_same_project": 5, "public.cbl.bins": 2,
+             "private.multifamily.measures": 4}  # v0.3; v0.1/v0.2 never read it
 EDGE = {"DEAD": 0, "OPEN": 1, "SATISFIED": 2, "VIOLATED": 3}
 EDGE_NAME = {v: k for k, v in EDGE.items()}
 TRUE, FALSE = z3.BoolVal(True), z3.BoolVal(False)

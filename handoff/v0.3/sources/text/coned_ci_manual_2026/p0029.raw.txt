@@ -1,0 +1,41 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+2026 Version 1.1
+Page 29 of 42
+Con Edison Commercial & Industrial Energy Efficiency and
+Electrification Program
+Commercial@coned.com
+2.6.5 New Technology
+The Program offers incentives for new or emerging technologies that may not be well categorized under existing
+eligible equipment detailed throughout this document. To qualify, projects classified as a new technology must
+adhere to all requirements for Custom projects and provide the following additional documentation:
+A. Manufacturer claimed energy savings as a percentage range
+B. Information on adoption by other utility energy efficiency programs (provide links or resources to verify)
+C. Reliable 3rd party studies demonstrating energy savings potential
+D. Product literature, such as diagrams, technical specifications, or videos showing how the product works
+E. A full custom engineering energy savings analysis
+F. Summer baseline metered or trended data
+G. Documentation verifying an Effective Useful Life (EUL) of 7 years or more
+H. Written warranty from the manufacturer or installer of at least 1 year from the date of installation, covering
+parts & labor for defects in materials and workmanship.
+Projects must also provide any additional information requested by Con Edison. Projects are accepted based on
+a Con Edison review of the technology and may be approved, rejected, or requested to participate in additional
+measurement and verification (M&V) before being offered incentives. The approval of savings and incentives for
+new technologies is at the discretion of Con Edison and may be changed at any time.
+New technology project may be eligible for the NWS Neighborhood Program Bonus pending network eligibility
+and M&V requirements.
+3.0 Project Costs and Invoicing Requirements
+When are Invoices Required
+• Invoices must be submitted to the program for all projects that use custom calculations.
+• All projects with Building Electrification measures require invoices.
+• Invoices are not required for projects that use the New York State TRM to calculate energy
+savings. However, invoices may be requested at the discretion of the program and must be
+made available upon request.
+• C&I projects using the following Program Tools and Calculators do not require invoices:
+o Electric Measure Tool
+o Elevator Modernization Estimator
+o Demand Control Ventilation Tool
+o Pipe Insulation Survey
+o Invoices may be requested at the Program’s discretion. Projects submitted with all other Program
+Tools/Calculators require invoices.
+Invoicing Requirements
+

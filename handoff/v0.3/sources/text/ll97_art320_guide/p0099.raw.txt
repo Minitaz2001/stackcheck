@@ -1,0 +1,33 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 98 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+• HPWHs are addressed in Equations 103-14.15 and 103-14.16.
+o GPD, or Gallons per day, is taken from the TRM section on HPWHs (link to 2023 edition here).
+▪ The TRM says that GPD shall be “as defined in the… Commercial Storage Tank Water Heater [section]”, where
+there is a table listing GPDs for various occupancies/building types (link to 2023 table here).
+▪ Combining the TRM GPD table with the Peak Service Hot Water Load table under Equation 103-14.16 gives:
+Occupancy / Building Type GPD Rate Peak Load Factor Occupancy Metric
+Assembly 7.02 0.31 per 1,000 square feet
+Auto Repair 4.89 0.216 per 1,000 sf
+Big Box Retail 3.43 0.151 per 1,000 sf
+Community College 1.9 0.084 per person
+Dormitory 17.2 0.759 per resident
+Elementary School 0.5 0.022 per student
+Fast Food Restaurant 500 22.07 per restaurant
+Full-Service Restaurant 2500 110.4 per restaurant
+Grocery 3.43 0.151 per 1,000 sf
+High School, Middle School 1.9 0.084 per person
+Hospital 54.42 2.403 per 1,000 sf
+Hotel / Motel 45.52 2.01 per 1,000 sf
+Office, Large / Small 1.1 0.049 per person
+Light Industrial 4.89 0.216 per 1,000 sf
+Multifamily High-Rise, Low-Rise 46 2.031 per dwelling unit
+Refrigerated Warehouse 0.93 0.041 per 1,000 sf
+Religious 7.02 0.31 per 1,000 sf
+Retail, Large / Small 3.43 0.151 per 1,000 sf
+University 0.5 0.022 per student
+Warehouse 0.93 0.041 per 1,000 sf
+Other 4.89 0.216 per 1,000 sf
+

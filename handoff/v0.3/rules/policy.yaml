@@ -1,0 +1,87 @@
+description: >
+  Data-handling policies. These are NOT law: they are choices about which public record to trust and what to do when
+  it is missing or contradictory. Each cites the ambiguity_log entry travis triages. Any dossier number that depends
+  on a policy is labelled "policy-dependent: POL-...".
+policies:
+  - policy_id: POL-LL84-ROW
+    title: "LL84 row selection"
+    rule: >
+      Use rows with the greatest report_year for the BBL. One row -> SINGLE. Several rows whose property_gfa_sf and
+      fuel totals agree within 1% -> MULTIPLE_CONSISTENT (sum per-BIN rows only if their BINs are disjoint and all
+      appear in cbl.bins; otherwise take the row covering the most GFA). Otherwise -> MULTIPLE_CONFLICT: every LL97
+      emissions/penalty number is PENDING with HUMAN_REVIEW; coverage is unaffected.
+    applies_to: [LL97-EMI-001, LL97-EMI-002, LL97-LIM-001, LL97-LIM-002, LL97-PEN-001, LL97-PEN-003]
+    basis: [A-LL84-MULTIROW]
+
+  - policy_id: POL-LL84-FUEL
+    title: "LL84 'Not Available' vs zero, and which electricity column"
+    rule: >
+      Electricity is electricity_use_grid_purchase_1 (kWh). electricity_use_grid_purchase is kBtu and is never used
+      for elec_grid_kwh. Per selected row: if at least one of the five energy fields (grid kWh, gas, #2 oil, #4 oil,
+      district steam) is numeric, every 'Not Available' / '' / null field in that row is read as 0 (no such meter).
+      If all five are non-numeric, all five are UNKNOWN and LL97 emissions go PENDING. A reported numeric 0 is 0.
+    applies_to: [LL97-EMI-001, LL97-EMI-002]
+    basis: [A-LL84-NA-ZERO]
+
+  - policy_id: POL-CBL-ABSENT
+    title: "BBL absent from the CBL"
+    rule: >
+      The 2026 CBL lists every lot on any benchmarking list with an explicit LL97 Y/N. A BBL with no CBL row is read as
+      on_ll97_cbl = false, compliance_pathways = [], bins = [], dof_gsf/dof_building_count = null (PLUTO then feeds the
+      statutory test). LL97-COV-003 flags it when the statutory test says covered.
+    applies_to: [LL97-COV-001, LL97-COV-003]
+    basis: [A-LL97-CBL-VS-PLUTO]
+
+  - policy_id: POL-LL84-GFA
+    title: "Which GFA feeds the LL97 limit"
+    rule: >
+      Emissions limits use ESPM per-use GFA from LL84 (property_uses[].gfa_sf), as Article 320 does. DOF/PLUTO GSF is
+      used only for the coverage test. If ESPM total GFA and DOF GSF differ by more than 10%, the dossier flags the gap
+      (it changes the limit roughly proportionally) but does not substitute one for the other.
+    applies_to: [LL97-LIM-001, LL97-LIM-002]
+    basis: [A-LL97-GFA-BASIS]
+
+  - policy_id: POL-PEAK-HINT
+    title: "Average-load hint from LL84 for the ConEd 100 kW test"
+    rule: >
+      hint_kw = ll84.elec_grid_kwh / 8760 is a LOWER bound on the lot's average load, not the account's peak. It is shown
+      as a hint only: if hint_kw > 100 the dossier says "likely eligible, confirm from 12 bills"; otherwise "confirm from
+      bills". It never sets CE-ELIG-003 to TRUE or FALSE. The rule stays PENDING until rolling12_avg_peak_kw is supplied.
+    applies_to: [CE-ELIG-003]
+    basis: [A-CE-PEAK-ACCOUNT]
+
+  - policy_id: POL-ICAP-AV
+    title: "Assessed value proxy for the ICAP minimum-expenditure warning"
+    rule: >
+      When the owner has not supplied taxable AV, PLUTO assesstot (actual AV, an upper bound on taxable AV) is used. This
+      may only ARM the ICAP-MIN-001 warning, never clear it: if the warning would not fire on PLUTO AV the dossier says
+      "confirm against your Notice of Property Value", not "meets minimum".
+    applies_to: [ICAP-MIN-001]
+    basis: [A-ICAP-AV]
+
+  - policy_id: POL-ICAP-RES-PROXY
+    title: "Residential share proxy"
+    rule: >
+      Without a rent roll, PLUTO res_area / bldgarea (gross) stands in for rentable residential share. Within 15-25% the
+      result is reported HUMAN_REVIEW, because the gross-vs-rentable gap can move a lot across the 20% line.
+    applies_to: [ICAP-EXCL-001]
+    basis: [A-ICAP-RES-PROXY]
+
+  - policy_id: POL-ZONES
+    title: "Spatial zones are UNKNOWN unless verified"
+    rule: >
+      public.zones.* are never derived from zip code or street name. mn_south_of_59th/96th_centerline may be set from
+      PLUTO lat/long against the street centerline only once a centerline geometry source is added to the corpus;
+      in v0.1 they are set by hand in each golden vector with the evidence noted. coned_jamaica_network is UNKNOWN unless
+      ConEd confirms for a Queens lot, and FALSE for any lot outside Queens (the manual names the network "Jamaica
+      (Southeast Queens)"). nys_disadvantaged_community is UNKNOWN in v0.1 (not used by any DETERMINISTIC rule).
+    applies_to: [ICAP-EXCL-002, ICAP-EXCL-003, CE-NWS-001, CE-NWS-003]
+    basis: [A-SPATIAL-MN, A-SPATIAL-JAMAICA]
+
+  - policy_id: POL-ASOF
+    title: "Evaluation date"
+    rule: >
+      as_of is an input. The solver never reads the clock. Every vector pins as_of; the CLI defaults it only by explicit
+      flag. A rule whose effective_window excludes as_of does not fire (and the dossier says the window closed).
+    applies_to: []
+    basis: [A-ASOF]

@@ -1,0 +1,52 @@
+              o Example 1: If a SOW involves replacing a boiler plant that provides space heating and DHW
+                   with a more efficient boiler that does not provide DHW and a separate, more efficient DHW
+                   heater, that project receives points for both Boiler Replacement (30) and Domestic Hot Water
+                   Heater Replacement (20)
+
+              o Example 2: If a SOW involves replacing a boiler plant that provides space heating and a chiller
+                   plant that provides space cooling with an absorption chiller that provides both more efficient
+                   space heating and more efficient space cooling, that project receives points for both Boiler
+                   Replacement (30) and Chiller Replacement (30).
+
+              o Example 3: If a SOW involves replacing a boiler plant with 5 Boilers to 5 more efficient Boilers or
+                   1 larger, more efficient Boiler will only receive 30 points.
+
+              o Projects with multiple-to-1 or 1-to-multiple SOWs will be reviewed on case-by-case basis.
+                   Please consult your Utility or IC for further clarification.
+
+Mid-Project Incentive Payment (Con Edison projects only)
+Incentives for comprehensive projects are paid when the project is completed. However, the program
+acknowledges that these projects may take a longer time to complete than non-comprehensive projects. To
+help assist with upfront investments in equipment and other costs borne by the customer, the customer may
+request a one-time mid-project incentive payment.
+
+The mid-project incentive is based upon points associated with the scope of work. The customer may request
+a mid-project incentive payment once measures that make up at least 60% of the points have been installed.
+The full measure must be installed for that measure’s points to count toward 60% of the scope points installed.
+Con Edison may but is not required to review and approve the request for a mid-project incentive payment and
+conduct a post-inspection of the installed measures. The mid-project payment must be expressly approved in
+writing by Con Edison. Once the installed measures pass a post-inspection or cure any deficiencies identified
+by the post-inspection, Con Edison will pay a mid-project incentive, which is 40% of the total project incentive.
+
+Only one mid-project payment per project shall be allowed. After the mid-project payment is received, the
+customer must complete the remainder of the project under the comprehensive pathway to receive the
+remaining comprehensive incentive. If the scope is reduced after the mid-project payment and the sum of the
+points is less than 80, the project will no longer be eligible for incentives under the comprehensive pathway
+and will receive adjusted incentives based on the lower non-comprehensive incentives for the completed
+measures. To the extent that the mid-project payment exceeds the total project incentive for which the project
+is ultimately eligible, the customer or contractor must return any excess incentive they received to Con Edison.
+See Section 5.1 for further details regarding scope of work changes.
+
+Mid-Project Incentive Payment Submission Requirements
+The Applicant must submit the following completion paperwork to begin the process of a post inspection for the
+measures that were completed for the mid-project payment:
+
+    • Signed Mid-Project Statement of Completion (SOC) outlining measures that are completed
+    • Final project invoices and/or receipts for scope of work (SOW) that is complete
+    • Photo documentation for engineering review if completing virtual inspection (see Section 5.2)
+    • An installation schedule for the measures that comprise the remainder of the scope of work
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 18 of 52
+

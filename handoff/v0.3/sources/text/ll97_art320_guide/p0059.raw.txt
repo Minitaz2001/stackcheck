@@ -1,0 +1,31 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 58 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+IV. Emissions calculations
+Code language
+§28-320.1 Definitions.
+(…)
+BUILDING EMISSIONS. (…) The term “building emissions” shall not include greenhouse gas emissions emitted during a local state of
+emergency declared by the mayor pursuant to section 24 of the executive law or a state of emergency declared by the governor
+pursuant to section 28 of the executive law, where such local or state emergency has an impact on building emissions.
+(…)
+§28-320.3 Building emissions limits.
+Except as otherwise provided in this article, or otherwise provided by rule, on and after January 1, 2024, a covered building shall not
+have annual building emissions higher than the annual building emissions limit for such building as determined in accordance with this
+section based on the occupancy group of the building.
+§28-320.3.1 Annual building emissions limits 2024-2029.
+(…) For a covered building with spaces classified in more than one occupancy group, the annual building emissions limit shall
+be the sum of the calculated values from items 1 through 10 of this paragraph, as applicable for each space.
+1. For spaces classified as [occupancy group]: multiply the building emissions intensity limit of [specific factor per
+occupancy group] by the corresponding gross floor area (sf);
+[refer to Article 320 for list of 2024-2029 building emissions intensity limits]
+§28-320.3.1.1 Greenhouse gas coefficient of energy consumption for calendar years 2024 through 2029.
+The annual building emissions of a covered building in accordance with this section, greenhouse gas emissions shall be
+calculated as follows for calendar years 2024 through 2029: (…)
+[refer to Article 320 for list of 2024-2029 emissions coefficients]
+§28-320.3.2 Building emissions limits for calendar years 2030 through 2034.
+(…) The department may establish different limits, including a different metric or method of calculation, set forth in the rules of
+the department, where the department determines that different limits are feasible and in the public interest. (…)
+

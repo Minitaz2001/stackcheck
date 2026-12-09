@@ -1,0 +1,23 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 19 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+in the Department’s benchmarking page and 1 RCNY §102-04(d)(1), which is basically verification that the new owner is not
+merely the old owner under a different name/entity.
+Buildings undergoing full demolition (“demo”) potentially become exempt from LL97 immediately but must still file an annual
+report (by May 1st of the following year) attesting that the building’s energy-using systems ceased to be operational by the end of
+the calendar year in which demo work commenced. When demo phasing results in building systems staying online and/or legal
+occupancy continuing past the end of the year, a LL97 compliance report must be submitted for that year.
+Reporting and extension requests – additional information
+1. Deadline extension requests may be submitted as early as April 1st.
+2. For more on condo lots, see “Lots / BBLs – additional information” in Section III(A) of this Guide.
+3. The initial TCO for an NB can be downloaded from DOB Now: Build using the address search function. Once the building
+pops up, the “Certificate of Occupancy” tab will list all of the TCOs, with the “Initial” TCO shown under the “CO Submission
+Type” column. Click on the “Print” icon (not the “View” icon) to see the document’s issuance date.
+4. Even if the initial TCO covers only a small percentage of the building floor area, it still starts the clock for LL97 compliance
+reporting purposes.
+5. If an NB shows up on a CBL but is still within its grace period following initial TCO, then an exception request can be
+submitted to the Department following the steps under My building should not be subject to LL97 - how do I remove it from
+the CBL? in the CBL FAQ.
+

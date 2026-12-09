@@ -1,0 +1,37 @@
+Table 19. Portfolio- Level Program Savings Plan by Sector and Year by Program Administrator
+
+                                                                         2026        2027       2028       2029       2030       2031  2032   2033      2034  Grand
+                                                                         5,814,118   4,978,993  4,978,993  4,978,993  4,978,993               -               Total
+   Program Administrator Lifetime MMBtu-e Energy Savings                                                                         1,244,899 -            -
+1-4 Family Residential Sub-Portfolio                                                                                                                          26,974,990
+                                                                                                                                                        -
+NYSERDA                EmPower+                                          5,814,118   4,978,993 4,978,993 4,978,993 4,978,993 1,244,899 -      -         -     26,974,990
+                                                                         15,138,715                                                                     -     117,046,072
+Multifamily Residential Sub-Portfolio                                    -           17,483,912 19,380,167 22,035,294 30,448,738 8,703,026 3,856,221 -  -     8,364,842
+                                                                         -                                                                              -     7,904,119
+NYSERDA                Housing Agency Partnerships (Direct Injection)    450,024     603,014    1,300,335 1,533,219 2,205,745 2,085,105 637,425 -       -     23,418,061
+                                                                         -                                                                              -     5,475,765
+NYSERDA                Affordable Multifamily Program Upstate (AMP Up)   3,548,105   300,882    807,934    1,364,451 2,692,940 1,484,701 1,253,211 -    -     12,257,084
+                                                                         9,241,535                                                                      -     49,769,667
+NYSERDA                Technical Assistance                              68,271      2,792,741 3,497,314 4,247,097 8,069,190 2,669,966 1,691,730 -      -     1,304,973
+                                                                         1,830,780                                                                      -     8,551,560
+NYSERDA                Affordable New Construction                       -           -          -          456,399    2,282,257 2,463,254 273,855 -     -     -
+                                                                         -                                                                              -     -
+Con Edison - Electric  Affordable Multifamily Energy Efficiency Program  -           1,932,709 2,085,020 2,243,781 2,447,467 -         -      -               -
+                                                                                                                                                        -
+Con Edison - Gas       Affordable Multifamily Energy Efficiency Program              9,368,662 9,901,733 10,371,875 10,885,862 -       -      -               144,021,063
+
+National Grid - KEDLI  Affordable Multifamily Energy Efficiency Program              331,243    287,870    301,812    315,777    -     -      -
+
+National Grid - KEDNY  Affordable Multifamily Energy Efficiency Program              2,154,660 1,499,960 1,516,660 1,549,500 -         -      -
+
+General Awareness and Education Sub-Portfolio                                        -          -          -          -          -     -      -
+
+NYSERDA                DAC Engagement                                                -          -          -          -          -     -      -
+
+NYSERDA                General Marketing                                             -          -          -          -          -     -      -
+
+Total LMI Portfolio Lifetime Direct Energy Savings (MMBtu-e)             20,952,833 22,462,905 24,359,160 27,014,287 35,427,731 9,947,925 3,856,221 -
+
+                                                                                                                                                              103
+

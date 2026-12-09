@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 111 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+2. The Department calculates the TES constant every January by using the highest and the lowest hourly emissions
+coefficients (as taken from the published TOU template) from each of the 365 days of the previous calendar year:
+������������������������
+= ∑ (������������������
+������������������ − ������������������
+������������������
+365
+1
+)
+Where:
+������������������
+������������������ = The average of the two highest hourly emissions coefficients (do not need to be consecutive) for each day
+of the previous year, in tCO2e/kWh. The Department reserves the right to determine a non-zero minimum
+value for this variable.
+������������������
+������������������ = The average of the two lowest emissions hours (do not need to be consecutive) for each day of the
+previous year, in tCO2e/kWh.
+3. Equation 103-14.17 assumes that a storage system is 100% active for all 8,760 hours of the calendar year, which is a valid
+assumption for on-site storage. Off-site storage may need modified calculations, which will be addressed in future
+Rulemaking and guidance.
+

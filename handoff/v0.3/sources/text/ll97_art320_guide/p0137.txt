@@ -1,0 +1,35 @@
+                                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                               Page 136 of 141
+
+                                           iii. The corresponding emissions reductions estimated to result from each alteration or change to operations;
+                                                and
+
+                                 (5) An owner who files a decarbonization plan in accordance with this clause must additionally demonstrate all of the
+                                      following:
+                                           i. Within 24 months of the submission of such plan, demonstrate that the work necessary to bring the building
+                                                into compliance with such building’s emissions limit for calendar year 2024 is completed; and
+                                           ii. By May 1, 2028, provide evidence that a complete application has been approved by the Department for the
+                                                work necessary to comply with such building’s 2030 emissions limit;
+
+                                 (6) An owner who files a decarbonization plan in accordance with this clause may not claim emissions deductions
+                                      associated with the purchase of renewable energy credits (RECs) for the 2024-2029 compliance period.
+
+Decarbonization plan – summary
+
+        A decarbonization (“decarb”) plan is what its name implies: an actionable roadmap to reduce net carbon emissions. When it
+        applies to buildings, a decarb plan typically encompasses strategies for energy efficiency, energy generation and/or storage,
+        fugitive emissions reduction, and electrification. Certain strategies are explicitly disallowed by LL97 from being included in a
+        decarb plan: removal of tenants, purchase of RECs (offsets are allowed however).
+
+        LL97 decarb plans are similar to the Energy Efficiency Reports ("EERs") required by LL87 of 2009 and its associated Rule (1
+        RCNY §103-07) in that decarb plans include energy audits, equipment inventories, and recommendations for both Operations
+        and Maintenance (“O&M”) and capital expenditures (“CapEx”). But, decarb plans go beyond EERs in that they require owner
+        input to compile realistic timelines for implementation. Details such as phasing, critical paths, fundraising strategies, and
+        consideration of supply chain issues should all be components of a decarb plan. Pending further Department guidance, the
+        format of a LL97 decarb plan is up to the building owner; this section of the Guide is mainly a list of requirements and
+        suggestions for organization.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -352,8 +352,10 @@ def t9(enc, P):
     out = []
     m = enc.model()
     run = m["FLOOR"]
-    line = {rid: z3.If(run.rules[rid].t, run.rules[rid].payout.v, 0) for rid in ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001")}
-    out.append(P.check("T9-sum", "STK-TOT-001 FLOOR total = CE-PAY-001 + CE-NWS-001 + FT-PAY-001 FLOOR dollars", "FLOOR",
+    lines = ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001")
+    lines += tuple(r for r in ("MF-PAYP-001", "MF-PAYC-001", "MF-PAYE-001", "MF-PAYM-001") if r in run.rules)  # v0.3
+    line = {rid: z3.If(run.rules[rid].t, run.rules[rid].payout.v, 0) for rid in lines}
+    out.append(P.check("T9-sum", "STK-TOT-001 FLOOR total = " + " + ".join(lines) + " FLOOR dollars", "FLOOR",
                        TRUE, run.total == sum(line.values()), grid=False))
     for rid, total in line.items():
         intake = enc.intake_valid()

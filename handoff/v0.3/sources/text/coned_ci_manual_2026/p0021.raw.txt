@@ -1,0 +1,49 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+2026 Version 1.1
+Page 21 of 42
+Con Edison Commercial & Industrial Energy Efficiency and
+Electrification Program
+Commercial@coned.com
+2.3 Motors and Drives
+2.3.1 Air Compressors
+Measure Type
+Existing
+Condition
+Eligibility Criteria Incentive Unit
+Air Compressor
+VSD Existing,
+constant
+speed
+compressor
+15 – 24 Horsepower
+$250 Per HP
+25 – 74 Horsepower
+> 75 Horsepower
+Variable
+Displacement
+50 – 74 Horsepower
+> 75 Horsepower
+2.3.2 Elevator Modernization
+This measure is available for specific upgrades as identified in Con Edison’s Elevator Modernization
+Tool, available on our website. Qualifying projects will receive the incentive rate listed below. See
+the Elevator Modernization Tool for additional eligibility requirements for this measure. For existing
+traction type elevators only.
+Measure Incentive Unit
+Elevator Modernization $0.30 Per kWh
+2.3.3 Variable Frequency Drives (VFDs)
+VFDs provide opportunities for energy savings in many motor-driven systems. VFDs coupled with
+NEMA premium-efficiency motors offer greatly enhanced system control and efficiency. VFDs must be
+tied to the control system and controlled through sequence of operation/set point strategy, and
+operate at variable frequencies as determined by the control system.
+• Building Exhaust Fans*
+• Make-up Air Fans
+• HVAC Supply and Return Air Fans*
+• Heating Water Pumps*
+• Chilled/Condenser Water Pumps*
+• Water Source Heat Pump Circulating Loop Pumps
+• Boiler Feed Water Pumps
+• Process Fans and Pumps
+• Variable Speed Domestic Water Booster Pump System
+• Process Machinery
+• Other Processes where system efficiencies are improved by coupling VFDs with motor-driven
+

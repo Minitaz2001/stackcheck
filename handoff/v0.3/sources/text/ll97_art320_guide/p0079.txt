@@ -1,0 +1,34 @@
+                                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                                 Page 78 of 141
+
+Gross floor area – summary
+
+        LL97 accounting follows a specific definition of GFA that is calibrated to capture energy use. That definition is listed in 1 RCNY
+        §103-14(a) and elaborated upon in the LL97 Adjustments Application Filing Guide, but is not unique to LL97 as it is virtually the
+        same as the definition of “gross floor area” in the Benchmarking Rule (1 RCNY §103-06) and largely the same as the definition of
+        “floor area, gross” in ASHRAE publications. GFA, as defined in LL97, includes all above- and below-grade square footage within
+        the enclosing walls of a building as measured to the enclosure exterior surface. Roof overhangs are disregarded in plan, along
+        with projecting balconies; the only interior deductions are for the upper floor voids of atrium spaces.
+
+        Total GFA, broken down by primary property type(s), is already listed in a building’s ESPM profile and must be verified by an
+        RDP. For buildings with more property types than are listed in ESPM, total GFA will need to be manually subdivided for LL97
+        reporting (meanwhile the ESPM profile should remain simplified for LL84 and LL33 reporting as noted earlier in this Guide).
+        Specific documentation that the reporting RDP uses to verify GFA is at their discretion and may include, but is not limited
+        to, the following: a dimensioned field survey; visual imaging tools; previously-approved Department drawings or other archival
+        drawings showing scale and overlaid dimensions; condo maps or declarations indicating floor areas for the entire building; and
+        any other method that the RDP attests to be representative of total GFA. The RDP's verification method must align with the
+        required reporting granularity. If property type granularity changes, the GFA determination approach should be adjusted
+        accordingly. Such documentation should be preserved for at least three years and made available to DOB upon request.
+
+        Ancillary spaces (such as shafts, stairwells, corridors, and mechanical rooms) serving a single property type can have their GFA
+        included with that property type. When ancillary spaces serve multiple property types, the GFA of the ancillary space can be
+        assigned proportionally among all property types served. For example, one way to apportion the GFA of a circulation core that
+        serves both a 1,000 sf “Food Service” (kitchen) and a 4,000 sf “Social/Meeting Hall” would be to assign 20% to the former and
+        80% to the latter since the social hall is four times as large as the kitchen. A more energy-centric way to determine the
+        proportion would be to calculate the emissions limits for each space as shown in the chart below; using this method, 23% of
+        the circulation core GFA can be assigned to the kitchen and the remaining 77% to the social hall.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

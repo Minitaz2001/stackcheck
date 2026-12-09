@@ -1,0 +1,17 @@
+110
+Table 29: NYSERDA 1 -4 Family Residential EmPower+ (Utility Referral Funding Breakdown) Budget and Benefit
+Breakdown
+NYSERDA 1-4 Family Residential
+EmPower+ - Utility Referral Funding
+2026 2027 2028 2029 2030 2031 2032 2033 2034 Total
+Program Budget Plan ($ 000s) 0 1,440 1,920 1,920 1,920 6,165 0 0 0 13,365
+Incentives & Services 0 0 0 0 0 0 0 0 0 0
+Implementation 0 1,440 1,920 1,920 1,920 6,165 0 0 0 13,365
+Marketing 0 0 0 0 0 0 0 0 0 0
+Tools, Training & Replication 0 0 0 0 0 0 0 0 0 0
+Non-Program Budget Plan ($ 000s) 204 348 426 455 453 332 219 22 11 2,470
+Admin - Labor 148 237 265 285 294 221 146 0 0 1,595
+Admin - Non-Labor 33 50 57 58 54 37 16 0 0 305
+EM&V 2 33 69 74 60 59 51 22 11 380
+Cost Recovery 21 28 35 38 45 15 7 0 0 190
+

@@ -1,0 +1,29 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 49 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+III(E). Combined heat and power
+Code language
+§28-320.1 Definitions.
+(…)
+DISTRIBUTED ENERGY RESOURCE. The term “distributed energy resource” means a resource comprised of one or multiple units
+capable of generating or storing electricity, all at a single location that is directly or indirectly connected to an electric utility
+transmission and distribution system. The resource may serve all or part of the electric load of one or more customers at the same
+location, and it may simultaneously or alternatively transmit all or part of the electricity it generates or stores onto the electric
+transmission and distribution system for sale to or use by other customers at other locations.
+(…)
+§28-320.3 Building emissions limits. (…)
+§28-320.3.1 Annual building emissions limits 2024-2029. (…)
+§28-320.3.1.1 Greenhouse gas coefficient of energy consumption for calendar years 2024 through 2029. (…)
+(…)
+7. The amount of greenhouse gas emissions attributable to other energy sources, including but not limited to
+distributed energy resources, shall be determined by the commissioner and promulgated into rules of the
+department.
+Local Law 97 Advisory Board Report
+1.0 Calculating and Reporting GHG Emissions
+1.3 Establish Carbon Coefficients for Certain Distributed Energy Resources (DERs)
+(…) The Advisory Board also recognizes that as the grid cleans over time, the value of some DER – primarily those that are fossil
+fuel-based – should change. Once the grid has cleaned to a certain level, operating some DER systems may have a higher carbon
+output than the grid, and this would be reflected in the TOU methodology. At that transition point, owners may need to reconsider
+

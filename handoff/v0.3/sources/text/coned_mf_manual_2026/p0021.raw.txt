@@ -1,0 +1,44 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 21 of 52
+electric systems. Conversions from electric systems to gas, steam, or oil are not eligible. To qualify for Fuel
+Switching incentives, a project must:
+• Have an eligible Con Edison electric account
+• Have active Con Edison steam service or provide annual oil (Fuel Oil No. 2 and 4 only) usage and
+proof of purchase
+• Have not received incentives through the Demand Management Program (“DMP”) for the existing
+steam or natural gas consuming equipment and associated controls, being proposed for
+electrification.
+• Not be in a NWS area.
+• Be an existing facility (gut renovations allowed)
+Table 7. Fuel Switching Measures
+Fuel Switching Measures include but are not limited to:
+Existing Equipment Proposed Replacement Technology
+• Steam absorption chiller*
+• Steam turbine chiller*
+• Gas-engine-drive chiller
+• Gas-fired boiler
+• Steam-driven boiler*
+• Oil-fired boiler
+• Electric chiller
+• Electric boiler
+Measures not eligible for custom fuel switching incentives include:
+• Heat pumps, heat pump chillers, heat recovery chillers for space heating/cooling or hot water; please
+see the MFEEP-E measures section for information on heat pump eligibility and incentives
+• Electrification of non-HVAC equipment, such as stoves, washers, and dryers
+• Conversion to electric resistance heating
+• Removal of Cogeneration or Combined Heat and Power (CHP) Plants
+• Addition of new Cogeneration or Combined Heat and Power (CHP) Plants
+• Replacing steam chillers or steam boilers that use District Steam*
+5.3.3. MFEEP-E Building Electrification Pathways
+Building Electrification projects may proceed under two pathways, based on the technology, building size, and
+if the equipment covers 100% of the heating loads.
+Prescriptive Savings Approach
+A building is eligible to proceed under the Prescriptive Approach if:
+• The building contains between 5 and 100 dwelling units
+• The entire space heating or domestic hot water needs of a building are being electrified, with verifiable
+decommissioning of all existing fossil fuel systems
+• For domestic hot water heating only the HPWH may only serve in-unit spaces
+Prescriptive projects may not combine their project with a custom project. For example, a prescriptive project
+which relied on a central ASHP system could not also seek custom incentives for installation of a
+complementary ERV/HRV. The project scope would then qualify the project to go custom.
+

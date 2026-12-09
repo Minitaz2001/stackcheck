@@ -1,0 +1,47 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 17 of 52
+Incentive Structure
+The comprehensive pathway offers incentives that are calculated on a per dwelling unit basis, at a rate that
+depends on a project’s accumulated points (as described above) and location. As shown in the table below
+(Table 5), projects that reach 80-99 points are in Tier A; projects that reach 100-129 points are in Tier B;
+projects that reach at least 130 points are in Tier C. To calculate the total incentive amount expected from a
+project, the customer can add up the points from their proposed project, determine which tier level their project
+is in, and multiply the incentive rate for that tier and the number of dwelling units in the project’s building.
+Table 5: Comprehensive Pathway Incentive Rates
+Tier Minimum Points
+Incentive Rate
+($/Dwelling Unit)
+Con Edison Building
+Adder
+5-25 DU Building
+Adder
+A 80 $750 $250 $200
+B 100 $1,500 $200 $300
+C 130 $2,000 $200 $400
+Additional AMEEP Comprehensive Requirements
+• Large projects: Large projects require pre-approval. Large projects are defined as projects over 500
+dwelling units for Con Edison and 150 dwelling units for National Grid. The applicable Utility will review
+project information and determine potential funding availability based on the project size, scope, cost,
+and system impacts. Additional requirements, including Measurement & Verification (M&V), may apply.
+Incentives for large projects may be adjusted in the Utility’s sole discretion on a case-by-case basis.
+Customers considering large projects should contact the IC see Section 12.
+• Campus-Style Projects: When multiple buildings are on the same site, they may be categorized as
+campus-style. When there is a campus-style project, the project has the option to apply as a single
+large project. Buildings that share central equipment across multiple buildings (e.g. shared boiler,
+shared heating distribution system) are generally treated as campus-style projects and must apply as a
+single project, subject to Utility determination. Campus-style projects will be reviewed on a case-by-
+case basis. Please consult the IC for further clarification. Projects may be considered campus-style
+when:
+1. Buildings are under the same management;
+2. Buildings are on the same, or adjacent, blocks;
+3. Buildings on the site may be similar in typology, age, size and have similar envelope and
+mechanical systems; and
+4. The site contains a total of 5 more dwelling units across buildings.
+• Point Allocation for Multiple-to-1 or 1-to-Multiple Replacement Measures: In cases where multiple
+equipment is replaced by a single equipment or a single equipment is replaced by multiple equipment,
+points will be awarded based on the number of energy efficiency measures that are fulfilled by the
+scope of work (“SOW”). Energy efficiency measures are based on the end use application of the
+proposed and baseline equipment. Multiple equipment that serves a single end-use application will only
+receive points for the measure once. The proposed equipment specifications must meet or exceed
+code (ECCCNYS or any other applicable local code).
+

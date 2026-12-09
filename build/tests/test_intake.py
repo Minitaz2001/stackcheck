@@ -45,3 +45,19 @@ def test_completion_before_install_flagged():
 def test_completion_on_or_after_install_or_undated_passes():
     assert check(_ev("2026-10-15", "2026-10-15")) == [] and check(_ev("2026-10-20", "2026-10-01")) == []
     assert check(_ev(None, "2026-10-20")) == [] and check(_ev("2026-10-01", None)) == []
+
+
+def _mf_state(units_res, num_buildings, **mf):
+    return {"public": {"pluto": {"units_res": units_res, "num_buildings": num_buildings}},
+            "private": {"multifamily": mf, "project": {}, "events": {}}}
+
+
+def test_unit_count_conflict_flagged_across_the_five_unit_line():
+    f = check(_mf_state(4, 1, dwelling_units_in_project=12))
+    assert [x["code"] for x in f] == ["UNIT_COUNT_CONFLICTS_WITH_PLUTO"]
+    assert "private.multifamily.dwelling_units_in_project" in f[0]["paths"]
+
+
+def test_unit_count_no_flag_same_side_or_multi_building():
+    assert check(_mf_state(40, 1, dwelling_units_in_project=38)) == []  # differ, but both >= 5
+    assert check(_mf_state(40, 2, min_units_per_building=4)) == []      # multi-building: the owner figure governs

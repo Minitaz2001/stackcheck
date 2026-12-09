@@ -1,0 +1,34 @@
+Table 41: Utility Direct Lifetime MWh Savings by Program
+
+Multifamily Residential        2026      2027         2028     2029            2030  Grand Total
+Con Edison               1,039,890    566,445      611,085  657,615         717,312  3,592,346
+KEDLI                    1,039,890    566,445      611,085  657,615         717,312  3,592,346
+KEDNY                    -            -            -        -               -        -
+                         -            -            -        -               -        -
+
+Table 42: Utility Direct Lifetime MMBtu Gas Savings by Program
+
+Multifamily Residential         2026         2027             2028          2029            2030  Grand Total
+Con Edison               11,140,586   11,854,565       11,689,563    12,190,347      12,751,139   59,626,200
+KEDLI                    9,241,535    9,368,662        9,901,733     10,371,875      10,885,862   49,769,667
+KEDNY                    68,271       331,243          287,870       301,812         315,777      1,304,973
+                         1,830,780    2,154,660        1,499,960     1,516,660       1,549,500    8,551,560
+
+Table 43: Utility Direct Annual MMBtu-e Savings by Program
+
+Multifamily Residential     2026         2027     2028         2029     2030         Grand Total
+Con Edison               546,098      551,408  546,256      577,050  613,920         2,834,731
+KEDLI                    451,813      430,672  459,886      489,584  524,551         2,356,505
+KEDNY                    2,746        13,003   11,372       11,633   11,894          50,648
+                         91,539       107,733  74,998       75,833   77,475          427,578
+
+Table 44: Utility Direct Annual MWh Savings by Program
+
+Multifamily Residential    2026         2027     2028     2029        2030  Grand Total
+Con Edison               31,571       18,756   20,752   23,103      26,263  120,445
+KEDLI                    31,571       18,756   20,752   23,103      26,263  120,445
+KEDNY                    -            -        -        -           -       -
+                         -            -        -        -           -       -
+
+                                                                                                               119
+

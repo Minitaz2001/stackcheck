@@ -1,0 +1,28 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 82 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+A. Definitions
+1. ELECTRIC VEHICLE SUPPLY EQUIPMENT (EVSE) refers to the conductors, including the ungrounded, grounded, and
+equipment grounding conductors and the electric vehicle connectors, attachment plugs, and all other fittings, devices,
+power outlets, or apparatus installed specifically for the purpose of transferring energy between the premises wiring
+and the electric vehicle.
+2. PLUG-IN ELECTRIC VEHICLES (PEV) refers to plug-in hybrid electric vehicles (PHEVs) and all-electric vehicles (EVs) that
+can plug in to an EVSE that is connected to a building’s electrical system.
+B. Treatment of Electric Vehicle Supply Equipment under Article 320
+For the purposes of reporting building emissions…an owner may exclude electricity attributable to unidirectional electric
+vehicle charging systems used exclusively for charging PEV. Systems that charge other types of storage devices (including but
+not limited to portable storage batteries and stationary batteries) are not eligible for this deduction.
+Where an owner chooses to deduct electricity used for charging vehicles, an owner must be able to document hourly records
+and total annual electricity consumption for vehicle charging…The EVSE installation must meet at least one of the following in
+order to deduct the electricity from the building’s total annual consumption.
+1. must be separately metered by the utility; or,
+2. must be separately metered or submetered by the owner in a manner that produces auditable data aligned with the
+reporting year; or,
+3. must be capable of and configured to produce data that records the electricity supplied to vehicles over the course of
+the reporting year by means of hardware and software integrated with the equipment. (…)
+1. EV charging – additional information
+1. Buildings Bulletin (“BB”) 2021-019, which describes the circumstances under which EV charging electricity use can be
+deducted from total building electricity use, is available here.
+

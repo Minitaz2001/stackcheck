@@ -1,0 +1,32 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                    Page 2 of 141
+
+I. Background
+
+This Article 320 Info Guide has been developed through collaboration between the Department of Buildings (“the Department”)
+and members of the design, auditing, and energy services communities. Comments and questions related to the Guide may be
+sent to the Department at GHGEmissions@buildings.nyc.gov. For step-by-step technical information related to the report filing
+process, please refer to the Local Law 97 (LL97) Compliance Report Submission Process document at this link, along with
+the various User Guides available at the Department’s webpage on LL97.
+
+Greenhouse gas (“GHG”) emissions – which are not limited to carbon dioxide (CO2) but are often collectively referred to as
+“carbon emissions” or simply “carbon” – greatly alter climate and weather patterns when concentrated in the Earth’s
+atmosphere. Therefore, to slow the increasing frequency of extreme weather events, it is imperative to reduce the production of
+GHG emissions through a strategy of decarbonization.
+
+Local Law 97 of 2019 (“LL97”), as amended, is designed to greatly reduce building operational carbon emissions toward a goal
+of net zero by 2050. To understand LL97 as a whole, please see this presentation from the Department’s Office of Building
+Energy and Emissions Performance (“OBEEP”), this page on the Department’s website, and the citywide strategy outlined here
+by the New York City (“NYC”) Mayor's Office of Climate and Environmental Justice (“MOCEJ”). For help with compliance, please
+contact NYC Accelerator, a free resource to help building owners connect to service providers, incentives, and financing.
+
+LL97 was first enacted in 2019 as part of a package known as the Climate Mobilization Act. The original LL97 text was later
+modified by LL147 of 2019, LL95 of 2020, LL116 of 2020, LL117 of 2020, LL126 of 2021 and LL77 of 2023; the composite law is
+still referred to as LL97. The law is described by Articles, which are primary legislation enacted by the NY City Council, and
+supported by Rules, which are secondary legislation enacted by the Department. LL97’s Articles pertaining to privately-owned
+buildings are Article 320 and Article 321 of Chapter 3 of Title 28 of the NYC Administrative Code. Article 320’s corresponding
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

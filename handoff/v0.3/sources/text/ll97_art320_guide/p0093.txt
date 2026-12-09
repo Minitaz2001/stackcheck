@@ -1,0 +1,41 @@
+                                                                                                                                                                                            Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                           Page 92 of 141
+
+                        on either (a) Metered Electric Use or (b) Deemed Electric Use approach as described in this subparagraph. GHG
+                        emission savings accrued from beneficial electrification may be banked for future use for the covered building in which
+                        the qualifying equipment was installed as described herein.
+
+                            a. Metered electric use. An owner may calculate electricity emissions based on the measured annual electricity
+                                 use of the qualifying installed electric equipment using the coefficients for beneficial electrification as
+                                 established in paragraph (3) of this subdivision. Such owner must be able to document hourly records, monthly
+                                 energy consumption, and total annual electricity consumption for such equipment. Such documentation may
+                                 be requested by the Department. Records should be retained for a minimum of six years. The installation must
+                                 meet at least one of the following to qualify for use of a beneficial electrification coefficient for metered electric
+                                 use:
+                                      i. must be separately metered by the utility; or
+                                      ii. must be separately metered or sub-metered by the owner in a manner that produces auditable data
+                                           aligned with the reporting year; or
+                                      iii. must be capable of and configured to produce data that records the electricity supplied to the
+                                           equipment over the course of the reporting year by means of hardware and software integrated with the
+                                           equipment.
+
+                            b. Deemed Electric Use. For installed electric equipment, qualifying as beneficial electrification, with a rated
+                                 heating capacity of less than 1,200,000 btu/h, an owner may calculate electricity emissions based on the
+                                 installed capacity of the equipment and using the coefficients for beneficial electrification as established in
+                                 paragraph (3) of this subdivision. Only equipment that meets the requirements of the test procedures listed in
+                                 the definition of beneficial electrification are eligible to calculate using deemed electric use; other equipment or
+                                 systems whose test procedures are not listed in the definition of beneficial electrification shall determine
+                                 beneficial electric use based on the requirements for Metered Electric Use. The deemed electric use shall be
+                                 calculated based on the following:
+                                                             [refer to Rule for Equations 103-14.14 to 103-14.16 and Peak Service Hot Water Load table]
+
+                            c. Applying and reserving beneficial electrification GHG savings. Owners who have qualifying equipment that is
+                                 installed and remains in operation in the covered building, may apply GHG emissions savings or accrue savings
+                                 for future use in reporting emissions for such building, provided that in any reporting year between 2024 and
+                                 2036 in which such covered building’s emissions are not below the emissions limit set forth in section 28-320.3
+                                 of the Administrative Code, any such savings must be applied. Beneficial electrification savings from a calendar
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

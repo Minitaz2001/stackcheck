@@ -1,0 +1,31 @@
+Table 31: NYSERDA Multifamily Residential Affordable Multifamily Program Upstate (AMP Up) Budget and Benefit
+Breakdown
+
+NYSERDA Multifamily Residential                              2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+Affordable Multifamily Program Upstate (AMP Up)
+Program Budget Plan ($ 000s)                                        3   4,826    12,083    19,984    43,502    17,658    18,343           0         0  116,400
+Incentives & Services                                               0   3,877    10,409    17,580    38,281    15,544    16,146           0         0  101,836
+Implementation                                                      0             1,121     1,871     4,074     1,654     1,718           0         0
+Marketing                                                           3      434                                                            0         0   10,871
+Tools, Training & Replication                                       0         0         0         0         0         0         0         0         0          3
+Non-Program Budget Plan ($ 000s)                              1,774                  553       534    1,148        461       479       193        98
+Admin - Labor                                                 1,291        516    3,707     3,965     3,946     2,890     1,908           0         0     3,690
+Admin - Non-Labor                                                290    3,034     2,305     2,482     2,559     1,924     1,268           0         0   21,515
+EM&V                                                              14    2,062        498       505                 322       135       190        97    13,890
+Cost Recovery                                                    180                 600       645       471       516       441          2         1     2,660
+Annual MMBtu-e Energy Savings (000s)                                0      438       304       334       520       128        63          0         0     3,310
+Annual MWh Savings                                                  0      287        50        85       396        93        78          0         0     1,655
+Annual MMBtu Savings                                                0      247                           168                              0         0
+Lifetime MMBtu-e Energy Savings (000s)                              0       19          1         1                   1         1         0         0       494
+Lifetime MWh Savings                                                0                 48        81          2       88        74          0         0          7
+Lifetime MMBtu Savings                                              0         0      808    1,364        160    1,485     1,253           0         0
+Participants (Dwelling Units)                                       0       18        12        20    2,693         22        18          0         0       469
+Participants (Buildings)                                            0      301       768    1,296         39    1,410     1,191           0         0     7,904
+Effective Useful Life: 16 years (gas) | 16 years (electric)                       2,448     4,134     2,558     4,499     3,797
+                                                                              4      188       318    8,159        346       292                            116
+                                                                           286                           627                                              7,509
+                                                                           912                                                                          23,949
+                                                                            70                                                                            1,841
+
+                                                                                                                                                                  112
+

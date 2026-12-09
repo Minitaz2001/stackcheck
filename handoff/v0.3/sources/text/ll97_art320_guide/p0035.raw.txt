@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 34 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+• If the buildings do not share energy service, the combined report must show separate emissions / emissions limit
+calculations for each building, with compliance assessed individually.
+• If the buildings do share energy service, it is permissible to aggregate the emissions / emissions limit calculations into a
+total number, with compliance assessed as though the group of buildings is one big building.
+The allowance for aggregate calculations provides flexibility for covered buildings that may not be able to install submetering
+equipment in time for the annual reporting deadline. As with combined reports, aggregate calculations are optional, not
+mandatory, and only permitted during the initial compliance period (CY2024-29). The reason for this limitation is that all
+buildings are expected to eventually submit individual emissions / emissions limit calculations.
+If buildings share energy service but choose to not aggregate emissions calculations, then an RDP must determine a consistent
+method for apportioning energy consumption among each individual building. Calculations should be based on specific
+building characteristics – for example by using the emissions limit-based apportionment methodology described in the “Gross
+floor area” section of this Guide.
+NOTE: Energy losses incurred during transmission and distribution may not be measurable and can be apportioned among the
+buildings served. Energy shared with buildings not covered in the same report should be excluded from any calculations.
+Shared energy service – diagrams
+The following diagrams illustrate when combined reports and/or aggregate calculations are allowed.
+• Different fonts denote different owners.
+• Orange font denotes shared energy service.
+• Solid and d-a-s-h-e-d outlines denote different compliance pathways.
+• Cyan outlines denote combined reports. Cyan hatch denotes aggregate calculations.
+

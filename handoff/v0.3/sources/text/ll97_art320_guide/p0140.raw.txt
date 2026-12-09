@@ -1,0 +1,31 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 139 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+plan. Either level of energy audit may be recorded via the same online tool used for LL87 reporting – the US Department of
+Energy (“DOE”)’s Asset Score / Audit Template.
+3. Sections of ASHRAE 211 applicable to both Level 1 and Level 2 include:
+a. 5.1, Scope of Systems (envelope, lighting, HVAC, building automation systems, water systems and pumps,
+steam systems, non-food refrigeration, onsite power generation, uninterruptible/critical power, data centers and
+IT infrastructure, conveyance systems, plug loads, laundry, food prep, pools/spas. EXCLUDED are industrial and
+agricultural processes, irrigation)
+b. 5.2.2, Role of the Qualified Energy Auditor (conduct site visit, identify EEMs, conduct quality assurance, conduct
+risk assessment, present results to building owner, sign form)
+c. 5.2.3, Benchmarking (minimum twelve consecutive months, maximum three consecutive years)
+▪ 5.2.3.1, Calculate the Energy Use Intensity (“EUI”; total annual site or building energy use divided by GFA)
+▪ 5.2.3.2, Calculate the Energy Cost Index (“ECI”; total annual building energy cost divided by GFA)
+▪ 5.2.3.3, Compare EUI to a Peer Sample (ESPM)
+d. 5.3.1, Review Historical Utility and Onsite Generation Data (monthly and annual breakdown, actual vs. billed
+data, description of metering and submetering, peak energy demand, bulk fuel use, building load factor)
+e. 5.3.2, Review Rate Structure (utility rate/tariffs, consideration of opportunities for lowering utility costs)
+f. 5.3.3 Facility Site Survey (review of building characteristics, as-built drawings and equipment schedules, and
+historical utility bills; site visit accompanied by O&M staff, review of previous audit reports; identification of O&M
+procedures and problems, including categorization as either CapEx or OpEx; review of equipment nameplates,
+sequences of operation, set points, etc.; interviews with O&M staff and occupants; review of past commissioning
+reports)
+g. 5.3.4, Space Function Analysis (building GFA broken down by function, # of occupants, weekly/hourly
+occupancy, typical plug loads, % conditioned, HVAC types, lighting types, and suitability for current use)
+h. 5.3.5, Identify Low-Cost and No-Cost EEM Recommendations (i.e. OpEx; prioritized by ease of implementation,
+potential cost and energy savings, other impacts/benefits; must be site-specific)
+

@@ -1,0 +1,33 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 133 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+Such midsize clusters, which are common on many religious campuses, will need to create new LL84 and LL88 reports as
+part of the GFE application process. The reports would then be uploaded to the same reporting portal as the one used for
+LL84 and LL88 covered buildings.
+3. The work required to demonstrate GFE potentially has a significant lead time (6-8 months), since the subject building(s) may
+need to apply for permits, request utility letters, and/or generate LL84 and LL88 reports from scratch.
+4. The Department will only review GFE submissions where the documentation meets prescribed standards for completeness.
+5. DOB Now: Build work types relevant to emissions reduction include but are not limited to: Electrical, General Construction,
+Mechanical Systems, Plumbing, Limited Alteration Application, Boiler Equipment, and related Energy filings.
+6. The term “good faith” is a translation of the Latin phrase bona fides. It is an implied agreement that all parties to a contract
+are presumed to be acting fairly and honestly so as not to infringe upon the contractual rights of the other parties.
+GOOD FAITH EFFORTS
+Building Emissions Report
+(including any adjustments)
+Benchmarking Report
+(LL84)
+Lighting & Submetering
+(LL88)
+Decarbonization plan
+Complete application for the work
+Building electrification readiness
+Previous compliance with
+emissions limits
+Critical facility
+Complete
+all of these
+AND
+one of these
+

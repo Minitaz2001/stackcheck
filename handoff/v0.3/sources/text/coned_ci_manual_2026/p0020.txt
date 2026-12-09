@@ -1,0 +1,44 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+
+         measure. Use the existing system operation as the baseline.
+         • In cases where a project includes multiple ECMs, the engineering analysis must ensure that energy
+
+              savings impacts due to each measure do not overlap. For example, if one measure is time of day
+              shutdown, and the next measure is static pressure reset, the baseline energy consumption for the
+              static pressure reset measure shall use the reduced hours of time-of-day shutdown.
+
+                             2.2.2 Fuel Switching - HVAC
+
+The Program offers incentives to HVAC upgrades that electrify existing district steam or natural gas or fuel oil
+equipment.
+
+To qualify for Fuel Switching incentives, a project must:
+
+      1. Have a Program eligible Con Edison electric account
+      2. Provide annual oil (Fuel Oil No. 2 and 4 only) usage and proof of purchase
+      3. Have not received incentives through the Demand Management Program (DMP) for the existing steam
+
+           or natural gas consuming equipment and associated controls, being proposed for electrification.
+      4. Not be located in a Non-Wires Solutions (NWS) area.
+      5. Be an existing facility, including gut renovation
+
+Measures not eligible for fuel switching incentives include:
+     • Heat pumps, heat pump chillers, heat recovery chillers for space heating/cooling or hot water
+     • Electrification of non-HVAC equipment, such as stoves, washers, and dryers
+     • Removal of Cogeneration or Combined Heat and Power (CHP) Plants.
+     • Electrification of district steam cooling equipment
+
+The full list of guidelines for fuel switching measure submission can be found in the Fuel Switching
+Measure Guidelines reference documents at http://www.coned.com/largecommercial.
+
+Measure             Incentive                                                 Unit
+
+Fuel Switch – HVAC  $70                                                       MMBTU
+
+2026 Version 1.1                                                                     Page 20 of 42
+
+                    Con Edison Commercial & Industrial Energy Efficiency and
+                                            Electrification Program
+
+                                          Commercial@coned.com
+

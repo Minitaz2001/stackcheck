@@ -1,0 +1,31 @@
+                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                Page 123 of 141
+
+5. HPD and the TAPs monitor AHRF-seeded REDi projects to ensure that the building upgrade is implemented as designed.
+           ▪ As noted previously, building emissions both before and after the retrofit project are tracked through annual
+               energy benchmarking, even when a building was not required to benchmark under LL84.
+           ▪ NYSERDA reviews emissions reductions over time to verify that reductions are on track to cumulatively equal one
+               tCO2e per offset after 20 years.
+           ▪ Emissions reductions will also be tracked in the Offset Registry maintained by NYCEEC.
+
+6. The deemed savings approach used by the AHRF to calculate potential emissions reductions in REDi projects accounts
+    for differentiating factors such as:
+           ▪ oil-to-electric or gas-to-electric conversions;
+           ▪ whether both space heating and domestic hot water retrofit scope are included;
+           ▪ whether concomitant wall insulation and window upgrades are implemented;
+           ▪ building overall size; and
+           ▪ individual dwelling unit size.
+    The approach was vetted by comparing to two other methodologies – Cadence OneFive’s Momentum tool and the Federal
+    Building Performance Standard.
+
+7. Generation of offsets before the corresponding offsetting action has taken place rather than after (ex-ante vs. ex-post) is
+    known as “forward crediting”. This is allowable when an offsetting action depends entirely on an upfront intervention and
+    is irreversible, with stable emissions effect over time – all characteristics of an AHRF retrofit.
+
+8. Implementation of the AHRF aligns with goals set out in the City’s 2022 Housing Blueprint and 2024 Environmental Justice
+    (“EJ”) report.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

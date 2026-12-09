@@ -177,7 +177,8 @@ class Solver:
         self.typer = _Typer(json.loads((h / "schema" / "building_state.json").read_text(encoding="utf-8")))
         self.events = yaml.safe_load((h / "schema" / "events.yaml").read_text(encoding="utf-8"))["events"]
         rates = yaml.safe_load((h / "rules" / "coned_rates.yaml").read_text(encoding="utf-8"))["rates"]
-        self.rates = {rid: {k: (Decimal(str(v)) if k == "usd_per_unit" else v) for k, v in rec.items()}
+        # numeric rate fields are named usd_* or points_* (rule_dsl.md §2; v0.1/v0.2 have only usd_per_unit)
+        self.rates = {rid: {k: (Decimal(str(v)) if k.startswith(("usd_", "points_")) else v) for k, v in rec.items()}
                       for rid, rec in rates.items()}
         periods = yaml.safe_load((h / "rules" / "ll97_factors.yaml").read_text(encoding="utf-8"))["periods"]
         self.factors = {p: {t: Decimal(str(row["factor_tco2e_per_sf"])) for t, row in body["rows"].items()}

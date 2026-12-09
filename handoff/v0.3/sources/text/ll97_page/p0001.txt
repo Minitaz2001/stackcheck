@@ -1,0 +1,403 @@
+LL97 Greenhouse Gas Emissions Reduction - Buildings 
+
+ --> 
+
+ Buildings 311 Search all NYC.gov websites 
+
+ Menu 
+
+ Text-Size 
+
+ Search 
+
+ Home 
+
+ DOB 
+
+ Tenant 
+
+ Property or Business Owner 
+
+ Industry 
+
+ Safety 
+
+ Codes 
+
+ Search 
+
+ Search 
+
+ Code Development NYC Codes Sustainability Reference 
+
+ Select Greenhouse Gas Emissions Reduction (LL97) NYC Benchmarking Law (LL84) Energy Grading (LL33) Energy Audits & Retro-Commissioning (LL87) Lighting Upgrades & Sub-Metering (LL88) Solar & Green Roofs (LL92 & LL94) Building Electrification (LL154) NYC Energy Conservation Code 
+
+ Greenhouse Gas Emissions Reduction (LL97) 
+
+ NYC Benchmarking Law (LL84) 
+
+ Energy Grading (LL33) 
+
+ Energy Audits & Retro-Commissioning (LL87) 
+
+ Lighting Upgrades & Sub-Metering (LL88) 
+
+ Solar & Green Roofs (LL92 & LL94) 
+
+ Building Electrification (LL154) 
+
+ NYC Energy Conservation Code 
+
+ Share
+
+ Print 
+
+ LL97 Greenhouse Gas Emissions Reduction 
+
+ In New York City, over two thirds of greenhouse gas (GHG) emissions come from buildings. Local Law 97 of 2019 as amended (LL97) is one of the most ambitious plans for reducing emissions in the nation. Under this groundbreaking law, most buildings over 25,000 square feet are required to meet new GHG emissions limits beginning in 2024, with stricter limits coming into effect in 2030. The goal is to reduce the emissions produced by the City’s largest buildings 40 percent by 2030 and to net zero by 2050.
+
+ The online portal is open for submissions at   nyc.beam-portal.org . 
+
+ Covered Buildings
+
+ The square footage of a building, as it appears in the records of the NYC Department of Finance (DOF), determines whether a building may be subject to LL97 compliance. LL97 covers:
+
+ a building that exceeds 25,000 gross square feet
+
+ two or more buildings on the same tax lot that together exceed 50,000 gross square feet
+
+ two or more condominium buildings governed by the same board of managers and that together exceed 50,000 gross square feet.
+
+ Tax lots are identified by a unique number known as a borough-block-and-lot (BBL). There may be multiple buildings on a BBL. A Building Identification Number (BIN) is a unique identifier for each NYC building. LL97 compliance is required for each BIN on a BBL where the buildings together or separately meet the square foot threshold described previously.
+
+ Multiple Buildings on a BBL
+
+ When the buildings on a BBL together meet the 50,000 sq. ft. threshold, all buildings on the BBL are subject to LL97. However, each building on the BBL must comply with the appropriate requirements for that building.
+
+ An individual building may qualify for an exception, meaning that building is not subject to the requirements of that section of the law. Individual buildings on a BBL may be subject to LL97 under Article 320 beginning in 2024, in 2026, or in 2035, and others may be required to demonstrate compliance just one time under Article 321. The square footage of all buildings, regardless of compliance pathway or exception status, contributes to the combined square footage of the buildings on a BBL, with each building required to demonstrate compliance with its appropriate section of the law.
+
+ Covered Buildings List (CBL)
+
+ The DOB Sustainability Laws Covered Buildings List (CBL) reflects the current records of the Department as of March 2026. It is provided for reference only. Owners should review the data shown for their buildings and notify DOB if it does not accurately reflect the building’s characteristics or compliance pathway. Building owners are responsible for verifying the accuracy of all information used for compliance and reporting. The presence or absence of any property on this list, or any information displayed about a building, does not relieve a building owner of legal obligations under Local Law 97 or any other applicable law.
+
+ This list has been compiled using preliminary data and is subject to change due to:
+
+ A CBL Dispute submitted by the owner and approved by DOB.
+
+ A change in circumstances at the building.
+
+ To  update a building record, submit Ticket #1 in the LL97 Reporting Portal (BEAM) for DOB review and approval. Any change submitted by an owner and approved by DOB within the filing year will appear on the LL97 Reporting Portal (BEAM).
+
+ Filing Year 2026: LL97 CBL
+
+ The DOB Sustainability Law CBL 2026 (published March 2026) contains DOB’s records for covered buildings required to file in 2026 under Local Law 97. See columns C and D for relevant data.
+
+ DOB Sustainability Law CBL 2026 
+
+ Filing Year 2025: LL97 CBL
+
+ The 2025 list is provided for reference only; it reflects last year’s data and may be outdated. 
+
+ LL97 CBL (PDF)
+
+ LL97 CBL (Excel)
+
+ CBL References
+
+ CBL Matrix (PDF)
+
+ LL97 CBL FAQs   
+
+ Buildings with Special Circumstances 
+
+ Violation information can be found on the LL97: Greenhouse Gas Emissions Reduction Violations  page.
+
+ Requirements
+
+ LL97 was first enacted in 2019 as part of a package known as the Climate Mobilization Act. The original LL97 text was later modified, but the composite law is still referred to as LL97. The law is made up of Articles, which are primary legislation enacted by the NYC Council, and identify different compliance pathways depending on certain characteristics of a building. The law is supported by agency rules, which are secondary legislation enacted by DOB.
+
+ LL97’s Article 320 covers most private buildings with corresponding rule 1 RCNY §103-14 .
+
+ LL97’s Article 321 covers certain affordable housing and houses of worship with corresponding rule 1 RCNY §103-17 .
+
+Article 320 requires covered buildings to file a report with the Department by May 1, 2025 detailing their annual GHG emissions and then by May 1 of every year after. The report must be certified by a registered design professional.
+
+ Article 321 covered buildings are also required to submit a report of compliance with the Department by May 1, 2025.
+
+The Sustainability Bureau has developed guidance for building owners to help them comply with LL97:
+
+ Article 320 Information Guide 
+
+ Article 320 Biofuels Guidance 
+
+ Article 321 Filing Guide  ( Templates & Template Instructions )
+
+ A list of updates between subsequent versions of the Guides and Templates is available upon request to BEAM_LL97@buildings.nyc.gov   with the subject heading "LL97 Guide version changes".   
+
+ User Guides   
+
+ The following are step-by-step guides for various components of the LL97 reporting process. Additional context for these Guides can be found on the BEAM Knowledgebase .
+
+ DOB LL97 Summary of Reporting Portal 
+
+ DOB NOW User Guide 
+
+ ESPM User Guide 
+
+ BEAM User Guide 
+
+ BEAM Inventory Column Definitions (Property) 
+
+ BEAM Inventory Column Definitions (Tax Lot) 
+
+ CBL Disputes User Guide 
+
+ Extension Requests User Guide 
+
+ Article 320 Simple Building User Guide 
+
+ Article 321 User Guide 
+
+ LL97 Penalty Mitigation (Article 320) User Guide 
+
+ LL97 Penalty Mitigation (Article 321) User Guide 
+
+ LL88 Sub-Metering (Article 311) User Guide 
+
+ LL88 Lighting (Article 310) User Guide 
+
+ Combined Report User Guide 
+
+ Webinars   
+
+ LL97 Service Provider Series is a webinar series hosted by ASHRAE-NY. You can find the links to slides and video recordings here . Topics include: CBL; calculating emissions; Article 321 Filing Guide; Article 320 Info Guide; Beneficial Electrification; LL88; overview of reporting process; benchmarking; and various compliance paths.
+
+ Other LL97 Webinars
+
+ These have been hosted by organizations such as NYC Accelerator and Urban Green. Links to slides and video recordings are below:
+
+ LL97 Compliance: Industrial & Manufacturing Properties 
+
+ AHRF Offset webinar with DOB, HPD, and NYCEEC hosted by Urban Green Council 
+
+ Campus Reporting Webinar (SHC) 
+
+ DOB’s Enforcement of Article 320 of LL97 
+
+ Covered Buildings List Disputes
+
+ The Covered Buildings List (CBL) Disputes ticket may be used to dispute the inclusion or exclusion of a building on the LL97 CBL. Please consult the CBL Dispute User Guide prior to submitting your dispute.
+
+ A Covered Buildings List Dispute may be made for the following reasons:
+
+ Your building is listed on the CBL and it shouldn’t be due to the following:
+
+ Size or the number of buildings on the lot
+
+ Utility
+
+ Garden-style apartment
+
+ City building
+
+ NYCHA building
+
+ Demolished building
+
+ New building
+
+ Ownership of the building has changed
+
+ You need to update your building’s compliance pathway
+
+ Compliance Pathway 0 – Article 320 beginning 2024
+
+ Compliance Pathway 1 - Article 320 beginning 2026 (28-320.3.10.1)
+
+ Compliance Pathway 2 - Article 320 beginning 2035 (28-320.3.9)
+
+ Mitchell Lama program:
+
+ Income Restricted via a DOF Tax Exemption
+
+ Contains at least one unit that is income-restricted through a regulatory agreement with HPD
+
+ Compliance Pathway 3 - Article 321 One-Time Compliance
+
+ More than 35% rent regulated
+
+ Participates in a project-based federal housing program
+
+ Real property owned by a housing development fund company organized pursuant to the business corporation law and article eleven of the private housing finance law:
+
+ Dominant occupancy is classified as occupancy group A-3 religious house of worship:
+
+ ‘House of Worship Verification Form’, and ‘House of Worship Use Verification Sheet’. 
+
+ Your building is not listed on the CBL and it should be due to the following:
+
+ Size or the number of buildings on the lot.
+
+ Your building is on the CBL but you want to update its BIN
+
+ Sustainability Incentive and Financing Programs
+
+ The NYC Dept. of Buildings and New York City Accelerator maintain a comprehensive list of financial incentives, tax credits, and financing options that can help building owners and managers improve the energy efficiency of their buildings. Click the link to explore these options.
+
+ Sustainability Incentive and Financing Programs 
+
+ Adjustments
+
+ Building owners can submit requests to the Department for adjustments due to external and financial constraints.
+
+ Info Guides:
+
+ User Guide - 10. LL97 Application for §320.7 Adjustment (Article 320 and Article 321 
+
+ NYC Accelerator 320.7 Adjustment Guide 
+
+ NYC Accelerator 320.7 Adjustment Guide for 321 Buildings 
+
+ Templates:
+
+ LL97 Financial Constraints Metric Templates Coops and Condos 
+
+ LL97 Financial Constraints Metric Templates Nonprofits 
+
+ LL97 Financial Constraints Metric Templates Market Rate 
+
+ LL97 Financial Constraints Metric Templates Affordable Housing and/or No Debt 
+
+ Attestation Forms:
+
+ Article 320 Professional Attestation Form 
+
+ 320.7 Adjustment CPA Attestation Form 
+
+ 320.8 and 320.9 adjustment applications due to excessive emissions and special uses or for not-for-profit healthcare or hospital facilities, have closed as of January 1, 2025.
+
+ Deductions & Alternatives for Calculating Building Emissions
+
+ Local Law 97 allows for buildings to apply for deductions and alternatives for the following:
+
+ Deductions
+
+ Offsets (Maximum allowable deduction is 10% of a building’s calculated emissions limit)
+
+ The only offsets eligible for LL97 compliance are The Affordable Housing Reinvestment Fund (AHRF) Offsets Program . AHRF Offsets are now available for sale at the program link .
+
+ Distributed Energy Resources (onsite solar, offsite solar, onsite storage or offsite storage) December 2025 Bulletin 
+
+ Fuel Cells (Installed before - 1/19/2023)
+
+ Beneficial Electrification (metered or deemed).
+
+ Electric vehicle (EV) charger
+
+ Cell tower
+
+ Alternative Coefficients
+
+ Shared Energy System (campus style system or campus style electric-system)
+
+ Time of Use Methodology (Fuel Cells: Post 1/19/2023)
+
+ Biofuel and Alternative Fuels
+
+ Alternative Methodology
+
+ Cogeneration
+
+ To apply for a deduction or alternative for calculating your property’s emissions please consult the following resources:
+
+ User Guide for Deductions & Alternatives 
+
+ Template for Deductions and Alternatives Ticket 
+
+ For more information on RECs see the RECs Frequently Asked Questions and LL97 RECs Policy . 
+
+ Who can do this work?
+
+ Building owners will need to work with a registered design professional, or in limited cases a retro-commissioning agent, to achieve compliance path with the law.
+
+ Article 320 Professional Attestation Form 
+
+ Article 321 Professional Attestation Form 
+
+ 320.7 Adjustment CPA Attestation Form    
+
+ Fees
+
+ Fees were published by the Department in 1 RCNY §101-03. 
+
+ Frequently Asked Questions
+
+ Processing Questions (DOB NOW, ESPM, & BEAM) 
+
+ Contact for Questions
+
+ Questions should be submitted to BEAM_LL97@buildings.nyc.gov .
+
+ Additional Information & Resources
+
+ Local Law 97 Year One Results 
+
+ LL97 Advisory Board Report 
+
+ LL 97 Violation Information 
+
+ Energy Star Portfolio Manager (ESPM) Property Types 
+
+ Compliance Plan One-Pager 
+
+ Service Notices
+
+ March 30, 2026 - 2026 Covered Buildings List for Local Law 97 
+
+ February 27, 2026 - REMINDER: Deadlines for Sustainability Laws in 2026 
+
+ June 16, 2025 - Additional Support Available to Meet LL97 Compliance 
+
+ March 3, 2025 - Local Law 97 of 2019 Reporting Portal Launches 
+
+ June 5, 2024- Local Law 97 of 2019: Article 321 Workbook for Reporting Prescriptive Energy Conservation Measures 
+
+ July 21, 2023 - Follow-up #1: Local Law 97 of 2019 – Building Emissions Adjustments Applications Deadline Extended 
+
+ February 7, 2023 - Local Law 97 of 2019: Updated Building Emissions Limits 
+
+ April 9, 2021 - Local Law 97/2019: Building Emissions Adjustments Applications 
+
+ Bulletins
+
+ December 8, 2025 - Off-site Energy Storage 
+
+ October 5, 2021 - Electricity load from electric vehicle supply equipment (EVSE) 
+
+ July 16, 2021 - Adjusted building emissions limits or Not-for-profit Hospitals and Healthcare Facilities 
+
+ Helpful Links
+
+ NYC Administrative Code § 28-320 
+
+ NYC Administrative Code § 28-321 
+
+ 1 RCNY §103-14  
+
+ 1 RCNY §103-14 FAQs 
+
+ 1 RCNY §103-17 
+
+ HPD’s LL97 Guidance for Affordable Housing 
+
+ NYC Accelerator 
+
+ Sustainability Help Center 
+
+ nyc.gov home Services Events Your government 311 Contact NYC government Register to vote Emergency alerts Careers Website feedback Accessibility resources Privacy policy Terms of use About nyc.gov content 
+
+ NYC 
+
+ Search Search 
+
+ © City of New York. 2025 All Rights Reserved. NYC is a trademark and service mark of the City of New York.

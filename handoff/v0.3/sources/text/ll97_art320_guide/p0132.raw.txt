@@ -1,0 +1,25 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 131 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+(3) Mediated resolution.
+i. The Department may offer a mediated resolution…only where…(ii) such owner has demonstrated good faith efforts to
+meet such emissions limits, including but not limited to the criteria set forth in paragraph 2 of subdivision i of this
+section or other demonstrated effort to meet such limits…
+Good faith efforts – summary
+To show GFE as part of a mediated resolution request, a building owner must substantiate that they have actively planned for
+and taken concrete steps towards reducing emissions. Evidence of such planning and action demonstrates that an owner is
+acting in “good faith” to meet the intent of LL97.
+GFE require three prerequisites to be submitted to the reporting portal (by the deadlines outlined in Section III of this Guide):
+i) The building’s LL97 emissions report for the calendar year just-concluded, taking into account any Department-
+granted adjustments;
+ii) The building’s LL84 benchmarking report for the calendar year just-concluded; and
+iii) The building’s one-time LL88 lighting upgrades and submetering report (LL88 of 2009, aka Article 310 and Article
+311 in conjunction with 1 RCNY §103-18, with commentary in the Department’s LL88 FAQ).
+NOTE: It is possible for a building to be “covered” under LL97 but not under LL84 and/or LL88; see item #1 under “Good faith
+efforts – additional information” below.
+In addition to the three prerequisites, one of six electives must be submitted:
+a) A decarbonization plan,
+• as described in Section VI(B) of this Guide. Or,
+

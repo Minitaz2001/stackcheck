@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 132 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+b) Evidence of general alteration work underway to reduce emissions, including a project completion timeline and
+calculations of projected reductions based on such work.
+• For work not requiring a Department-issued permit (such as work listed in 1 RCNY §101-14 or §28-105.4), this can
+be comprised of paid invoices and signed contracts with service providers. For work requiring a Department-
+issued permit, this can be comprised of Department-approved plans and PW1s. All forms of evidence must show
+an appropriate job scope/description. Or,
+c) Evidence of specific alterations underway for electric readiness, including a project completion timeline, a
+Department-approved electrical filing showing appropriate project scope, and certification from the electrical utility that
+they have accepted the increased load request.
+• Step-by-step instructions for placing a work request with Con Ed may be found here. Or,
+d) A LL97 emissions report from an older calendar year showing compliance for that year.
+• The earliest that this option could be used would be on or after January 1, 2026, since it requires at least one
+compliant LL97 report (in this case CY2024) to precede a non-compliant LL97 report (in this case CY2025). Or,
+e) Documentation of how penalty payment would negatively impact a critical facility’s ability to provide services.
+• “Critical facility” is defined in 1 RCNY §103-14(a) as “a facility the operation of which is critical to human life or
+safety, such as a hospital, dialysis clinic, or a facility that manufactures vaccines.”
+Good faith efforts – additional information
+1. Currently, GFE have only been defined for the initial compliance period (CY2024-29).
+2. One subset of LL97 covered building is not also covered under LL84 and LL88: multiple buildings, either on the same tax lot
+or governed by the same condo board, whose floor area is in aggregate more than 50,000 GSF but less than 100,000 GSF.
+

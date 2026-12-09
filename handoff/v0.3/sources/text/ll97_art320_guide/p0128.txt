@@ -1,0 +1,25 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                   Page 127 of 141
+
+2. While many non-LL97 Department-issued penalty amounts are negotiated during adjudication at the Office of
+    Administrative Trials and Hearings (“OATH”), LL97 penalty amounts are negotiated by the Department itself when MR is
+    requested. It is only after a building violates the terms of an MR agreement that OATH adjudication becomes an option.
+
+                        If a building is over their emissions limit, the Department has one of two responses:
+
+               Issuing Penalties                                                                           Mediated Resolution
+
+                  Dept. issues NOV                                                              For qualifying                      Submit the next
+                   with full penalty                                                         buildings, a legally                    annual building
+                                                                                            binding agreement is                    emissions report
+                        amount
+                                                                                                    possible
+
+Pay penalty                                      Adjudication by                            Noncompliance
+                                                  trial at OATH                                  with this
+                                                                                               agreement
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

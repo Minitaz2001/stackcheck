@@ -1,0 +1,42 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                 Page 102 of 141
+
+V(B). Solar generation and energy storage
+
+Code language
+
+        §28-320.1 Definitions. (…)
+
+             (…)
+
+             CLEAN DISTRIBUTED ENERGY RESOURCE. The term “clean distributed energy resource” means a distributed energy resource that (i)
+             uses any of the following sources to generate electricity: hydropower, solar photovoltaics, geothermal wells or loops, tidal action,
+             waves or water currents, or wind; or (ii) is designed and operated to store energy, including but not limited to batteries, thermal
+             systems, mechanical systems, compressed air, and superconducting equipment.
+
+             (…)
+
+             DISTRIBUTED ENERGY RESOURCE. [see Section III(E) of this Guide]
+             (…)
+
+        §28-320.3 Building emissions limits. (…)
+
+                  (…)
+
+                  §28-320.3.6 Deductions from reported annual building emissions. (…)
+                                 (…)
+
+                                 §28-320.3.6.3 Deductions from reported annual building emissions for clean distributed energy resources. A
+                                      deduction from the reported annual building emissions shall be authorized based upon the calculated output of a
+                                      clean distributed energy resource located at the building subject to the report. The department shall promulgate
+                                      rules to set forth how such deduction shall be calculated, in accordance with the following:
+                                           1. For a clean distributed energy resource that generates electricity, the department shall establish separate
+                                                calculations for each type of commercially available clean distributed energy resource, which shall not be
+                                                revised more frequently than once every three years.
+                                           2. For a clean distributed energy resource that stores electricity, the deduction shall be based on the size of
+                                                the resource and its ability to reduce greenhouse gas emissions during designated peak periods.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

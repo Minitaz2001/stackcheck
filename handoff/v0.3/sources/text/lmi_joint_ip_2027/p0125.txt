@@ -1,0 +1,32 @@
+HCR            New York State Homes and Community Renewal
+HEAR           Federal Inflation Reduction Act Home Electrification and Appliance Rebates
+HERR           Heating Equipment Repair and Replacement
+HPD            New York City Housing Preservation and Development
+HTFC           Housing Trust Fund Corporation
+Hubs           Regional Clean Energy Hubs
+IPMVP          International Performance Measurement and Verification Protocol
+IRA            Inflation Reduction Act
+LIHTC          Low Income Housing Tax Credits
+LIPA           Long Island Power Authority
+LMI Order      Order Authorizing Low- to Moderate-Income Energy Efficiency and Building
+               Electrification Portfolios for 2026-2030 (filed May 15, 2025)
+LMI            Low-to Moderate Income
+MOTD           Money-out-the-door
+MREP           Multifamily Residential Energy Pathways (also referred to as NYSERDA’s
+               Multifamily Contractor Network)
+MWBE           Minority- and Women-Owned Business Enterprises
+Non-LMI Order  Order Authorizing Non-Low- to Moderate-Income Energy Efficiency and
+               Building Electrification Portfolios for 2026-2030 (filed May 15, 2025)
+Non-LMI        Non-Low-to Moderate-Income
+NPA            Non-Pipes Alternative
+NWS            Con Edison’s Non-Wires Solutions
+NYC            New York City
+NYGB           NY Green Bank
+NYHEP          NY Home Energy Portal
+NYPA           New York Power Authority
+NYS            New York State
+NYSAFA         New York State Association of Affordable Housing
+NYSERDA        New York State Energy Research and Development Authority
+
+                                                                                            124
+

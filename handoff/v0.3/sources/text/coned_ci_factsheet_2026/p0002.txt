@@ -1,0 +1,49 @@
+                                                    Commercial & Industrial Energy Efficiency and Electrification Program
+                                                    2026 Incentives Fact Sheet
+
+Building Envelope Incentives                                      Commodity            Base Incentive Rate
+                                                                  Electric             $0.85 / kWh
+ Measure Name                                                     Steam                $150 / Mlbs
+                                                                  Therms               $25 / Therm
+ Building Envelope*                                               Secondary Fuel Oil1  $15 / Gal of Fuel Oil
+
+Building Electrification Measures                                                      Base Incentive Rate
+                                                                                       $120 / MMBtu
+ Measure Name                                                                          $70 / MMBtu
+ Space Heating: Full Building Load Electrification                                     $200 / MMBtu
+ Space Heating: Phased Load Electrification
+ Domestic Hot Water Electrification
+
+Building Automation System Incentives                             Commodity            Base Incentive Rate
+                                                                  Electric             $0.35 / kWh
+ Measure Name                                                     Mlbs.                $80 / Mlbs
+                                                                  Therms               $5 / Therm
+ Building Automation System                                       Secondary Fuel Oil   $10 / Gal of Fuel Oil
+
+Custom Measures Incentives
+
+Measure Name                                                      Commodity            Base Incentive Rate
+                                                                                       $0.35 / kWh
+Custom Measures                                                   Electric             $5 / Therm
+                                                                  Gas                  $1 / Therm
+                                                                                       $2 / Therm
+Boiler Outside Air Reset Controls                                                      $2 / Therm
+
+Custom Insulation (piping, pipe fittings, equipment jackets, and similar equipment)
+TRM Measures with an EUL Greater Than 6 Years Not Listed in This Manual
+
+Heating, Ventilation & Air Conditioning (HVAC) Incentives                              Base Incentive Rate
+                                                                                       $70 / MMBtu
+ Measure Name
+ Fuel Switch – HVAC2
+
+Motors & Drives Incentives                          Commodity     Base Incentive Rate  Neighborhood Bonus
+                                                                  $250 / HP            NWS Eligible3
+ Measure Name                                       Prescriptive  $0.19 / kWh
+ Air Compressor                                     Custom        $0.35 / kWh
+                                                                  $0.30 / kWh
+ Variable Frequency Drives
+ Elevator Modernization
+
+                                                                                       Effective 1/2026       Page 2
+

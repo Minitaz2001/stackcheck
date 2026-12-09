@@ -1,0 +1,32 @@
+                                                                                                                                                                                                                  Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                                 Page 27 of 141
+
+Multiple buildings on one lot – summary
+
+        When a lot with multiple buildings appears on a CBL, each individual building on the lot may follow its own compliance
+        pathway that is separate from the other buildings. Article 320 typical pathway buildings can co-exist on a lot with 2026 Rent
+        Regulated, 2035 Income Restricted, Article 321, and City buildings. Because the CBLs do not specify which buildings on a lot
+        follow which pathway, each building must submit its own LL97 compliance report (except where combined reports are
+        allowed). The range of possible compliance pathways for each of the multiple buildings on one lot is as follows:
+
+                 1. Non-covered
+                 2. Exception
+                 3. 2026 Rent Regulated ≤ 35%
+                 4. 2035 Income Restricted extension
+                 5. Article 320 typical pathway
+                 6. Article 321 (Performance-based pathway, Prescriptive pathway)
+                 7. Combined reports
+
+1. Non-covered – multiple buildings on one lot
+
+        a. Lot should not be on CBL
+            If an assessment of the lot’s GFA finds that no building on the lot is larger than 25,000 GSF and the aggregate area of all
+            buildings combined is not more than 50,000 GSF, then it may be that the DOF recorded GSF numbers need to be updated
+            and that the building does not belong on the CBL.
+
+                 • The steps to address this are the same as described in Section II(A)(1) of this Guide.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

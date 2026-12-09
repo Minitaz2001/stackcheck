@@ -1,0 +1,44 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 27 of 52
+may be collected during the application review to expedite review. See more on the process in Section
+5.3.5.
+• Building Electrification Space Heating Calculator, The Building Electrification Space Heating
+Calculator is an Excel-based tool that has been developed to assist PCs applying to the Program with
+calculating energy savings and incentives for various types of heat pump technologies. The Calculator
+should be used as the default method to calculate energy savings for the custom categories (4, 4a, and
+10). Applicants may bypass using this calculator, opting instead to calculate savings using their own
+custom bin analysis or energy modeling approach. All calculations must be clear and transparent,
+utilizing standard engineering methodologies, including a listing of source values. Find out more about
+load calculations requirements and load calculation methods in Section 3.3 in the Con Edison Energy
+Efficiency Program Guidelines: Building Electrification. Use of alternative calculation methods is subject
+to review and approval by the applicable Utility.
+• Design Drawings Applicants must submit project design drawings at the request of Con Edison.
+• Comprehensive Tool Excel template, which will be provided by Willdan. This will ask for building
+information, scope of work, and estimates for initial savings, cost, and timeline.
+4. PRE-INSPECTION
+Once all application materials are submitted and the project has been deemed eligible for the program:
+All Projects:
+• The Utilities and/or the IC will pre-inspect the existing condition of your site. To be eligible for
+incentives, work may not begin until this pre-inspection has been completed and the IC has sent a NTP.
+• The IC’s inspector will reach out to the Participating Contractor via email within five days of a project
+reaching the “Sold” stage in the IC’s Online Portal. The inspector will request the site’s availability for an
+inspection and outline required building access based on the measure type (e.g. boiler room, roof,
+apartment units, common areas). Pre-inspections must be scheduled promptly; if inspections are
+repeatedly delayed or re-scheduled, the project will be at risk of cancellation.
+• Projects that have flags or fails from the pre-inspection must cure those flags or fails within 10 days of
+the inspection findings being uploaded to the IC’s Online Portal. If ongoing performance in curing pre-
+inspections is poor, the project may be at risk of cancellation, or the contractor may be at risk of
+restriction from participating in the Programs.
+Comprehensive Projects:
+• AMEEP and AMEEP-E Comprehensive projects will receive a PIOL after the project is deemed eligible
+for the program and before a pre-inspection. A PIOL is provided earlier for comprehensive projects in
+case this documentation is needed to secure project financing. The PIOL must be signed by the
+customer and returned to the IC within 30 days. Issuance of a PIOL does not guarantee final incentive
+approval.
+• After the signed PIOL is returned to the IC, customers will have 90 days to take the necessary action
+with the IC to receive the Notice to Proceed. This includes scheduling project pre-inspection, curing any
+flags or fails, and submitting final savings calculations and cut sheets
+• Like custom projects, comprehensive projects will require an initial engineering review. Contractors
+must provide any additional information requested during the engineering review and work with the IC
+so that the engineering review is completed before the 90-day period mentioned above.
+

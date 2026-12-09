@@ -1,0 +1,36 @@
+                                                                                                                                                                                                 Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                              Page 119 of 141
+
+f. ROBUST BASELINES
+          Baselines measure an offsetting action’s positive impact against a BAU or “no-action” scenario. Robust baselines
+          must be based on real-world evidence and potential influencing factors.
+              o Buildings with REDi-eligible projects are required to begin benchmarking at least 12 months ahead of
+                   undertaking any retrofit work so that baseline emissions can be accurately gauged.
+              o Separate baselines are established for fuel oil equipment and natural gas equipment.
+              o The BAU scenario accounts for routine maintenance such as air sealing, heating distribution upgrades, and
+                   replacing combustion-based equipment with more efficient combustion-based equipment at the end of the
+                   equipment’s useful life.
+
+Offsets – purchase process
+
+        1. When purchasing AHRF offsets for LL97 compliance, the first step is for the building owner (or owner’s representative) to
+            determine the quantity of offsets to be purchased. The LL97 reporting portal contains a calculator that can be used for this
+            determination, which involves several steps:
+
+                      i. First, calculate a building’s unadjusted annual emissions limit (using property types and emissions factors);
+                              o This is a building’s emissions limit before any adjustment is applied (e.g. under 320.7, 320.8, or 320.9).
+                              o For Article 321 buildings using the Performance-based Pathway, this is the 2030 emissions limit.
+                              o If multiple buildings choose to submit a combined report with aggregated emissions (as described under
+                                   number 3 below), this is the group’s aggregated emissions limit.
+
+                     ii. Then identify 10% of such emissions limit. This is the maximum allowable offsets purchase;
+                     iii. Next, calculate the amount by which a building’s actual emissions (based on energy use data) exceed its
+
+                          emissions limit;
+                              o Buildings that exceed their emissions limit by less than 10% only need to purchase enough offsets to get
+                                   to compliance, which may be less than the maximum allowable purchase.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

@@ -1,0 +1,49 @@
+Please note that all discrepancies found from a QAQC activity must be resolved. Projects that have unresolved
+QAQC discrepancies will have incentives withheld until the project is cured to full compliance. The Utilities
+reserve the right to update QAQC protocols at any point of the program year.
+
+   7.4. Energy Savings Calculations and Modeling Requirements
+
+Custom energy efficiency and electrification projects may be submitted with a complex energy model outlining
+the baseline and proposed cases. Whole-building energy models can be accepted from specific modeling
+programs or via Excel and must follow the specifications and methods described in this section.
+
+Acceptable whole-building energy modelling software programs include: EA-Quip, eQUEST, EnergyPlus,
+Hourly Analysis Program (HAP), Trane TRACE 700, Trane TRACE 3D Plus, TREAT (Multifamily Edition), or
+OpenStudio. An Excel-based energy model can be accepted if it follows the following calculation
+methodologies: 8760 hour-by-hour analysis or Temperature Bin weather analysis. Prescriptive calculations
+from the NYS TRM will only be accepted if the interactive effects between proposed measures are well
+accounted for and deemed acceptable by the applicable Utility, with support from the IC. PCs who wish to
+provide an alternative modeling software should contact the IC for prior approval to ensure proper project
+review.
+
+The following documents should be provided for reviewing energy models: inputs, outputs, and run files.
+
+The following information must be provided for the baseline and proposed design:
+    • Monthly energy end-use summary
+    • Overall annual building energy consumption including all fuels and meters
+    • Energy cost summary
+    • Information on hours when space/system loads are not met
+    • System design parameters report including HVAC, DHW, Envelope, Lighting Plug Loads, Areas, and
+         Spaces
+
+The following should be used as a general approach to creating a whole-building energy model:
+    • Inputs of pre- and post-retrofit simulations must be the same for all components unless the component
+         is specifically addressed by proposed measures.
+    • For modeling the energy reduction measure, the operating condition assumptions used in the model
+         must match those in the existing building conditions, unless a change in operating conditions is
+         specifically included as part of the measure.
+    • The difference between the annual modeled use and the actual consumption for heating, cooling, and
+         base load must differ by no more than -10% to 0%. Acceptability of model calibration will be determined
+         by the applicable Utility. Among other things, the model should not show more energy consumption
+         than the building’s energy bills.
+    • Energy use from systems, equipment, or controls not directly supported by the project’s modeling
+         software should be calculated outside the simulation model. External calculations may not replace
+         functions already supported by the software but may be used to inform inputs or adjust results. All
+         external calculation methods must be fully documented, and original spreadsheets must be included in
+         the submittal for Program review.
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 34 of 52
+

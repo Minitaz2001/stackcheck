@@ -1,0 +1,41 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 75 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+ESPM Category ESPM Property Type BC Occupancy Group Suggested Property Type
+Public services*
+Courthouse A-3
+Fire Station B Hotel
+Library B
+Mailing Center/Post Office B
+Police Station B Hotel
+Prison/Incarceration I-3 Enclosed Mall
+Transportation Terminal/Station A-3
+Other - Public Services tbd
+Religious worship* Worship Facility A-3
+Retail
+Automobile [Vehicle] Dealership B
+Convenience Store with Gas Station M Convenience Store w/o Gas Station
+Convenience Store without Gas Station M
+Enclosed Mall M
+Lifestyle Center M
+Retail Store M
+Strip Mall M
+Wholesale Club/Supercenter M
+Other - Mall tbd
+Services
+Personal Services B
+Repair Services S-1, B
+Other - Services tbd
+Technology/science
+Data Center B
+Laboratory B
+Other - Technology/Science tbd
+Utility Utilities are not covered under LL97 - -
+Warehouse/storage
+Distribution Center S-1
+Non-Refrigerated Warehouse S-1
+Refrigerated Warehouse S-2
+Self-Storage Facility S-1
+

@@ -1,0 +1,35 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 96 of 141
+
+8. The chart below illustrates when a reserved BE deduction can be used based on the year that the deduction was generated.
+    Darker hatch indicates the larger “early action” negative coefficient:
+
+                 year in    2024 or                     year in which Beneficial Electrification savings can be applied
+                  which     earlier              2024 2025 2026 2027 2028 2029 2030 to 2034 2035 2036
+               qualifying    2025
+               equipment                                                                                                                                ← any 6 years
+                  is first   2026
+                installed    2027                                                                                                                       ← any 5 years
+                                                                                                                                                        ← any 4 years
+                             2028                                                                                                                       ← any 3 years
+                                                                                                                                                        ← any 2 years
+                             2029                                                                                                                       ← any 1 year
+
+                        ▪ Because emissions limits become more stringent starting in CY2030 with the second reporting period (2030-
+                            34), it may be most effective to wait until the second reporting period to deploy reserved deductions. This is
+                            especially true for deductions accrued before 2027, which as previously noted are twice as large as
+                            deductions accrued from 2027-29. For example, if a building installed BE equipment in 2023, one way to
+                            optimize deployment of the six years of double deductions might be to use the 2024 deduction in 2030, the
+                            2025 deduction in 2031, the 2026 deduction in 2032, the 2027 deduction in 2033, the 2028 deduction in 2034,
+                            and the 2029 deduction in 2035.
+
+9. There are two approved methods of separating out electricity use attributable to qualified BE equipment, as noted in 1
+    RCNY §103-14(d)(4)(iii): deemed and metered.
+
+               a. Deemed is a term that comes from energy contracts, where it describes an estimated rate that is used in the
+                   absence of fixed rate agreements. For LL97 BE purposes, the deemed electric use methodology produces a rigorous
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

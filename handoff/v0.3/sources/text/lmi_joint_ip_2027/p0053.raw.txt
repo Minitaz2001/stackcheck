@@ -1,0 +1,36 @@
+52
+eligibility determination at the building level and based on the proposed technology. AMEEP-E includes
+the following requirements:66
+• The customer must be an existing affordable multifamily building and have an active Con Edison
+electric account;
+• The customer may not use end-use incentive funding from NYSERDA;
+• The customer must comply with any/all existing State or City regulations or rules that instruct
+landlords/building owners and/or their operators to pay for the cost of tenant heat;
+• The customer must install full-load heat pumps for heating and heat pump water heaters;
+• The customer must install attic cavity insulation and/or additional weatherization measures if such
+measures are not already present in the building;
+• The customer must decommission the existing fossil fuel heating system; and
+• The customer may not use incentives for common area projects only.
+3.3.8.1. Phased Electrification
+As specified in the LMI Order, Phased Electrification projects that do not meet 100 percent of the
+building’s heating load are eligible for incentives and may be treated as Strategic measures. Projects that
+do not electrify an entire building are treated as Phased if they meet the following conditions:
+• Include new equipment that uses electricity and one or more of the following sources of heat:
+geothermal heat exchanger, air-source heat pump, or recovered waste heat;
+• Permanently reduce fossil fuel or district steam use for space, water, or process heating; and
+• Projects that may permanently reduce fuel or district steam use, together “legacy systems,” either by
+disabling or disconnecting the heating equipment or system, or through the application of controls.
+A sample list of project types that do not electrify each of a building’s heating needs but which the
+Company considers Phased and Strategic include:
+• Projects that electrify a specific area (e.g., floor, wing);
+• Projects that electrify a specific system (e.g., space heating, domestic hot water (DHW) or ventilation
+only);
+• Heat recovery systems;
+• Buildings with hydronic internal distribution systems for space heating that electrify a central legacy
+heating plant in stages (as a result, there will likely be heat pumps working to heat the hydronic loop
+alongside legacy fossil equipment);
+• Ground-source heat pump projects that connect separate spaces to a shared bore field in stages; and
+• Projects that electrify less than 100 percent of a building’s domestic hot water heating load with a
+central plant.
+66 The AMEEP Manual will detail specific installation and technical requirements.
+

@@ -1,0 +1,46 @@
+of such advisory board shall be appointed by the mayor or the mayor’s designee, and 8 of the
+members of such advisory board shall be appointed by the speaker of the council. The mayor shall
+appoint one architect, one operating engineer, one building owner or manager, one public utility
+industry representative, one environmental justice representative, one business sector
+representative, one residential tenant representative, and one environmental advocacy
+organization representative. The speaker shall appoint one architect, one stationary engineer, one
+construction trades representative, one green energy industry representative, one residential
+tenant representative, one environmental justice organization representative, one environmental
+advocacy representative and one not for profit organization representative. The director of such
+office, or the designee of such director, shall serve as chairperson of the advisory board. The
+advisory board may convene in working groups. Such working groups may include individuals not
+on such advisory board to address the recommendations required by this article. The mayor shall
+invite the appropriate federal, state and local agencies and authorities to participate, including
+but not limited to the New York state energy research and development authority. Such advisory
+board shall convene a working group on hospitals that shall be composed of engineers, architects,
+and hospital industry representatives.
+
+§ 28-320.3 Building emissions limits. Except as otherwise provided in this article, or otherwise
+provided by rule, on and after January 1, 2024 a covered building shall not have annual building
+emissions higher than the annual building emissions limit for such building as determined in
+accordance with this section based on the occupancy group of the building.
+
+§ 28-320.3.1 Annual building emissions limits 2024-2029. For calendar years 2024 through
+2029 the annual building emissions limits for covered buildings shall be calculated pursuant to
+items 1 through 10 of this section. For the purposes of such calculation the department shall
+provide a method for converting categories of uses under the United States environmental
+protection agency Portfolio Manager tool to the equivalent uses and occupancy groups set forth in
+this section. For a covered building with spaces classified in more than one occupancy group, the
+annual building emissions limit shall be the sum of the calculated values from items 1 through 10
+of this paragraph, as applicable for each space.
+
+    1. For spaces classified as occupancy group A: multiply the building emissions intensity limit
+         of 0.01074 tCO2e/sf by the corresponding gross floor area (sf);
+
+    2. For spaces classified as occupancy group B other than as described in item 6: multiply the
+         building emissions intensity limit of 0.00846 tCO2e/sf by the corresponding gross floor
+         area (sf);
+
+    3. For spaces classified as occupancy groups E and I-4: multiply the building emissions
+         intensity limit of 0.00758 tCO2e/sf by the corresponding gross floor area (sf);
+
+    4. For spaces classified as occupancy group I-1: multiply the building emissions intensity
+         limit of 0.01138 tCO2e/sf by the corresponding gross floor area (sf);
+
+                                                               9
+

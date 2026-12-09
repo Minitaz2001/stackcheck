@@ -1,0 +1,51 @@
+Equipment              initial deployment efforts necessary to begin work.
+Material
+                       Expenses related to the purchase or rental of equipment specifically required
+Labor                  for the execution of the project are eligible, provided the equipment is used
+                       directly in support of the approved scope of work.
+Decommissioning and /  Costs for materials that are installed or consumed as part of the project scope
+or Demolition          are eligible. This includes items permanently incorporated into the project or
+Load Calculations      necessary for its completion.
+Design                 Direct labor costs for personnel performing work within the approved scope of
+                       the project are eligible. This includes installation, testing, commissioning, and
+                       other hands-on activities necessary to complete the project. In-house labor
+                       costs are excluded.
+                       Costs associated with the safe removal, disconnection, and disposal of
+                       existing equipment that is being replaced as part of the approved project
+                       scope are eligible. This includes activities necessary to ensure compliance
+                       with environmental and safety regulations.
+                       For Building Electrification projects only. Costs associated with the
+                       development of load sizing calculations per ASHRAE 183 or Manual J/N.
+                       These are typically associated with Heat Pump Electrification Projects
+                       For Building Electrification projects only. Limited design costs directly related
+                       to equipment sizing and load calculations may be eligible if expressly approved
+                       by the applicable Utility. Conceptual, feasibility, or redesign costs.
+
+Table 14: Ineligible Project Costs
+
+Ineligible Costs                    Description
+
+Permit                Permit Costs: Fees and expenses associated with obtaining permits from
+                      regulatory bodies are excluded as they are administrative in nature.
+Project               Any costs related to overall program oversight, coordination, or general
+Management            management. These are classified as administrative costs and are not eligible.
+
+Warranty              Expenses incurred for warranties on equipment or services are excluded.
+
+Separate Training     Costs for training sessions are not an integral part of startup testing or
+In-House Labor        commissioning. General training activities are excluded.
+Shipping and Freight  Internal labor costs (e.g., salaried staff performing work outside of contracted
+Taxes                 services) are not eligible.
+Shop Drawing          Shipping and Freight: Costs associated with transporting materials or equipment
+Spare Parts           to the site are not eligible unless explicitly included in the approved scope.
+                      Taxes: Sales tax, use tax, and other tax-related charges are not eligible for
+                      reimbursement.
+                      Costs associated with the creation of detailed shop drawings required for
+                      fabrication or assembly of project components are not eligible.
+                      Costs for spare or replacement parts not directly installed as part of the approved
+                      project scope are not eligible.
+
+            Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                                           Page 37 of 52
+

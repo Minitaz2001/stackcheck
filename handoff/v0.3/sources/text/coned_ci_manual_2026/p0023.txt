@@ -1,0 +1,57 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+
+           o Other applications (i.e. Chilled Water, Process Systems, etc.) may be eligible for custom
+                incentives
+
+• Linear pipe insulation projects where insulation is installed on pipes up to 8” pipe diameter will receive
+    the incentive rates indicated in this section. Larger pipe diameter must be submitted as custom analysis
+
+• Pipes that have undergone an asbestos abatement in the past 12 months aren’t eligible for incentives
+
+• Submit pictures of boiler(s) and associated nameplate(s) ratings. For dual-fuel boilers, you must indicate
+    the percentage of time the boiler runs on gas provided by Con Edison.
+
+• Insulation must be installed in accordance with the NYCECC or NYSECC as applicable, based on pipe
+    diameter.
+
+• All pipe insulation projects must be submitted using Con Edison’s Survey template, available on our
+    website. The survey template also accepts inputs for pipe diameters greater than 8” up to 16”
+
+ Measure          Service Type               Eligibility Criteria           Incentive   Unit
+                                    Bare pipe with diameter up to 2"
+Linear Pipe       Steam and Hot                                                     $7
+ Insulation        Water Space   Bare pipe with diameter greater than
+                                                   2", up to 8”                         Per linear foot of
+                      Heating,
+                  Domestic Hot                                                  $10     piping.
+                  Water Heating
+                                 Bare pipe with diameter greater than               $2  Per Therm saved
+                          All                    8", up to 16”
+
+                            2.4.2 Telecommunication Switch Modernization
+
+Incentives are offered for modernization of telecommunication infrastructure by transitioning from of legacy
+copper networks to fiber optic cable and wireless switch technologies.
+
+                                       Measure                           Incentive        Unit
+                  Telecommunication Switch Modernization                   $0.15        Per kWh
+
+                  2.4.3 Waste Heat Recovery
+
+Systems that beneficially reuse waste heat for the purposes of providing space conditioning or domestic hot
+water heating in a building. Waste heat recovery technologies include but are not limited to heat recovery
+ventilators, and energy recovery ventilators, as well as other non-heat pump HVAC measures.
+
+                  Measure                                                Incentive      Unit
+
+                  Electric Measures                                      $0.56          Per kWh
+
+                  Gas Measures                                           $10            Per
+
+2026 Version 1.1                                                                                 Page 23 of 42
+
+                  Con Edison Commercial & Industrial Energy Efficiency and
+                                          Electrification Program
+
+                                        Commercial@coned.com
+
