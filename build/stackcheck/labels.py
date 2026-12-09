@@ -18,6 +18,7 @@ EVENTS = {  # private.events.<name> -> (step label, short ask)
     "coned_pre_inspection_complete": ("ConEd pre-inspection complete", "Date ConEd inspected existing conditions"),
     "coned_ntp_issued": ("ConEd Notice to Proceed", "Date ConEd issued the Notice to Proceed"),
     "coned_nws_agreement_signed": ("NWS bonus agreement signed", "Date the Jamaica NWS bonus agreement was signed"),
+    "mf_ntp_issued": ("ConEd multifamily Notice to Proceed", "Date ConEd issued the multifamily Notice to Proceed (installation clock starts)"),
     "coned_nws_pre_mv_complete": ("NWS pre-install measurement done", "Date NWS pre-installation measurement was completed or waived"),
     "equipment_install_start": ("Equipment installation starts", "Date installation of incentivised equipment begins"),
     "equipment_install_complete": ("Equipment installation complete", "Date every incentivised measure is installed and running"),
@@ -65,7 +66,31 @@ FIELDS = {
     "public.zones.mn_south_of_59th_centerline": "Manhattan, south of the 59th St centerline?",
     "public.zones.mn_south_of_96th_centerline": "Manhattan, south of the 96th St centerline?",
     "public.zones.icap_special_commercial_abatement_area": "In the ICAP special commercial abatement area?",
+    # multifamily (v0.3)
+    "private.multifamily.min_units_per_building": "Dwelling units in the smallest participating building",
+    "private.multifamily.affordable_proxy_documented": "Is the building regulated affordable (agreement, tax credit, Section 8 or similar)?",
+    "private.multifamily.hdfc_coop": "Is the building an HDFC co-op?",
+    "private.multifamily.rent_roll_share_units_le_80ami": "Share of units renting at or below 80% of area median income (from the rent roll)",
+    "private.multifamily.heating_fuel": "Main space-heating fuel today (gas, oil, steam, electric)",
+    "private.multifamily.applying_program": "Which multifamily program the job is filed under (MFEEP or AMEEP)",
+    "private.multifamily.dwelling_units_in_project": "Number of apartments in the project",
+    "private.multifamily.measures": "The multifamily measures in the scope",
+    "private.multifamily.ameep_pathway": "AMEEP route: individual measures, or the comprehensive points route?",
+    "private.multifamily.ee_approach": "Efficiency job type: prescriptive or custom?",
+    "private.multifamily.steam_distribution": "Does the building have steam heat distribution?",
+    "private.multifamily.electrification_scope": "What gets electrified: space heat, hot water, or both?",
+    "private.multifamily.be_approach": "Electrification job type: prescriptive or custom?",
+    "private.multifamily.ameepe_pathway": "AMEEP-E route: electrification only, or electrification plus 50 efficiency points?",
+    "private.multifamily.attic_insulation_present": "Does the attic or roof already have insulation?",
+    "private.multifamily.attic_insulation_installed": "Is attic insulation part of this job?",
+    "private.multifamily.attic_insulation_sqft": "Attic insulation area (sq ft)",
+    "private.multifamily.fossil_measures_included": "Does the scope include any gas or oil equipment?",
+    "private.multifamily.common_area_only": "Does the job serve common areas only (no apartments)?",
+    "private.multifamily.received_redi_or_ira_funding": "Has the project received REDI or IRA funding?",
 }
+
+MF_MEASURE = {"rate_id": "measure type", "quantity": "quantity (in the rate's unit)", "cost_usd": "installed cost"}
+_MF_ITEM = re.compile(r"^private\.multifamily\.measures\[(\d+)\]\.(\w+)$")
 
 MEASURE = {
     "rate_id": "measure type",
@@ -92,6 +117,9 @@ def label(path: str, describe=None) -> str:
             return EVENTS[ev][1]
     if path in FIELDS:
         return FIELDS[path]
+    m = _MF_ITEM.match(path)
+    if m:
+        return f"Multifamily measure {int(m.group(1)) + 1}: {MF_MEASURE.get(m.group(2), m.group(2).replace('_', ' '))}"
     m = _ITEM.match(path)
     if m:
         return f"Measure {int(m.group(1)) + 1}: {MEASURE.get(m.group(2), m.group(2).replace('_', ' '))}"

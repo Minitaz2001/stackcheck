@@ -31,6 +31,17 @@ LINES = [  # program dollar lines: the three rules STK-TOT-001 sums
     ("ConEd Jamaica NWS bonus", "CE-NWS-001"),
     ("NYSERDA FlexTech cost-share", "FT-PAY-001"),
 ]
+MF_LINES = [  # v0.3: the multifamily payouts STK-TOT-001 adds when the handoff has them
+    ("ConEd multifamily measures (MFEEP / AMEEP)", "MF-PAYP-001"),
+    ("ConEd AMEEP comprehensive (points tiers)", "MF-PAYC-001"),
+    ("ConEd AMEEP-E electrification", "MF-PAYE-001"),
+    ("ConEd MFEEP-E electrification", "MF-PAYM-001"),
+]
+MF_TRAP = "MF-TRAP-001"
+
+
+def line_defs(rules) -> list[tuple[str, str]]:
+    return [(lab, rid) for lab, rid in LINES + MF_LINES if rid in rules]
 EXPOSURE = ["LL97-PEN-001", "LL97-PEN-003", "LL97-PEN-002"]  # reported beside the stack, never netted (STK-INFO-001)
 DEADLINES = ["CE-WIN-001", "CE-TIME-001", "CE-NWS-004", "FT-WIN-001", "FT-TIME-001", "ICAP-WIN-001"]
 MODES = [("floor", "FLOOR"), ("planning", "CONSERVATIVE"), ("upside", "UPSIDE")]
@@ -218,11 +229,15 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
           "upside": res["upside"]}
     R = solver.rules
 
+    defs = line_defs(R)
     lines = []
-    for label, rid in LINES:
-        lines.append({"label": label, "rule": rid,
-                      "status": {m: by[m]["rules"][rid] for m, _ in MODES},
+    for label, rid in defs:
+        st = {m: by[m]["rules"][rid] for m, _ in MODES}
+        if rid.startswith("MF-") and set(st.values()) == {"FALSE"}:
+            continue  # a multifamily track this building can't use: nothing to show
+        lines.append({"label": label, "rule": rid, "status": st,
                       "usd": {m: dollars(by[m], rid) for m, _ in MODES}})
+    shown = [l["rule"] for l in lines]
     totals = {"floor": res["totals"]["floor"], "planning": res["totals"]["conservative"],
               "upside": res["totals"]["upside"]}
 
@@ -231,7 +246,7 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
 
     # what moves the floor: each missing input inherits the upside-minus-floor gap of every dollar line it holds
     gap = {rid: by["upside"]["payouts"].get(rid, Decimal(0)) * (by["upside"]["rules"][rid] == "TRUE")
-           - dollars(by["floor"], rid) for _, rid in LINES}
+           - dollars(by["floor"], rid) for _, rid in defs}
     paths: dict[str, dict] = {}
     for m, _ in MODES:
         for rid, ps in by[m]["missing_by_rule"].items():
@@ -239,7 +254,7 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
                 e = paths.setdefault(p, {"path": p, "gates": set(), "modes": set(), "usd": Decimal(0)})
                 e["gates"].add(rid)
                 e["modes"].add(m)
-    line_ids = [rid for _, rid in LINES]
+    line_ids = [rid for _, rid in defs]
     for e in paths.values():
         e["usd"] = sum((gap[r] for r in e["gates"] if r in gap), Decimal(0))
         e["holds"] = sorted(r for r in e["gates"] if r in line_ids)
@@ -290,7 +305,7 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
                                  "still to be learned could void this rule; the strict floor holds it at PENDING"})
 
     verdicts = []
-    for _, rid in LINES:
+    for rid in shown:
         verdicts.append({"rule": rid, "title": R[rid]["title"], "status": by["planning"]["rules"][rid],
                          "cite": cite_for(rid, R[rid], state), "flag": R[rid].get("determinism_flag")})
 
@@ -314,6 +329,9 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
         if P.get(rid) == "PENDING" and ((state.get("private") or {}).get("events") or {}).get(ev) is None:
             advice.append(f"Did you file before {deadline}? Enter `private.events.{ev}`; until then this counts $0 in "
                           "the planning stack (D11).")
+    if P.get("MF-TIME-001") == "FALSE" and any(P.get(r) == "PENDING" for _, r in MF_LINES):
+        advice.append("Installed after ConEd's 2026-10-30 multifamily deadline: the fact sheet says incentives may be "
+                      "\"revised or reduced\", so the affected lines count $0 until ConEd confirms an amount (MF-TIME-001).")
     codes = {f["code"] for f in res["intake"]}
     if "MEASURE_COST_EXCEEDS_PROJECT_COST" in codes:
         advice.append("ConEd C&I + NWS are not shown as bounded by project cost until the measure costs fit inside it (D14).")
@@ -329,8 +347,14 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
     except Exception:
         tpc = None
     floor_only = sorted(set(by["floor"]["missing_inputs"]) - set(by["planning"]["missing_inputs"]))
+    mf_trap = None
+    if MF_TRAP in R:
+        o = by["planning"]["outputs"]
+        mf_trap = {"status": P.get(MF_TRAP), "forfeited": o.get(f"{MF_TRAP}.forfeited_usd"),
+                   "ameep": o.get(f"{MF_TRAP}.ameep_usd"), "mfeep": o.get(f"{MF_TRAP}.mfeep_usd")}
     return {
         "advice": advice,
+        "mf_trap": mf_trap,
         "project": {"total_project_cost_usd": tpc,
                     "sector_for_flextech": (priv.get("building") or {}).get("sector_for_flextech")},
         "floor_only_missing": floor_only,
@@ -490,16 +514,17 @@ def explain_sections(t: dict) -> list[dict]:
 
 CONTRACTOR_COLS = ["Secured Today", "Expected (If Sequenced)", "Upside Potential"]  # floor, planning, upside
 CE_LINES = ("CE-PAY-001", "CE-NWS-001")  # paid against the installed work; FlexTech pays for a study, not the install
+INSTALL_LINES = CE_LINES + tuple(r for _, r in MF_LINES)  # every ConEd line paid against the installed work
 LL97_2030 = "LL97-PEN-003"
 # chronological order of the project steps; it respects every sequence edge in the rules (a test checks this)
 SEQUENCE = ["flextech_application_complete", "flextech_po_issued", "flextech_study_work_start", "flextech_study_complete",
             "coned_application_submitted", "coned_piol_issued", "coned_piol_signed", "coned_pre_inspection_complete",
             "coned_nws_agreement_signed", "icap_preliminary_filed", "dob_first_permit_issued", "construction_start",
-            "icap_no_permit_letter_filed", "coned_ntp_issued", "coned_nws_pre_mv_complete", "equipment_install_start",
+            "icap_no_permit_letter_filed", "coned_ntp_issued", "mf_ntp_issued", "coned_nws_pre_mv_complete", "equipment_install_start",
             "equipment_install_complete", "coned_completion_submitted", "icap_final_filed"]
 SHORT = {"coned_application_submitted": "ConEd application", "coned_piol_issued": "offer letter",
          "coned_piol_signed": "signed offer letter", "coned_pre_inspection_complete": "pre-inspection",
-         "coned_ntp_issued": "NTP", "coned_nws_pre_mv_complete": "NWS pre-measurement",
+         "coned_ntp_issued": "NTP", "mf_ntp_issued": "multifamily NTP", "coned_nws_pre_mv_complete": "NWS pre-measurement",
          "flextech_application_complete": "FlexTech application", "flextech_study_work_start": "study start",
          "equipment_install_start": "install start", "equipment_install_complete": "install completion",
          "coned_completion_submitted": "completion filing", "icap_preliminary_filed": "ICAP preliminary filing",
@@ -542,7 +567,8 @@ def _sequence_hold(a: dict) -> list[str] | None:
     if not held:
         return None
     prefixes = tuple(p for r, ps in (("FT-PAY-001", ("flextech_",)), ("CE-PAY-001", ("coned_", "equipment_")),
-                                     ("CE-NWS-001", ("coned_", "equipment_"))) if r in held for p in ps)
+                                     ("CE-NWS-001", ("coned_", "equipment_")))
+                     + tuple((r, ("mf_", "equipment_")) for _, r in MF_LINES) if r in held for p in ps)
     fo = [p for p in a["floor_only_missing"] if not p.startswith(("private.events.icap", "private.events.dob",
                                                                   "private.events.construction", "private.events.ll97"))]
     if not fo or not all(p.startswith("private.events.") for p in fo):
@@ -573,6 +599,13 @@ def _c_usd(line, m):
     return "—"
 
 
+def _trap_usd(a: dict, t: dict) -> str:
+    mt = a.get("mf_trap")
+    if t["rule"] != MF_TRAP or not mt or not isinstance(mt["forfeited"], Decimal) or mt["forfeited"] <= 0:
+        return ""
+    return f" — forfeits {money(mt['forfeited'])} on this scope"
+
+
 def _plain(text: str, describe=None) -> str:
     from . import labels as L
     return re.sub(r"`((?:private|public)\.[^`]+)`", lambda m: "“" + L.label(m.group(1), describe) + "”", text)
@@ -595,18 +628,20 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
 
     T = a["totals"]
     by = {l["rule"]: l for l in a["lines"]}
-    ce = {m: sum((by[r]["usd"][m] for r in CE_LINES if by[r]["status"][m] == "TRUE"), Decimal(0)) for m, _ in MODES}
+    inst = [r for r in INSTALL_LINES if r in by]
+    ce = {m: sum((by[r]["usd"][m] for r in inst if by[r]["status"][m] == "TRUE"), Decimal(0)) for m, _ in MODES}
+    ids = " + ".join(inst)
     ft = by["FT-PAY-001"]
     l97 = next((e for e in a["exposure"] if e["rule"] == LL97_2030), None)
     l97_usd = l97["usd"] if l97 and l97["status"] == "TRUE" and isinstance(l97["usd"], Decimal) else None
     tpc = a["project"]["total_project_cost_usd"]
     if tpc is not None:
         rows = [["Gross project cost (this bid)", money(tpc)],
-                ["ConEd incentives, expected if sequenced (CE-PAY-001 + CE-NWS-001)", money(ce["planning"])],
-                ["ConEd incentives, upside (CE-PAY-001 + CE-NWS-001)", money(ce["upside"])],
-                ["**Net owner cost range (CE-PAY-001 + CE-NWS-001)**", f"**{money(tpc - ce['upside'])}" + (f" – {money(tpc - ce['planning'])}**"
+                [f"ConEd incentives, expected if sequenced ({ids})", money(ce["planning"])],
+                [f"ConEd incentives, upside ({ids})", money(ce["upside"])],
+                [f"**Net owner cost range ({ids})**", f"**{money(tpc - ce['upside'])}" + (f" – {money(tpc - ce['planning'])}**"
                                                 if ce["upside"] != ce["planning"] else "**")],
-                ["Net owner cost on today's secured incentives only (CE-PAY-001 + CE-NWS-001, floor)", money(tpc - ce["floor"])]]
+                [f"Net owner cost on today's secured incentives only ({ids}, floor)", money(tpc - ce["floor"])]]
         if ft["status"]["planning"] == "TRUE" or ft["status"]["upside"] == "TRUE":
             rows.append(["NYSERDA FlexTech study cost-share, expected (FT-PAY-001) — offsets the energy study, not the install",
                          _c_usd(ft, "planning")])
@@ -625,12 +660,16 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
         short = [SHORT.get(e, L.step(e).lower()) for e in hold]
         p.append(f"**Pre-start bid: $0 locked until the {_and(short)} {'is' if len(short) == 1 else 'are'} dated; "
                  f"{money(T['planning'])}–{money(T['upside'])} available by following the sequence on page 2.**")
+    mt = a.get("mf_trap")
+    if mt and mt["status"] == "TRUE" and isinstance(mt["forfeited"], Decimal) and mt["forfeited"] > 0:
+        p.append(f"**Filed as market-rate MFEEP, this scope forfeits {money(mt['forfeited'])}: {money(mt['ameep'])} "
+                 f"under AMEEP vs {money(mt['mfeep'])} under MFEEP ({MF_TRAP}). File under AMEEP.**")
     if tpc is None and l97_usd is not None:
         p.append(f"2030 LL97 annual fine at current energy use ({LL97_2030}): {money(l97_usd)} / yr — beside the stack, never netted.")
     S.append({"h": "Incentives", "p": p, "table": {"cols": ["program"] + CONTRACTOR_COLS, "rows": rows}})
 
     conds = [_plain(x, describe) for x in a.get("advice", [])]
-    names = {rid: lab for lab, rid in LINES}
+    names = {rid: lab for lab, rid in LINES + MF_LINES}
     seen = set()
     for w in a["why"]:
         if w["rule"] in names and w["mode"] == "upside" and (w["rule"], w["name"]) not in seen:
@@ -678,7 +717,7 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
     if a["traps"]:
         tr = sorted(a["traps"], key=lambda t: (t["status"] != "TRUE", t["rule"]))[:4]
         S.append({"h": "Traps on this building",
-                  "table": {"cols": ["trap", "rule"], "rows": [[clip(_untrap(t["title"]), 120), t["rule"]]
+                  "table": {"cols": ["trap", "rule"], "rows": [[clip(_untrap(t["title"]), 120) + _trap_usd(a, t), t["rule"]]
                                                               for t in tr]}})
 
     S.append({"h": "Sources",
