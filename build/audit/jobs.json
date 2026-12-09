@@ -1,0 +1,1658 @@
+[
+ {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "185000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "185000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "69000.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "69000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "300000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "300000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "160000.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "160000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "65000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "65000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "1012750050",
+  "address": "295 MADISON AVENUE",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "15500.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "15500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "1011660020",
+  "address": "2121 BROADWAY",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "185000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "185000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "1011660020",
+  "address": "2121 BROADWAY",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "69000.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "69000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "1011660020",
+  "address": "2121 BROADWAY",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "300000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "300000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "1011660020",
+  "address": "2121 BROADWAY",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "160000.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "160000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "1011660020",
+  "address": "2121 BROADWAY",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "65000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "65000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "1011660020",
+  "address": "2121 BROADWAY",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "15500.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "15500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "1014840014",
+  "address": "521 EAST 72 STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "30000.00"
+  },
+  "clean": {
+   "floor": "30000.00",
+   "planning": "30000.00",
+   "upside": "30000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1014840014",
+  "address": "521 EAST 72 STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "15000.00"
+  },
+  "clean": {
+   "floor": "15000.00",
+   "planning": "15000.00",
+   "upside": "15000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1014840014",
+  "address": "521 EAST 72 STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "40000.00"
+  },
+  "clean": {
+   "floor": "40000.00",
+   "planning": "40000.00",
+   "upside": "40000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1014840014",
+  "address": "521 EAST 72 STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "25000.00"
+  },
+  "clean": {
+   "floor": "25000.00",
+   "planning": "25000.00",
+   "upside": "25000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1014840014",
+  "address": "521 EAST 72 STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "20000.00"
+  },
+  "clean": {
+   "floor": "20000.00",
+   "planning": "20000.00",
+   "upside": "20000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1014840014",
+  "address": "521 EAST 72 STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "12500.00"
+  },
+  "clean": {
+   "floor": "12500.00",
+   "planning": "12500.00",
+   "upside": "12500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "30000.00"
+  },
+  "clean": {
+   "floor": "30000.00",
+   "planning": "30000.00",
+   "upside": "30000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:flextech_study_work_start": "30000.00",
+   "early:equipment_install_start": "0.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "15000.00"
+  },
+  "clean": {
+   "floor": "15000.00",
+   "planning": "15000.00",
+   "upside": "15000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:flextech_study_work_start": "15000.00",
+   "early:equipment_install_start": "0.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "40000.00"
+  },
+  "clean": {
+   "floor": "40000.00",
+   "planning": "40000.00",
+   "upside": "40000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:flextech_study_work_start": "40000.00",
+   "early:equipment_install_start": "0.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "25000.00"
+  },
+  "clean": {
+   "floor": "25000.00",
+   "planning": "25000.00",
+   "upside": "25000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:flextech_study_work_start": "25000.00",
+   "early:equipment_install_start": "0.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "20000.00"
+  },
+  "clean": {
+   "floor": "20000.00",
+   "planning": "20000.00",
+   "upside": "20000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:flextech_study_work_start": "20000.00",
+   "early:equipment_install_start": "0.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "12500.00"
+  },
+  "clean": {
+   "floor": "12500.00",
+   "planning": "12500.00",
+   "upside": "12500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:flextech_study_work_start": "12500.00",
+   "early:equipment_install_start": "0.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "1002030002",
+  "address": "38 ELIZABETH STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "185000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "185000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "1002030002",
+  "address": "38 ELIZABETH STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "69000.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "69000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "1002030002",
+  "address": "38 ELIZABETH STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "300000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "300000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "1002030002",
+  "address": "38 ELIZABETH STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "160000.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "160000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "1002030002",
+  "address": "38 ELIZABETH STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "65000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "65000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "1002030002",
+  "address": "38 ELIZABETH STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "15500.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "15500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "4097580041",
+  "address": "89-30 161 STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "185000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "185000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "4097580041",
+  "address": "89-30 161 STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "69000.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "69000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "4097580041",
+  "address": "89-30 161 STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "300000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "300000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "4097580041",
+  "address": "89-30 161 STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "160000.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "160000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "4097580041",
+  "address": "89-30 161 STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "65000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "65000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "4097580041",
+  "address": "89-30 161 STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "15500.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "15500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "4101150045",
+  "address": "156-25 LIBERTY AVENUE",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "200000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "200000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "4101150045",
+  "address": "156-25 LIBERTY AVENUE",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "76500.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "76500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "4101150045",
+  "address": "156-25 LIBERTY AVENUE",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "320000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "320000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "4101150045",
+  "address": "156-25 LIBERTY AVENUE",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "172500.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "172500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "4101150045",
+  "address": "156-25 LIBERTY AVENUE",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "75000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "75000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "4101150045",
+  "address": "156-25 LIBERTY AVENUE",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "21750.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "21750.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "4003310008",
+  "address": "3541-49 11 STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "200000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "200000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "4003310008",
+  "address": "3541-49 11 STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "76500.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "76500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "4003310008",
+  "address": "3541-49 11 STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "320000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "320000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "4003310008",
+  "address": "3541-49 11 STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "172500.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "172500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "4003310008",
+  "address": "3541-49 11 STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "75000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "75000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "4003310008",
+  "address": "3541-49 11 STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "21750.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "21750.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "3059510008",
+  "address": "7601 4 AVENUE",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "185000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "185000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "3059510008",
+  "address": "7601 4 AVENUE",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "69000.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "69000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "3059510008",
+  "address": "7601 4 AVENUE",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "300000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "300000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "3059510008",
+  "address": "7601 4 AVENUE",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "160000.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "160000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "3059510008",
+  "address": "7601 4 AVENUE",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "65000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "65000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "3059510008",
+  "address": "7601 4 AVENUE",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "15500.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "15500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "3011370019",
+  "address": "594 DEAN STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "185000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "185000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "3011370019",
+  "address": "594 DEAN STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "69000.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "69000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "3011370019",
+  "address": "594 DEAN STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "300000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "300000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "3011370019",
+  "address": "594 DEAN STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "160000.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "160000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "3011370019",
+  "address": "594 DEAN STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "65000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "65000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "3011370019",
+  "address": "594 DEAN STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "15500.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "15500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "2027740152",
+  "address": "310 TIFFANY STREET",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "200000.00"
+  },
+  "clean": {
+   "floor": "185000.00",
+   "planning": "185000.00",
+   "upside": "200000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "155000.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "155000.00"
+  }
+ },
+ {
+  "bbl": "2027740152",
+  "address": "310 TIFFANY STREET",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "76500.00"
+  },
+  "clean": {
+   "floor": "69000.00",
+   "planning": "69000.00",
+   "upside": "76500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "54000.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "54000.00"
+  }
+ },
+ {
+  "bbl": "2027740152",
+  "address": "310 TIFFANY STREET",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "320000.00"
+  },
+  "clean": {
+   "floor": "300000.00",
+   "planning": "300000.00",
+   "upside": "320000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "260000.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "260000.00"
+  }
+ },
+ {
+  "bbl": "2027740152",
+  "address": "310 TIFFANY STREET",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "172500.00"
+  },
+  "clean": {
+   "floor": "160000.00",
+   "planning": "160000.00",
+   "upside": "172500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "135000.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "135000.00"
+  }
+ },
+ {
+  "bbl": "2027740152",
+  "address": "310 TIFFANY STREET",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "75000.00"
+  },
+  "clean": {
+   "floor": "65000.00",
+   "planning": "65000.00",
+   "upside": "75000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "45000.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "45000.00"
+  }
+ },
+ {
+  "bbl": "2027740152",
+  "address": "310 TIFFANY STREET",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "21750.00"
+  },
+  "clean": {
+   "floor": "15500.00",
+   "planning": "15500.00",
+   "upside": "21750.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "3000.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "3000.00"
+  }
+ },
+ {
+  "bbl": "2033530005",
+  "address": "3119 WEBSTER AVENUE",
+  "arch": "A1 BAS+VFD office",
+  "brochure": "198500.00",
+  "bid": {
+   "floor": "0",
+   "planning": "30000.00",
+   "upside": "30000.00"
+  },
+  "clean": {
+   "floor": "30000.00",
+   "planning": "30000.00",
+   "upside": "30000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "30000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "2033530005",
+  "address": "3119 WEBSTER AVENUE",
+  "arch": "A2 gas controls",
+  "brochure": "77100.0",
+  "bid": {
+   "floor": "0",
+   "planning": "15000.00",
+   "upside": "15000.00"
+  },
+  "clean": {
+   "floor": "15000.00",
+   "planning": "15000.00",
+   "upside": "15000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "15000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "2033530005",
+  "address": "3119 WEBSTER AVENUE",
+  "arch": "A3 electrification",
+  "brochure": "300000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "40000.00",
+   "upside": "40000.00"
+  },
+  "clean": {
+   "floor": "40000.00",
+   "planning": "40000.00",
+   "upside": "40000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "40000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "2033530005",
+  "address": "3119 WEBSTER AVENUE",
+  "arch": "A4 steam envelope",
+  "brochure": "160000.0",
+  "bid": {
+   "floor": "0",
+   "planning": "25000.00",
+   "upside": "25000.00"
+  },
+  "clean": {
+   "floor": "25000.00",
+   "planning": "25000.00",
+   "upside": "25000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "25000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "2033530005",
+  "address": "3119 WEBSTER AVENUE",
+  "arch": "A5 mixed, one failed unit",
+  "brochure": "92800.00",
+  "bid": {
+   "floor": "0",
+   "planning": "20000.00",
+   "upside": "20000.00"
+  },
+  "clean": {
+   "floor": "20000.00",
+   "planning": "20000.00",
+   "upside": "20000.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "20000.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ },
+ {
+  "bbl": "2033530005",
+  "address": "3119 WEBSTER AVENUE",
+  "arch": "A6 small account",
+  "brochure": "26900.00",
+  "bid": {
+   "floor": "0",
+   "planning": "12500.00",
+   "upside": "12500.00"
+  },
+  "clean": {
+   "floor": "12500.00",
+   "planning": "12500.00",
+   "upside": "12500.00"
+  },
+  "violated_in_clean": [],
+  "mistakes": {
+   "early:equipment_install_start": "0.00",
+   "early:flextech_study_work_start": "12500.00",
+   "early:dob_first_permit_issued": "0.00",
+   "late:completion_after_oct15": "0.00"
+  }
+ }
+]
