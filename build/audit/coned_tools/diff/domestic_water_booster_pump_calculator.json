@@ -1,0 +1,561 @@
+{
+ "calc": "Domestic Water Booster Pump Calculator",
+ "old": {
+  "file": "domestic-water-booster-pump-tool.xlsx",
+  "sha256": "cc3a912b6fdf4212f99a961c21b892651345de8e8be777719d83fe9cfe20165e"
+ },
+ "new": {
+  "file": "domestic-water-booster-pump-calculator-v27.xlsx",
+  "sha256": "8f48a681f02daddc78545f8eb8ef469d7a6d661bac254b3f96755ee331328ea7"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "formula",
+   "sheet_old": "Booster Pump Tool",
+   "sheet_new": "Booster Pump Tool",
+   "cells": [
+    "L9"
+   ],
+   "n_cells": 1,
+   "first": "L9",
+   "old": {
+    "value": null,
+    "formula": "=IF(L7=0,0,IF($C$8=Picklists!$M$3,MIN($L$7*M9,$C$23*0.5)*$C$24,IF($C$8=Picklists!$M$4,MIN($L$7*INDEX(Table5[Incentive Rate (dollars/kWh)],MATCH(PA,MFProjectAttributes,0)),INDEX(Table5[Incentive capping],MATCH(PA,MFProjectAttributes,0))*Project_Total_Cost),\"\")))",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(L7=0,0,IF($C$8=Picklists!$M$3,MIN($L$7*M9,$C$23*0.5,2500000)*$C$24,IF($C$8=Picklists!$M$4,MIN($L$7*INDEX(Table5[Incentive Rate (dollars/kWh)],MATCH(PA,MFProjectAttributes,0)),INDEX(Table5[Incentive capping],MATCH(PA,MFProjectAttributes,0))*Project_Total_Cost),\"\")))",
+    "cached": 0
+   },
+   "labels_old": [
+    "Estimated Incentives",
+    null
+   ],
+   "labels_new": [
+    "Estimated Incentives",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Booster Pump Tool",
+   "sheet_new": "Booster Pump Tool",
+   "cells": [
+    "M9"
+   ],
+   "n_cells": 1,
+   "first": "M9",
+   "old": {
+    "value": null,
+    "formula": "=IF(ISBLANK($C$7),0,IF(AND($C$7>=Picklists!$M$8,$C$7<=Picklists!$M$9),0.45,0.35))",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(C7=DATE(2027,1,1),0.45,IF(ISBLANK($C$7),0,IF(AND($C$7>=Picklists!$M$8,$C$7<=Picklists!$M$9),0.45,0.35)))",
+    "cached": 0
+   },
+   "labels_old": [
+    "Estimated Incentives",
+    null
+   ],
+   "labels_new": [
+    "Estimated Incentives",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Booster Pump Tool",
+   "sheet_new": null,
+   "cells": [
+    "C8"
+   ],
+   "n_cells": 1,
+   "first": "C8",
+   "old": {
+    "value": "C&I",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Program Name*",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Booster Pump Tool",
+   "sheet_new": "Booster Pump Tool",
+   "cells": [
+    "C45"
+   ],
+   "n_cells": 1,
+   "first": "C45",
+   "old": {
+    "value": 26,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 27,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    "Baseline"
+   ],
+   "labels_new": [
+    "Tool version",
+    "Baseline"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Booster Pump Tool",
+   "sheet_new": "Booster Pump Tool",
+   "cells": [
+    "C46"
+   ],
+   "n_cells": 1,
+   "first": "C46",
+   "old": {
+    "value": 45999,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46303,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    "Baseline"
+   ],
+   "labels_new": [
+    "Tool version date",
+    "Baseline"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "A5"
+   ],
+   "n_cells": 1,
+   "first": "A5",
+   "old": null,
+   "new": {
+    "value": "Domestic Water Booster Pump Calculator",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Domestic Water Booster Pump Calculator"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "B5"
+   ],
+   "n_cells": 1,
+   "first": "B5",
+   "old": null,
+   "new": {
+    "value": "AMEEP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Domestic Water Booster Pump Calculator",
+    "AMEEP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "C5"
+   ],
+   "n_cells": 1,
+   "first": "C5",
+   "old": null,
+   "new": {
+    "value": "Pre-TSS",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "AMEEP",
+    "Pre-TSS"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "D5"
+   ],
+   "n_cells": 1,
+   "first": "D5",
+   "old": null,
+   "new": {
+    "value": "Amma",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Pre-TSS",
+    "Amma"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "E5"
+   ],
+   "n_cells": 1,
+   "first": "E5",
+   "old": null,
+   "new": {
+    "value": "N/A",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma",
+    "Lanzy"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "F5"
+   ],
+   "n_cells": 1,
+   "first": "F5",
+   "old": null,
+   "new": {
+    "value": 25.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "N/A",
+    "Most Recent Version"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "G5"
+   ],
+   "n_cells": 1,
+   "first": "G5",
+   "old": null,
+   "new": {
+    "value": 46028,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "N/A",
+    "TBD"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "H5"
+   ],
+   "n_cells": 1,
+   "first": "H5",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "N/A",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "I5"
+   ],
+   "n_cells": 1,
+   "first": "I5",
+   "old": null,
+   "new": {
+    "value": "Only cosmetic changes were needed for 2026",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Completed all of the notes from the TSS Development Tool Tracker from Alyki and Lanzy"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "A6"
+   ],
+   "n_cells": 1,
+   "first": "A6",
+   "old": null,
+   "new": {
+    "value": "Domestic Water Booster Pump Calculator",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Domestic Water Booster Pump Calculator"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "B6"
+   ],
+   "n_cells": 1,
+   "first": "B6",
+   "old": null,
+   "new": {
+    "value": "MF/C&I/SMB",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Domestic Water Booster Pump Calculator",
+    "AMEEP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "C6"
+   ],
+   "n_cells": 1,
+   "first": "C6",
+   "old": null,
+   "new": {
+    "value": "Pre-TSS",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "MF/C&I/SMB",
+    "Pre-TSS"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "D6"
+   ],
+   "n_cells": 1,
+   "first": "D6",
+   "old": null,
+   "new": {
+    "value": "Amma",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Pre-TSS",
+    "Amma"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "E6"
+   ],
+   "n_cells": 1,
+   "first": "E6",
+   "old": null,
+   "new": {
+    "value": "Erik",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma",
+    "N/A"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "F6"
+   ],
+   "n_cells": 1,
+   "first": "F6",
+   "old": null,
+   "new": {
+    "value": 27,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik",
+    "Most Recent Version"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "G6"
+   ],
+   "n_cells": 1,
+   "first": "G6",
+   "old": null,
+   "new": {
+    "value": 46303,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik",
+    "TBD"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "H6"
+   ],
+   "n_cells": 1,
+   "first": "H6",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "I6"
+   ],
+   "n_cells": 1,
+   "first": "I6",
+   "old": null,
+   "new": {
+    "value": "Only updates C&I Incentive Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Only cosmetic changes were needed for 2026"
+   ],
+   "flags": []
+  }
+ ]
+}

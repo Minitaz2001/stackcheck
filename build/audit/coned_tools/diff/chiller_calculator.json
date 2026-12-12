@@ -1,0 +1,614 @@
+{
+ "calc": "Chiller Calculator",
+ "old": {
+  "file": "chiller-calc.xlsx",
+  "sha256": "9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea"
+ },
+ "new": {
+  "file": "chiller-calculator-v27.xlsx",
+  "sha256": "92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [
+   "Incentive Rate"
+  ],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {
+   "Incentive Rate": 27
+  }
+ },
+ "changes": [
+  {
+   "kind": "formula",
+   "sheet_old": "Chiller_Inputs",
+   "sheet_new": "Chiller_Inputs",
+   "cells": [
+    "C6"
+   ],
+   "n_cells": 1,
+   "first": "C6",
+   "old": {
+    "value": null,
+    "formula": "=_xlfn.XLOOKUP(C5,'Picklists & Lookups'!$B$51:$B$53,'Picklists & Lookups'!$C$51:$C$53,\"-\")",
+    "cached": "-"
+   },
+   "new": {
+    "value": null,
+    "formula": "=_xlfn.XLOOKUP(C5,'Incentive Rate'!$B$2:$B$4,'Incentive Rate'!$C$2:$C$4,\"-\")",
+    "cached": "-"
+   },
+   "labels_old": [
+    "Incentive Rate ($/kWh)",
+    null
+   ],
+   "labels_new": [
+    "Incentive Rate ($/kWh)",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Chiller_Inputs",
+   "sheet_new": "Chiller_Inputs",
+   "cells": [
+    "C7"
+   ],
+   "n_cells": 1,
+   "first": "C7",
+   "old": {
+    "value": null,
+    "formula": "=_xlfn.XLOOKUP(C5,'Picklists & Lookups'!$B$51:$B$53,'Picklists & Lookups'!$G$51:$G$53,\"-\")",
+    "cached": "-"
+   },
+   "new": {
+    "value": null,
+    "formula": "=_xlfn.XLOOKUP(C5,'Incentive Rate'!$B$2:$B$4,'Incentive Rate'!$G$2:$G$4,\"-\")",
+    "cached": "-"
+   },
+   "labels_old": [
+    "Incentive Capping % of project cost",
+    null
+   ],
+   "labels_new": [
+    "Incentive Capping % of project cost",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Chiller_Inputs",
+   "sheet_new": "Chiller_Inputs",
+   "cells": [
+    "C48"
+   ],
+   "n_cells": 1,
+   "first": "C48",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(IF(OR($C$43=\"Eligible\",$C$43=\"Not Applicable\"),MIN($C$44*$C$6,$C$7*($C$23+$C$24),1000000),\"-\"),\"-\")",
+    "cached": "-"
+   },
+   "new": {
+    "value": "`",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Estimated Total Incentive",
+    null
+   ],
+   "labels_new": [
+    "Estimated Total Incentive",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "D50"
+   ],
+   "n_cells": 1,
+   "first": "D50",
+   "old": {
+    "value": "Unit",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Incentive Rate",
+    "GTE 600"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "F50"
+   ],
+   "n_cells": 1,
+   "first": "F50",
+   "old": {
+    "value": "Unit",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "NWS Bonus",
+    "FLV (kW/ton)"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "C51"
+   ],
+   "n_cells": 1,
+   "first": "C51",
+   "old": {
+    "value": 0.35,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Incentive Rate"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "G51"
+   ],
+   "n_cells": 1,
+   "first": "G51",
+   "old": {
+    "value": 0.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Incentive Capping % of project cost"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "C52"
+   ],
+   "n_cells": 1,
+   "first": "C52",
+   "old": {
+    "value": 0.35,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Incentive Rate"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "G52"
+   ],
+   "n_cells": 1,
+   "first": "G52",
+   "old": {
+    "value": 0.7,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Incentive Capping % of project cost"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "C53"
+   ],
+   "n_cells": 1,
+   "first": "C53",
+   "old": {
+    "value": 0.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Incentive Rate"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "G53"
+   ],
+   "n_cells": 1,
+   "first": "G53",
+   "old": {
+    "value": 0.85,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Incentive Capping % of project cost"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "A22"
+   ],
+   "n_cells": 1,
+   "first": "A22",
+   "old": {
+    "value": "Version 26.2",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Version 27.0",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "A23"
+   ],
+   "n_cells": 1,
+   "first": "A23",
+   "old": {
+    "value": "Date: 9/17/2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Date: 10/2/2026",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Version 26.2"
+   ],
+   "labels_new": [
+    null,
+    "Version 27.0"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "B50"
+   ],
+   "n_cells": 1,
+   "first": "B50",
+   "old": {
+    "value": "Program",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Variable Speed Chiller - Path B"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "C50"
+   ],
+   "n_cells": 1,
+   "first": "C50",
+   "old": {
+    "value": "Incentive Rate",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Program",
+    "Water-Cooled Chiller - Centrifugal"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "E50"
+   ],
+   "n_cells": 1,
+   "first": "E50",
+   "old": {
+    "value": "NWS Bonus",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Unit",
+    "EER_FL"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "G50"
+   ],
+   "n_cells": 1,
+   "first": "G50",
+   "old": {
+    "value": "Incentive Capping % of project cost",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Unit",
+    "EER_IPLV"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "B51",
+    "B52",
+    "B53"
+   ],
+   "n_cells": 3,
+   "first": "B51",
+   "old": {
+    "value": null,
+    "formula": "=I5",
+    "cached": "Commercial & Industrial"
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Program"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "D51"
+   ],
+   "n_cells": 1,
+   "first": "D51",
+   "old": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Unit"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "F51"
+   ],
+   "n_cells": 1,
+   "first": "F51",
+   "old": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kWh",
+    "Unit"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "D52"
+   ],
+   "n_cells": 1,
+   "first": "D52",
+   "old": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "kWh"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "F52"
+   ],
+   "n_cells": 1,
+   "first": "F52",
+   "old": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kWh",
+    "kW"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "D53"
+   ],
+   "n_cells": 1,
+   "first": "D53",
+   "old": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "kWh"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": null,
+   "cells": [
+    "F53"
+   ],
+   "n_cells": 1,
+   "first": "F53",
+   "old": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kWh",
+    "kW"
+   ],
+   "labels_new": null,
+   "flags": []
+  }
+ ]
+}

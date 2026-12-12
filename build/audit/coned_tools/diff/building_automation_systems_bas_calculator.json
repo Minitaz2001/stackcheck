@@ -1,0 +1,952 @@
+{
+ "calc": "Building Automation Systems (BAS) Calculator",
+ "old": {
+  "file": "prescriptive-bas-calculator.xlsx",
+  "sha256": "592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450"
+ },
+ "new": {
+  "file": "bas-calculator-v27.xlsx",
+  "sha256": "3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077"
+ },
+ "sheets": {
+  "renamed": {
+   "2026 Incentive Calc": "2027 Incentive Calc"
+  },
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "J2"
+   ],
+   "n_cells": 1,
+   "first": "J2",
+   "old": {
+    "value": "Capping Rules",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Capping % Cost",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Oil Incentive ($/MMBTU)",
+    null
+   ],
+   "labels_new": [
+    "Oil Incentive ($/MMBTU)",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "L2"
+   ],
+   "n_cells": 1,
+   "first": "L2",
+   "old": null,
+   "new": {
+    "value": "Notes",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Absolute Cap",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "D3"
+   ],
+   "n_cells": 1,
+   "first": "D3",
+   "old": {
+    "value": 0.35,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.45,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial & Industrial",
+    "Electric Incentive ($/kWh)"
+   ],
+   "labels_new": [
+    "Commercial & Industrial",
+    "Electric Incentive ($/kWh)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "E3"
+   ],
+   "n_cells": 1,
+   "first": "E3",
+   "old": {
+    "value": 5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 8,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial & Industrial",
+    "Gas Incentive ($/Therm)"
+   ],
+   "labels_new": [
+    "Commercial & Industrial",
+    "Gas Incentive ($/Therm)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "F3"
+   ],
+   "n_cells": 1,
+   "first": "F3",
+   "old": {
+    "value": 80,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 100,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial & Industrial",
+    "Steam Incentive ($/Mlb)"
+   ],
+   "labels_new": [
+    "Commercial & Industrial",
+    "Steam Incentive ($/Mlb)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "K3"
+   ],
+   "n_cells": 1,
+   "first": "K3",
+   "old": {
+    "value": "Using 2026 BAS Incentive Rates from C&I program manual",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2500000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Notes"
+   ],
+   "labels_new": [
+    "-",
+    "Absolute Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "K4"
+   ],
+   "n_cells": 1,
+   "first": "K4",
+   "old": {
+    "value": "Using 2026 MF Incentive Rate Announcement email",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1000000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Using 2026 BAS Incentive Rates from C&I program manual"
+   ],
+   "labels_new": [
+    "-",
+    "Absolute Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "L4"
+   ],
+   "n_cells": 1,
+   "first": "L4",
+   "old": null,
+   "new": {
+    "value": "Using 2026 MF Incentive Rate Announcement email",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Using 2027 BAS Incentive Rates and capping from C&I Program Email"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "K5"
+   ],
+   "n_cells": 1,
+   "first": "K5",
+   "old": {
+    "value": "Using 2026 MF Incentive Rate Announcement email",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1000000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Using 2026 MF Incentive Rate Announcement email"
+   ],
+   "labels_new": [
+    "-",
+    "Absolute Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "L5"
+   ],
+   "n_cells": 1,
+   "first": "L5",
+   "old": null,
+   "new": {
+    "value": "Using 2026 MF Incentive Rate Announcement email",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Using 2026 MF Incentive Rate Announcement email"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "K6"
+   ],
+   "n_cells": 1,
+   "first": "K6",
+   "old": {
+    "value": "Using 2026 Custom Rates from Small Biz fact sheet",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1000000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Using 2026 MF Incentive Rate Announcement email"
+   ],
+   "labels_new": [
+    "-",
+    "Absolute Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "L6"
+   ],
+   "n_cells": 1,
+   "first": "L6",
+   "old": null,
+   "new": {
+    "value": "Using 2026 Custom Rates from Small Biz fact sheet",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Using 2026 MF Incentive Rate Announcement email"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "C39"
+   ],
+   "n_cells": 1,
+   "first": "C39",
+   "old": {
+    "value": "Total Capped Incentive",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Absolute Incentive Cap",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Total Uncapped Incentive"
+   ],
+   "labels_new": [
+    null,
+    "Total Uncapped Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "D39"
+   ],
+   "n_cells": 1,
+   "first": "D39",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(MIN(D37,D38),0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=VLOOKUP(C21,C3:K6,9,FALSE)",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "labels_old": [
+    "Total Capped Incentive",
+    "$/Unit"
+   ],
+   "labels_new": [
+    "Absolute Incentive Cap",
+    "$/Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "C40"
+   ],
+   "n_cells": 1,
+   "first": "C40",
+   "old": null,
+   "new": {
+    "value": "Total Capped Incentive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Absolute Incentive Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "D40"
+   ],
+   "n_cells": 1,
+   "first": "D40",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(MIN(D37,D38,D39),0)",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Total Capped Incentive",
+    "$/Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Inputs & Savings",
+   "sheet_new": "Inputs & Savings",
+   "cells": [
+    "C75"
+   ],
+   "n_cells": 1,
+   "first": "C75",
+   "old": {
+    "value": null,
+    "formula": "='2026 Incentive Calc'!$D$39",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Calc'!$D$40",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total Offer Estimate (with Capping)",
+    "Total"
+   ],
+   "labels_new": [
+    "Total Offer Estimate (with Capping)",
+    "Total"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "J33"
+   ],
+   "n_cells": 1,
+   "first": "J33",
+   "old": null,
+   "new": {
+    "value": "Peer review",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "Updated saving cap to fully match BAS Guideline"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "2026 Incentive Calc",
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "K2"
+   ],
+   "n_cells": 1,
+   "first": "K2",
+   "old": {
+    "value": "Notes",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Absolute Cap",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Capping Rules",
+    null
+   ],
+   "labels_new": [
+    "Capping % Cost",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "L3"
+   ],
+   "n_cells": 1,
+   "first": "L3",
+   "old": null,
+   "new": {
+    "value": "Using 2027 BAS Incentive Rates and capping from C&I Program Email",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Notes"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "2027 Incentive Calc",
+   "cells": [
+    "J12"
+   ],
+   "n_cells": 1,
+   "first": "J12",
+   "old": null,
+   "new": {
+    "value": "C&I 2027 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Multi-Family - AMEEP",
+    "Capping % Cost"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Building Type Info",
+   "sheet_new": "Building Type Info",
+   "cells": [
+    "B1"
+   ],
+   "n_cells": 1,
+   "first": "B1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs & Savings",
+   "sheet_new": "Inputs & Savings",
+   "cells": [
+    "B2"
+   ],
+   "n_cells": 1,
+   "first": "B2",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "E33"
+   ],
+   "n_cells": 1,
+   "first": "E33",
+   "old": null,
+   "new": {
+    "value": "Amma C",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Lanzy X"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "H33"
+   ],
+   "n_cells": 1,
+   "first": "H33",
+   "old": null,
+   "new": {
+    "value": 46263,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "Most Recent Internal Release Date"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "E34"
+   ],
+   "n_cells": 1,
+   "first": "E34",
+   "old": null,
+   "new": {
+    "value": "Erik J",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Amma C"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "H34"
+   ],
+   "n_cells": 1,
+   "first": "H34",
+   "old": null,
+   "new": {
+    "value": 46264,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik J",
+    "Most Recent Internal Release Date"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "J34"
+   ],
+   "n_cells": 1,
+   "first": "J34",
+   "old": null,
+   "new": {
+    "value": "Peer review",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik J",
+    "Peer review"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "E35"
+   ],
+   "n_cells": 1,
+   "first": "E35",
+   "old": null,
+   "new": {
+    "value": "Lanzy X",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Erik J"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "H35"
+   ],
+   "n_cells": 1,
+   "first": "H35",
+   "old": null,
+   "new": {
+    "value": 46287,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Lanzy X",
+    "Most Recent Internal Release Date"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Latest Revision Update",
+   "cells": [
+    "J35"
+   ],
+   "n_cells": 1,
+   "first": "J35",
+   "old": null,
+   "new": {
+    "value": "Updated incentive rate and capping for 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Lanzy X",
+    "Peer review"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "B1"
+   ],
+   "n_cells": 1,
+   "first": "B1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Summary",
+   "cells": [
+    "I27"
+   ],
+   "n_cells": 1,
+   "first": "I27",
+   "old": null,
+   "new": {
+    "value": "Market Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Project Attributes*",
+    "Summer Peak Demand Reduction (kW)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "C46"
+   ],
+   "n_cells": 1,
+   "first": "C46",
+   "old": {
+    "value": "v26.4",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "v27.0",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    null
+   ],
+   "labels_new": [
+    "Tool version",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "C47"
+   ],
+   "n_cells": 1,
+   "first": "C47",
+   "old": {
+    "value": 46267,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46297,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    "v26.4"
+   ],
+   "labels_new": [
+    "Tool version date",
+    "v27.0"
+   ],
+   "flags": []
+  }
+ ]
+}

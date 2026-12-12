@@ -1,0 +1,8759 @@
+{
+ "calc": "Electric Measure Tool",
+ "old": {
+  "file": "electric-tool.xlsx",
+  "sha256": "dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26"
+ },
+ "new": {
+  "file": "electric-measure-tool-v27.xlsx",
+  "sha256": "d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {
+   "Updates": [
+    "hidden",
+    "visible"
+   ]
+  }
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "formula",
+   "sheet_old": "EC Motors - HVAC Blower Fan",
+   "sheet_new": "EC Motors - HVAC Blower Fan",
+   "cells": [
+    "AA7"
+   ],
+   "n_cells": 1,
+   "first": "AA7",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(MIN($U7,$V7*INDEX(Table14[Incentive ($)],MATCH($B7,Table14[Proposed Measure Name],0))),\"\")",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(MIN($U7,$V7*INDEX(#REF!,MATCH($B7,#REF!,0))),\"\")",
+    "cached": null
+   },
+   "labels_old": [
+    "Model Number",
+    "Estimated Incentive"
+   ],
+   "labels_new": [
+    "Model Number",
+    "Estimated Incentive"
+   ],
+   "flags": [
+    "broken_ref",
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "EC Motors - HVAC Blower Fan",
+   "sheet_new": "EC Motors - HVAC Blower Fan",
+   "cells": [
+    "AA8",
+    "AA9",
+    "AA10",
+    "AA11",
+    "AA12",
+    "AA13",
+    "...",
+    "AA205",
+    "AA206",
+    "AA207"
+   ],
+   "n_cells": 200,
+   "first": "AA8",
+   "old": {
+    "value": null,
+    "formula": "=IF($B8=\"\",\"\",MIN($U8,$V8*INDEX(Table14[Incentive ($)],MATCH($B8,Table14[Proposed Measure Name],0))))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF($B8=\"\",\"\",MIN($U8,$V8*INDEX(#REF!,MATCH($B8,#REF!,0))))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Estimated Incentive"
+   ],
+   "labels_new": [
+    null,
+    "Estimated Incentive"
+   ],
+   "flags": [
+    "broken_ref",
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "B133"
+   ],
+   "n_cells": 1,
+   "first": "B133",
+   "old": {
+    "value": "Lighting - Refrigerated Case LED",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C133"
+   ],
+   "n_cells": 1,
+   "first": "C133",
+   "old": {
+    "value": "Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting - Refrigerated Case LED",
+    "Cooler"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "E133"
+   ],
+   "n_cells": 1,
+   "first": "E133",
+   "old": {
+    "value": "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Freezer T-8",
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "F133"
+   ],
+   "n_cells": 1,
+   "first": "F133",
+   "old": {
+    "value": "LED-FIXT-CASE-4FT",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "LED-FIXT-CASE-4FT"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "B134"
+   ],
+   "n_cells": 1,
+   "first": "B134",
+   "old": {
+    "value": "Lighting - Refrigerated Case LED",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C134"
+   ],
+   "n_cells": 1,
+   "first": "C134",
+   "old": {
+    "value": "Cooler",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting - Refrigerated Case LED",
+    "Freezer"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "E134"
+   ],
+   "n_cells": 1,
+   "first": "E134",
+   "old": {
+    "value": "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Cooler T-12",
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "F134"
+   ],
+   "n_cells": 1,
+   "first": "F134",
+   "old": {
+    "value": "LED-FIXT-CASE-4FT",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "LED-FIXT-CASE-4FT"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E136"
+   ],
+   "n_cells": 1,
+   "first": "E136",
+   "old": {
+    "value": "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Cooler T-8",
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire"
+   ],
+   "labels_new": [
+    "Cooler T-12",
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F136"
+   ],
+   "n_cells": 1,
+   "first": "F136",
+   "old": {
+    "value": "LED-FIXT-CASE-5FT",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LED-FIXT-CASE-4FT",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "LED-FIXT-CASE-4FT"
+   ],
+   "labels_new": [
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "LED-FIXT-CASE-4FT"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E137"
+   ],
+   "n_cells": 1,
+   "first": "E137",
+   "old": {
+    "value": "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Freezer T-8",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "labels_new": [
+    "Freezer T-12",
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F137"
+   ],
+   "n_cells": 1,
+   "first": "F137",
+   "old": {
+    "value": "LED-FIXT-CASE-5FT",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LED-FIXT-CASE-4FT",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "labels_new": [
+    "Lighting - LED Refrigerated Display Case - 4 Foot Luminaire",
+    "LED-FIXT-CASE-4FT"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "B139"
+   ],
+   "n_cells": 1,
+   "first": "B139",
+   "old": {
+    "value": "Lighting - Refrigerated Case LED",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C139"
+   ],
+   "n_cells": 1,
+   "first": "C139",
+   "old": {
+    "value": "Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting - Refrigerated Case LED",
+    "Cooler"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "E139"
+   ],
+   "n_cells": 1,
+   "first": "E139",
+   "old": {
+    "value": "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Freezer T-12",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "F139"
+   ],
+   "n_cells": 1,
+   "first": "F139",
+   "old": {
+    "value": "LED-FIXT-CASE-5FT",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "B140"
+   ],
+   "n_cells": 1,
+   "first": "B140",
+   "old": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "E140"
+   ],
+   "n_cells": 1,
+   "first": "E140",
+   "old": {
+    "value": "Lighting Control - Bi-Level Stairwell Lighting",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B141"
+   ],
+   "n_cells": 1,
+   "first": "B141",
+   "old": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - Refrigerated Case LED",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C141"
+   ],
+   "n_cells": 1,
+   "first": "C141",
+   "old": null,
+   "new": {
+    "value": "Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Lighting - Refrigerated Case LED",
+    "Cooler"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E141"
+   ],
+   "n_cells": 1,
+   "first": "E141",
+   "old": {
+    "value": "Lighting Control - Bi-Level Corridor Lighting",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Lighting Control - Bi-Level Stairwell Lighting"
+   ],
+   "labels_new": [
+    "Freezer T-8",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F141"
+   ],
+   "n_cells": 1,
+   "first": "F141",
+   "old": {
+    "value": "BI-LEVEL-CORR",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LED-FIXT-CASE-5FT",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Bi-Level Corridor Lighting",
+    "BI-LEVEL-STAIR"
+   ],
+   "labels_new": [
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B142"
+   ],
+   "n_cells": 1,
+   "first": "B142",
+   "old": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - Refrigerated Case LED",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C142"
+   ],
+   "n_cells": 1,
+   "first": "C142",
+   "old": null,
+   "new": {
+    "value": "Cooler",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Lighting - Refrigerated Case LED",
+    "Freezer"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E142"
+   ],
+   "n_cells": 1,
+   "first": "E142",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Lot - LTE 100W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Lighting Control - Bi-Level Corridor Lighting"
+   ],
+   "labels_new": [
+    "Cooler T-12",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F142"
+   ],
+   "n_cells": 1,
+   "first": "F142",
+   "old": {
+    "value": "BI-LEVEL-PARK-LOT-1",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LED-FIXT-CASE-5FT",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Lot - LTE 100W",
+    "BI-LEVEL-CORR"
+   ],
+   "labels_new": [
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B143"
+   ],
+   "n_cells": 1,
+   "first": "B143",
+   "old": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - Refrigerated Case LED",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Lighting - Refrigerated Case LED"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C143"
+   ],
+   "n_cells": 1,
+   "first": "C143",
+   "old": null,
+   "new": {
+    "value": "Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Lighting - Refrigerated Case LED",
+    "Cooler"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E143"
+   ],
+   "n_cells": 1,
+   "first": "E143",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Lot - 101\u00a0to 249W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - LTE 100W"
+   ],
+   "labels_new": [
+    "Freezer T-12",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F143"
+   ],
+   "n_cells": 1,
+   "first": "F143",
+   "old": {
+    "value": "BI-LEVEL-PARK-LOT-2",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LED-FIXT-CASE-5FT",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Lot - 101\u00a0to 249W",
+    "BI-LEVEL-PARK-LOT-1"
+   ],
+   "labels_new": [
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E144"
+   ],
+   "n_cells": 1,
+   "first": "E144",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Lot - 250 to 399W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Bi-Level Stairwell Lighting",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - 101\u00a0to 249W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Lighting - LED Refrigerated Display Case - 5 Foot Luminaire"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E165"
+   ],
+   "n_cells": 1,
+   "first": "E165",
+   "old": {
+    "value": "Refrigeration - ECM Fan - Refrigerated Case",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Motors and Drives - VFD - Fan",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EC Motors - Refrigerated Cases",
+    "Refrigeration - Door Gasket"
+   ],
+   "labels_new": [
+    "Fan",
+    "Motors and Drives - VFD - Hot Water Pump"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F165"
+   ],
+   "n_cells": 1,
+   "first": "F165",
+   "old": {
+    "value": "REF-ECM-FAN-CASE-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "HVAC000169",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration - ECM Fan - Refrigerated Case",
+    "REF-DOOR-GAS-001"
+   ],
+   "labels_new": [
+    "Motors and Drives - VFD - Fan",
+    "HVAC000168"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B166"
+   ],
+   "n_cells": 1,
+   "first": "B166",
+   "old": {
+    "value": "EC Motors - Walk-Ins",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Anti-Sweat Heater Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "EC Motors - Refrigerated Cases"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E166"
+   ],
+   "n_cells": 1,
+   "first": "E166",
+   "old": {
+    "value": "Refrigeration - ECM Fan - Walk-In Cooler/Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration Control - Anti-Condensation Door Heater",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EC Motors - Walk-Ins",
+    "Refrigeration - ECM Fan - Refrigerated Case"
+   ],
+   "labels_new": [
+    "Anti-Sweat Heater Control",
+    "Motors and Drives - VFD - Fan"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E167"
+   ],
+   "n_cells": 1,
+   "first": "E167",
+   "old": {
+    "value": "Refrigeration - Refrigerated Case Night Covers",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration Control - Evaporator Fan",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigerated Case Night Covers",
+    "Refrigeration - ECM Fan - Walk-In Cooler/Freezer"
+   ],
+   "labels_new": [
+    "Evaporator Fan Control",
+    "Refrigeration Control - Anti-Condensation Door Heater"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F167"
+   ],
+   "n_cells": 1,
+   "first": "F167",
+   "old": {
+    "value": "REF-CASE-COVER-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-CONTROL-EVAP-FAN-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration - Refrigerated Case Night Covers",
+    "REF-ECM-FAN-WALK-001"
+   ],
+   "labels_new": [
+    "Refrigeration Control - Evaporator Fan",
+    "REF-DOOR-HEAT-001"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B168"
+   ],
+   "n_cells": 1,
+   "first": "B168",
+   "old": {
+    "value": "Strip Curtains",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Door Gasket",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Refrigerated Case Night Covers"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Evaporator Fan Control"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E168"
+   ],
+   "n_cells": 1,
+   "first": "E168",
+   "old": {
+    "value": "Refrigeration - Strip Curtain - Cooler/Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration - Door Gasket",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Strip Curtains",
+    "Refrigeration - Refrigerated Case Night Covers"
+   ],
+   "labels_new": [
+    "Door Gasket",
+    "Refrigeration Control - Evaporator Fan"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E169"
+   ],
+   "n_cells": 1,
+   "first": "E169",
+   "old": {
+    "value": "Air Compressor - VSD - GTE 15 LT 25 HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration - ECM Fan - Refrigerated Case",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor",
+    "Refrigeration - Strip Curtain - Cooler/Freezer"
+   ],
+   "labels_new": [
+    "EC Motors - Refrigerated Cases",
+    "Refrigeration - Door Gasket"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F169"
+   ],
+   "n_cells": 1,
+   "first": "F169",
+   "old": {
+    "value": "AC000003",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-ECM-FAN-CASE-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor - VSD - GTE 15 LT 25 HP",
+    "REF-STRIP-001"
+   ],
+   "labels_new": [
+    "Refrigeration - ECM Fan - Refrigerated Case",
+    "REF-DOOR-GAS-001"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B170"
+   ],
+   "n_cells": 1,
+   "first": "B170",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "EC Motors - Walk-Ins",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "EC Motors - Refrigerated Cases"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E170"
+   ],
+   "n_cells": 1,
+   "first": "E170",
+   "old": {
+    "value": "Air Compressor - VSD - GTE 25 LT 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration - ECM Fan - Walk-In Cooler/Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor - VSD - GTE 15 LT 25 HP"
+   ],
+   "labels_new": [
+    "EC Motors - Walk-Ins",
+    "Refrigeration - ECM Fan - Refrigerated Case"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E171"
+   ],
+   "n_cells": 1,
+   "first": "E171",
+   "old": {
+    "value": "Air Compressor - VSD - GTE 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration - Refrigerated Case Night Covers",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor - VSD - GTE 25 LT 75 HP"
+   ],
+   "labels_new": [
+    "Refrigerated Case Night Covers",
+    "Refrigeration - ECM Fan - Walk-In Cooler/Freezer"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F171"
+   ],
+   "n_cells": 1,
+   "first": "F171",
+   "old": {
+    "value": "AC000006",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-CASE-COVER-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor - VSD - GTE 75 HP",
+    "AC000004"
+   ],
+   "labels_new": [
+    "Refrigeration - Refrigerated Case Night Covers",
+    "REF-ECM-FAN-WALK-001"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B172"
+   ],
+   "n_cells": 1,
+   "first": "B172",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Strip Curtains",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Refrigerated Case Night Covers"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E172"
+   ],
+   "n_cells": 1,
+   "first": "E172",
+   "old": {
+    "value": "Air Compressor - Variable Displacement - GTE 50 LT 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigeration - Strip Curtain - Cooler/Freezer",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor - VSD - GTE 75 HP"
+   ],
+   "labels_new": [
+    "Strip Curtains",
+    "Refrigeration - Refrigerated Case Night Covers"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigerated Case Lighting",
+   "sheet_new": "Refrigerated Case Lighting",
+   "cells": [
+    "J61",
+    "J62",
+    "J63",
+    "J64",
+    "J65",
+    "J66",
+    "J67"
+   ],
+   "n_cells": 7,
+   "first": "J61",
+   "old": {
+    "value": null,
+    "formula": "=_xlfn.IFNA(INDEX('Measure&Incentive Picklist'!B176:G183,MATCH('Refrigerated Case Lighting'!H61,'Measure&Incentive Picklist'!D176:D183,0),6),\"\")",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=_xlfn.IFNA(INDEX('Measure&Incentive Picklist'!B176:G200,MATCH('Refrigerated Case Lighting'!H61,'Measure&Incentive Picklist'!D176:D200,0),6),\"\")",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigerated Case Lighting",
+   "sheet_new": "Refrigerated Case Lighting",
+   "cells": [
+    "J68",
+    "J69",
+    "J70",
+    "J71",
+    "J72",
+    "J73",
+    "...",
+    "J205",
+    "J206",
+    "J207"
+   ],
+   "n_cells": 140,
+   "first": "J68",
+   "old": {
+    "value": null,
+    "formula": "=_xlfn.IFNA(INDEX('Measure&Incentive Picklist'!B183:G190,MATCH('Refrigerated Case Lighting'!H68,'Measure&Incentive Picklist'!D183:D190,0),6),\"\")",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=_xlfn.IFNA(INDEX('Measure&Incentive Picklist'!B200:G207,MATCH('Refrigerated Case Lighting'!H68,'Measure&Incentive Picklist'!D200:D207,0),6),\"\")",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates",
+   "cells": [
+    "B137"
+   ],
+   "n_cells": 1,
+   "first": "B137",
+   "old": null,
+   "new": {
+    "value": "Update incentives for Air Compressor, Evaporator Fan Control & VFD",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Measure&Incentive Picklist Tab",
+    "Notes"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G132"
+   ],
+   "n_cells": 1,
+   "first": "G132",
+   "old": {
+    "value": "FT8-48-CASE-REF\n\n\n",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FT8-48-CASE-REF",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "LED-FIXT-CASE-4FT",
+    "CFL-EXT"
+   ],
+   "labels_new": [
+    "LED-FIXT-CASE-4FT",
+    "CFL-EXT"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "A133"
+   ],
+   "n_cells": 1,
+   "first": "A133",
+   "old": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "D133"
+   ],
+   "n_cells": 1,
+   "first": "D133",
+   "old": {
+    "value": "Freezer T-8",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Freezer",
+    "Cooler T-8"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "G133"
+   ],
+   "n_cells": 1,
+   "first": "G133",
+   "old": {
+    "value": "FT8-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "LED-FIXT-CASE-4FT",
+    "FT8-48-CASE-REF"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "H133"
+   ],
+   "n_cells": 1,
+   "first": "H133",
+   "old": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "FT8-48-CASE-FRZ",
+    "Number of units"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "I133"
+   ],
+   "n_cells": 1,
+   "first": "I133",
+   "old": {
+    "value": 20,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "J133"
+   ],
+   "n_cells": 1,
+   "first": "J133",
+   "old": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    "Fixture"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "A134"
+   ],
+   "n_cells": 1,
+   "first": "A134",
+   "old": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "D134"
+   ],
+   "n_cells": 1,
+   "first": "D134",
+   "old": {
+    "value": "Cooler T-12",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Cooler",
+    "Freezer T-8"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "G134"
+   ],
+   "n_cells": 1,
+   "first": "G134",
+   "old": {
+    "value": "FT12-48-CASE-REF",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "LED-FIXT-CASE-4FT",
+    "FT8-48-CASE-FRZ"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "H134"
+   ],
+   "n_cells": 1,
+   "first": "H134",
+   "old": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "FT12-48-CASE-REF",
+    "Number of units"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "I134"
+   ],
+   "n_cells": 1,
+   "first": "I134",
+   "old": {
+    "value": 20,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "J134"
+   ],
+   "n_cells": 1,
+   "first": "J134",
+   "old": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    "Fixture"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D135"
+   ],
+   "n_cells": 1,
+   "first": "D135",
+   "old": {
+    "value": "Freezer T-12",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Freezer T-8",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Freezer",
+    "Cooler T-12"
+   ],
+   "labels_new": [
+    "Freezer",
+    "Cooler T-8"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G135"
+   ],
+   "n_cells": 1,
+   "first": "G135",
+   "old": {
+    "value": "FT12-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FT8-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "LED-FIXT-CASE-4FT",
+    "FT12-48-CASE-REF"
+   ],
+   "labels_new": [
+    "LED-FIXT-CASE-4FT",
+    "FT8-48-CASE-REF"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D136"
+   ],
+   "n_cells": 1,
+   "first": "D136",
+   "old": {
+    "value": "Cooler T-8",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooler T-12",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Cooler",
+    "Freezer T-12"
+   ],
+   "labels_new": [
+    "Cooler",
+    "Freezer T-8"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G136"
+   ],
+   "n_cells": 1,
+   "first": "G136",
+   "old": {
+    "value": "FT8-48-CASE-REF\n\n\n",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FT12-48-CASE-REF",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "LED-FIXT-CASE-5FT",
+    "FT12-48-CASE-FRZ"
+   ],
+   "labels_new": [
+    "LED-FIXT-CASE-4FT",
+    "FT8-48-CASE-FRZ"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I136"
+   ],
+   "n_cells": 1,
+   "first": "I136",
+   "old": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 20,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D137"
+   ],
+   "n_cells": 1,
+   "first": "D137",
+   "old": {
+    "value": "Freezer T-8",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Freezer T-12",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Freezer",
+    "Cooler T-8"
+   ],
+   "labels_new": [
+    "Freezer",
+    "Cooler T-12"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G137"
+   ],
+   "n_cells": 1,
+   "first": "G137",
+   "old": {
+    "value": "FT8-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FT12-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "LED-FIXT-CASE-5FT",
+    "FT8-48-CASE-REF"
+   ],
+   "labels_new": [
+    "LED-FIXT-CASE-4FT",
+    "FT12-48-CASE-REF"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I137"
+   ],
+   "n_cells": 1,
+   "first": "I137",
+   "old": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 20,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D138"
+   ],
+   "n_cells": 1,
+   "first": "D138",
+   "old": {
+    "value": "Cooler T-12",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooler T-8",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Cooler",
+    "Freezer T-8"
+   ],
+   "labels_new": [
+    "Cooler",
+    "Freezer T-12"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G138"
+   ],
+   "n_cells": 1,
+   "first": "G138",
+   "old": {
+    "value": "FT12-48-CASE-REF",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FT8-48-CASE-REF",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "LED-FIXT-CASE-5FT",
+    "FT8-48-CASE-FRZ"
+   ],
+   "labels_new": [
+    "LED-FIXT-CASE-5FT",
+    "FT12-48-CASE-FRZ"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "A139"
+   ],
+   "n_cells": 1,
+   "first": "A139",
+   "old": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "D139"
+   ],
+   "n_cells": 1,
+   "first": "D139",
+   "old": {
+    "value": "Freezer T-12",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Freezer",
+    "Cooler T-12"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "G139"
+   ],
+   "n_cells": 1,
+   "first": "G139",
+   "old": {
+    "value": "FT12-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "LED-FIXT-CASE-5FT",
+    "FT12-48-CASE-REF"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "H139"
+   ],
+   "n_cells": 1,
+   "first": "H139",
+   "old": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "FT12-48-CASE-FRZ",
+    "Number of units"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "I139"
+   ],
+   "n_cells": 1,
+   "first": "I139",
+   "old": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "J139"
+   ],
+   "n_cells": 1,
+   "first": "J139",
+   "old": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    "Fixture"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "A140"
+   ],
+   "n_cells": 1,
+   "first": "A140",
+   "old": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "F140"
+   ],
+   "n_cells": 1,
+   "first": "F140",
+   "old": {
+    "value": "BI-LEVEL-STAIR",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Lighting Control - Bi-Level Stairwell Lighting",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "H140"
+   ],
+   "n_cells": 1,
+   "first": "H140",
+   "old": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "BI-LEVEL-STAIR",
+    "Number of units"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "I140"
+   ],
+   "n_cells": 1,
+   "first": "I140",
+   "old": {
+    "value": 59.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "J140"
+   ],
+   "n_cells": 1,
+   "first": "J140",
+   "old": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Number of units",
+    "Fixture"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D141"
+   ],
+   "n_cells": 1,
+   "first": "D141",
+   "old": null,
+   "new": {
+    "value": "Freezer T-8",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Freezer",
+    "Cooler T-8"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G141"
+   ],
+   "n_cells": 1,
+   "first": "G141",
+   "old": null,
+   "new": {
+    "value": "FT8-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "LED-FIXT-CASE-5FT",
+    "FT8-48-CASE-REF"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I141"
+   ],
+   "n_cells": 1,
+   "first": "I141",
+   "old": {
+    "value": 35,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D142"
+   ],
+   "n_cells": 1,
+   "first": "D142",
+   "old": null,
+   "new": {
+    "value": "Cooler T-12",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Cooler",
+    "Freezer T-8"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G142"
+   ],
+   "n_cells": 1,
+   "first": "G142",
+   "old": null,
+   "new": {
+    "value": "FT12-48-CASE-REF",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "LED-FIXT-CASE-5FT",
+    "FT8-48-CASE-FRZ"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I142"
+   ],
+   "n_cells": 1,
+   "first": "I142",
+   "old": {
+    "value": 17.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "D143"
+   ],
+   "n_cells": 1,
+   "first": "D143",
+   "old": null,
+   "new": {
+    "value": "Freezer T-12",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Freezer",
+    "Cooler T-12"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "G143"
+   ],
+   "n_cells": 1,
+   "first": "G143",
+   "old": null,
+   "new": {
+    "value": "FT12-48-CASE-FRZ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "LED-FIXT-CASE-5FT",
+    "FT12-48-CASE-REF"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I143"
+   ],
+   "n_cells": 1,
+   "first": "I143",
+   "old": {
+    "value": 52.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F144"
+   ],
+   "n_cells": 1,
+   "first": "F144",
+   "old": {
+    "value": "BI-LEVEL-PARK-LOT-3",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-STAIR",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Lot - 250 to 399W",
+    "BI-LEVEL-PARK-LOT-2"
+   ],
+   "labels_new": [
+    "Lighting Control - Bi-Level Stairwell Lighting",
+    "LED-FIXT-CASE-5FT"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I144"
+   ],
+   "n_cells": 1,
+   "first": "I144",
+   "old": {
+    "value": 70,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 59.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E145"
+   ],
+   "n_cells": 1,
+   "first": "E145",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Lot - 400 to 999W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Bi-Level Corridor Lighting",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - 250 to 399W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Lighting Control - Bi-Level Stairwell Lighting"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F145"
+   ],
+   "n_cells": 1,
+   "first": "F145",
+   "old": {
+    "value": "BI-LEVEL-PARK-LOT-4",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-CORR",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Lot - 400 to 999W",
+    "BI-LEVEL-PARK-LOT-3"
+   ],
+   "labels_new": [
+    "Lighting Control - Bi-Level Corridor Lighting",
+    "BI-LEVEL-STAIR"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I145"
+   ],
+   "n_cells": 1,
+   "first": "I145",
+   "old": {
+    "value": 87.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 35,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E146"
+   ],
+   "n_cells": 1,
+   "first": "E146",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Lot - GTE 1000W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Lot - LTE 100W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - 400 to 999W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Lighting Control - Bi-Level Corridor Lighting"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F146"
+   ],
+   "n_cells": 1,
+   "first": "F146",
+   "old": {
+    "value": "BI-LEVEL-PARK-LOT-5",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-PARK-LOT-1",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Lot - GTE 1000W",
+    "BI-LEVEL-PARK-LOT-4"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Lot - LTE 100W",
+    "BI-LEVEL-CORR"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I146"
+   ],
+   "n_cells": 1,
+   "first": "I146",
+   "old": {
+    "value": 105,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 17.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E147"
+   ],
+   "n_cells": 1,
+   "first": "E147",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Garage - LTE 100W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Lot - 101\u00a0to 249W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - GTE 1000W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - LTE 100W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F147"
+   ],
+   "n_cells": 1,
+   "first": "F147",
+   "old": {
+    "value": "BI-LEVEL-GARAGE-1",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-PARK-LOT-2",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Garage - LTE 100W",
+    "BI-LEVEL-PARK-LOT-5"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Lot - 101\u00a0to 249W",
+    "BI-LEVEL-PARK-LOT-1"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I147"
+   ],
+   "n_cells": 1,
+   "first": "I147",
+   "old": {
+    "value": 126,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 52.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E148"
+   ],
+   "n_cells": 1,
+   "first": "E148",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Garage - 101 to 249W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Lot - 250 to 399W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Garage - LTE 100W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - 101\u00a0to 249W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F148"
+   ],
+   "n_cells": 1,
+   "first": "F148",
+   "old": {
+    "value": "BI-LEVEL-GARAGE-2",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-PARK-LOT-3",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Garage - 101 to 249W",
+    "BI-LEVEL-GARAGE-1"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Lot - 250 to 399W",
+    "BI-LEVEL-PARK-LOT-2"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I148"
+   ],
+   "n_cells": 1,
+   "first": "I148",
+   "old": {
+    "value": 161,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 70,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E149"
+   ],
+   "n_cells": 1,
+   "first": "E149",
+   "old": {
+    "value": "Bi-Level Lighting - Parking Garage - GTE 250W",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Lot - 400 to 999W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Garage - 101 to 249W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - 250 to 399W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F149"
+   ],
+   "n_cells": 1,
+   "first": "F149",
+   "old": {
+    "value": "BI-LEVEL-GARAGE-3",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-PARK-LOT-4",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bi-Level Lighting - Parking Garage - GTE 250W",
+    "BI-LEVEL-GARAGE-2"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Lot - 400 to 999W",
+    "BI-LEVEL-PARK-LOT-3"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I149"
+   ],
+   "n_cells": 1,
+   "first": "I149",
+   "old": {
+    "value": 196,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 87.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B150"
+   ],
+   "n_cells": 1,
+   "first": "B150",
+   "old": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C150"
+   ],
+   "n_cells": 1,
+   "first": "C150",
+   "old": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Interior Lighting Control",
+    "Freezer"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E150"
+   ],
+   "n_cells": 1,
+   "first": "E150",
+   "old": {
+    "value": "Lighting Control - Occupancy Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Lot - GTE 1000W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Bi-Level Lighting - Parking Garage - GTE 250W"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - 400 to 999W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F150"
+   ],
+   "n_cells": 1,
+   "first": "F150",
+   "old": {
+    "value": "LIGHT-CONTROL-OCC-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-PARK-LOT-5",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Occupancy Control - Interior Applications",
+    "BI-LEVEL-GARAGE-3"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Lot - GTE 1000W",
+    "BI-LEVEL-PARK-LOT-4"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I150"
+   ],
+   "n_cells": 1,
+   "first": "I150",
+   "old": {
+    "value": 24.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 105,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J150"
+   ],
+   "n_cells": 1,
+   "first": "J150",
+   "old": {
+    "value": "Sensor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Fixture"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Fixture"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B151"
+   ],
+   "n_cells": 1,
+   "first": "B151",
+   "old": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C151"
+   ],
+   "n_cells": 1,
+   "first": "C151",
+   "old": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Interior Lighting Control",
+    "Interior_Control"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E151"
+   ],
+   "n_cells": 1,
+   "first": "E151",
+   "old": {
+    "value": "Lighting Control - Daylight Dimming Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Garage - LTE 100W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Lighting Control - Occupancy Control - Interior Applications"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Lot - GTE 1000W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F151"
+   ],
+   "n_cells": 1,
+   "first": "F151",
+   "old": {
+    "value": "LIGHT-CONTROL-DAYDIM-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-GARAGE-1",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Daylight Dimming Control - Interior Applications",
+    "LIGHT-CONTROL-OCC-INTERIOR-001"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Garage - LTE 100W",
+    "BI-LEVEL-PARK-LOT-5"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I151"
+   ],
+   "n_cells": 1,
+   "first": "I151",
+   "old": {
+    "value": 24.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 126,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J151"
+   ],
+   "n_cells": 1,
+   "first": "J151",
+   "old": {
+    "value": "Sensor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Sensor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Fixture"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B152"
+   ],
+   "n_cells": 1,
+   "first": "B152",
+   "old": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C152"
+   ],
+   "n_cells": 1,
+   "first": "C152",
+   "old": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Interior Lighting Control",
+    "Interior_Control"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E152"
+   ],
+   "n_cells": 1,
+   "first": "E152",
+   "old": {
+    "value": "Lighting Control - Daylight Stepped Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Garage - 101 to 249W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Lighting Control - Daylight Dimming Control - Interior Applications"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Garage - LTE 100W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F152"
+   ],
+   "n_cells": 1,
+   "first": "F152",
+   "old": {
+    "value": "LIGHT-CONTROL-DAYSTEP-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-GARAGE-2",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Daylight Stepped Control - Interior Applications",
+    "LIGHT-CONTROL-DAYDIM-INTERIOR-001"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Garage - 101 to 249W",
+    "BI-LEVEL-GARAGE-1"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I152"
+   ],
+   "n_cells": 1,
+   "first": "I152",
+   "old": {
+    "value": 24.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 161,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J152"
+   ],
+   "n_cells": 1,
+   "first": "J152",
+   "old": {
+    "value": "Sensor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Sensor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Fixture"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B153"
+   ],
+   "n_cells": 1,
+   "first": "B153",
+   "old": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Bi-Level Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C153"
+   ],
+   "n_cells": 1,
+   "first": "C153",
+   "old": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Interior Lighting Control",
+    "Interior_Control"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E153"
+   ],
+   "n_cells": 1,
+   "first": "E153",
+   "old": {
+    "value": "Lighting Control - Network Sensor Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bi-Level Lighting - Parking Garage - GTE 250W",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Lighting Control - Daylight Stepped Control - Interior Applications"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting Control",
+    "Bi-Level Lighting - Parking Garage - 101 to 249W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F153"
+   ],
+   "n_cells": 1,
+   "first": "F153",
+   "old": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "BI-LEVEL-GARAGE-3",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Network Sensor Control - Interior Applications",
+    "LIGHT-CONTROL-DAYSTEP-INTERIOR-001"
+   ],
+   "labels_new": [
+    "Bi-Level Lighting - Parking Garage - GTE 250W",
+    "BI-LEVEL-GARAGE-2"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I153"
+   ],
+   "n_cells": 1,
+   "first": "I153",
+   "old": {
+    "value": 35,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 196,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J153"
+   ],
+   "n_cells": 1,
+   "first": "J153",
+   "old": {
+    "value": "Fixture Controlled",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fixture",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Sensor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Fixture"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E154"
+   ],
+   "n_cells": 1,
+   "first": "E154",
+   "old": {
+    "value": "Lighting Control - Network Sensor Control - High Occ Hours",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Occupancy Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Lighting Control - Network Sensor Control - Interior Applications"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Bi-Level Lighting - Parking Garage - GTE 250W"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F154"
+   ],
+   "n_cells": 1,
+   "first": "F154",
+   "old": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-002",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-OCC-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Network Sensor Control - High Occ Hours",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-001"
+   ],
+   "labels_new": [
+    "Lighting Control - Occupancy Control - Interior Applications",
+    "BI-LEVEL-GARAGE-3"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I154"
+   ],
+   "n_cells": 1,
+   "first": "I154",
+   "old": {
+    "value": 35,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 24.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J154"
+   ],
+   "n_cells": 1,
+   "first": "J154",
+   "old": {
+    "value": "Fixture Controlled",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Sensor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Fixture Controlled"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Fixture"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B155"
+   ],
+   "n_cells": 1,
+   "first": "B155",
+   "old": {
+    "value": "Gut Renovations - Network Ctrls",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E155"
+   ],
+   "n_cells": 1,
+   "first": "E155",
+   "old": {
+    "value": "Lighting Control - Network Sensor Control - Code Triggered",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Daylight Dimming Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Lighting Control - Network Sensor Control - High Occ Hours"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Lighting Control - Occupancy Control - Interior Applications"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F155"
+   ],
+   "n_cells": 1,
+   "first": "F155",
+   "old": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-003",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-DAYDIM-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Network Sensor Control - Code Triggered",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-002"
+   ],
+   "labels_new": [
+    "Lighting Control - Daylight Dimming Control - Interior Applications",
+    "LIGHT-CONTROL-OCC-INTERIOR-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I155"
+   ],
+   "n_cells": 1,
+   "first": "I155",
+   "old": {
+    "value": 0.11,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 24.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J155"
+   ],
+   "n_cells": 1,
+   "first": "J155",
+   "old": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Sensor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Fixture Controlled"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Sensor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B156"
+   ],
+   "n_cells": 1,
+   "first": "B156",
+   "old": {
+    "value": "Gut Renovations - Network Ctrls",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Gut Renovations - Network Ctrls"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E156"
+   ],
+   "n_cells": 1,
+   "first": "E156",
+   "old": {
+    "value": "Lighting Control - Network Sensor Control - Code Triggered High Occ",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Daylight Stepped Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Interior_Control",
+    "Lighting Control - Network Sensor Control - Code Triggered"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Lighting Control - Daylight Dimming Control - Interior Applications"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F156"
+   ],
+   "n_cells": 1,
+   "first": "F156",
+   "old": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-004",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-DAYSTEP-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Control - Network Sensor Control - Code Triggered High Occ",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-003"
+   ],
+   "labels_new": [
+    "Lighting Control - Daylight Stepped Control - Interior Applications",
+    "LIGHT-CONTROL-DAYDIM-INTERIOR-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I156"
+   ],
+   "n_cells": 1,
+   "first": "I156",
+   "old": {
+    "value": 0.11,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 24.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J156"
+   ],
+   "n_cells": 1,
+   "first": "J156",
+   "old": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Sensor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Sensor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B157"
+   ],
+   "n_cells": 1,
+   "first": "B157",
+   "old": {
+    "value": "Pre-Rinse Spray Valve",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Gut Renovations - Network Ctrls"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C157"
+   ],
+   "n_cells": 1,
+   "first": "C157",
+   "old": null,
+   "new": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Interior Lighting Control",
+    "Interior_Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E157"
+   ],
+   "n_cells": 1,
+   "first": "E157",
+   "old": {
+    "value": "DHW Control - Pre-Rinse Spray Valve",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Network Sensor Control - Interior Applications",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pre-Rinse Spray Valve",
+    "Lighting Control - Network Sensor Control - Code Triggered High Occ"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Lighting Control - Daylight Stepped Control - Interior Applications"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F157"
+   ],
+   "n_cells": 1,
+   "first": "F157",
+   "old": {
+    "value": "DHW000001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "DHW Control - Pre-Rinse Spray Valve",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-004"
+   ],
+   "labels_new": [
+    "Lighting Control - Network Sensor Control - Interior Applications",
+    "LIGHT-CONTROL-DAYSTEP-INTERIOR-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I157"
+   ],
+   "n_cells": 1,
+   "first": "I157",
+   "old": {
+    "value": 15,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 35,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J157"
+   ],
+   "n_cells": 1,
+   "first": "J157",
+   "old": {
+    "value": "Spray Valve",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fixture Controlled",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Sensor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B158"
+   ],
+   "n_cells": 1,
+   "first": "B158",
+   "old": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior Lighting Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Pre-Rinse Spray Valve"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C158"
+   ],
+   "n_cells": 1,
+   "first": "C158",
+   "old": {
+    "value": "Chilled Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Variable Frequency Drive",
+    "Interior_Control"
+   ],
+   "labels_new": [
+    "Interior Lighting Control",
+    "Interior_Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E158"
+   ],
+   "n_cells": 1,
+   "first": "E158",
+   "old": {
+    "value": "Motors and Drives - VFD - Chilled Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Network Sensor Control - High Occ Hours",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Chilled Water Pump",
+    "DHW Control - Pre-Rinse Spray Valve"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Lighting Control - Network Sensor Control - Interior Applications"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F158"
+   ],
+   "n_cells": 1,
+   "first": "F158",
+   "old": {
+    "value": "HVAC000167",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-002",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Motors and Drives - VFD - Chilled Water Pump",
+    "DHW000001"
+   ],
+   "labels_new": [
+    "Lighting Control - Network Sensor Control - High Occ Hours",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I158"
+   ],
+   "n_cells": 1,
+   "first": "I158",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 35,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J158"
+   ],
+   "n_cells": 1,
+   "first": "J158",
+   "old": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fixture Controlled",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Spray Valve"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Fixture Controlled"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B159"
+   ],
+   "n_cells": 1,
+   "first": "B159",
+   "old": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Gut Renovations - Network Ctrls",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Interior Lighting Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C159"
+   ],
+   "n_cells": 1,
+   "first": "C159",
+   "old": {
+    "value": "Condenser Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Variable Frequency Drive",
+    "Chilled Water Pump"
+   ],
+   "labels_new": [
+    "Gut Renovations - Network Ctrls",
+    "Interior_Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E159"
+   ],
+   "n_cells": 1,
+   "first": "E159",
+   "old": {
+    "value": "Motors and Drives - VFD - Condenser Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Network Sensor Control - Code Triggered",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Condenser Water Pump",
+    "Motors and Drives - VFD - Chilled Water Pump"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Lighting Control - Network Sensor Control - High Occ Hours"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F159"
+   ],
+   "n_cells": 1,
+   "first": "F159",
+   "old": {
+    "value": "HVAC000170",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-003",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Motors and Drives - VFD - Condenser Water Pump",
+    "HVAC000167"
+   ],
+   "labels_new": [
+    "Lighting Control - Network Sensor Control - Code Triggered",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-002"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I159"
+   ],
+   "n_cells": 1,
+   "first": "I159",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.11,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B160"
+   ],
+   "n_cells": 1,
+   "first": "B160",
+   "old": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Gut Renovations - Network Ctrls",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Gut Renovations - Network Ctrls"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C160"
+   ],
+   "n_cells": 1,
+   "first": "C160",
+   "old": {
+    "value": "Hot Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Interior_Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Variable Frequency Drive",
+    "Condenser Water Pump"
+   ],
+   "labels_new": [
+    "Gut Renovations - Network Ctrls",
+    "Interior_Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E160"
+   ],
+   "n_cells": 1,
+   "first": "E160",
+   "old": {
+    "value": "Motors and Drives - VFD - Hot Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Control - Network Sensor Control - Code Triggered High Occ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Hot Water Pump",
+    "Motors and Drives - VFD - Condenser Water Pump"
+   ],
+   "labels_new": [
+    "Interior_Control",
+    "Lighting Control - Network Sensor Control - Code Triggered"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F160"
+   ],
+   "n_cells": 1,
+   "first": "F160",
+   "old": {
+    "value": "HVAC000168",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "LIGHT-CONTROL-NETWORK-INTERIOR-004",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Motors and Drives - VFD - Hot Water Pump",
+    "HVAC000170"
+   ],
+   "labels_new": [
+    "Lighting Control - Network Sensor Control - Code Triggered High Occ",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-003"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I160"
+   ],
+   "n_cells": 1,
+   "first": "I160",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.11,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B161"
+   ],
+   "n_cells": 1,
+   "first": "B161",
+   "old": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pre-Rinse Spray Valve",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Gut Renovations - Network Ctrls"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C161"
+   ],
+   "n_cells": 1,
+   "first": "C161",
+   "old": {
+    "value": "Fan",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Variable Frequency Drive",
+    "Hot Water Pump"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E161"
+   ],
+   "n_cells": 1,
+   "first": "E161",
+   "old": {
+    "value": "Motors and Drives - VFD - Fan",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "DHW Control - Pre-Rinse Spray Valve",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Fan",
+    "Motors and Drives - VFD - Hot Water Pump"
+   ],
+   "labels_new": [
+    "Pre-Rinse Spray Valve",
+    "Lighting Control - Network Sensor Control - Code Triggered High Occ"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F161"
+   ],
+   "n_cells": 1,
+   "first": "F161",
+   "old": {
+    "value": "HVAC000169",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "DHW000001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Motors and Drives - VFD - Fan",
+    "HVAC000168"
+   ],
+   "labels_new": [
+    "DHW Control - Pre-Rinse Spray Valve",
+    "LIGHT-CONTROL-NETWORK-INTERIOR-004"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I161"
+   ],
+   "n_cells": 1,
+   "first": "I161",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 15,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J161"
+   ],
+   "n_cells": 1,
+   "first": "J161",
+   "old": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Spray Valve",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B162"
+   ],
+   "n_cells": 1,
+   "first": "B162",
+   "old": {
+    "value": "Anti-Sweat Heater Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Pre-Rinse Spray Valve"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C162"
+   ],
+   "n_cells": 1,
+   "first": "C162",
+   "old": null,
+   "new": {
+    "value": "Chilled Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Variable Frequency Drive",
+    "Interior_Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E162"
+   ],
+   "n_cells": 1,
+   "first": "E162",
+   "old": {
+    "value": "Refrigeration Control - Anti-Condensation Door Heater",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Motors and Drives - VFD - Chilled Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Anti-Sweat Heater Control",
+    "Motors and Drives - VFD - Fan"
+   ],
+   "labels_new": [
+    "Chilled Water Pump",
+    "DHW Control - Pre-Rinse Spray Valve"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F162"
+   ],
+   "n_cells": 1,
+   "first": "F162",
+   "old": {
+    "value": "REF-DOOR-HEAT-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "HVAC000167",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration Control - Anti-Condensation Door Heater",
+    "HVAC000169"
+   ],
+   "labels_new": [
+    "Motors and Drives - VFD - Chilled Water Pump",
+    "DHW000001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I162"
+   ],
+   "n_cells": 1,
+   "first": "I162",
+   "old": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.45,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J162"
+   ],
+   "n_cells": 1,
+   "first": "J162",
+   "old": {
+    "value": "Number of doors",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Spray Valve"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B163"
+   ],
+   "n_cells": 1,
+   "first": "B163",
+   "old": {
+    "value": "Evaporator Fan Control",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Anti-Sweat Heater Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C163"
+   ],
+   "n_cells": 1,
+   "first": "C163",
+   "old": null,
+   "new": {
+    "value": "Condenser Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Variable Frequency Drive",
+    "Chilled Water Pump"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E163"
+   ],
+   "n_cells": 1,
+   "first": "E163",
+   "old": {
+    "value": "Refrigeration Control - Evaporator Fan",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Motors and Drives - VFD - Condenser Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Evaporator Fan Control",
+    "Refrigeration Control - Anti-Condensation Door Heater"
+   ],
+   "labels_new": [
+    "Condenser Water Pump",
+    "Motors and Drives - VFD - Chilled Water Pump"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F163"
+   ],
+   "n_cells": 1,
+   "first": "F163",
+   "old": {
+    "value": "REF-CONTROL-EVAP-FAN-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "HVAC000170",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration Control - Evaporator Fan",
+    "REF-DOOR-HEAT-001"
+   ],
+   "labels_new": [
+    "Motors and Drives - VFD - Condenser Water Pump",
+    "HVAC000167"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I163"
+   ],
+   "n_cells": 1,
+   "first": "I163",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.45,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B164"
+   ],
+   "n_cells": 1,
+   "first": "B164",
+   "old": {
+    "value": "Door Gasket",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Evaporator Fan Control"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C164"
+   ],
+   "n_cells": 1,
+   "first": "C164",
+   "old": null,
+   "new": {
+    "value": "Hot Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Variable Frequency Drive",
+    "Condenser Water Pump"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E164"
+   ],
+   "n_cells": 1,
+   "first": "E164",
+   "old": {
+    "value": "Refrigeration - Door Gasket",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Motors and Drives - VFD - Hot Water Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Door Gasket",
+    "Refrigeration Control - Evaporator Fan"
+   ],
+   "labels_new": [
+    "Hot Water Pump",
+    "Motors and Drives - VFD - Condenser Water Pump"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F164"
+   ],
+   "n_cells": 1,
+   "first": "F164",
+   "old": {
+    "value": "REF-DOOR-GAS-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "HVAC000168",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration - Door Gasket",
+    "REF-CONTROL-EVAP-FAN-001"
+   ],
+   "labels_new": [
+    "Motors and Drives - VFD - Hot Water Pump",
+    "HVAC000170"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I164"
+   ],
+   "n_cells": 1,
+   "first": "I164",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.45,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B165"
+   ],
+   "n_cells": 1,
+   "first": "B165",
+   "old": {
+    "value": "EC Motors - Refrigerated Cases",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Variable Frequency Drive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Door Gasket"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Variable Frequency Drive"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C165"
+   ],
+   "n_cells": 1,
+   "first": "C165",
+   "old": null,
+   "new": {
+    "value": "Fan",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Variable Frequency Drive",
+    "Hot Water Pump"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I165"
+   ],
+   "n_cells": 1,
+   "first": "I165",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.45,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F166"
+   ],
+   "n_cells": 1,
+   "first": "F166",
+   "old": {
+    "value": "REF-ECM-FAN-WALK-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-DOOR-HEAT-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration - ECM Fan - Walk-In Cooler/Freezer",
+    "REF-ECM-FAN-CASE-001"
+   ],
+   "labels_new": [
+    "Refrigeration Control - Anti-Condensation Door Heater",
+    "HVAC000169"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I166"
+   ],
+   "n_cells": 1,
+   "first": "I166",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J166"
+   ],
+   "n_cells": 1,
+   "first": "J166",
+   "old": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of doors",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B167"
+   ],
+   "n_cells": 1,
+   "first": "B167",
+   "old": {
+    "value": "Refrigerated Case Night Covers",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Evaporator Fan Control",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "EC Motors - Walk-Ins"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Anti-Sweat Heater Control"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I167"
+   ],
+   "n_cells": 1,
+   "first": "I167",
+   "old": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.45,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F168"
+   ],
+   "n_cells": 1,
+   "first": "F168",
+   "old": {
+    "value": "REF-STRIP-001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-DOOR-GAS-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Refrigeration - Strip Curtain - Cooler/Freezer",
+    "REF-CASE-COVER-001"
+   ],
+   "labels_new": [
+    "Refrigeration - Door Gasket",
+    "REF-CONTROL-EVAP-FAN-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B169"
+   ],
+   "n_cells": 1,
+   "first": "B169",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "EC Motors - Refrigerated Cases",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Strip Curtains"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Door Gasket"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C169"
+   ],
+   "n_cells": 1,
+   "first": "C169",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Air Compressor",
+    "Fan"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I169"
+   ],
+   "n_cells": 1,
+   "first": "I169",
+   "old": {
+    "value": 250,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J169"
+   ],
+   "n_cells": 1,
+   "first": "J169",
+   "old": {
+    "value": "Per Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C170"
+   ],
+   "n_cells": 1,
+   "first": "C170",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F170"
+   ],
+   "n_cells": 1,
+   "first": "F170",
+   "old": {
+    "value": "AC000004",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-ECM-FAN-WALK-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor - VSD - GTE 25 LT 75 HP",
+    "AC000003"
+   ],
+   "labels_new": [
+    "Refrigeration - ECM Fan - Walk-In Cooler/Freezer",
+    "REF-ECM-FAN-CASE-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I170"
+   ],
+   "n_cells": 1,
+   "first": "I170",
+   "old": {
+    "value": 250,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J170"
+   ],
+   "n_cells": 1,
+   "first": "J170",
+   "old": {
+    "value": "Per Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Compressor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B171"
+   ],
+   "n_cells": 1,
+   "first": "B171",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Refrigerated Case Night Covers",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "EC Motors - Walk-Ins"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C171"
+   ],
+   "n_cells": 1,
+   "first": "C171",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I171"
+   ],
+   "n_cells": 1,
+   "first": "I171",
+   "old": {
+    "value": 250,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J171"
+   ],
+   "n_cells": 1,
+   "first": "J171",
+   "old": {
+    "value": "Per Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Compressor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C172"
+   ],
+   "n_cells": 1,
+   "first": "C172",
+   "old": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F172"
+   ],
+   "n_cells": 1,
+   "first": "F172",
+   "old": {
+    "value": "AC000007",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "REF-STRIP-001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor - Variable Displacement - GTE 50 LT 75 HP",
+    "AC000006"
+   ],
+   "labels_new": [
+    "Refrigeration - Strip Curtain - Cooler/Freezer",
+    "REF-CASE-COVER-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I172"
+   ],
+   "n_cells": 1,
+   "first": "I172",
+   "old": {
+    "value": 250,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0.19,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J172"
+   ],
+   "n_cells": 1,
+   "first": "J172",
+   "old": {
+    "value": "Per Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Compressor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E173"
+   ],
+   "n_cells": 1,
+   "first": "E173",
+   "old": {
+    "value": "Air Compressor - Variable Displacement - GTE 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor - VSD - GTE 15 LT 25 HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor",
+    "Air Compressor - Variable Displacement - GTE 50 LT 75 HP"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Refrigeration - Strip Curtain - Cooler/Freezer"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F173"
+   ],
+   "n_cells": 1,
+   "first": "F173",
+   "old": {
+    "value": "AC000005",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "AC000003",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Air Compressor - Variable Displacement - GTE 75 HP",
+    "AC000007"
+   ],
+   "labels_new": [
+    "Air Compressor - VSD - GTE 15 LT 25 HP",
+    "REF-STRIP-001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I173"
+   ],
+   "n_cells": 1,
+   "first": "I173",
+   "old": {
+    "value": 250,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 300,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J173"
+   ],
+   "n_cells": 1,
+   "first": "J173",
+   "old": {
+    "value": "Per Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Horsepower",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Compressor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "kWh saved"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B174"
+   ],
+   "n_cells": 1,
+   "first": "B174",
+   "old": {
+    "value": "Window Film",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C174"
+   ],
+   "n_cells": 1,
+   "first": "C174",
+   "old": {
+    "value": "Window - Film",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Window Film",
+    "Air Compressor"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E174"
+   ],
+   "n_cells": 1,
+   "first": "E174",
+   "old": {
+    "value": "Window - Film",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor - VSD - GTE 25 LT 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Window - Film",
+    "Air Compressor - Variable Displacement - GTE 75 HP"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor - VSD - GTE 15 LT 25 HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F174"
+   ],
+   "n_cells": 1,
+   "first": "F174",
+   "old": {
+    "value": "FILM000001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "AC000004",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Window - Film",
+    "AC000005"
+   ],
+   "labels_new": [
+    "Air Compressor - VSD - GTE 25 LT 75 HP",
+    "AC000003"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I174"
+   ],
+   "n_cells": 1,
+   "first": "I174",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 300,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J174"
+   ],
+   "n_cells": 1,
+   "first": "J174",
+   "old": {
+    "value": "Per Sq. Ft.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Horsepower",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Compressor"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Horsepower"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B175"
+   ],
+   "n_cells": 1,
+   "first": "B175",
+   "old": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Window Film"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C175"
+   ],
+   "n_cells": 1,
+   "first": "C175",
+   "old": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Faucet - Low Flow Aerator",
+    "Window - Film"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E175"
+   ],
+   "n_cells": 1,
+   "first": "E175",
+   "old": {
+    "value": "Faucet - Low Flow Aerator - Bathroom",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor - VSD - GTE 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Faucet - Low Flow Aerator",
+    "Window - Film"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor - VSD - GTE 25 LT 75 HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F175"
+   ],
+   "n_cells": 1,
+   "first": "F175",
+   "old": {
+    "value": "FAUC-AER-BATH",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "AC000006",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Faucet - Low Flow Aerator - Bathroom",
+    "FILM000001"
+   ],
+   "labels_new": [
+    "Air Compressor - VSD - GTE 75 HP",
+    "AC000004"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I175"
+   ],
+   "n_cells": 1,
+   "first": "I175",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 300,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J175"
+   ],
+   "n_cells": 1,
+   "first": "J175",
+   "old": {
+    "value": "Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Horsepower",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Sq. Ft."
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Horsepower"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B176"
+   ],
+   "n_cells": 1,
+   "first": "B176",
+   "old": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Faucet - Low Flow Aerator"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C176"
+   ],
+   "n_cells": 1,
+   "first": "C176",
+   "old": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Faucet - Low Flow Aerator",
+    "Faucet - Low Flow Aerator"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E176"
+   ],
+   "n_cells": 1,
+   "first": "E176",
+   "old": {
+    "value": "Faucet - Low Flow Aerator - Kitchen",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor - Variable Displacement - GTE 50 LT 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Faucet - Low Flow Aerator",
+    "Faucet - Low Flow Aerator - Bathroom"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor - VSD - GTE 75 HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F176"
+   ],
+   "n_cells": 1,
+   "first": "F176",
+   "old": {
+    "value": "FAUC-AER-KITCH",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "AC000007",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Faucet - Low Flow Aerator - Kitchen",
+    "FAUC-AER-BATH"
+   ],
+   "labels_new": [
+    "Air Compressor - Variable Displacement - GTE 50 LT 75 HP",
+    "AC000006"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I176"
+   ],
+   "n_cells": 1,
+   "first": "I176",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 300,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J176"
+   ],
+   "n_cells": 1,
+   "first": "J176",
+   "old": {
+    "value": "Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Horsepower",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of units",
+    "Per Unit"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Horsepower"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B177"
+   ],
+   "n_cells": 1,
+   "first": "B177",
+   "old": {
+    "value": "Cool Roof",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Faucet - Low Flow Aerator"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C177"
+   ],
+   "n_cells": 1,
+   "first": "C177",
+   "old": {
+    "value": "Cool Roof",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Cool Roof",
+    "Faucet - Low Flow Aerator"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E177"
+   ],
+   "n_cells": 1,
+   "first": "E177",
+   "old": {
+    "value": "Cool Roof",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Air Compressor - Variable Displacement - GTE 75 HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Cool Roof",
+    "Faucet - Low Flow Aerator - Kitchen"
+   ],
+   "labels_new": [
+    "Air Compressor",
+    "Air Compressor - Variable Displacement - GTE 50 LT 75 HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F177"
+   ],
+   "n_cells": 1,
+   "first": "F177",
+   "old": {
+    "value": "CR000001",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "AC000005",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Cool Roof",
+    "FAUC-AER-KITCH"
+   ],
+   "labels_new": [
+    "Air Compressor - Variable Displacement - GTE 75 HP",
+    "AC000007"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H177"
+   ],
+   "n_cells": 1,
+   "first": "H177",
+   "old": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "CR000001",
+    "Number of units"
+   ],
+   "labels_new": [
+    "AC000005",
+    "Number of units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I177"
+   ],
+   "n_cells": 1,
+   "first": "I177",
+   "old": {
+    "value": 50,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 300,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J177"
+   ],
+   "n_cells": 1,
+   "first": "J177",
+   "old": {
+    "value": "Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Horsepower",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    "Per Unit"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Horsepower"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B178"
+   ],
+   "n_cells": 1,
+   "first": "B178",
+   "old": {
+    "value": "PTAC",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Window Film",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Cool Roof"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C178"
+   ],
+   "n_cells": 1,
+   "first": "C178",
+   "old": {
+    "value": "Packaged Terminal AC",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Window - Film",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "PTAC",
+    "Cool Roof"
+   ],
+   "labels_new": [
+    "Window Film",
+    "Air Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E178"
+   ],
+   "n_cells": 1,
+   "first": "E178",
+   "old": {
+    "value": "Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Window - Film",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal AC",
+    "Cool Roof"
+   ],
+   "labels_new": [
+    "Window - Film",
+    "Air Compressor - Variable Displacement - GTE 75 HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F178"
+   ],
+   "n_cells": 1,
+   "first": "F178",
+   "old": {
+    "value": "HVAC000233",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FILM000001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities",
+    "CR000001"
+   ],
+   "labels_new": [
+    "Window - Film",
+    "AC000005"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H178"
+   ],
+   "n_cells": 1,
+   "first": "H178",
+   "old": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "HVAC000233",
+    "Number of Units"
+   ],
+   "labels_new": [
+    "FILM000001",
+    "Number of units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I178"
+   ],
+   "n_cells": 1,
+   "first": "I178",
+   "old": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J178"
+   ],
+   "n_cells": 1,
+   "first": "J178",
+   "old": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Sq. Ft.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    "Per Unit"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Horsepower"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B179"
+   ],
+   "n_cells": 1,
+   "first": "B179",
+   "old": {
+    "value": "PTAC",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTAC"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Window Film"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C179"
+   ],
+   "n_cells": 1,
+   "first": "C179",
+   "old": {
+    "value": "Packaged Terminal AC",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "PTAC",
+    "Packaged Terminal AC"
+   ],
+   "labels_new": [
+    "Faucet - Low Flow Aerator",
+    "Window - Film"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E179"
+   ],
+   "n_cells": 1,
+   "first": "E179",
+   "old": {
+    "value": "Packaged Terminal AC - Standard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Faucet - Low Flow Aerator - Bathroom",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal AC",
+    "Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities"
+   ],
+   "labels_new": [
+    "Faucet - Low Flow Aerator",
+    "Window - Film"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F179"
+   ],
+   "n_cells": 1,
+   "first": "F179",
+   "old": {
+    "value": "HVAC000234",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FAUC-AER-BATH",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal AC - Standard Size - All Capacities",
+    "HVAC000233"
+   ],
+   "labels_new": [
+    "Faucet - Low Flow Aerator - Bathroom",
+    "FILM000001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H179"
+   ],
+   "n_cells": 1,
+   "first": "H179",
+   "old": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "HVAC000234",
+    "Number of Units"
+   ],
+   "labels_new": [
+    "FAUC-AER-BATH",
+    "Number of units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I179"
+   ],
+   "n_cells": 1,
+   "first": "I179",
+   "old": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J179"
+   ],
+   "n_cells": 1,
+   "first": "J179",
+   "old": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    "Ton"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Sq. Ft."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B180"
+   ],
+   "n_cells": 1,
+   "first": "B180",
+   "old": {
+    "value": "PTHP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTAC"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Faucet - Low Flow Aerator"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C180"
+   ],
+   "n_cells": 1,
+   "first": "C180",
+   "old": {
+    "value": "Packaged Terminal HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Faucet - Low Flow Aerator",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "PTHP",
+    "Packaged Terminal AC"
+   ],
+   "labels_new": [
+    "Faucet - Low Flow Aerator",
+    "Faucet - Low Flow Aerator"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E180"
+   ],
+   "n_cells": 1,
+   "first": "E180",
+   "old": {
+    "value": "Packaged Terminal HP - Replacement/Nonstandard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Faucet - Low Flow Aerator - Kitchen",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal HP",
+    "Packaged Terminal AC - Standard Size - All Capacities"
+   ],
+   "labels_new": [
+    "Faucet - Low Flow Aerator",
+    "Faucet - Low Flow Aerator - Bathroom"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F180"
+   ],
+   "n_cells": 1,
+   "first": "F180",
+   "old": {
+    "value": "HVAC000235",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "FAUC-AER-KITCH",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal HP - Replacement/Nonstandard Size - All Capacities",
+    "HVAC000234"
+   ],
+   "labels_new": [
+    "Faucet - Low Flow Aerator - Kitchen",
+    "FAUC-AER-BATH"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H180"
+   ],
+   "n_cells": 1,
+   "first": "H180",
+   "old": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "HVAC000235",
+    "Number of Units"
+   ],
+   "labels_new": [
+    "FAUC-AER-KITCH",
+    "Number of units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I180"
+   ],
+   "n_cells": 1,
+   "first": "I180",
+   "old": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    null
+   ],
+   "labels_new": [
+    "Number of units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J180"
+   ],
+   "n_cells": 1,
+   "first": "J180",
+   "old": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    "Ton"
+   ],
+   "labels_new": [
+    "Number of units",
+    "Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B181"
+   ],
+   "n_cells": 1,
+   "first": "B181",
+   "old": {
+    "value": "PTHP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cool Roof",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTHP"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Faucet - Low Flow Aerator"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C181"
+   ],
+   "n_cells": 1,
+   "first": "C181",
+   "old": {
+    "value": "Packaged Terminal HP",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cool Roof",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "PTHP",
+    "Packaged Terminal HP"
+   ],
+   "labels_new": [
+    "Cool Roof",
+    "Faucet - Low Flow Aerator"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E181"
+   ],
+   "n_cells": 1,
+   "first": "E181",
+   "old": {
+    "value": "Packaged Terminal HP - Standard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cool Roof",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal HP",
+    "Packaged Terminal HP - Replacement/Nonstandard Size - All Capacities"
+   ],
+   "labels_new": [
+    "Cool Roof",
+    "Faucet - Low Flow Aerator - Kitchen"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F181"
+   ],
+   "n_cells": 1,
+   "first": "F181",
+   "old": {
+    "value": "HVAC000236",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "CR000001",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Packaged Terminal HP - Standard Size - All Capacities",
+    "HVAC000235"
+   ],
+   "labels_new": [
+    "Cool Roof",
+    "FAUC-AER-KITCH"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I181"
+   ],
+   "n_cells": 1,
+   "first": "I181",
+   "old": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 50,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    null
+   ],
+   "labels_new": [
+    "Number of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J181"
+   ],
+   "n_cells": 1,
+   "first": "J181",
+   "old": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    "Ton"
+   ],
+   "labels_new": [
+    "Number of Units",
+    "Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B182"
+   ],
+   "n_cells": 1,
+   "first": "B182",
+   "old": {
+    "value": "EC Motors - HVAC Blower Fan",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "PTAC",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTHP"
+   ],
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "Cool Roof"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C182"
+   ],
+   "n_cells": 1,
+   "first": "C182",
+   "old": {
+    "value": "EC Motors - HVAC Blower Fan",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Packaged Terminal AC",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EC Motors - HVAC Blower Fan",
+    "Packaged Terminal HP"
+   ],
+   "labels_new": [
+    "PTAC",
+    "Cool Roof"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E182"
+   ],
+   "n_cells": 1,
+   "first": "E182",
+   "old": {
+    "value": "EC Motors - HVAC Blower Fan",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EC Motors - HVAC Blower Fan",
+    "Packaged Terminal HP - Standard Size - All Capacities"
+   ],
+   "labels_new": [
+    "Packaged Terminal AC",
+    "Cool Roof"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F182"
+   ],
+   "n_cells": 1,
+   "first": "F182",
+   "old": {
+    "value": "HVAC000237",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "HVAC000233",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EC Motors - HVAC Blower Fan",
+    "HVAC000236"
+   ],
+   "labels_new": [
+    "Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities",
+    "CR000001"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I182"
+   ],
+   "n_cells": 1,
+   "first": "I182",
+   "old": {
+    "value": 0.35,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    null
+   ],
+   "labels_new": [
+    "Number of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Measure&Incentive Picklist",
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J182"
+   ],
+   "n_cells": 1,
+   "first": "J182",
+   "old": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Units",
+    "Ton"
+   ],
+   "labels_new": [
+    "Number of Units",
+    "Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "A183"
+   ],
+   "n_cells": 1,
+   "first": "A183",
+   "old": null,
+   "new": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B183"
+   ],
+   "n_cells": 1,
+   "first": "B183",
+   "old": null,
+   "new": {
+    "value": "PTAC",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTAC"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C183"
+   ],
+   "n_cells": 1,
+   "first": "C183",
+   "old": null,
+   "new": {
+    "value": "Packaged Terminal AC",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "PTAC",
+    "Packaged Terminal AC"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E183"
+   ],
+   "n_cells": 1,
+   "first": "E183",
+   "old": null,
+   "new": {
+    "value": "Packaged Terminal AC - Standard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Packaged Terminal AC",
+    "Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F183"
+   ],
+   "n_cells": 1,
+   "first": "F183",
+   "old": null,
+   "new": {
+    "value": "HVAC000234",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Packaged Terminal AC - Standard Size - All Capacities",
+    "HVAC000233"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H183"
+   ],
+   "n_cells": 1,
+   "first": "H183",
+   "old": null,
+   "new": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "HVAC000234",
+    "Number of Units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I183"
+   ],
+   "n_cells": 1,
+   "first": "I183",
+   "old": null,
+   "new": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J183"
+   ],
+   "n_cells": 1,
+   "first": "J183",
+   "old": null,
+   "new": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    "Ton"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "A184"
+   ],
+   "n_cells": 1,
+   "first": "A184",
+   "old": null,
+   "new": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B184"
+   ],
+   "n_cells": 1,
+   "first": "B184",
+   "old": null,
+   "new": {
+    "value": "PTHP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTAC"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C184"
+   ],
+   "n_cells": 1,
+   "first": "C184",
+   "old": null,
+   "new": {
+    "value": "Packaged Terminal HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "PTHP",
+    "Packaged Terminal AC"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E184"
+   ],
+   "n_cells": 1,
+   "first": "E184",
+   "old": null,
+   "new": {
+    "value": "Packaged Terminal HP - Replacement/Nonstandard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Packaged Terminal HP",
+    "Packaged Terminal AC - Standard Size - All Capacities"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F184"
+   ],
+   "n_cells": 1,
+   "first": "F184",
+   "old": null,
+   "new": {
+    "value": "HVAC000235",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Packaged Terminal HP - Replacement/Nonstandard Size - All Capacities",
+    "HVAC000234"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H184"
+   ],
+   "n_cells": 1,
+   "first": "H184",
+   "old": null,
+   "new": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "HVAC000235",
+    "Number of Units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I184"
+   ],
+   "n_cells": 1,
+   "first": "I184",
+   "old": null,
+   "new": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J184"
+   ],
+   "n_cells": 1,
+   "first": "J184",
+   "old": null,
+   "new": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    "Ton"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "A185"
+   ],
+   "n_cells": 1,
+   "first": "A185",
+   "old": null,
+   "new": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B185"
+   ],
+   "n_cells": 1,
+   "first": "B185",
+   "old": null,
+   "new": {
+    "value": "PTHP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTHP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C185"
+   ],
+   "n_cells": 1,
+   "first": "C185",
+   "old": null,
+   "new": {
+    "value": "Packaged Terminal HP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "PTHP",
+    "Packaged Terminal HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E185"
+   ],
+   "n_cells": 1,
+   "first": "E185",
+   "old": null,
+   "new": {
+    "value": "Packaged Terminal HP - Standard Size - All Capacities",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Packaged Terminal HP",
+    "Packaged Terminal HP - Replacement/Nonstandard Size - All Capacities"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F185"
+   ],
+   "n_cells": 1,
+   "first": "F185",
+   "old": null,
+   "new": {
+    "value": "HVAC000236",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Packaged Terminal HP - Standard Size - All Capacities",
+    "HVAC000235"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H185"
+   ],
+   "n_cells": 1,
+   "first": "H185",
+   "old": null,
+   "new": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "HVAC000236",
+    "Number of Units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I185"
+   ],
+   "n_cells": 1,
+   "first": "I185",
+   "old": null,
+   "new": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J185"
+   ],
+   "n_cells": 1,
+   "first": "J185",
+   "old": null,
+   "new": {
+    "value": "Ton",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    "Ton"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "A186"
+   ],
+   "n_cells": 1,
+   "first": "A186",
+   "old": null,
+   "new": {
+    "value": "Commercial and Industrial: C&I Electric 2025",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Commercial and Industrial: C&I Electric 2025"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "B186"
+   ],
+   "n_cells": 1,
+   "first": "B186",
+   "old": null,
+   "new": {
+    "value": "EC Motors - HVAC Blower Fan",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Commercial and Industrial: C&I Electric 2025",
+    "PTHP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "C186"
+   ],
+   "n_cells": 1,
+   "first": "C186",
+   "old": null,
+   "new": {
+    "value": "EC Motors - HVAC Blower Fan",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "EC Motors - HVAC Blower Fan",
+    "Packaged Terminal HP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "E186"
+   ],
+   "n_cells": 1,
+   "first": "E186",
+   "old": null,
+   "new": {
+    "value": "EC Motors - HVAC Blower Fan",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "EC Motors - HVAC Blower Fan",
+    "Packaged Terminal HP - Standard Size - All Capacities"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "F186"
+   ],
+   "n_cells": 1,
+   "first": "F186",
+   "old": null,
+   "new": {
+    "value": "HVAC000237",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "EC Motors - HVAC Blower Fan",
+    "HVAC000236"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "H186"
+   ],
+   "n_cells": 1,
+   "first": "H186",
+   "old": null,
+   "new": {
+    "value": "Number of Units",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "HVAC000237",
+    "Number of Units"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "I186"
+   ],
+   "n_cells": 1,
+   "first": "I186",
+   "old": null,
+   "new": {
+    "value": 0.35,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Measure&Incentive Picklist",
+   "cells": [
+    "J186"
+   ],
+   "n_cells": 1,
+   "first": "J186",
+   "old": null,
+   "new": {
+    "value": "kWh saved",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Number of Units",
+    "Ton"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "A1"
+   ],
+   "n_cells": 1,
+   "first": "A1",
+   "old": {
+    "value": "Commercial and Industrial Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Commercial and Industrial Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "B53"
+   ],
+   "n_cells": 1,
+   "first": "B53",
+   "old": {
+    "value": 26.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 27,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    null
+   ],
+   "labels_new": [
+    "Tool version",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "B54"
+   ],
+   "n_cells": 1,
+   "first": "B54",
+   "old": {
+    "value": 46239,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46297,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    null
+   ],
+   "labels_new": [
+    "Tool version date",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates",
+   "cells": [
+    "A135"
+   ],
+   "n_cells": 1,
+   "first": "A135",
+   "old": null,
+   "new": {
+    "value": "Update 9/28/2026",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "VFD Tab"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates",
+   "cells": [
+    "A136"
+   ],
+   "n_cells": 1,
+   "first": "A136",
+   "old": null,
+   "new": {
+    "value": "Measure Tab",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Update 9/28/2026"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates",
+   "cells": [
+    "B136"
+   ],
+   "n_cells": 1,
+   "first": "B136",
+   "old": null,
+   "new": {
+    "value": "Notes",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Measure Tab",
+    "Removed motor efficiency input and embedded lookup based on motor horse power."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates",
+   "cells": [
+    "A137"
+   ],
+   "n_cells": 1,
+   "first": "A137",
+   "old": null,
+   "new": {
+    "value": "Measure&Incentive Picklist Tab",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Measure Tab"
+   ],
+   "flags": []
+  }
+ ]
+}

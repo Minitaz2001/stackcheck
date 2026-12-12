@@ -1,0 +1,26 @@
+{
+ "vectors": 0,
+ "vector_mismatches": {},
+ "random_states": 10000,
+ "seeds": [
+  40000,
+  50000
+ ],
+ "by_kind": {
+  "perturbed": 7083,
+  "uniform": 2917
+ },
+ "random_mismatches": 0,
+ "first_mismatches": [],
+ "seconds": 954.3,
+ "rules_dir": null,
+ "leaves": 150,
+ "K": {
+  "private.project.measures": 4,
+  "public.ll84.property_uses": 6,
+  "public.cbl.compliance_pathways": 5,
+  "private.prior_incentives.applied_or_received_same_project": 5,
+  "public.cbl.bins": 2,
+  "private.multifamily.measures": 4
+ }
+}

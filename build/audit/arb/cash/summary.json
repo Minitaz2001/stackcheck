@@ -1,0 +1,275 @@
+[
+ {
+  "family": "a",
+  "id": "a1-bas-gas-envelope",
+  "frontier_tpc": "440749.76",
+  "frontier_certified": true,
+  "witness_tpc": "396000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "338000.0000",
+   "planning": "338000.0000",
+   "upside": "338000.0000"
+  },
+  "avoided_3yr": {
+   "floor": "120374.880000000",
+   "planning": "120374.880000000",
+   "upside": "120374.880000000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "22374.880000000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 11.6
+ },
+ {
+  "family": "a",
+  "id": "a2-bas-only",
+  "frontier_tpc": "346632",
+  "frontier_certified": true,
+  "witness_tpc": "311000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "331000.00",
+   "planning": "331000.00",
+   "upside": "331000.00"
+  },
+  "avoided_3yr": {
+   "floor": "46632.000000000",
+   "planning": "46632.000000000",
+   "upside": "46632.000000000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "26632.000000000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 9.1
+ },
+ {
+  "family": "a",
+  "id": "a3-no-study",
+  "frontier_tpc": "399024.66",
+  "frontier_certified": true,
+  "witness_tpc": "359000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "299500.0000",
+   "planning": "299500.0000",
+   "upside": "299500.0000"
+  },
+  "avoided_3yr": {
+   "floor": "99024.660000000",
+   "planning": "99024.660000000",
+   "upside": "99024.660000000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "39524.660000000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 9.5
+ },
+ {
+  "family": "b",
+  "id": "b1-ameepe-noncomp-60du",
+  "frontier_tpc": "1066717.02",
+  "frontier_certified": true,
+  "witness_tpc": "960000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "816000.0000",
+   "planning": "816000.0000",
+   "upside": "816000.0000"
+  },
+  "avoided_3yr": {
+   "floor": "202717.022400000",
+   "planning": "202717.022400000",
+   "upside": "202717.022400000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "58717.022400000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 8.4
+ },
+ {
+  "family": "b",
+  "id": "b2-ameepe-noncomp-150du",
+  "frontier_tpc": "1506792.55",
+  "frontier_certified": true,
+  "witness_tpc": "1356000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "1000000",
+   "planning": "1000000",
+   "upside": "1000000"
+  },
+  "avoided_3yr": {
+   "floor": "506792.556000000",
+   "planning": "506792.556000000",
+   "upside": "506792.556000000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "150792.556000000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 8.7
+ },
+ {
+  "family": "b",
+  "id": "b3-ameepe-comp-80du",
+  "frontier_tpc": "1270289.36",
+  "frontier_certified": true,
+  "witness_tpc": "1143000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "971550.0000",
+   "planning": "971550.0000",
+   "upside": "971550.0000"
+  },
+  "avoided_3yr": {
+   "floor": "270289.363200000",
+   "planning": "270289.363200000",
+   "upside": "270289.363200000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "98839.363200000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 8.0
+ },
+ {
+  "family": "b",
+  "id": "b4-ameep-rentroll-gas-60du",
+  "frontier_tpc": "290970.48",
+  "frontier_certified": true,
+  "witness_tpc": "261000",
+  "certified": true,
+  "holds": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "totals": {
+   "floor": "221850.0000",
+   "planning": "221850.0000",
+   "upside": "221850.0000"
+  },
+  "avoided_3yr": {
+   "floor": "46970.484000000",
+   "planning": "46970.484000000",
+   "upside": "46970.484000000"
+  },
+  "incentives_alone": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "margin_floor": "7820.484000000",
+  "mismatches": [],
+  "consistency": [],
+  "seconds": 8.7
+ }
+]

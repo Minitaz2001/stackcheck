@@ -1,0 +1,206 @@
+{
+ "calc": "Elevator Modernization Estimator",
+ "old": {
+  "file": "elevator-modernization-calculator.xlsx",
+  "sha256": "9cf3640d0be08f18831039a32be3fe066549a5043b4de66805160c1d0f4f1010"
+ },
+ "new": {
+  "file": "elevator-drive-system-upgrade-v27.xlsx",
+  "sha256": "b3af6a810774e86cb463e956f5af4fdaf3d9037cd1d8f743e1cbf2465c02329b"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "formula",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "J13",
+    "J14",
+    "J15",
+    "J16",
+    "J17",
+    "J18"
+   ],
+   "n_cells": 6,
+   "first": "J13",
+   "old": {
+    "value": null,
+    "formula": "=IF(E13=\"\",0,MIN(E13*0.3,I13))",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(E13=\"\",0,MIN(E13*0.45,I13))",
+    "cached": 0
+   },
+   "labels_old": [
+    "Elevator Set 1",
+    "Estimated Incentive"
+   ],
+   "labels_new": [
+    "Elevator Set 1",
+    "Estimated Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "J19"
+   ],
+   "n_cells": 1,
+   "first": "J19",
+   "old": {
+    "value": null,
+    "formula": "=MIN(SUM(J13:J18),0.5*I19)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=MIN(SUM(J13:J18),0.5*I19,2500000)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Totals:",
+    "Estimated Incentive"
+   ],
+   "labels_new": [
+    "Totals:",
+    "Estimated Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Elevator Info",
+   "sheet_new": "Elevator Info",
+   "cells": [
+    "B1"
+   ],
+   "n_cells": 1,
+   "first": "B1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "B1"
+   ],
+   "n_cells": 1,
+   "first": "B1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "B32"
+   ],
+   "n_cells": 1,
+   "first": "B32",
+   "old": {
+    "value": "Tool Version: 26.1",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Tool Version: 27.0",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Elevator hours are defined as the total hours per year when the elevator cab is in motion."
+   ],
+   "labels_new": [
+    null,
+    "Elevator hours are defined as the total hours per year when the elevator cab is in motion."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Summary",
+   "sheet_new": "Summary",
+   "cells": [
+    "B33"
+   ],
+   "n_cells": 1,
+   "first": "B33",
+   "old": {
+    "value": "Last Updated: 6/2/2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Last Updated: 10/8/2026",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Tool Version: 26.1"
+   ],
+   "labels_new": [
+    null,
+    "Tool Version: 27.0"
+   ],
+   "flags": []
+  }
+ ]
+}

@@ -1,0 +1,571 @@
+{
+ "synthetic": true,
+ "id": "b4-ameep-rentroll-gas-60du",
+ "family": "b",
+ "note": "witness at 90% of the floor frontier, rounded down to $1,000",
+ "scenario_inputs": {
+  "label": "SCENARIO INPUTS, not program figures",
+  "building": "Multifamily Housing, 60 DU x 1000 sf/DU = 60000 sf, one building",
+  "track": "rent-roll affordable (50% of units at or below 80% AMI), gas heat",
+  "baseline_energy": {
+   "fuel_oil_2_kbtu_per_sf": "90",
+   "elec_kwh_per_sf": "6"
+  },
+  "electrification": {
+   "boiler_efficiency": "0.80",
+   "heat_pump_seasonal_cop": "2.5",
+   "envelope_mmbtu_saved": "1100"
+  },
+  "measures": [
+   {
+    "rate_id": "mf_window",
+    "quantity": "600",
+    "cost_usd": null
+   },
+   {
+    "rate_id": "mf_wall_cavity",
+    "quantity": "500",
+    "cost_usd": null
+   }
+  ],
+  "ameep_pathway": "non_comprehensive",
+  "ameepe_pathway": "non_comprehensive",
+  "after_state": "gas minus envelope savings",
+  "ll97_coverage": "on the CBL (CP0) only when the floor area exceeds 25,000 sf",
+  "timeline": "completed_2026",
+  "as_of": "2026-12-09"
+ },
+ "search": {
+  "method": "Z3 Optimize over stackcheck.z3enc terms (handoff/v0.3), money leaves as whole cents",
+  "free_leaves": [
+   "private.project.total_project_cost_usd",
+   "private.multifamily.measures[0].cost_usd",
+   "private.multifamily.measures[1].cost_usd"
+  ],
+  "largest_outlay_holding_in_target_mode": "290970.48",
+  "target_mode": "floor",
+  "witness_total_project_cost_usd": "261000"
+ },
+ "state": {
+  "schema_version": "0.1",
+  "as_of": "2026-12-09",
+  "public": {
+   "bbl": "2999990001",
+   "address": "SYNTHETIC: tax block 99999 is not a DOF block in this borough (PLUTO 64uk-42ks, $where=block=99999, fetched 2026-12-09, returns only 1999990009 in Manhattan)",
+   "borough": "BX",
+   "zipcode": null,
+   "pluto": {
+    "bldgclass": "D1",
+    "landuse": "3",
+    "gsf_total": "60000",
+    "res_area": "60000",
+    "com_area": "0",
+    "office_area": "0",
+    "retail_area": "0",
+    "num_buildings": 1,
+    "units_res": 60,
+    "assessed_total_usd": "5000000",
+    "exempt_total_usd": "0",
+    "year_built": 1960,
+    "latitude": null,
+    "longitude": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "cbl": {
+    "on_ll97_cbl": true,
+    "compliance_pathways": [
+     0
+    ],
+    "bins": [],
+    "dof_gsf": "60000",
+    "dof_building_count": 1,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "ll84": {
+    "report_year": 2025,
+    "calendar_year": 2024,
+    "selection_status": "SINGLE",
+    "primary_property_type": "Multifamily Housing",
+    "property_uses": [
+     {
+      "espm_type": "Multifamily Housing",
+      "gfa_sf": "60000"
+     }
+    ],
+    "property_gfa_sf": "60000",
+    "elec_grid_kwh": "360000",
+    "natural_gas_kbtu": "5400000",
+    "fuel_oil_2_kbtu": "0",
+    "fuel_oil_4_kbtu": "0",
+    "district_steam_kbtu": "0",
+    "annual_max_demand_kw": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "zones": {
+    "mn_south_of_96th_centerline": false,
+    "mn_south_of_59th_centerline": false,
+    "icap_special_commercial_abatement_area": null,
+    "coned_jamaica_network": false,
+    "nys_disadvantaged_community": null
+   }
+  },
+  "private": {
+   "coned_account": {
+    "account_class": null,
+    "directly_metered": null,
+    "rolling12_avg_peak_kw": null,
+    "gas_service_class": null,
+    "sbc_paid": null
+   },
+   "building": {
+    "is_multifamily_per_coned": null,
+    "commercial_share_of_mixed_use": null,
+    "in_operation_more_than_1yr": null,
+    "customer_controls_hvac": null,
+    "existing_equipment_fully_operational": null,
+    "gut_renovation": null,
+    "new_construction": false,
+    "rentable_sf_total": null,
+    "rentable_sf_residential": null,
+    "taxable_assessed_value_usd": null,
+    "sector_for_flextech": null,
+    "annual_energy_expenditure_usd": null
+   },
+   "study": {
+    "planned": null,
+    "study_cost_usd": null,
+    "service_type": null,
+    "first_time_flextech_participant": null,
+    "entity_flextech_2yr_total_usd": null
+   },
+   "project": {
+    "total_project_cost_usd": "261000.00",
+    "requires_dob_permit": null,
+    "planned_capex_usd": null,
+    "measures": null
+   },
+   "prior_incentives": {
+    "applied_or_received_same_project": null
+   },
+   "events": {
+    "mf_ntp_issued": "2026-06-01",
+    "equipment_install_start": "2026-06-15",
+    "equipment_install_complete": "2026-08-20"
+   },
+   "multifamily": {
+    "min_units_per_building": null,
+    "affordable_proxy_documented": false,
+    "hdfc_coop": false,
+    "rent_roll_share_units_le_80ami": "0.50",
+    "heating_fuel": "gas",
+    "applying_program": "AMEEP",
+    "dwelling_units_in_project": 60,
+    "measures": [
+     {
+      "rate_id": "mf_window",
+      "quantity": "600",
+      "cost_usd": "261000.00"
+     },
+     {
+      "rate_id": "mf_wall_cavity",
+      "quantity": "500",
+      "cost_usd": "0.00"
+     }
+    ],
+    "ameep_pathway": "non_comprehensive",
+    "ee_approach": "prescriptive",
+    "steam_distribution": false,
+    "electrification_scope": null,
+    "be_approach": "prescriptive",
+    "ameepe_pathway": null,
+    "attic_insulation_present": true,
+    "attic_insulation_installed": false,
+    "attic_insulation_sqft": null,
+    "fossil_measures_included": false,
+    "common_area_only": false,
+    "received_redi_or_ira_funding": false
+   }
+  }
+ },
+ "state_after": {
+  "schema_version": "0.1",
+  "as_of": "2026-12-09",
+  "public": {
+   "bbl": "2999990001",
+   "address": "SYNTHETIC: tax block 99999 is not a DOF block in this borough (PLUTO 64uk-42ks, $where=block=99999, fetched 2026-12-09, returns only 1999990009 in Manhattan)",
+   "borough": "BX",
+   "zipcode": null,
+   "pluto": {
+    "bldgclass": "D1",
+    "landuse": "3",
+    "gsf_total": "60000",
+    "res_area": "60000",
+    "com_area": "0",
+    "office_area": "0",
+    "retail_area": "0",
+    "num_buildings": 1,
+    "units_res": 60,
+    "assessed_total_usd": "5000000",
+    "exempt_total_usd": "0",
+    "year_built": 1960,
+    "latitude": null,
+    "longitude": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "cbl": {
+    "on_ll97_cbl": true,
+    "compliance_pathways": [
+     0
+    ],
+    "bins": [],
+    "dof_gsf": "60000",
+    "dof_building_count": 1,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "ll84": {
+    "report_year": 2025,
+    "calendar_year": 2024,
+    "selection_status": "SINGLE",
+    "primary_property_type": "Multifamily Housing",
+    "property_uses": [
+     {
+      "espm_type": "Multifamily Housing",
+      "gfa_sf": "60000"
+     }
+    ],
+    "property_gfa_sf": "60000",
+    "elec_grid_kwh": "360000",
+    "natural_gas_kbtu": "4300000",
+    "fuel_oil_2_kbtu": "0",
+    "fuel_oil_4_kbtu": "0",
+    "district_steam_kbtu": "0",
+    "annual_max_demand_kw": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "zones": {
+    "mn_south_of_96th_centerline": false,
+    "mn_south_of_59th_centerline": false,
+    "icap_special_commercial_abatement_area": null,
+    "coned_jamaica_network": false,
+    "nys_disadvantaged_community": null
+   }
+  },
+  "private": {
+   "coned_account": {
+    "account_class": null,
+    "directly_metered": null,
+    "rolling12_avg_peak_kw": null,
+    "gas_service_class": null,
+    "sbc_paid": null
+   },
+   "building": {
+    "is_multifamily_per_coned": null,
+    "commercial_share_of_mixed_use": null,
+    "in_operation_more_than_1yr": null,
+    "customer_controls_hvac": null,
+    "existing_equipment_fully_operational": null,
+    "gut_renovation": null,
+    "new_construction": false,
+    "rentable_sf_total": null,
+    "rentable_sf_residential": null,
+    "taxable_assessed_value_usd": null,
+    "sector_for_flextech": null,
+    "annual_energy_expenditure_usd": null
+   },
+   "study": {
+    "planned": null,
+    "study_cost_usd": null,
+    "service_type": null,
+    "first_time_flextech_participant": null,
+    "entity_flextech_2yr_total_usd": null
+   },
+   "project": {
+    "total_project_cost_usd": "261000.00",
+    "requires_dob_permit": null,
+    "planned_capex_usd": null,
+    "measures": null
+   },
+   "prior_incentives": {
+    "applied_or_received_same_project": null
+   },
+   "events": {
+    "mf_ntp_issued": "2026-06-01",
+    "equipment_install_start": "2026-06-15",
+    "equipment_install_complete": "2026-08-20"
+   },
+   "multifamily": {
+    "min_units_per_building": null,
+    "affordable_proxy_documented": false,
+    "hdfc_coop": false,
+    "rent_roll_share_units_le_80ami": "0.50",
+    "heating_fuel": "gas",
+    "applying_program": "AMEEP",
+    "dwelling_units_in_project": 60,
+    "measures": [
+     {
+      "rate_id": "mf_window",
+      "quantity": "600",
+      "cost_usd": "261000.00"
+     },
+     {
+      "rate_id": "mf_wall_cavity",
+      "quantity": "500",
+      "cost_usd": "0.00"
+     }
+    ],
+    "ameep_pathway": "non_comprehensive",
+    "ee_approach": "prescriptive",
+    "steam_distribution": false,
+    "electrification_scope": null,
+    "be_approach": "prescriptive",
+    "ameepe_pathway": null,
+    "attic_insulation_present": true,
+    "attic_insulation_installed": false,
+    "attic_insulation_sqft": null,
+    "fossil_measures_included": false,
+    "common_area_only": false,
+    "received_redi_or_ira_funding": false
+   }
+  }
+ },
+ "certificate": {
+  "totals": {
+   "floor": "221850.0000",
+   "planning": "221850.0000",
+   "upside": "221850.0000"
+  },
+  "payouts": {
+   "floor": {
+    "MF-PAYP-001": "221850.0000",
+    "LL97-PEN-003": "37036.420800000",
+    "STK-TOT-001": "221850.0000"
+   },
+   "planning": {
+    "MF-PAYP-001": "221850.0000",
+    "LL97-PEN-003": "37036.420800000",
+    "STK-TOT-001": "221850.0000"
+   },
+   "upside": {
+    "MF-PAYP-001": "221850.0000",
+    "LL97-PEN-003": "37036.420800000",
+    "STK-TOT-001": "221850.0000"
+   }
+  },
+  "status": {
+   "floor": {
+    "CE-TIME-001": "PENDING",
+    "CE-PAYE-001": "PENDING",
+    "CE-PAYG-001": "PENDING",
+    "CE-PAY-001": "PENDING",
+    "CE-NWS-004": "PENDING",
+    "CE-NWS-001": "FALSE",
+    "MF-TIME-001": "TRUE",
+    "MF-CLK-001": "TRUE",
+    "MF-CLK-002": "TRUE",
+    "MF-CLK-003": "TRUE",
+    "MF-PAYE-001": "FALSE",
+    "MF-PAYP-001": "TRUE",
+    "MF-PAYC-001": "FALSE",
+    "MF-PAYM-001": "PENDING",
+    "FT-PAY-001": "PENDING",
+    "LL97-PEN-003": "TRUE",
+    "STK-TOT-001": "TRUE"
+   },
+   "planning": {
+    "CE-TIME-001": "PENDING",
+    "CE-PAYE-001": "PENDING",
+    "CE-PAYG-001": "PENDING",
+    "CE-PAY-001": "PENDING",
+    "CE-NWS-004": "PENDING",
+    "CE-NWS-001": "FALSE",
+    "MF-TIME-001": "TRUE",
+    "MF-CLK-001": "TRUE",
+    "MF-CLK-002": "TRUE",
+    "MF-CLK-003": "TRUE",
+    "MF-PAYE-001": "FALSE",
+    "MF-PAYP-001": "TRUE",
+    "MF-PAYC-001": "FALSE",
+    "MF-PAYM-001": "PENDING",
+    "FT-PAY-001": "PENDING",
+    "LL97-PEN-003": "TRUE",
+    "STK-TOT-001": "TRUE"
+   },
+   "upside": {
+    "CE-TIME-001": "PENDING",
+    "CE-PAYE-001": "PENDING",
+    "CE-PAYG-001": "PENDING",
+    "CE-PAY-001": "PENDING",
+    "CE-NWS-004": "TRUE",
+    "CE-NWS-001": "FALSE",
+    "MF-TIME-001": "TRUE",
+    "MF-CLK-001": "TRUE",
+    "MF-CLK-002": "TRUE",
+    "MF-CLK-003": "TRUE",
+    "MF-PAYE-001": "FALSE",
+    "MF-PAYP-001": "TRUE",
+    "MF-PAYC-001": "FALSE",
+    "MF-PAYM-001": "PENDING",
+    "FT-PAY-001": "PENDING",
+    "LL97-PEN-003": "TRUE",
+    "STK-TOT-001": "TRUE"
+   }
+  },
+  "ll97_penalty_2030_2034": {
+   "floor": {
+    "before": "37036.420800000",
+    "after": "21379.592800000",
+    "status_before": "TRUE",
+    "status_after": "TRUE",
+    "avoided_per_year": "15656.828000000",
+    "avoided_3yr": "46970.484000000"
+   },
+   "planning": {
+    "before": "37036.420800000",
+    "after": "21379.592800000",
+    "status_before": "TRUE",
+    "status_after": "TRUE",
+    "avoided_per_year": "15656.828000000",
+    "avoided_3yr": "46970.484000000"
+   },
+   "upside": {
+    "before": "37036.420800000",
+    "after": "21379.592800000",
+    "status_before": "TRUE",
+    "status_after": "TRUE",
+    "avoided_per_year": "15656.828000000",
+    "avoided_3yr": "46970.484000000"
+   }
+  },
+  "emissions_2030_2034_tco2e_per_year": {
+   "before": "338.99400000",
+   "after": "280.57300000",
+   "avoided": "58.42100000"
+  },
+  "after_state_totals": {
+   "floor": "221850.0000",
+   "planning": "221850.0000",
+   "upside": "221850.0000"
+  },
+  "inequality": {
+   "floor": {
+    "lhs": "268820.484000000",
+    "project": {
+     "outlay": "261000.00",
+     "margin": "7820.484000000",
+     "holds": true
+    },
+    "full": {
+     "outlay": "261000.00",
+     "margin": "7820.484000000",
+     "holds": true
+    }
+   },
+   "planning": {
+    "lhs": "268820.484000000",
+    "project": {
+     "outlay": "261000.00",
+     "margin": "7820.484000000",
+     "holds": true
+    },
+    "full": {
+     "outlay": "261000.00",
+     "margin": "7820.484000000",
+     "holds": true
+    }
+   },
+   "upside": {
+    "lhs": "268820.484000000",
+    "project": {
+     "outlay": "261000.00",
+     "margin": "7820.484000000",
+     "holds": true
+    },
+    "full": {
+     "outlay": "261000.00",
+     "margin": "7820.484000000",
+     "holds": true
+    }
+   }
+  },
+  "holds_in_modes": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "incentives_alone_cover_full_outlay": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "intake": {
+   "state": [],
+   "state_after": []
+  },
+  "mismatches": [],
+  "consistency": [],
+  "certified": true
+ },
+ "why": {
+  "floor": [
+   {
+    "rule": "MF-PAYP-001",
+    "title": "Non-comprehensive efficiency measures (MFEEP market rate or AMEEP affordable rates), capped at 70% / 85% of measure cost",
+    "payout": "221850.0000",
+    "set_by": "cap: MFEEP capped at 70% and AMEEP at 85% of project cost (cost of the measures in this rule)"
+   },
+   {
+    "rule": "LL97-PEN-003",
+    "title": "avoided 2030-2034 excess-emissions penalty, 3 years (statutory maximum)",
+    "payout": "46970.484000000",
+    "set_by": "3 x (37036.420800000 before - 21379.592800000 after)"
+   }
+  ],
+  "planning": [
+   {
+    "rule": "MF-PAYP-001",
+    "title": "Non-comprehensive efficiency measures (MFEEP market rate or AMEEP affordable rates), capped at 70% / 85% of measure cost",
+    "payout": "221850.0000",
+    "set_by": "cap: MFEEP capped at 70% and AMEEP at 85% of project cost (cost of the measures in this rule)"
+   },
+   {
+    "rule": "LL97-PEN-003",
+    "title": "avoided 2030-2034 excess-emissions penalty, 3 years (statutory maximum)",
+    "payout": "46970.484000000",
+    "set_by": "3 x (37036.420800000 before - 21379.592800000 after)"
+   }
+  ],
+  "upside": [
+   {
+    "rule": "MF-PAYP-001",
+    "title": "Non-comprehensive efficiency measures (MFEEP market rate or AMEEP affordable rates), capped at 70% / 85% of measure cost",
+    "payout": "221850.0000",
+    "set_by": "cap: MFEEP capped at 70% and AMEEP at 85% of project cost (cost of the measures in this rule)"
+   },
+   {
+    "rule": "LL97-PEN-003",
+    "title": "avoided 2030-2034 excess-emissions penalty, 3 years (statutory maximum)",
+    "payout": "46970.484000000",
+    "set_by": "3 x (37036.420800000 before - 21379.592800000 after)"
+   }
+  ]
+ }
+}

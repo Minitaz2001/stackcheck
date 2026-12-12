@@ -1,0 +1,40 @@
+{
+ "what": "Does a rent reduction given to a rent-stabilized tenant persist? (NYS HCR / DHCR guidance after HSTPA 2019)",
+ "built_by": "scratch builder run with python -I over the fetched files; every quote was checked verbatim against the text extracted from the fetched bytes and every table value was parsed from that text",
+ "sources": {
+  "hcr_fact_sheet_40": {
+   "url": "https://hcr.ny.gov/fact-sheet-40",
+   "fetched": "2026-12-09",
+   "http_status": 200,
+   "content_type": "application/pdf",
+   "sha256": "8eb0c00c57c329a7a39368825737e9c796b1ee9d7dbe6364836fb1d618efa5ea",
+   "quotes": [
+    "FS-40 (11/2026)",
+    "The Housing Stability & Tenant Protection Act (HSTPA) of 2019 established that tenants paying a preferential rent on or after June 14, 2019, will retain it as long as they continue to rent the property.",
+    "Owners may terminate the preferential rent and charge the higher legal regulated rent (with applicable increases) only when the tenant permanently vacates the apartment.",
+    "Rent Guidelines Board increases and other increases allowed by the Rent Stabilization Law or Emergency Tenant Protection Act are to be applied to the preferential rent.",
+    "Please note that certain government regulatory agreement/financed affordable housing programs may not be bound by this limitation; please contact the supervising government agency for more information.",
+    "under certain circumstances, a temporary agreement not to pay rent for a portion of time may be considered a rent concession and not create a preferential rent.",
+    "Whether any such temporary agreement is in fact a rent concession should be based on the specific facts and circumstances presented at the time of the agreement."
+   ]
+  },
+  "hcr_leases_page": {
+   "url": "https://hcr.ny.gov/leases",
+   "fetched": "2026-12-09",
+   "http_status": 200,
+   "sha256": "bd857e4ce2063eae2aed14b240a23154bc42039920c9c0d5619517e088ec6237",
+   "quotes": [
+    "A preferential rent is a rent that an owner agrees to charge that is lower than the legal regulated rent that the owner could lawfully collect.",
+    "Any tenant paying a preferential rent on or after June 14, 2019, retains the preferential rent for the life of the tenancy.",
+    "Lease guideline increases and other lawful increases must be applied to the preferential rent."
+   ]
+  }
+ },
+ "answer": "Yes. A reduction below the legal regulated rent is a preferential rent; under HSTPA the tenant keeps it for the life of the tenancy, the owner can return to the legal rent only when the tenant permanently vacates, and guideline increases apply to the preferential rent (not to the legal rent).",
+ "implications_for_the_model": [
+  "Cost of pulling a stabilized unit to the ceiling = gap x 12 x T, T = remaining tenancy in years (SCENARIO INPUT), not one lease year. With positive guideline increases the dollar gap also grows each renewal (both rents rise by the same percentage), so gap x 12 x T understates it.",
+  "A pulled stabilized unit leaves the qualifying set at the next vacancy (the owner may restore the legal rent) and can drift above the ceiling at renewal if the guideline increase outpaces the year's change in the income limit.",
+  "A temporary abatement may be a 'rent concession' rather than a preferential rent (a facts-and-circumstances test). Reporting a temporary concession as the unit's annual rent on an AMEEP rent roll would not be a real lease reduction; the model only prices real, persistent reductions.",
+  "Buildings under a regulatory agreement may not be bound by the persistence rule, but those qualify for AMEEP through the Table 3 proxy anyway, not the rent roll."
+ ]
+}

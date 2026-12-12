@@ -47,7 +47,7 @@ def main():
         nonlocal n_cert, n_bad
         r = certify(menu, c, solver)
         n_cert += 1
-        if not r.ok:
+        if r.mismatches:  # this experiment deliberately runs intake-invalid counterfactuals
             n_bad += 1
             bad.append((c.building.label, r.mismatches))
         return r

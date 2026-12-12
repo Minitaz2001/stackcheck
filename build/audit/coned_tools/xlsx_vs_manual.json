@@ -1,0 +1,943 @@
+{
+ "generated_by": "tools/xlsx_vs_manual.py",
+ "bounds": {
+  "kwh": 20000000,
+  "therm": 2000000,
+  "mmbtu": 200000,
+  "hp": 5000,
+  "cost": 20000000,
+  "peak": 5000
+ },
+ "cases": [
+  {
+   "id": "BAS-electric",
+   "regime": "eligible",
+   "book": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!D39",
+   "fixed": {
+    "'2026 Incentive Calc'!C21": "Commercial & Industrial",
+    "'2026 Incentive Calc'!D21": "Gas",
+    "'2026 Incentive Calc'!D17": 0
+   },
+   "sym": {
+    "'2026 Incentive Calc'!D16": "kwh",
+    "'2026 Incentive Calc'!D35": "cost"
+   },
+   "rate_id": "bas_electric",
+   "rate": "7/20",
+   "map_note": null,
+   "excel_z3": "If(1/2*cost <= 7/20*kwh, 1/2*cost, 7/20*kwh)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "kwh": 20000000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "kwh": "20000000",
+      "peak": "650",
+      "cost": "14000001"
+     },
+     "excel": "7000000",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "6000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "kwh": "5714292",
+      "peak": "650",
+      "cost": "2000002"
+     },
+     "excel": "1000001",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 1.76
+  },
+  {
+   "id": "BAS-gas",
+   "regime": "eligible",
+   "book": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!D39",
+   "fixed": {
+    "'2026 Incentive Calc'!C21": "Commercial & Industrial",
+    "'2026 Incentive Calc'!D21": "Gas",
+    "'2026 Incentive Calc'!D16": 0
+   },
+   "sym": {
+    "'2026 Incentive Calc'!D17": "therm",
+    "'2026 Incentive Calc'!D35": "cost"
+   },
+   "rate_id": "bas_gas",
+   "rate": "5",
+   "map_note": null,
+   "excel_z3": "If(1/2*cost <= 5*therm, 1/2*cost, 5*therm)",
+   "manual_z3": "If(If(If(5*therm <= cost, 5*therm, cost) <= 1/2*cost,\n      If(5*therm <= cost, 5*therm, cost),\n      1/2*cost) <=\n   1000000,\n   If(If(5*therm <= cost, 5*therm, cost) <= 1/2*cost,\n      If(5*therm <= cost, 5*therm, cost),\n      1/2*cost),\n   1000000)",
+   "bounds": {
+    "peak": 5000,
+    "therm": 2000000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "peak": "650",
+      "therm": "2000000",
+      "cost": "20000000"
+     },
+     "excel": "10000000",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "9000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "peak": "650",
+      "therm": "400001",
+      "cost": "2000002"
+     },
+     "excel": "1000001",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 1.04
+  },
+  {
+   "id": "Chiller",
+   "regime": "eligible",
+   "book": "chiller-calc.xlsx",
+   "cell": "Chiller_Inputs!C48",
+   "fixed": {
+    "Chiller_Inputs!C5": "Commercial & Industrial",
+    "Chiller_Inputs!C24": 0
+   },
+   "sym": {
+    "Chiller_Inputs!C44": "kwh",
+    "Chiller_Inputs!C23": "cost",
+    "Chiller_Inputs!C10": "peak"
+   },
+   "rate_id": "custom_electric",
+   "rate": "7/20",
+   "map_note": "v0.3 has no chiller row; the fact sheet's Custom Measures electric rate is the closest v0.3 rate",
+   "excel_z3": "If(100 <= peak,\n   If(If(kwh >= 20000000/7, 1000000, 7/20*kwh) <= 1/2*cost,\n      If(kwh >= 20000000/7, 1000000, 7/20*kwh),\n      1/2*cost),\n   0)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "kwh": 20000000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [],
+   "sat_excel_ne_manual": "unsat",
+   "seconds": 14.02
+  },
+  {
+   "id": "FuelSwitch",
+   "regime": "eligible",
+   "book": "fuel-switch-calculator.xlsx",
+   "cell": "Inputs!I13",
+   "fixed": {
+    "Inputs!C6": "Commercial & Industrial",
+    "Inputs!F17": 0,
+    "Inputs!C11": "N/A"
+   },
+   "sym": {
+    "Inputs!I12": "mmbtu",
+    "Inputs!F16": "cost",
+    "Inputs!C8": "peak"
+   },
+   "rate_id": "hvac_fuel_switch",
+   "rate": "70",
+   "map_note": null,
+   "excel_z3": "If(100 <= peak,\n   If(If(mmbtu >= 100000/7, 1000000, 70*mmbtu) <= 1/2*cost,\n      If(mmbtu >= 100000/7, 1000000, 70*mmbtu),\n      1/2*cost),\n   0)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "mmbtu": 200000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [],
+   "sat_excel_ne_manual": "unsat",
+   "seconds": 9.0
+  },
+  {
+   "id": "FuelSwitch-NWS-territory",
+   "regime": "eligible",
+   "book": "fuel-switch-calculator.xlsx",
+   "cell": "Inputs!I13",
+   "fixed": {
+    "Inputs!C6": "Commercial & Industrial",
+    "Inputs!F17": 0,
+    "Inputs!C11": "BQDM"
+   },
+   "sym": {
+    "Inputs!I12": "mmbtu",
+    "Inputs!F16": "cost",
+    "Inputs!C8": "peak"
+   },
+   "rate_id": "hvac_fuel_switch",
+   "rate": "70",
+   "map_note": "C11 set to the first non-'N/A' item of List_NWSTerritory",
+   "excel_z3": "0",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "mmbtu": 200000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "result": "unsat"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "inputs": {
+      "mmbtu": "14286",
+      "peak": "650",
+      "cost": "2000001"
+     },
+     "excel": "0",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "-1000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "inputs": {
+      "mmbtu": "1",
+      "peak": "650",
+      "cost": "2"
+     },
+     "excel": "0",
+     "excel_display": null,
+     "manual_z3": "1",
+     "manual_solve_floor": "1.00",
+     "manual_solve_planning": "1.00",
+     "gap_excel_minus_manual": "-1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 8.7
+  },
+  {
+   "id": "Electric-VFD",
+   "regime": "eligible",
+   "book": "electric-tool.xlsx",
+   "cell": "'Variable Frequency Drives'!AL8",
+   "fixed": {
+    "'Variable Frequency Drives'!B8": "Motors and Drives - VFD - Fan"
+   },
+   "sym": {
+    "'Variable Frequency Drives'!AF8": "kwh",
+    "'Variable Frequency Drives'!U8": "cost"
+   },
+   "rate_id": "vfd_prescriptive",
+   "rate": "19/100",
+   "map_note": null,
+   "excel_z3": "If(cost <= 19/100*kwh, cost, 19/100*kwh)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(19/100*kwh <= cost, 19/100*kwh, cost) <=\n         1/2*cost,\n         If(19/100*kwh <= cost, 19/100*kwh, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(19/100*kwh <= cost, 19/100*kwh, cost) <=\n         1/2*cost,\n         If(19/100*kwh <= cost, 19/100*kwh, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "kwh": 20000000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "kwh": "20000000",
+      "peak": "650",
+      "cost": "3800001"
+     },
+     "excel": "3800000",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "2800000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "kwh": "10526295",
+      "peak": "650",
+      "cost": "2"
+     },
+     "excel": "2",
+     "excel_display": null,
+     "manual_z3": "1",
+     "manual_solve_floor": "1.00",
+     "manual_solve_planning": "1.00",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 10.86
+  },
+  {
+   "id": "Electric-AirCompressor",
+   "regime": "eligible",
+   "book": "electric-tool.xlsx",
+   "cell": "'Air Compressor'!S8",
+   "fixed": {
+    "'Air Compressor'!B8": "Air Compressor - VSD - GTE 15 LT 25 HP",
+    "'Air Compressor'!E8": 1
+   },
+   "sym": {
+    "'Air Compressor'!F8": "hp",
+    "'Air Compressor'!N8": "cost"
+   },
+   "rate_id": "air_compressor",
+   "rate": "250",
+   "map_note": null,
+   "excel_z3": "If(250*hp <= cost, 250*hp, cost)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(250*hp <= cost, 250*hp, cost) <= 1/2*cost,\n         If(250*hp <= cost, 250*hp, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(250*hp <= cost, 250*hp, cost) <= 1/2*cost,\n         If(250*hp <= cost, 250*hp, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "hp": 5000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "hp": "5000",
+      "peak": "650",
+      "cost": "1250000"
+     },
+     "excel": "1250000",
+     "excel_display": null,
+     "manual_z3": "625000",
+     "manual_solve_floor": "625000.00",
+     "manual_solve_planning": "625000.00",
+     "gap_excel_minus_manual": "625000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "hp": "1",
+      "peak": "650",
+      "cost": "2"
+     },
+     "excel": "2",
+     "excel_display": null,
+     "manual_z3": "1",
+     "manual_solve_floor": "1.00",
+     "manual_solve_planning": "1.00",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 4.58
+  },
+  {
+   "id": "BAS-electric",
+   "regime": "gate-free",
+   "book": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!D39",
+   "fixed": {
+    "'2026 Incentive Calc'!C21": "Commercial & Industrial",
+    "'2026 Incentive Calc'!D21": "Gas",
+    "'2026 Incentive Calc'!D17": 0
+   },
+   "sym": {
+    "'2026 Incentive Calc'!D16": "kwh",
+    "'2026 Incentive Calc'!D35": "cost"
+   },
+   "rate_id": "bas_electric",
+   "rate": "7/20",
+   "map_note": null,
+   "excel_z3": "If(1/2*cost <= 7/20*kwh, 1/2*cost, 7/20*kwh)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "kwh": 20000000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "kwh": "20000000",
+      "peak": "100",
+      "cost": "14000001"
+     },
+     "excel": "7000000",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "7000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "kwh": "2857146",
+      "peak": "100",
+      "cost": "2"
+     },
+     "excel": "1",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 1.42
+  },
+  {
+   "id": "BAS-gas",
+   "regime": "gate-free",
+   "book": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!D39",
+   "fixed": {
+    "'2026 Incentive Calc'!C21": "Commercial & Industrial",
+    "'2026 Incentive Calc'!D21": "Gas",
+    "'2026 Incentive Calc'!D16": 0
+   },
+   "sym": {
+    "'2026 Incentive Calc'!D17": "therm",
+    "'2026 Incentive Calc'!D35": "cost"
+   },
+   "rate_id": "bas_gas",
+   "rate": "5",
+   "map_note": null,
+   "excel_z3": "If(1/2*cost <= 5*therm, 1/2*cost, 5*therm)",
+   "manual_z3": "If(If(If(5*therm <= cost, 5*therm, cost) <= 1/2*cost,\n      If(5*therm <= cost, 5*therm, cost),\n      1/2*cost) <=\n   1000000,\n   If(If(5*therm <= cost, 5*therm, cost) <= 1/2*cost,\n      If(5*therm <= cost, 5*therm, cost),\n      1/2*cost),\n   1000000)",
+   "bounds": {
+    "peak": 5000,
+    "therm": 2000000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "peak": "0",
+      "therm": "2000000",
+      "cost": "20000000"
+     },
+     "excel": "10000000",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "9000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "peak": "0",
+      "therm": "400001",
+      "cost": "2000002"
+     },
+     "excel": "1000001",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 1.06
+  },
+  {
+   "id": "Chiller",
+   "regime": "gate-free",
+   "book": "chiller-calc.xlsx",
+   "cell": "Chiller_Inputs!C48",
+   "fixed": {
+    "Chiller_Inputs!C5": "Commercial & Industrial",
+    "Chiller_Inputs!C24": 0
+   },
+   "sym": {
+    "Chiller_Inputs!C44": "kwh",
+    "Chiller_Inputs!C23": "cost",
+    "Chiller_Inputs!C10": "peak"
+   },
+   "rate_id": "custom_electric",
+   "rate": "7/20",
+   "map_note": "v0.3 has no chiller row; the fact sheet's Custom Measures electric rate is the closest v0.3 rate",
+   "excel_z3": "If(100 <= peak,\n   If(If(kwh >= 20000000/7, 1000000, 7/20*kwh) <= 1/2*cost,\n      If(kwh >= 20000000/7, 1000000, 7/20*kwh),\n      1/2*cost),\n   0)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(7/20*kwh <= cost, 7/20*kwh, cost) <= 1/2*cost,\n         If(7/20*kwh <= cost, 7/20*kwh, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "kwh": 20000000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "kwh": "2857152",
+      "peak": "100",
+      "cost": "2000007"
+     },
+     "excel": "1000000",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "kwh": "8",
+      "peak": "100",
+      "cost": "2"
+     },
+     "excel": "1",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 9.06
+  },
+  {
+   "id": "FuelSwitch",
+   "regime": "gate-free",
+   "book": "fuel-switch-calculator.xlsx",
+   "cell": "Inputs!I13",
+   "fixed": {
+    "Inputs!C6": "Commercial & Industrial",
+    "Inputs!F17": 0,
+    "Inputs!C11": "N/A"
+   },
+   "sym": {
+    "Inputs!I12": "mmbtu",
+    "Inputs!F16": "cost",
+    "Inputs!C8": "peak"
+   },
+   "rate_id": "hvac_fuel_switch",
+   "rate": "70",
+   "map_note": null,
+   "excel_z3": "If(100 <= peak,\n   If(If(mmbtu >= 100000/7, 1000000, 70*mmbtu) <= 1/2*cost,\n      If(mmbtu >= 100000/7, 1000000, 70*mmbtu),\n      1/2*cost),\n   0)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "mmbtu": 200000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "mmbtu": "28572",
+      "peak": "100",
+      "cost": "2000001"
+     },
+     "excel": "1000000",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "mmbtu": "1",
+      "peak": "100",
+      "cost": "2"
+     },
+     "excel": "1",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 9.1
+  },
+  {
+   "id": "FuelSwitch-NWS-territory",
+   "regime": "gate-free",
+   "book": "fuel-switch-calculator.xlsx",
+   "cell": "Inputs!I13",
+   "fixed": {
+    "Inputs!C6": "Commercial & Industrial",
+    "Inputs!F17": 0,
+    "Inputs!C11": "BQDM"
+   },
+   "sym": {
+    "Inputs!I12": "mmbtu",
+    "Inputs!F16": "cost",
+    "Inputs!C8": "peak"
+   },
+   "rate_id": "hvac_fuel_switch",
+   "rate": "70",
+   "map_note": "C11 set to the first non-'N/A' item of List_NWSTerritory",
+   "excel_z3": "0",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(70*mmbtu <= cost, 70*mmbtu, cost) <= 1/2*cost,\n         If(70*mmbtu <= cost, 70*mmbtu, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "mmbtu": 200000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "result": "unsat"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "inputs": {
+      "mmbtu": "28572",
+      "peak": "101",
+      "cost": "2000001"
+     },
+     "excel": "0",
+     "excel_display": null,
+     "manual_z3": "1000000",
+     "manual_solve_floor": "1000000",
+     "manual_solve_planning": "1000000",
+     "gap_excel_minus_manual": "-1000000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "inputs": {
+      "mmbtu": "14286",
+      "peak": "101",
+      "cost": "2"
+     },
+     "excel": "0",
+     "excel_display": null,
+     "manual_z3": "1",
+     "manual_solve_floor": "1.00",
+     "manual_solve_planning": "1.00",
+     "gap_excel_minus_manual": "-1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 9.34
+  },
+  {
+   "id": "Electric-VFD",
+   "regime": "gate-free",
+   "book": "electric-tool.xlsx",
+   "cell": "'Variable Frequency Drives'!AL8",
+   "fixed": {
+    "'Variable Frequency Drives'!B8": "Motors and Drives - VFD - Fan"
+   },
+   "sym": {
+    "'Variable Frequency Drives'!AF8": "kwh",
+    "'Variable Frequency Drives'!U8": "cost"
+   },
+   "rate_id": "vfd_prescriptive",
+   "rate": "19/100",
+   "map_note": null,
+   "excel_z3": "If(cost <= 19/100*kwh, cost, 19/100*kwh)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(19/100*kwh <= cost, 19/100*kwh, cost) <=\n         1/2*cost,\n         If(19/100*kwh <= cost, 19/100*kwh, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(19/100*kwh <= cost, 19/100*kwh, cost) <=\n         1/2*cost,\n         If(19/100*kwh <= cost, 19/100*kwh, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "kwh": 20000000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "kwh": "20000000",
+      "peak": "100",
+      "cost": "7600001"
+     },
+     "excel": "3800000",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "3800000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "kwh": "6",
+      "peak": "0",
+      "cost": "1"
+     },
+     "excel": "1",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 4.78
+  },
+  {
+   "id": "Electric-AirCompressor",
+   "regime": "gate-free",
+   "book": "electric-tool.xlsx",
+   "cell": "'Air Compressor'!S8",
+   "fixed": {
+    "'Air Compressor'!B8": "Air Compressor - VSD - GTE 15 LT 25 HP",
+    "'Air Compressor'!E8": 1
+   },
+   "sym": {
+    "'Air Compressor'!F8": "hp",
+    "'Air Compressor'!N8": "cost"
+   },
+   "rate_id": "air_compressor",
+   "rate": "250",
+   "map_note": null,
+   "excel_z3": "If(250*hp <= cost, 250*hp, cost)",
+   "manual_z3": "If(peak <= 100,\n   0,\n   If(If(If(250*hp <= cost, 250*hp, cost) <= 1/2*cost,\n         If(250*hp <= cost, 250*hp, cost),\n         1/2*cost) <=\n      1000000,\n      If(If(250*hp <= cost, 250*hp, cost) <= 1/2*cost,\n         If(250*hp <= cost, 250*hp, cost),\n         1/2*cost),\n      1000000))",
+   "bounds": {
+    "hp": 5000,
+    "peak": 5000,
+    "cost": 20000000
+   },
+   "witnesses": [
+    {
+     "probe": "max Excel-Manual",
+     "inputs": {
+      "hp": "5000",
+      "peak": "100",
+      "cost": "2500001"
+     },
+     "excel": "1250000",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1250000",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "max Manual-Excel",
+     "result": "unsat"
+    },
+    {
+     "probe": "smallest project with Excel-Manual>=1",
+     "inputs": {
+      "hp": "1",
+      "peak": "100",
+      "cost": "1"
+     },
+     "excel": "1",
+     "excel_display": null,
+     "manual_z3": "0",
+     "manual_solve_floor": "0",
+     "manual_solve_planning": "0",
+     "gap_excel_minus_manual": "1",
+     "certified": true,
+     "intake_errors": [],
+     "mismatches": [],
+     "ce_status": "TRUE"
+    },
+    {
+     "probe": "smallest project with Manual-Excel>=1",
+     "result": "unsat"
+    }
+   ],
+   "sat_excel_ne_manual": "sat",
+   "seconds": 5.02
+  }
+ ]
+}

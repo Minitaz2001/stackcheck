@@ -1,0 +1,8383 @@
+{
+ "calc": "Display Case Refrigeration Components Tool",
+ "old": {
+  "file": "ci-display-case-refrigeration-tool.xlsx",
+  "sha256": "417f5f1e48d3f4d4ffdfc53fcbcc64fd13c8de8f1339f923117def38ba4bcb49"
+ },
+ "new": {
+  "file": "display-case-refrigeration-components-tool-v-27.xlsx",
+  "sha256": "da90effb2fbdc3dc682ac2bc3e31bbc08178efd4ac4d6c27cd0d89b2ed542e80"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Appliance Database",
+   "sheet_new": "Appliance Database",
+   "cells": [
+    "B4"
+   ],
+   "n_cells": 1,
+   "first": "B4",
+   "old": {
+    "value": "3-23-2026 - Con Edison Display Case Refrigeration Components Tool 2026 Appliance Database",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "='Refrigeration Components'!$B$1",
+    "cached": "Energy Efficiency and Building Electrification Program 2027 - Version 27.0 - Updated 10-8-2026"
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "R6"
+   ],
+   "n_cells": 1,
+   "first": "R6",
+   "old": {
+    "value": "Materials Cost ($)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Labor Cost ($)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Labor Cost ($)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Number of Lit Shelves",
+    "User Input"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "S6"
+   ],
+   "n_cells": 1,
+   "first": "S6",
+   "old": {
+    "value": "Total Project Cost ($)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Materials Cost ($)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Materials Cost ($)",
+    "Input"
+   ],
+   "labels_new": [
+    "Labor Cost ($)",
+    "User Input"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "T6"
+   ],
+   "n_cells": 1,
+   "first": "T6",
+   "old": {
+    "value": "Case Length (ft)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Total Project Cost ($)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Total Project Cost ($)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Materials Cost ($)",
+    "Input"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "U6"
+   ],
+   "n_cells": 1,
+   "first": "U6",
+   "old": {
+    "value": "Number of Doors (N/A if open case)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Case Length (ft)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Case Length (ft)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Total Project Cost ($)",
+    "Lookup"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BS6"
+   ],
+   "n_cells": 1,
+   "first": "BS6",
+   "old": {
+    "value": "Match",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Code]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Incentive ($)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Proposed (kWh/Day) %",
+    "Formula"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CF6"
+   ],
+   "n_cells": 1,
+   "first": "CF6",
+   "old": null,
+   "new": {
+    "value": "Match",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Incentive ($)",
+    "Formula"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "...",
+    "S62",
+    "S63",
+    "S64"
+   ],
+   "n_cells": 58,
+   "first": "S7",
+   "old": {
+    "value": null,
+    "formula": "=Table_EquipmentDetails[[#This Row],[Labor Cost ($)]]+Table_EquipmentDetails[[#This Row],[Materials Cost ($)]]",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Total Project Cost ($)"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "...",
+    "T62",
+    "T63",
+    "T64"
+   ],
+   "n_cells": 58,
+   "first": "T7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Open Case Length Linked], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=Table_EquipmentDetails[[#This Row],[Labor Cost ($)]]+Table_EquipmentDetails[[#This Row],[Materials Cost ($)]]",
+    "cached": 0
+   },
+   "labels_old": [
+    null,
+    "Case Length (ft)"
+   ],
+   "labels_new": [
+    null,
+    "Total Project Cost ($)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "X7",
+    "X8",
+    "X9",
+    "X10",
+    "X11",
+    "X12",
+    "...",
+    "X62",
+    "X63",
+    "X64"
+   ],
+   "n_cells": 58,
+   "first": "X7",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Case Length (ft)]] = \"N/A\", 1, INDEX(Table_ApplianceDatabase[Gross Refrigerated Volume], MATCH(Table_EquipmentDetails[[#This Row],[Model No.]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Case Length (ft)]])),\"N/A\")",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Display Height '[ft']], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "End Wall Display area [SF]"
+   ],
+   "labels_new": [
+    null,
+    "Display Height (ft)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Y7",
+    "Y8",
+    "Y9",
+    "Y10",
+    "Y11",
+    "Y12",
+    "...",
+    "Y62",
+    "Y63",
+    "Y64"
+   ],
+   "n_cells": 58,
+   "first": "Y7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Case Length (ft)]] = \"N/A\", INDEX(Table_ApplianceDatabase[Gross Refrigerated Volume], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]], INDEX(Table_ApplianceDatabase[Gross Refrigerated Volume], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Case Length (ft)]]))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Case Length (ft)]] = \"N/A\", 1, INDEX(Table_ApplianceDatabase[Gross Refrigerated Volume], MATCH(Table_EquipmentDetails[[#This Row],[Model No.]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Case Length (ft)]])),\"N/A\")",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Volume (Cubic Ft)"
+   ],
+   "labels_new": [
+    null,
+    "End Wall Display area [SF]"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Z7",
+    "Z8",
+    "Z9",
+    "Z10",
+    "Z11",
+    "Z12",
+    "...",
+    "Z62",
+    "Z63",
+    "Z64"
+   ],
+   "n_cells": 58,
+   "first": "Z7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Case Length (ft)]]= \"N/A\", INDEX(Table_ApplianceDatabase[AHRI Total Display Area (Sq Ft/Ft)], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]], INDEX(Table_ApplianceDatabase[AHRI Total Display Area (Sq Ft/Ft)], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Case Length (ft)]]))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Case Length (ft)]] = \"N/A\", INDEX(Table_ApplianceDatabase[Gross Refrigerated Volume], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]], INDEX(Table_ApplianceDatabase[Gross Refrigerated Volume], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Case Length (ft)]]))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Total Display Area (TDA) Sq.Ft"
+   ],
+   "labels_new": [
+    null,
+    "Volume (Cubic Ft)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BJ7",
+    "BJ8",
+    "BJ9",
+    "BJ10",
+    "BJ11",
+    "BJ12",
+    "...",
+    "BJ62",
+    "BJ63",
+    "BJ64"
+   ],
+   "n_cells": 58,
+   "first": "BJ7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF('Project Summary'!$B$8 = \"DOE-ECC\", INDEX(Table_EnergyCode[DOE-ECC], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class DOE],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[DOE-ECC]:[DOE-ECC2]],0)), IF('Project Summary'!$B$8 = \"ECCCNYS\", INDEX(Table_EnergyCode[ECCCNYS], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYS],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[ECCCNYS]:[ECCCNYS2]],0)), IF('Project Summary'!$B$8 = \"NYC-ECC\", INDEX(Table_EnergyCode[NYC-ECC], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYC],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[NYC-ECC]:[NYC-ECC2]],0))))))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(AND(Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) - Compressor]]=\"\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]=\"\"),\"\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]-Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) - Compressor]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Term A]"
+   ],
+   "labels_new": [
+    "-",
+    "Display Case without Compressor (kWh/Day)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BL7",
+    "BL8",
+    "BL9",
+    "BL10",
+    "BL11",
+    "BL12",
+    "...",
+    "BL62",
+    "BL63",
+    "BL64"
+   ],
+   "n_cells": 58,
+   "first": "BL7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF('Project Summary'!$B$8 = \"DOE-ECC\", INDEX(Table_EnergyCode[DOE-ECC2], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class DOE],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[DOE-ECC2]],0)), IF('Project Summary'!$B$8 = \"ECCCNYS\", INDEX(Table_EnergyCode[ECCCNYS2], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYS],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[ECCCNYS]:[ECCCNYS2]],0)), IF('Project Summary'!$B$8 = \"NYC-ECC\", INDEX(Table_EnergyCode[NYC-ECC2], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYC],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[NYC-ECC]:[NYC-ECC2]],0))))))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Lighting Power (KWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Lighting Power (KWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Term C]"
+   ],
+   "labels_new": [
+    "-",
+    "Lighting Power (KWh/Day) %"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BR7",
+    "BR8",
+    "BR9",
+    "BR10",
+    "BR11",
+    "BR12",
+    "...",
+    "BR62",
+    "BR63",
+    "BR64"
+   ],
+   "n_cells": 58,
+   "first": "BR7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",IF('Project Summary'!$B$10=\"Small-Biz\",MIN(Table_EquipmentDetails[[#This Row],[Annual Energy Savings (kWh)]]*0.65, 0.7*Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]]),IF('Project Summary'!$B$10=\"C&I\",MIN(Table_EquipmentDetails[[#This Row],[Annual Energy Savings (kWh)]]*0.19, 0.5*Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]]))))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Incentive ($)"
+   ],
+   "labels_new": [
+    "-",
+    "Proposed (kWh/Day) %"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BS7",
+    "BS8",
+    "BS9",
+    "BS10",
+    "BS11",
+    "BS12",
+    "...",
+    "BS62",
+    "BS63",
+    "BS64"
+   ],
+   "n_cells": 58,
+   "first": "BS7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", SUM(#REF!)=ROUND(Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]],2))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term A']]]*Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term B']]]+Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term C']]],\"\")",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Match"
+   ],
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Code]"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BW7",
+    "BW8",
+    "BW9",
+    "BW10",
+    "BW11",
+    "BW12",
+    "...",
+    "BW62",
+    "BW63",
+    "BW64"
+   ],
+   "n_cells": 58,
+   "first": "BW7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF('Project Summary'!$B$8 = \"DOE-ECC\", INDEX(Table_EnergyCode[DOE-ECC], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class DOE],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[DOE-ECC]:[DOE-ECC2]],0)), IF('Project Summary'!$B$8 = \"ECCCNYS\", INDEX(Table_EnergyCode[ECCCNYS], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYS],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[ECCCNYS]:[ECCCNYS2]],0)), IF('Project Summary'!$B$8 = \"NYC-ECC\", INDEX(Table_EnergyCode[NYC-ECC], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYC],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[NYC-ECC]:[NYC-ECC2]],0))))))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Term A]"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BY7",
+    "BY8",
+    "BY9",
+    "BY10",
+    "BY11",
+    "BY12",
+    "...",
+    "BY62",
+    "BY63",
+    "BY64"
+   ],
+   "n_cells": 58,
+   "first": "BY7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF('Project Summary'!$B$8 = \"DOE-ECC\", INDEX(Table_EnergyCode[DOE-ECC2], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class DOE],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[DOE-ECC2]],0)), IF('Project Summary'!$B$8 = \"ECCCNYS\", INDEX(Table_EnergyCode[ECCCNYS2], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYS],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[ECCCNYS]:[ECCCNYS2]],0)), IF('Project Summary'!$B$8 = \"NYC-ECC\", INDEX(Table_EnergyCode[NYC-ECC2], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EnergyCode[Equipment Class NYC],0), MATCH('Project Summary'!$B$8, Table_EnergyCode[[#Headers],[NYC-ECC]:[NYC-ECC2]],0))))))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Term C]"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CE7",
+    "CE8",
+    "CE9",
+    "CE10",
+    "CE11",
+    "CE12",
+    "...",
+    "CE62",
+    "CE63",
+    "CE64"
+   ],
+   "n_cells": 58,
+   "first": "CE7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",IF('Project Summary'!$B$10=\"Small-Biz\",MIN(Table_EquipmentDetails[[#This Row],[Annual Energy Savings (kWh)]]*1.45, 0.7*Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]]),IF('Project Summary'!$B$10=\"C&I\",MIN(Table_EquipmentDetails[[#This Row],[Annual Energy Savings (kWh)]]*0.45, 0.5*Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]],2500000))))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Incentive ($)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CF7",
+    "CF8",
+    "CF9",
+    "CF10",
+    "CF11",
+    "CF12",
+    "...",
+    "CF62",
+    "CF63",
+    "CF64"
+   ],
+   "n_cells": 58,
+   "first": "CF7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", SUM(Table_EquipmentDetails[[#This Row],[Labor Cost ($)]],Table_EquipmentDetails[[#This Row],[Materials Cost ($)]])=ROUND(Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]],2))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Match"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "Q65"
+   ],
+   "n_cells": 1,
+   "first": "Q65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Labor Cost ($)])",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "R65"
+   ],
+   "n_cells": 1,
+   "first": "R65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Materials Cost ($)])",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Labor Cost ($)])",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "S65"
+   ],
+   "n_cells": 1,
+   "first": "S65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Total Project Cost ($)])",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Materials Cost ($)])",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "T65"
+   ],
+   "n_cells": 1,
+   "first": "T65",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Total Project Cost ($)])",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BR65"
+   ],
+   "n_cells": 1,
+   "first": "BR65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Incentive ($)])",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CE65"
+   ],
+   "n_cells": 1,
+   "first": "CE65",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Incentive ($)])",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "B12"
+   ],
+   "n_cells": 1,
+   "first": "B12",
+   "old": null,
+   "new": {
+    "value": "Updated the tool with C&I 2027 incentive rates",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Updated the tool to separate Compressor Savings"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Appliance Database",
+   "sheet_new": null,
+   "cells": [
+    "B5"
+   ],
+   "n_cells": 1,
+   "first": "B5",
+   "old": {
+    "value": "Version 26.2- Updated 3/23/2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "3-23-2026 - Con Edison Display Case Refrigeration Components Tool 2026 Appliance Database"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Appliance Database",
+   "sheet_new": "Appliance Database",
+   "cells": [
+    "AJ7",
+    "AJ8",
+    "AJ9",
+    "AJ10",
+    "AJ11",
+    "AJ12",
+    "...",
+    "AJ838",
+    "AJ839",
+    "AJ840"
+   ],
+   "n_cells": 834,
+   "first": "AJ7",
+   "old": {
+    "value": null,
+    "formula": "=Table_ApplianceDatabase[[#This Row],[Manufacturer]]",
+    "cached": "Hillphoenix"
+   },
+   "new": {
+    "value": null,
+    "formula": "=Table_ApplianceDatabase[[#This Row],[Model]]",
+    "cached": "6DMLH-NRG-8"
+   },
+   "labels_old": [
+    "Current",
+    "Model"
+   ],
+   "labels_new": [
+    "Current",
+    "Model"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "A1"
+   ],
+   "n_cells": 1,
+   "first": "A1",
+   "old": {
+    "value": "Energy Efficiency and Building Electrification Program 2026 - Version 26.2 - Updated 3-23-2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Energy Efficiency and Building Electrification Program 2027 - Version 27.0 - Updated 10-8-2026",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "B2"
+   ],
+   "n_cells": 1,
+   "first": "B2",
+   "old": {
+    "value": "Version 26.2 - Updated 3-23-2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AB3"
+   ],
+   "n_cells": 1,
+   "first": "AB3",
+   "old": {
+    "value": "Fan Motor Specs",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Proposed Refrigeration Cases",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AC3"
+   ],
+   "n_cells": 1,
+   "first": "AC3",
+   "old": null,
+   "new": {
+    "value": "Fan Motor Specs",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Proposed Refrigeration Cases",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AG3"
+   ],
+   "n_cells": 1,
+   "first": "AG3",
+   "old": {
+    "value": "Case Lighting Specs",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Fan Motor Specs",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AH3"
+   ],
+   "n_cells": 1,
+   "first": "AH3",
+   "old": null,
+   "new": {
+    "value": "Case Lighting Specs",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Fan Motor Specs",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AK3"
+   ],
+   "n_cells": 1,
+   "first": "AK3",
+   "old": {
+    "value": "Energy Calculations - Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Case Lighting Specs",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AL3"
+   ],
+   "n_cells": 1,
+   "first": "AL3",
+   "old": null,
+   "new": {
+    "value": "Energy Calculations - Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Case Lighting Specs",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AS3"
+   ],
+   "n_cells": 1,
+   "first": "AS3",
+   "old": {
+    "value": "Energy Calculations - Load",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Energy Calculations - Compressor",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AT3"
+   ],
+   "n_cells": 1,
+   "first": "AT3",
+   "old": null,
+   "new": {
+    "value": "Energy Calculations - Load",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Calculations - Compressor",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BA3"
+   ],
+   "n_cells": 1,
+   "first": "BA3",
+   "old": {
+    "value": "Energy Consumption (kWh/day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Energy Calculations - Load",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BB3"
+   ],
+   "n_cells": 1,
+   "first": "BB3",
+   "old": null,
+   "new": {
+    "value": "Energy Consumption (kWh/day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Calculations - Load",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BH3"
+   ],
+   "n_cells": 1,
+   "first": "BH3",
+   "old": {
+    "value": "Energy Savings",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Energy Consumption (kWh/day)",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BI3"
+   ],
+   "n_cells": 1,
+   "first": "BI3",
+   "old": null,
+   "new": {
+    "value": "Energy Savings",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Consumption (kWh/day)",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "C4"
+   ],
+   "n_cells": 1,
+   "first": "C4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "F4"
+   ],
+   "n_cells": 1,
+   "first": "F4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "G4"
+   ],
+   "n_cells": 1,
+   "first": "G4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "H4"
+   ],
+   "n_cells": 1,
+   "first": "H4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "K4"
+   ],
+   "n_cells": 1,
+   "first": "K4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    null
+   ],
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Q4"
+   ],
+   "n_cells": 1,
+   "first": "Q4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "S4"
+   ],
+   "n_cells": 1,
+   "first": "S4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "T4"
+   ],
+   "n_cells": 1,
+   "first": "T4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "X4"
+   ],
+   "n_cells": 1,
+   "first": "X4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    null
+   ],
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Y4"
+   ],
+   "n_cells": 1,
+   "first": "Y4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AA4"
+   ],
+   "n_cells": 1,
+   "first": "AA4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    null
+   ],
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AB4"
+   ],
+   "n_cells": 1,
+   "first": "AB4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Formula",
+    "Fan Motor Specs"
+   ],
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AC4"
+   ],
+   "n_cells": 1,
+   "first": "AC4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    "Fan Motor Specs"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AD4"
+   ],
+   "n_cells": 1,
+   "first": "AD4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AE4"
+   ],
+   "n_cells": 1,
+   "first": "AE4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AF4"
+   ],
+   "n_cells": 1,
+   "first": "AF4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AG4"
+   ],
+   "n_cells": 1,
+   "first": "AG4",
+   "old": null,
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Lookup",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AI4"
+   ],
+   "n_cells": 1,
+   "first": "AI4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AL4"
+   ],
+   "n_cells": 1,
+   "first": "AL4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    "Energy Calculations - Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AN4"
+   ],
+   "n_cells": 1,
+   "first": "AN4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AO4"
+   ],
+   "n_cells": 1,
+   "first": "AO4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AP4"
+   ],
+   "n_cells": 1,
+   "first": "AP4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AR4"
+   ],
+   "n_cells": 1,
+   "first": "AR4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AU4"
+   ],
+   "n_cells": 1,
+   "first": "AU4",
+   "old": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AZ4"
+   ],
+   "n_cells": 1,
+   "first": "AZ4",
+   "old": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Input",
+    null
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BA4"
+   ],
+   "n_cells": 1,
+   "first": "BA4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lookup",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lookup",
+    "Energy Consumption (kWh/day)"
+   ],
+   "labels_new": [
+    "Input",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BJ4"
+   ],
+   "n_cells": 1,
+   "first": "BJ4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BK4"
+   ],
+   "n_cells": 1,
+   "first": "BK4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BL4"
+   ],
+   "n_cells": 1,
+   "first": "BL4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BM4"
+   ],
+   "n_cells": 1,
+   "first": "BM4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BN4"
+   ],
+   "n_cells": 1,
+   "first": "BN4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BO4"
+   ],
+   "n_cells": 1,
+   "first": "BO4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BP4"
+   ],
+   "n_cells": 1,
+   "first": "BP4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BQ4"
+   ],
+   "n_cells": 1,
+   "first": "BQ4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BR4"
+   ],
+   "n_cells": 1,
+   "first": "BR4",
+   "old": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Formula",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BW4"
+   ],
+   "n_cells": 1,
+   "first": "BW4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BX4"
+   ],
+   "n_cells": 1,
+   "first": "BX4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BY4"
+   ],
+   "n_cells": 1,
+   "first": "BY4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BZ4"
+   ],
+   "n_cells": 1,
+   "first": "BZ4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CA4"
+   ],
+   "n_cells": 1,
+   "first": "CA4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CB4"
+   ],
+   "n_cells": 1,
+   "first": "CB4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CC4"
+   ],
+   "n_cells": 1,
+   "first": "CC4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CD4"
+   ],
+   "n_cells": 1,
+   "first": "CD4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CE4"
+   ],
+   "n_cells": 1,
+   "first": "CE4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CF4"
+   ],
+   "n_cells": 1,
+   "first": "CF4",
+   "old": null,
+   "new": {
+    "value": "Formula",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Formula",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "F5"
+   ],
+   "n_cells": 1,
+   "first": "F5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "G5"
+   ],
+   "n_cells": 1,
+   "first": "G5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "H5"
+   ],
+   "n_cells": 1,
+   "first": "H5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "K5"
+   ],
+   "n_cells": 1,
+   "first": "K5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "S5"
+   ],
+   "n_cells": 1,
+   "first": "S5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AB5"
+   ],
+   "n_cells": 1,
+   "first": "AB5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AC5"
+   ],
+   "n_cells": 1,
+   "first": "AC5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AD5"
+   ],
+   "n_cells": 1,
+   "first": "AD5",
+   "old": {
+    "value": "Opt. User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AE5"
+   ],
+   "n_cells": 1,
+   "first": "AE5",
+   "old": null,
+   "new": {
+    "value": "Opt. User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AF5"
+   ],
+   "n_cells": 1,
+   "first": "AF5",
+   "old": {
+    "value": "Opt. User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Opt. User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AG5"
+   ],
+   "n_cells": 1,
+   "first": "AG5",
+   "old": null,
+   "new": {
+    "value": "Opt. User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Opt. User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AI5"
+   ],
+   "n_cells": 1,
+   "first": "AI5",
+   "old": {
+    "value": "Opt. User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Opt. User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK5"
+   ],
+   "n_cells": 1,
+   "first": "AK5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Opt. User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Opt. User Input",
+    "Input"
+   ],
+   "labels_new": [
+    "Opt. User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AL5"
+   ],
+   "n_cells": 1,
+   "first": "AL5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Opt. User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AN5"
+   ],
+   "n_cells": 1,
+   "first": "AN5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AO5"
+   ],
+   "n_cells": 1,
+   "first": "AO5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AP5"
+   ],
+   "n_cells": 1,
+   "first": "AP5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AR5"
+   ],
+   "n_cells": 1,
+   "first": "AR5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AU5"
+   ],
+   "n_cells": 1,
+   "first": "AU5",
+   "old": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "User Input",
+    "Input"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AZ5"
+   ],
+   "n_cells": 1,
+   "first": "AZ5",
+   "old": null,
+   "new": {
+    "value": "User Input",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "User Input",
+    "Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "C6"
+   ],
+   "n_cells": 1,
+   "first": "C6",
+   "old": {
+    "value": "Location",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Application",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Line Item #",
+    "User Input"
+   ],
+   "labels_new": [
+    "Line Item #",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "D6"
+   ],
+   "n_cells": 1,
+   "first": "D6",
+   "old": {
+    "value": "Make",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Location",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Location",
+    "User Input"
+   ],
+   "labels_new": [
+    "Application",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "E6"
+   ],
+   "n_cells": 1,
+   "first": "E6",
+   "old": {
+    "value": "Model No.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Make",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Make",
+    "User Input"
+   ],
+   "labels_new": [
+    "Location",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "F6"
+   ],
+   "n_cells": 1,
+   "first": "F6",
+   "old": {
+    "value": "Make & Model",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Model No.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Model No.",
+    "Formula"
+   ],
+   "labels_new": [
+    "Make",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "G6"
+   ],
+   "n_cells": 1,
+   "first": "G6",
+   "old": {
+    "value": "Equipment Class",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Make & Model",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Make & Model",
+    "User Input"
+   ],
+   "labels_new": [
+    "Model No.",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "H6"
+   ],
+   "n_cells": 1,
+   "first": "H6",
+   "old": {
+    "value": "Family Code",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Equipment Class",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Equipment Class",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Make & Model",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "I6"
+   ],
+   "n_cells": 1,
+   "first": "I6",
+   "old": {
+    "value": "Operating Mode",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Family Code",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Family Code",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Equipment Class",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "J6"
+   ],
+   "n_cells": 1,
+   "first": "J6",
+   "old": {
+    "value": "Rating Temperature",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Operating Mode",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Operating Mode",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Family Code",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "K6"
+   ],
+   "n_cells": 1,
+   "first": "K6",
+   "old": {
+    "value": "Manufacturing Year",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Rating Temperature",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Rating Temperature",
+    "User Input"
+   ],
+   "labels_new": [
+    "Operating Mode",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "L6"
+   ],
+   "n_cells": 1,
+   "first": "L6",
+   "old": {
+    "value": "Voltage",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Manufacturing Year",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Manufacturing Year",
+    "User Input"
+   ],
+   "labels_new": [
+    "Rating Temperature",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "M6"
+   ],
+   "n_cells": 1,
+   "first": "M6",
+   "old": {
+    "value": "Quantity",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Voltage",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Voltage",
+    "User Input"
+   ],
+   "labels_new": [
+    "Manufacturing Year",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "N6"
+   ],
+   "n_cells": 1,
+   "first": "N6",
+   "old": {
+    "value": "Canopy Light",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Quantity",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Quantity",
+    "User Input"
+   ],
+   "labels_new": [
+    "Voltage",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "O6"
+   ],
+   "n_cells": 1,
+   "first": "O6",
+   "old": {
+    "value": "Canopy Light Type",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Canopy Light",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Canopy Light",
+    "User Input"
+   ],
+   "labels_new": [
+    "Quantity",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "P6"
+   ],
+   "n_cells": 1,
+   "first": "P6",
+   "old": {
+    "value": "Number of Lit Shelves",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Canopy Light Type",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Canopy Light Type",
+    "User Input"
+   ],
+   "labels_new": [
+    "Canopy Light",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Q6"
+   ],
+   "n_cells": 1,
+   "first": "Q6",
+   "old": {
+    "value": "Labor Cost ($)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of Lit Shelves",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Lit Shelves",
+    "User Input"
+   ],
+   "labels_new": [
+    "Canopy Light Type",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "V6"
+   ],
+   "n_cells": 1,
+   "first": "V6",
+   "old": {
+    "value": "Door Width (ft)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of Doors (N/A if open case)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Doors (N/A if open case)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Case Length (ft)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "W6"
+   ],
+   "n_cells": 1,
+   "first": "W6",
+   "old": {
+    "value": "Display Height (ft)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Door Width (ft)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Door Width (ft)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Number of Doors (N/A if open case)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "X6"
+   ],
+   "n_cells": 1,
+   "first": "X6",
+   "old": {
+    "value": "End Wall Display area [SF]",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Display Height (ft)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Display Height (ft)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Door Width (ft)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Y6"
+   ],
+   "n_cells": 1,
+   "first": "Y6",
+   "old": {
+    "value": "Volume (Cubic Ft)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "End Wall Display area [SF]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "End Wall Display area [SF]",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Display Height (ft)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "Z6"
+   ],
+   "n_cells": 1,
+   "first": "Z6",
+   "old": {
+    "value": "Total Display Area (TDA) Sq.Ft",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Volume (Cubic Ft)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Volume (Cubic Ft)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "End Wall Display area [SF]",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AA6"
+   ],
+   "n_cells": 1,
+   "first": "AA6",
+   "old": {
+    "value": "Annual Operating Hours",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Total Display Area (TDA) Sq.Ft",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Total Display Area (TDA) Sq.Ft",
+    "Formula"
+   ],
+   "labels_new": [
+    "Volume (Cubic Ft)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AB6"
+   ],
+   "n_cells": 1,
+   "first": "AB6",
+   "old": {
+    "value": "Fan Motor Type",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Annual Operating Hours",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Annual Operating Hours",
+    "User Input"
+   ],
+   "labels_new": [
+    "Total Display Area (TDA) Sq.Ft",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AC6"
+   ],
+   "n_cells": 1,
+   "first": "AC6",
+   "old": {
+    "value": "Quantity per Case",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fan Motor Type",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Fan Motor Type",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Annual Operating Hours",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AD6"
+   ],
+   "n_cells": 1,
+   "first": "AD6",
+   "old": {
+    "value": "Make (Fan)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Quantity per Case",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Quantity per Case",
+    "Opt. User Input"
+   ],
+   "labels_new": [
+    "Fan Motor Type",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AE6"
+   ],
+   "n_cells": 1,
+   "first": "AE6",
+   "old": {
+    "value": "Motor Rating (Watts / Motor)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Make (Fan)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Make (Fan)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Quantity per Case",
+    "Opt. User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AF6"
+   ],
+   "n_cells": 1,
+   "first": "AF6",
+   "old": {
+    "value": "Part No.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Motor Rating (Watts / Motor)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Motor Rating (Watts / Motor)",
+    "Opt. User Input"
+   ],
+   "labels_new": [
+    "Make (Fan)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AG6"
+   ],
+   "n_cells": 1,
+   "first": "AG6",
+   "old": {
+    "value": "Canopy Watts",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Part No.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Part No.",
+    "Case Lighting Specs"
+   ],
+   "labels_new": [
+    "Motor Rating (Watts / Motor)",
+    "Opt. User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AH6"
+   ],
+   "n_cells": 1,
+   "first": "AH6",
+   "old": {
+    "value": "Total Shelf Lighting Watts",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Canopy Watts",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Canopy Watts",
+    null
+   ],
+   "labels_new": [
+    "Part No.",
+    "Case Lighting Specs"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AI6"
+   ],
+   "n_cells": 1,
+   "first": "AI6",
+   "old": {
+    "value": "Make (Case Lighting 1)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Total Shelf Lighting Watts",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Total Shelf Lighting Watts",
+    "Opt. User Input"
+   ],
+   "labels_new": [
+    "Canopy Watts",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AJ6"
+   ],
+   "n_cells": 1,
+   "first": "AJ6",
+   "old": {
+    "value": "Make (Case Lighting 2)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Make (Case Lighting 1)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Make (Case Lighting 1)",
+    "Opt. User Input"
+   ],
+   "labels_new": [
+    "Total Shelf Lighting Watts",
+    "Opt. User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK6"
+   ],
+   "n_cells": 1,
+   "first": "AK6",
+   "old": {
+    "value": "Evaporator Temperature (F)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Make (Case Lighting 2)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Make (Case Lighting 2)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Make (Case Lighting 1)",
+    "Opt. User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AL6"
+   ],
+   "n_cells": 1,
+   "first": "AL6",
+   "old": {
+    "value": "Due Point Temperature (F)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Evaporator Temperature (F)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Evaporator Temperature (F)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Make (Case Lighting 2)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AM6"
+   ],
+   "n_cells": 1,
+   "first": "AM6",
+   "old": {
+    "value": "Number of Lit Shelves (exclud. canopy and rail)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Due Point Temperature (F)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Due Point Temperature (F)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Evaporator Temperature (F)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AN6"
+   ],
+   "n_cells": 1,
+   "first": "AN6",
+   "old": {
+    "value": "Unit Capacity (Btu/h per ft or door)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Number of Lit Shelves (exclud. canopy and rail)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Number of Lit Shelves (exclud. canopy and rail)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Due Point Temperature (F)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AO6"
+   ],
+   "n_cells": 1,
+   "first": "AO6",
+   "old": {
+    "value": "EER (BTU/Hr.W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Unit Capacity (Btu/h per ft or door)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Unit Capacity (Btu/h per ft or door)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Number of Lit Shelves (exclud. canopy and rail)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AP6"
+   ],
+   "n_cells": 1,
+   "first": "AP6",
+   "old": {
+    "value": "# of Defrosts/Day",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "EER (BTU/Hr.W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EER (BTU/Hr.W)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Unit Capacity (Btu/h per ft or door)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AQ6"
+   ],
+   "n_cells": 1,
+   "first": "AQ6",
+   "old": {
+    "value": "Defrost Duration (Hrs)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "# of Defrosts/Day",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "# of Defrosts/Day",
+    "User Input"
+   ],
+   "labels_new": [
+    "EER (BTU/Hr.W)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AR6"
+   ],
+   "n_cells": 1,
+   "first": "AR6",
+   "old": {
+    "value": "Compressor Working Time (Hrs/day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Defrost Duration (Hrs)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Defrost Duration (Hrs)",
+    "Formula"
+   ],
+   "labels_new": [
+    "# of Defrosts/Day",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AS6"
+   ],
+   "n_cells": 1,
+   "first": "AS6",
+   "old": {
+    "value": "Fan Wattage (W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Compressor Working Time (Hrs/day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Compressor Working Time (Hrs/day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Defrost Duration (Hrs)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AT6"
+   ],
+   "n_cells": 1,
+   "first": "AT6",
+   "old": {
+    "value": "Lights Wattage (W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fan Wattage (W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Fan Wattage (W)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Compressor Working Time (Hrs/day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AU6"
+   ],
+   "n_cells": 1,
+   "first": "AU6",
+   "old": {
+    "value": "Burn Hours of Lights (Hrs/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lights Wattage (W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lights Wattage (W)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Fan Wattage (W)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AV6"
+   ],
+   "n_cells": 1,
+   "first": "AV6",
+   "old": {
+    "value": "Drain Heaters (W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Burn Hours of Lights (Hrs/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Burn Hours of Lights (Hrs/Day)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Lights Wattage (W)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AW6"
+   ],
+   "n_cells": 1,
+   "first": "AW6",
+   "old": {
+    "value": "Defrost Heater (W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Drain Heaters (W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Drain Heaters (W)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Burn Hours of Lights (Hrs/Day)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AX6"
+   ],
+   "n_cells": 1,
+   "first": "AX6",
+   "old": {
+    "value": "Condensate Pan+Condensate Pump (W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Defrost Heater (W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Defrost Heater (W)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Drain Heaters (W)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AY6"
+   ],
+   "n_cells": 1,
+   "first": "AY6",
+   "old": {
+    "value": "Anti-Sweat (W)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Condensate Pan+Condensate Pump (W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Condensate Pan+Condensate Pump (W)",
+    "User Input"
+   ],
+   "labels_new": [
+    "Defrost Heater (W)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AZ6"
+   ],
+   "n_cells": 1,
+   "first": "AZ6",
+   "old": {
+    "value": "Load of Each Case (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Anti-Sweat (W)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Anti-Sweat (W)",
+    "Lookup"
+   ],
+   "labels_new": [
+    "Condensate Pan+Condensate Pump (W)",
+    "User Input"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BA6"
+   ],
+   "n_cells": 1,
+   "first": "BA6",
+   "old": {
+    "value": "Fan Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Load of Each Case (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Load of Each Case (kW)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Anti-Sweat (W)",
+    "Lookup"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BB6"
+   ],
+   "n_cells": 1,
+   "first": "BB6",
+   "old": {
+    "value": "Lighting Power (KWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fan Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Fan Power (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Load of Each Case (kW)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BC6"
+   ],
+   "n_cells": 1,
+   "first": "BC6",
+   "old": {
+    "value": "Drain Heaters (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Power (KWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lighting Power (KWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Fan Power (kWh/Day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BD6"
+   ],
+   "n_cells": 1,
+   "first": "BD6",
+   "old": {
+    "value": "Defrost Heater Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Drain Heaters (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Drain Heaters (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Lighting Power (KWh/Day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BE6"
+   ],
+   "n_cells": 1,
+   "first": "BE6",
+   "old": {
+    "value": "Condensate Pan+Condensate Pump  Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Defrost Heater Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Defrost Heater Power (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Drain Heaters (kWh/Day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BF6"
+   ],
+   "n_cells": 1,
+   "first": "BF6",
+   "old": {
+    "value": "Anti-Sweat Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Condensate Pan+Condensate Pump  Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Condensate Pan+Condensate Pump  Power (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Defrost Heater Power (kWh/Day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BG6"
+   ],
+   "n_cells": 1,
+   "first": "BG6",
+   "old": {
+    "value": "Unit Energy Consumption (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Anti-Sweat Power (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Anti-Sweat Power (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Condensate Pan+Condensate Pump  Power (kWh/Day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BH6"
+   ],
+   "n_cells": 1,
+   "first": "BH6",
+   "old": {
+    "value": "Proposed (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Unit Energy Consumption (kWh/Day) - Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Unit Energy Consumption (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Anti-Sweat Power (kWh/Day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BI6"
+   ],
+   "n_cells": 1,
+   "first": "BI6",
+   "old": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Code]",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Proposed (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Proposed (kWh/Day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Unit Energy Consumption (kWh/Day) - Compressor",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BJ6"
+   ],
+   "n_cells": 1,
+   "first": "BJ6",
+   "old": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Term A]",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Display Case without Compressor (kWh/Day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Energy Use Limit (kWh/Day/Case) [Code]",
+    "Formula"
+   ],
+   "labels_new": [
+    "Proposed (kWh/Day)",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BK6"
+   ],
+   "n_cells": 1,
+   "first": "BK6",
+   "old": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Term B]",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fan Power (kWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Energy Use Limit (kWh/Day/Case) [Term A]",
+    "Formula"
+   ],
+   "labels_new": [
+    "Display Case without Compressor (kWh/Day)",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BL6"
+   ],
+   "n_cells": 1,
+   "first": "BL6",
+   "old": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Term C]",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Lighting Power (KWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Energy Use Limit (kWh/Day/Case) [Term B]",
+    "Formula"
+   ],
+   "labels_new": [
+    "Fan Power (kWh/Day) %",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BM6"
+   ],
+   "n_cells": 1,
+   "first": "BM6",
+   "old": {
+    "value": "Energy Savings (kWh/day)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Drain Heaters (kWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Energy Use Limit (kWh/Day/Case) [Term C]",
+    "Formula"
+   ],
+   "labels_new": [
+    "Lighting Power (KWh/Day) %",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BN6"
+   ],
+   "n_cells": 1,
+   "first": "BN6",
+   "old": {
+    "value": "Annual Energy Savings (kWh)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Defrost Heater Power (kWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Energy Savings (kWh/day)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Drain Heaters (kWh/Day) %",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BO6"
+   ],
+   "n_cells": 1,
+   "first": "BO6",
+   "old": {
+    "value": " Baseline Estimation (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Condensate Pan+Condensate Pump  Power (kWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Annual Energy Savings (kWh)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Defrost Heater Power (kWh/Day) %",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BP6"
+   ],
+   "n_cells": 1,
+   "first": "BP6",
+   "old": {
+    "value": "Actual Load/Case (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Anti-Sweat Power (kWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Baseline Estimation (kW)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Condensate Pan+Condensate Pump  Power (kWh/Day) %",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BQ6"
+   ],
+   "n_cells": 1,
+   "first": "BQ6",
+   "old": {
+    "value": "Savings (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Unit Energy Consumption (kWh/Day) % - Compressor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Actual Load/Case (kW)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Anti-Sweat Power (kWh/Day) %",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BR6"
+   ],
+   "n_cells": 1,
+   "first": "BR6",
+   "old": {
+    "value": "Incentive ($)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Proposed (kWh/Day) %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Savings (kW)",
+    "Formula"
+   ],
+   "labels_new": [
+    "Unit Energy Consumption (kWh/Day) % - Compressor",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BT6"
+   ],
+   "n_cells": 1,
+   "first": "BT6",
+   "old": null,
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Code] [Display Case and Compressor]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Code]",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BU6"
+   ],
+   "n_cells": 1,
+   "first": "BU6",
+   "old": null,
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Code] [Display Case Only]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Code] [Display Case and Compressor]",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BV6"
+   ],
+   "n_cells": 1,
+   "first": "BV6",
+   "old": null,
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Code] [Compressor Only]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Code] [Display Case Only]",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BW6"
+   ],
+   "n_cells": 1,
+   "first": "BW6",
+   "old": null,
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Term A]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Code] [Compressor Only]",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BX6"
+   ],
+   "n_cells": 1,
+   "first": "BX6",
+   "old": null,
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Term B]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Term A]",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BY6"
+   ],
+   "n_cells": 1,
+   "first": "BY6",
+   "old": null,
+   "new": {
+    "value": "Energy Use Limit (kWh/Day/Case) [Term C]",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Term B]",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BZ6"
+   ],
+   "n_cells": 1,
+   "first": "BZ6",
+   "old": null,
+   "new": {
+    "value": "Energy Savings (kWh/day)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Use Limit (kWh/Day/Case) [Term C]",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CA6"
+   ],
+   "n_cells": 1,
+   "first": "CA6",
+   "old": null,
+   "new": {
+    "value": "Annual Energy Savings (kWh)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy Savings (kWh/day)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CB6"
+   ],
+   "n_cells": 1,
+   "first": "CB6",
+   "old": null,
+   "new": {
+    "value": " Baseline Estimation (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Annual Energy Savings (kWh)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CC6"
+   ],
+   "n_cells": 1,
+   "first": "CC6",
+   "old": null,
+   "new": {
+    "value": "Actual Load/Case (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Baseline Estimation (kW)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CD6"
+   ],
+   "n_cells": 1,
+   "first": "CD6",
+   "old": null,
+   "new": {
+    "value": "Savings (kW)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Actual Load/Case (kW)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CE6"
+   ],
+   "n_cells": 1,
+   "first": "CE6",
+   "old": null,
+   "new": {
+    "value": "Incentive ($)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Savings (kW)",
+    "Formula"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "...",
+    "F62",
+    "F63",
+    "F64"
+   ],
+   "n_cells": 58,
+   "first": "F7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", _xlfn.CONCAT(Table_EquipmentDetails[[#This Row],[Make]], \" \",Table_EquipmentDetails[[#This Row],[Model No.]]))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Make & Model"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "...",
+    "G62",
+    "G63",
+    "G64"
+   ],
+   "n_cells": 58,
+   "first": "G7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", _xlfn.CONCAT(Table_EquipmentDetails[[#This Row],[Make]], \" \",Table_EquipmentDetails[[#This Row],[Model No.]]))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Make & Model"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "H7",
+    "H8",
+    "H9",
+    "H10",
+    "H11",
+    "H12",
+    "...",
+    "H62",
+    "H63",
+    "H64"
+   ],
+   "n_cells": 58,
+   "first": "H7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_EquipmentClass[Family Code], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EquipmentClass[Equipment Class],0)))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Family Code"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "I7",
+    "I8",
+    "I9",
+    "I10",
+    "I11",
+    "I12",
+    "...",
+    "I62",
+    "I63",
+    "I64"
+   ],
+   "n_cells": 58,
+   "first": "I7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_EquipmentClass[Operating Mode], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EquipmentClass[Equipment Class],0)))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_EquipmentClass[Family Code], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EquipmentClass[Equipment Class],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Operating Mode"
+   ],
+   "labels_new": [
+    null,
+    "Family Code"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "J7",
+    "J8",
+    "J9",
+    "J10",
+    "J11",
+    "J12",
+    "...",
+    "J62",
+    "J63",
+    "J64"
+   ],
+   "n_cells": 58,
+   "first": "J7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_EquipmentClass[Rating Temperature], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EquipmentClass[Equipment Class],0)))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_EquipmentClass[Operating Mode], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EquipmentClass[Equipment Class],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Rating Temperature"
+   ],
+   "labels_new": [
+    null,
+    "Operating Mode"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12",
+    "...",
+    "K62",
+    "K63",
+    "K64"
+   ],
+   "n_cells": 58,
+   "first": "K7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_EquipmentClass[Rating Temperature], MATCH(Table_EquipmentDetails[[#This Row],[Equipment Class]], Table_EquipmentClass[Equipment Class],0)))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Rating Temperature"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "U7",
+    "U8",
+    "U9",
+    "U10",
+    "U11",
+    "U12",
+    "...",
+    "U62",
+    "U63",
+    "U64"
+   ],
+   "n_cells": 58,
+   "first": "U7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Number of Doors '['#']], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Open Case Length Linked], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Number of Doors (N/A if open case)"
+   ],
+   "labels_new": [
+    null,
+    "Case Length (ft)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "...",
+    "V62",
+    "V63",
+    "V64"
+   ],
+   "n_cells": 58,
+   "first": "V7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Door Width '[ft']], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Number of Doors '['#']], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Door Width (ft)"
+   ],
+   "labels_new": [
+    null,
+    "Number of Doors (N/A if open case)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "W7",
+    "W8",
+    "W9",
+    "W10",
+    "W11",
+    "W12",
+    "...",
+    "W62",
+    "W63",
+    "W64"
+   ],
+   "n_cells": 58,
+   "first": "W7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Display Height '[ft']], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Door Width '[ft']], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Display Height (ft)"
+   ],
+   "labels_new": [
+    null,
+    "Door Width (ft)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AA7",
+    "AA8",
+    "AA9",
+    "AA10",
+    "AA11",
+    "AA12",
+    "...",
+    "AA62",
+    "AA63",
+    "AA64"
+   ],
+   "n_cells": 58,
+   "first": "AA7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]]*365)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Case Length (ft)]]= \"N/A\", INDEX(Table_ApplianceDatabase[AHRI Total Display Area (Sq Ft/Ft)], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]], INDEX(Table_ApplianceDatabase[AHRI Total Display Area (Sq Ft/Ft)], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))*Table_EquipmentDetails[[#This Row],[Case Length (ft)]]))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Annual Operating Hours"
+   ],
+   "labels_new": [
+    null,
+    "Total Display Area (TDA) Sq.Ft"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AB7",
+    "AB8",
+    "AB9",
+    "AB10",
+    "AB11",
+    "AB12",
+    "...",
+    "AB62",
+    "AB63",
+    "AB64"
+   ],
+   "n_cells": 58,
+   "first": "AB7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]]*365)",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Annual Operating Hours"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AC7",
+    "AC8",
+    "AC9",
+    "AC10",
+    "AC11",
+    "AC12",
+    "...",
+    "AC62",
+    "AC63",
+    "AC64"
+   ],
+   "n_cells": 58,
+   "first": "AC7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Number of Fans], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Quantity per Case"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AD7",
+    "AD8",
+    "AD10",
+    "AD11",
+    "AD12",
+    "AD13",
+    "...",
+    "AD62",
+    "AD63",
+    "AD64"
+   ],
+   "n_cells": 57,
+   "first": "AD7",
+   "old": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Number of Fans], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Make (Fan)"
+   ],
+   "labels_new": [
+    null,
+    "Quantity per Case"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AE7",
+    "AE8",
+    "AE10",
+    "AE11",
+    "AE12",
+    "AE13",
+    "...",
+    "AE62",
+    "AE63",
+    "AE64"
+   ],
+   "n_cells": 57,
+   "first": "AE7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Watts], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))/Table_EquipmentDetails[[#This Row],[Quantity per Case]])",
+    "cached": null
+   },
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Motor Rating (Watts / Motor)"
+   ],
+   "labels_new": [
+    null,
+    "Make (Fan)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AF7",
+    "AF8",
+    "AF10",
+    "AF11",
+    "AF12",
+    "AF13",
+    "...",
+    "AF62",
+    "AF63",
+    "AF64"
+   ],
+   "n_cells": 57,
+   "first": "AF7",
+   "old": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Watts], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))/Table_EquipmentDetails[[#This Row],[Quantity per Case]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Part No."
+   ],
+   "labels_new": [
+    "-",
+    "Motor Rating (Watts / Motor)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AG7",
+    "AG8",
+    "AG10",
+    "AG11",
+    "AG12",
+    "AG13",
+    "...",
+    "AG62",
+    "AG63",
+    "AG64"
+   ],
+   "n_cells": 57,
+   "first": "AG7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX(Table_ApplianceDatabase[[EcoShine ULTRA]:[EcoShine II HO (High Power)]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), MATCH(Table_EquipmentDetails[[#This Row],[Canopy Light Type]], Table_ApplianceDatabase[[#Headers],[EcoShine ULTRA]:[EcoShine II HO (High Power)]]))*IFERROR(Table_EquipmentDetails[[#This Row],[Canopy Light]], 1)",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Canopy Watts"
+   ],
+   "labels_new": [
+    "-",
+    "Part No."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AH7",
+    "AH8",
+    "AH9",
+    "AH10",
+    "AH11",
+    "AH12",
+    "...",
+    "AH62",
+    "AH63",
+    "AH64"
+   ],
+   "n_cells": 58,
+   "first": "AH7",
+   "old": {
+    "value": null,
+    "formula": "{=IFERROR(INDEX(Table_ApplianceDatabase[[0]:[7]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), Table_EquipmentDetails[[#This Row],[Number of Lit Shelves]]+1), 0)}",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX(Table_ApplianceDatabase[[EcoShine ULTRA]:[EcoShine II HO (High Power)]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), MATCH(Table_EquipmentDetails[[#This Row],[Canopy Light Type]], Table_ApplianceDatabase[[#Headers],[EcoShine ULTRA]:[EcoShine II HO (High Power)]]))*IFERROR(Table_EquipmentDetails[[#This Row],[Canopy Light]], 1)",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "labels_old": [
+    "-",
+    "Total Shelf Lighting Watts"
+   ],
+   "labels_new": [
+    "-",
+    "Canopy Watts"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AI7",
+    "AI8",
+    "AI9",
+    "AI10",
+    "AI11",
+    "AI12",
+    "...",
+    "AI62",
+    "AI63",
+    "AI64"
+   ],
+   "n_cells": 58,
+   "first": "AI7",
+   "old": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "{=IFERROR(INDEX(Table_ApplianceDatabase[[0]:[7]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), Table_EquipmentDetails[[#This Row],[Number of Lit Shelves]]+1), 0)}",
+    "cached": 0
+   },
+   "labels_old": [
+    "-",
+    "Make (Case Lighting 1)"
+   ],
+   "labels_new": [
+    "-",
+    "Total Shelf Lighting Watts"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK7"
+   ],
+   "n_cells": 1,
+   "first": "AK7",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Make (Case Lighting 2)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AL7",
+    "AL8",
+    "AL9",
+    "AL10",
+    "AL11",
+    "AL12",
+    "...",
+    "AL62",
+    "AL63",
+    "AL64"
+   ],
+   "n_cells": 58,
+   "first": "AL7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Evaporator Temperature (F)]]-IF(Table_EquipmentDetails[[#This Row],[Rating Temperature]]=\"Medium Temperature\", 2,3))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "-",
+    "Due Point Temperature (F)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AM7",
+    "AM8",
+    "AM9",
+    "AM10",
+    "AM11",
+    "AM12",
+    "...",
+    "AM62",
+    "AM63",
+    "AM64"
+   ],
+   "n_cells": 58,
+   "first": "AM7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Number of Lit Shelves]]>0, Table_EquipmentDetails[[#This Row],[Number of Lit Shelves]],0 ))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Evaporator Temperature (F)]]-IF(Table_EquipmentDetails[[#This Row],[Rating Temperature]]=\"Medium Temperature\", 2,3))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Number of Lit Shelves (exclud. canopy and rail)"
+   ],
+   "labels_new": [
+    "-",
+    "Due Point Temperature (F)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AN7",
+    "AN8",
+    "AN9",
+    "AN10",
+    "AN11",
+    "AN12",
+    "...",
+    "AN62",
+    "AN63",
+    "AN64"
+   ],
+   "n_cells": 58,
+   "first": "AN7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Number of Lit Shelves]]>0, Table_EquipmentDetails[[#This Row],[Number of Lit Shelves]],0 ))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Number of Lit Shelves (exclud. canopy and rail)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AO7",
+    "AO8",
+    "AO9",
+    "AO10",
+    "AO11",
+    "AO12",
+    "...",
+    "AO62",
+    "AO63",
+    "AO64"
+   ],
+   "n_cells": 58,
+   "first": "AO7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_AHRITable[EER (Btu/watt)], MATCH(Table_EquipmentDetails[[#This Row],[Due Point Temperature (F)]], Table_AHRITable[Suction Temp \u00b0F],0)))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "-",
+    "EER (BTU/Hr.W)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AP7",
+    "AP8",
+    "AP9",
+    "AP10",
+    "AP11",
+    "AP12",
+    "...",
+    "AP62",
+    "AP63",
+    "AP64"
+   ],
+   "n_cells": 58,
+   "first": "AP7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_AHRITable[EER (Btu/watt)], MATCH(Table_EquipmentDetails[[#This Row],[Due Point Temperature (F)]], Table_AHRITable[Suction Temp \u00b0F],0)))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "EER (BTU/Hr.W)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AR7",
+    "AR8",
+    "AR9",
+    "AR10",
+    "AR11",
+    "AR12",
+    "...",
+    "AR62",
+    "AR63",
+    "AR64"
+   ],
+   "n_cells": 58,
+   "first": "AR7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", 24-(Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "-",
+    "Compressor Working Time (Hrs/day)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AS7",
+    "AS8",
+    "AS9",
+    "AS10",
+    "AS11",
+    "AS12",
+    "...",
+    "AS62",
+    "AS63",
+    "AS64"
+   ],
+   "n_cells": 58,
+   "first": "AS7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Motor Rating (Watts / Motor)]] <> 0, Table_EquipmentDetails[[#This Row],[Quantity per Case]]*Table_EquipmentDetails[[#This Row],[Motor Rating (Watts / Motor)]], \"\"))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", 24-(Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Fan Wattage (W)"
+   ],
+   "labels_new": [
+    "-",
+    "Compressor Working Time (Hrs/day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AT7",
+    "AT8",
+    "AT9",
+    "AT10",
+    "AT11",
+    "AT12",
+    "...",
+    "AT62",
+    "AT63",
+    "AT64"
+   ],
+   "n_cells": 58,
+   "first": "AT7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", (Table_EquipmentDetails[[#This Row],[Canopy Watts]]+(Table_EquipmentDetails[[#This Row],[Total Shelf Lighting Watts]])))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Motor Rating (Watts / Motor)]] <> 0, Table_EquipmentDetails[[#This Row],[Quantity per Case]]*Table_EquipmentDetails[[#This Row],[Motor Rating (Watts / Motor)]], \"\"))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Lights Wattage (W)"
+   ],
+   "labels_new": [
+    "-",
+    "Fan Wattage (W)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AU7",
+    "AU8",
+    "AU9",
+    "AU10",
+    "AU11",
+    "AU12",
+    "...",
+    "AU62",
+    "AU63",
+    "AU64"
+   ],
+   "n_cells": 58,
+   "first": "AU7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", (Table_EquipmentDetails[[#This Row],[Canopy Watts]]+(Table_EquipmentDetails[[#This Row],[Total Shelf Lighting Watts]])))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Lights Wattage (W)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AZ7",
+    "AZ8",
+    "AZ9",
+    "AZ10",
+    "AZ11",
+    "AZ12",
+    "...",
+    "AZ62",
+    "AZ63",
+    "AZ64"
+   ],
+   "n_cells": 58,
+   "first": "AZ7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(ISNUMBER(Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]]), ((Table_EquipmentDetails[[#This Row],[Unit Capacity (Btu/h per ft or door)]]*Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]]/Table_EquipmentDetails[[#This Row],[EER (BTU/Hr.W)]])+SUM(Table_EquipmentDetails[[#This Row],[Drain Heaters (W)]:[Anti-Sweat (W)]])+SUM(Table_EquipmentDetails[[#This Row],[Fan Wattage (W)]:[Lights Wattage (W)]]))/1000, ((Table_EquipmentDetails[[#This Row],[Unit Capacity (Btu/h per ft or door)]]*Table_EquipmentDetails[[#This Row],[Case Length (ft)]]/Table_EquipmentDetails[[#This Row],[EER (BTU/Hr.W)]])+SUM(Table_EquipmentDetails[[#This Row],[Drain Heaters (W)]:[Anti-Sweat (W)]])+SUM(Table_EquipmentDetails[[#This Row],[Fan Wattage (W)]:[Lights Wattage (W)]]))/1000))",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "-",
+    "Load of Each Case (kW)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BA7",
+    "BA8",
+    "BA9",
+    "BA10",
+    "BA11",
+    "BA12",
+    "...",
+    "BA62",
+    "BA63",
+    "BA64"
+   ],
+   "n_cells": 58,
+   "first": "BA7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Fan Wattage (W)]]*24/1000)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(ISNUMBER(Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]]), ((Table_EquipmentDetails[[#This Row],[Unit Capacity (Btu/h per ft or door)]]*Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]]/Table_EquipmentDetails[[#This Row],[EER (BTU/Hr.W)]])+SUM(Table_EquipmentDetails[[#This Row],[Drain Heaters (W)]:[Anti-Sweat (W)]])+SUM(Table_EquipmentDetails[[#This Row],[Fan Wattage (W)]:[Lights Wattage (W)]]))/1000, ((Table_EquipmentDetails[[#This Row],[Unit Capacity (Btu/h per ft or door)]]*Table_EquipmentDetails[[#This Row],[Case Length (ft)]]/Table_EquipmentDetails[[#This Row],[EER (BTU/Hr.W)]])+SUM(Table_EquipmentDetails[[#This Row],[Drain Heaters (W)]:[Anti-Sweat (W)]])+SUM(Table_EquipmentDetails[[#This Row],[Fan Wattage (W)]:[Lights Wattage (W)]]))/1000))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Fan Power (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Load of Each Case (kW)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BB7",
+    "BB8",
+    "BB9",
+    "BB10",
+    "BB11",
+    "BB12",
+    "...",
+    "BB62",
+    "BB63",
+    "BB64"
+   ],
+   "n_cells": 58,
+   "first": "BB7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Lights Wattage (W)]]=\"-\",\"-\",Table_EquipmentDetails[[#This Row],[Lights Wattage (W)]]*Table_EquipmentDetails[[#This Row],[Burn Hours of Lights (Hrs/Day)]]/1000))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Fan Wattage (W)]]*24/1000)",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Lighting Power (KWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Fan Power (kWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BC7",
+    "BC8",
+    "BC9",
+    "BC10",
+    "BC11",
+    "BC12",
+    "...",
+    "BC62",
+    "BC63",
+    "BC64"
+   ],
+   "n_cells": 58,
+   "first": "BC7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Drain Heaters (W)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]*Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]/1000)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", IF(Table_EquipmentDetails[[#This Row],[Lights Wattage (W)]]=\"-\",\"-\",Table_EquipmentDetails[[#This Row],[Lights Wattage (W)]]*Table_EquipmentDetails[[#This Row],[Burn Hours of Lights (Hrs/Day)]]/1000))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Drain Heaters (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Lighting Power (KWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BD7",
+    "BD8",
+    "BD9",
+    "BD10",
+    "BD11",
+    "BD12",
+    "...",
+    "BD62",
+    "BD63",
+    "BD64"
+   ],
+   "n_cells": 58,
+   "first": "BD7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Defrost Heater (W)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]*Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]/1000)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Drain Heaters (W)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]*Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]/1000)",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Defrost Heater Power (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Drain Heaters (kWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BE7",
+    "BE8",
+    "BE9",
+    "BE10",
+    "BE11",
+    "BE12",
+    "...",
+    "BE62",
+    "BE63",
+    "BE64"
+   ],
+   "n_cells": 58,
+   "first": "BE7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Condensate Pan+Condensate Pump (W)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]*Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]/1000)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Defrost Heater (W)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]*Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]/1000)",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Condensate Pan+Condensate Pump  Power (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Defrost Heater Power (kWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BF7",
+    "BF8",
+    "BF9",
+    "BF10",
+    "BF11",
+    "BF12",
+    "...",
+    "BF62",
+    "BF63",
+    "BF64"
+   ],
+   "n_cells": 58,
+   "first": "BF7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Anti-Sweat (W)]]*Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]]/1000)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Condensate Pan+Condensate Pump (W)]]*Table_EquipmentDetails[[#This Row],['# of Defrosts/Day]]*Table_EquipmentDetails[[#This Row],[Defrost Duration (Hrs)]]/1000)",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Anti-Sweat Power (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Condensate Pan+Condensate Pump  Power (kWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BG7",
+    "BG8",
+    "BG9",
+    "BG10",
+    "BG11",
+    "BG12",
+    "...",
+    "BG62",
+    "BG63",
+    "BG64"
+   ],
+   "n_cells": 58,
+   "first": "BG7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",((Table_EquipmentDetails[[#This Row],[Unit Capacity (Btu/h per ft or door)]]*Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]]*IF(ISNUMBER(Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]]),Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]],Table_EquipmentDetails[[#This Row],[Case Length (ft)]])/(Table_EquipmentDetails[[#This Row],[EER (BTU/Hr.W)]]*1000))))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Anti-Sweat (W)]]*Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]]/1000)",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Unit Energy Consumption (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Anti-Sweat Power (kWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BH7",
+    "BH8",
+    "BH9",
+    "BH10",
+    "BH11",
+    "BH12",
+    "...",
+    "BH62",
+    "BH63",
+    "BH64"
+   ],
+   "n_cells": 58,
+   "first": "BH7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", SUM(Table_EquipmentDetails[[#This Row],[Fan Power (kWh/Day)]:[Unit Energy Consumption (kWh/Day)]]))",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",((Table_EquipmentDetails[[#This Row],[Unit Capacity (Btu/h per ft or door)]]*Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]]*IF(ISNUMBER(Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]]),Table_EquipmentDetails[[#This Row],[Number of Doors (N/A if open case)]],Table_EquipmentDetails[[#This Row],[Case Length (ft)]])/(Table_EquipmentDetails[[#This Row],[EER (BTU/Hr.W)]]*1000))))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Proposed (kWh/Day)"
+   ],
+   "labels_new": [
+    "-",
+    "Unit Energy Consumption (kWh/Day) - Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BI7",
+    "BI8",
+    "BI9",
+    "BI10",
+    "BI11",
+    "BI12",
+    "...",
+    "BI62",
+    "BI63",
+    "BI64"
+   ],
+   "n_cells": 58,
+   "first": "BI7",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term A']]]*Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term B']]]+Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term C']]],\"\")",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", SUM(Table_EquipmentDetails[[#This Row],[Fan Power (kWh/Day)]:[Unit Energy Consumption (kWh/Day) - Compressor]]))",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Code]"
+   ],
+   "labels_new": [
+    "-",
+    "Proposed (kWh/Day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BK7",
+    "BK8",
+    "BK9",
+    "BK10",
+    "BK11",
+    "BK12",
+    "...",
+    "BK62",
+    "BK63",
+    "BK64"
+   ],
+   "n_cells": 58,
+   "first": "BK7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", Table_EquipmentDetails[[#This Row],[Volume (Cubic Ft)]],Table_EquipmentDetails[[#This Row],[Total Display Area (TDA) Sq.Ft]])",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Fan Power (kWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Fan Power (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Term B]"
+   ],
+   "labels_new": [
+    "-",
+    "Fan Power (kWh/Day) %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BM7",
+    "BM8",
+    "BM9",
+    "BM10",
+    "BM11",
+    "BM12",
+    "...",
+    "BM62",
+    "BM63",
+    "BM64"
+   ],
+   "n_cells": 58,
+   "first": "BM7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", (Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code']]]-Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])*Table_EquipmentDetails[[#This Row],[Quantity]])",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Drain Heaters (kWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Drain Heaters (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Energy Savings (kWh/day)"
+   ],
+   "labels_new": [
+    "-",
+    "Drain Heaters (kWh/Day) %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BN7",
+    "BN8",
+    "BN9",
+    "BN10",
+    "BN11",
+    "BN12",
+    "...",
+    "BN62",
+    "BN63",
+    "BN64"
+   ],
+   "n_cells": 58,
+   "first": "BN7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Energy Savings (kWh/day)]]*365)",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Defrost Heater Power (kWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Defrost Heater Power (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Annual Energy Savings (kWh)"
+   ],
+   "labels_new": [
+    "-",
+    "Defrost Heater Power (kWh/Day) %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BO7",
+    "BO8",
+    "BO9",
+    "BO10",
+    "BO11",
+    "BO12",
+    "...",
+    "BO62",
+    "BO63",
+    "BO64"
+   ],
+   "n_cells": 58,
+   "first": "BO7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code']]]/Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]])",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Condensate Pan+Condensate Pump  Power (kWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Condensate Pan+Condensate Pump  Power (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Baseline Estimation (kW)"
+   ],
+   "labels_new": [
+    "-",
+    "Condensate Pan+Condensate Pump  Power (kWh/Day) %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BP7",
+    "BP8",
+    "BP9",
+    "BP10",
+    "BP11",
+    "BP12",
+    "...",
+    "BP62",
+    "BP63",
+    "BP64"
+   ],
+   "n_cells": 58,
+   "first": "BP7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]])",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Anti-Sweat Power (kWh/Day)]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Anti-Sweat Power (kWh/Day)]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Actual Load/Case (kW)"
+   ],
+   "labels_new": [
+    "-",
+    "Anti-Sweat Power (kWh/Day) %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BQ7",
+    "BQ8",
+    "BQ9",
+    "BQ10",
+    "BQ11",
+    "BQ12",
+    "...",
+    "BQ62",
+    "BQ63",
+    "BQ64"
+   ],
+   "n_cells": 58,
+   "first": "BQ7",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", (Table_EquipmentDetails[[#This Row],[ Baseline Estimation (kW)]]-Table_EquipmentDetails[[#This Row],[Actual Load/Case (kW)]])*Table_EquipmentDetails[[#This Row],[Quantity]])",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) - Compressor]]=\"\",\"\",Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) - Compressor]]/Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])",
+    "cached": null
+   },
+   "labels_old": [
+    "-",
+    "Savings (kW)"
+   ],
+   "labels_new": [
+    "-",
+    "Unit Energy Consumption (kWh/Day) % - Compressor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BT7",
+    "BT8",
+    "BT9",
+    "BT10",
+    "BT11",
+    "BT12",
+    "...",
+    "BT62",
+    "BT63",
+    "BT64"
+   ],
+   "n_cells": 58,
+   "first": "BT7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term A']]]*Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term B']]]+Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Term C']]], \"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Code] [Display Case and Compressor]"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BU7",
+    "BU8",
+    "BU9",
+    "BU10",
+    "BU11",
+    "BU12",
+    "...",
+    "BU62",
+    "BU63",
+    "BU64"
+   ],
+   "n_cells": 58,
+   "first": "BU7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code']]] * (Table_EquipmentDetails[[#This Row],[Display Case without Compressor (kWh/Day)]] / Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]), \"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Code] [Display Case Only]"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BV7",
+    "BV8",
+    "BV9",
+    "BV10",
+    "BV11",
+    "BV12",
+    "...",
+    "BV62",
+    "BV63",
+    "BV64"
+   ],
+   "n_cells": 58,
+   "first": "BV7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code']]] * (Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) - Compressor]] / Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]]), \"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Code] [Compressor Only]"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BX7",
+    "BX8",
+    "BX9",
+    "BX10",
+    "BX11",
+    "BX12",
+    "...",
+    "BX62",
+    "BX63",
+    "BX64"
+   ],
+   "n_cells": 58,
+   "first": "BX7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", Table_EquipmentDetails[[#This Row],[Volume (Cubic Ft)]],Table_EquipmentDetails[[#This Row],[Total Display Area (TDA) Sq.Ft]])",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Use Limit (kWh/Day/Case) [Term B]"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BZ7",
+    "BZ8",
+    "BZ9",
+    "BZ10",
+    "BZ11",
+    "BZ12",
+    "...",
+    "BZ62",
+    "BZ63",
+    "BZ64"
+   ],
+   "n_cells": 58,
+   "first": "BZ7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "{=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",Table_EquipmentDetails[[#This Row],[Quantity]]*(_xlfn.IFS(Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case and Compressor\", Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code'] '[Display Case and Compressor']]],Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case Only\",Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code'] '[Display Case Only']]],Table_EquipmentDetails[[#This Row],[Application]]=\"Compressor Only\",Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code'] '[Compressor Only']]])-(_xlfn.IFS(Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case and Compressor\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day) %]],Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case Only\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day) %]]-Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) % - Compressor]],Table_EquipmentDetails[[#This Row],[Application]]=\"Compressor Only\",Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) % - Compressor]])*Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])))}",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Energy Savings (kWh/day)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11",
+    "CA12",
+    "...",
+    "CA62",
+    "CA63",
+    "CA64"
+   ],
+   "n_cells": 58,
+   "first": "CA7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",ROUND(Table_EquipmentDetails[[#This Row],[Energy Savings (kWh/day)]]*365,2))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Annual Energy Savings (kWh)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CB7",
+    "CB8",
+    "CB9",
+    "CB10",
+    "CB11",
+    "CB12",
+    "...",
+    "CB62",
+    "CB63",
+    "CB64"
+   ],
+   "n_cells": 58,
+   "first": "CB7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "{=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",(_xlfn.IFS(Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case and Compressor\", Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code'] '[Display Case and Compressor']]],Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case Only\",Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code'] '[Display Case Only']]],Table_EquipmentDetails[[#This Row],[Application]]=\"Compressor Only\",Table_EquipmentDetails[[#This Row],[Energy Use Limit (kWh/Day/Case) '[Code'] '[Compressor Only']]]))/Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]])}",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Baseline Estimation (kW)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CC7",
+    "CC8",
+    "CC9",
+    "CC10",
+    "CC11",
+    "CC12",
+    "...",
+    "CC62",
+    "CC63",
+    "CC64"
+   ],
+   "n_cells": 58,
+   "first": "CC7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "{=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", (_xlfn.IFS(Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case and Compressor\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day) %]],Table_EquipmentDetails[[#This Row],[Application]]=\"Display Case Only\",Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day) %]]-Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) % - Compressor]],Table_EquipmentDetails[[#This Row],[Application]]=\"Compressor Only\",Table_EquipmentDetails[[#This Row],[Unit Energy Consumption (kWh/Day) % - Compressor]])*Table_EquipmentDetails[[#This Row],[Proposed (kWh/Day)]])/Table_EquipmentDetails[[#This Row],[Compressor Working Time (Hrs/day)]])}",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Actual Load/Case (kW)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CD7",
+    "CD8",
+    "CD9",
+    "CD10",
+    "CD11",
+    "CD12",
+    "...",
+    "CD62",
+    "CD63",
+    "CD64"
+   ],
+   "n_cells": 58,
+   "first": "CD7",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", ROUND((Table_EquipmentDetails[[#This Row],[ Baseline Estimation (kW)]]-Table_EquipmentDetails[[#This Row],[Actual Load/Case (kW)]]),2)*Table_EquipmentDetails[[#This Row],[Quantity]])",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "Savings (kW)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK8"
+   ],
+   "n_cells": 1,
+   "first": "AK8",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AD9"
+   ],
+   "n_cells": 1,
+   "first": "AD9",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Number of Fans], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0)))",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Quantity per Case"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AE9"
+   ],
+   "n_cells": 1,
+   "first": "AE9",
+   "old": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Watts], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))/Table_EquipmentDetails[[#This Row],[Quantity per Case]])",
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Motor Rating (Watts / Motor)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AF9"
+   ],
+   "n_cells": 1,
+   "first": "AF9",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Watts], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))/Table_EquipmentDetails[[#This Row],[Quantity per Case]])",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Motor Rating (Watts / Motor)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "AG9"
+   ],
+   "n_cells": 1,
+   "first": "AG9",
+   "old": {
+    "value": null,
+    "formula": "=INDEX(Table_ApplianceDatabase[[EcoShine ULTRA]:[EcoShine II HO (High Power)]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), MATCH(Table_EquipmentDetails[[#This Row],[Canopy Light Type]], Table_ApplianceDatabase[[#Headers],[EcoShine ULTRA]:[EcoShine II HO (High Power)]]))*IFERROR(Table_EquipmentDetails[[#This Row],[Canopy Light]], 1)",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Canopy Watts"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK9"
+   ],
+   "n_cells": 1,
+   "first": "AK9",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK10"
+   ],
+   "n_cells": 1,
+   "first": "AK10",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK11"
+   ],
+   "n_cells": 1,
+   "first": "AK11",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK12"
+   ],
+   "n_cells": 1,
+   "first": "AK12",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK13"
+   ],
+   "n_cells": 1,
+   "first": "AK13",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK14"
+   ],
+   "n_cells": 1,
+   "first": "AK14",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK15"
+   ],
+   "n_cells": 1,
+   "first": "AK15",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK16"
+   ],
+   "n_cells": 1,
+   "first": "AK16",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK17"
+   ],
+   "n_cells": 1,
+   "first": "AK17",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK18"
+   ],
+   "n_cells": 1,
+   "first": "AK18",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK19"
+   ],
+   "n_cells": 1,
+   "first": "AK19",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK20"
+   ],
+   "n_cells": 1,
+   "first": "AK20",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK21"
+   ],
+   "n_cells": 1,
+   "first": "AK21",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK22"
+   ],
+   "n_cells": 1,
+   "first": "AK22",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK23"
+   ],
+   "n_cells": 1,
+   "first": "AK23",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK24"
+   ],
+   "n_cells": 1,
+   "first": "AK24",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK25"
+   ],
+   "n_cells": 1,
+   "first": "AK25",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK26"
+   ],
+   "n_cells": 1,
+   "first": "AK26",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK27"
+   ],
+   "n_cells": 1,
+   "first": "AK27",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK28"
+   ],
+   "n_cells": 1,
+   "first": "AK28",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK29"
+   ],
+   "n_cells": 1,
+   "first": "AK29",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK30"
+   ],
+   "n_cells": 1,
+   "first": "AK30",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK31"
+   ],
+   "n_cells": 1,
+   "first": "AK31",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK32"
+   ],
+   "n_cells": 1,
+   "first": "AK32",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK33"
+   ],
+   "n_cells": 1,
+   "first": "AK33",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK34"
+   ],
+   "n_cells": 1,
+   "first": "AK34",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK35"
+   ],
+   "n_cells": 1,
+   "first": "AK35",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK36"
+   ],
+   "n_cells": 1,
+   "first": "AK36",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK37"
+   ],
+   "n_cells": 1,
+   "first": "AK37",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK38"
+   ],
+   "n_cells": 1,
+   "first": "AK38",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK39"
+   ],
+   "n_cells": 1,
+   "first": "AK39",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK40"
+   ],
+   "n_cells": 1,
+   "first": "AK40",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK41"
+   ],
+   "n_cells": 1,
+   "first": "AK41",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK42"
+   ],
+   "n_cells": 1,
+   "first": "AK42",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK43"
+   ],
+   "n_cells": 1,
+   "first": "AK43",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK44"
+   ],
+   "n_cells": 1,
+   "first": "AK44",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK45"
+   ],
+   "n_cells": 1,
+   "first": "AK45",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK46"
+   ],
+   "n_cells": 1,
+   "first": "AK46",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK47"
+   ],
+   "n_cells": 1,
+   "first": "AK47",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK48"
+   ],
+   "n_cells": 1,
+   "first": "AK48",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK49"
+   ],
+   "n_cells": 1,
+   "first": "AK49",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK50"
+   ],
+   "n_cells": 1,
+   "first": "AK50",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK51"
+   ],
+   "n_cells": 1,
+   "first": "AK51",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK52"
+   ],
+   "n_cells": 1,
+   "first": "AK52",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK53"
+   ],
+   "n_cells": 1,
+   "first": "AK53",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK54"
+   ],
+   "n_cells": 1,
+   "first": "AK54",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK55"
+   ],
+   "n_cells": 1,
+   "first": "AK55",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK56"
+   ],
+   "n_cells": 1,
+   "first": "AK56",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK57"
+   ],
+   "n_cells": 1,
+   "first": "AK57",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK58"
+   ],
+   "n_cells": 1,
+   "first": "AK58",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK59"
+   ],
+   "n_cells": 1,
+   "first": "AK59",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK60"
+   ],
+   "n_cells": 1,
+   "first": "AK60",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK61"
+   ],
+   "n_cells": 1,
+   "first": "AK61",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK62"
+   ],
+   "n_cells": 1,
+   "first": "AK62",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK63"
+   ],
+   "n_cells": 1,
+   "first": "AK63",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "AK64"
+   ],
+   "n_cells": 1,
+   "first": "AK64",
+   "old": null,
+   "new": {
+    "value": "-",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "-",
+    "-"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BM65"
+   ],
+   "n_cells": 1,
+   "first": "BM65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Energy Savings (kWh/day)])",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BN65"
+   ],
+   "n_cells": 1,
+   "first": "BN65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Annual Energy Savings (kWh)])",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Refrigeration Components",
+   "sheet_new": null,
+   "cells": [
+    "BS65"
+   ],
+   "n_cells": 1,
+   "first": "BS65",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(103,Table_EquipmentDetails[Match])",
+    "cached": 58
+   },
+   "new": null,
+   "labels_old": [
+    "Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "BZ65"
+   ],
+   "n_cells": 1,
+   "first": "BZ65",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Energy Savings (kWh/day)])",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CA65"
+   ],
+   "n_cells": 1,
+   "first": "CA65",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,Table_EquipmentDetails[Annual Energy Savings (kWh)])",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Refrigeration Components",
+   "cells": [
+    "CF65"
+   ],
+   "n_cells": 1,
+   "first": "CF65",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=SUBTOTAL(103,Table_EquipmentDetails[Match])",
+    "cached": 58
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "A11"
+   ],
+   "n_cells": 1,
+   "first": "A11",
+   "old": null,
+   "new": {
+    "value": 46204,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Updates Log"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "B11"
+   ],
+   "n_cells": 1,
+   "first": "B11",
+   "old": null,
+   "new": {
+    "value": "Updated the tool to separate Compressor Savings",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Updated the tool to be ready for 2026 (ECCCNYS 2025 and updated cosmetics)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "A12"
+   ],
+   "n_cells": 1,
+   "first": "A12",
+   "old": null,
+   "new": {
+    "value": 46303,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Updates Log"
+   ],
+   "flags": []
+  }
+ ]
+}

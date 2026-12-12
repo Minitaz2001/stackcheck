@@ -1,0 +1,435 @@
+{
+ "calc": "Heat Recovery/Pump Chiller Savings Calculator",
+ "old": {
+  "file": "heat-pump-chiller-calculator.xlsx",
+  "sha256": "acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63"
+ },
+ "new": {
+  "file": "hrchpc-calculator-v2point6.xlsx",
+  "sha256": "d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "const",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": "Picklists & Lookups",
+   "cells": [
+    "E73"
+   ],
+   "n_cells": 1,
+   "first": "E73",
+   "old": {
+    "value": 120,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 200,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Category 4 - Custom Full Load Space Heating Applications",
+    "C&I Incentive\nRate"
+   ],
+   "labels_new": [
+    "Category 4 - Custom Full Load Space Heating Applications",
+    "C&I Incentive\nRate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": "Picklists & Lookups",
+   "cells": [
+    "E74"
+   ],
+   "n_cells": 1,
+   "first": "E74",
+   "old": {
+    "value": 120,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 200,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Category 4a - Custom Full Load Space Heating Applications + Envelope - Tier 1",
+    "C&I Incentive\nRate"
+   ],
+   "labels_new": [
+    "Category 4a - Custom Full Load Space Heating Applications + Envelope - Tier 1",
+    "C&I Incentive\nRate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": "Picklists & Lookups",
+   "cells": [
+    "E75"
+   ],
+   "n_cells": 1,
+   "first": "E75",
+   "old": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 200,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Category 4a - Custom Full Load Space Heating Applications + Envelope - Tier 2",
+    "C&I Incentive\nRate"
+   ],
+   "labels_new": [
+    "Category 4a - Custom Full Load Space Heating Applications + Envelope - Tier 2",
+    "C&I Incentive\nRate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": "Picklists & Lookups",
+   "cells": [
+    "E77"
+   ],
+   "n_cells": 1,
+   "first": "E77",
+   "old": {
+    "value": 70,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 200,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Category 10 - Custom Partial Load Space Heating Applications",
+    "C&I Incentive\nRate"
+   ],
+   "labels_new": [
+    "Category 10 - Custom Partial Load Space Heating Applications",
+    "C&I Incentive\nRate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": "Picklists & Lookups",
+   "cells": [
+    "C83",
+    "C84",
+    "C85",
+    "C86",
+    "C87"
+   ],
+   "n_cells": 5,
+   "first": "C83",
+   "old": {
+    "value": null,
+    "formula": "=IF(AND('Project Info'!$B$9=\"Con Edison\",'Project Info'!$B$10=TIncentiveConEd[[#Headers],[Small Biz]],'Project Info'!$B$23=TIncentiveConEd[[#This Row],[Scope of Work]]),IF('Project Info'!$B$7<='Project Info'!$C$71,MIN(D73*'Results Summary'!$F$4,'Results Summary'!$E$4*$D$78,$D$79),MIN(C73*'Results Summary'!$F$4,'Results Summary'!$E$4*$C$78,$C$79)),0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(AND('Project Info'!$B$9=\"Con Edison\",'Project Info'!$B$10=TIncentiveConEd[[#Headers],[Small Biz]],'Project Info'!$B$23=TIncentiveConEd[[#This Row],[Scope of Work]]),IF('Project Info'!$B$7<='Project Info'!$C$72,MIN(D73*'Results Summary'!$F$4,'Results Summary'!$E$4*$D$78,$D$79),MIN(C73*'Results Summary'!$F$4,'Results Summary'!$E$4*$C$78,$C$79)),0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Category 4 - Custom Full Load Space Heating Applications",
+    "Small Biz"
+   ],
+   "labels_new": [
+    "Category 4 - Custom Full Load Space Heating Applications",
+    "Small Biz"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Picklists & Lookups",
+   "sheet_new": "Picklists & Lookups",
+   "cells": [
+    "D83",
+    "D84",
+    "D85",
+    "D86",
+    "D87"
+   ],
+   "n_cells": 5,
+   "first": "D83",
+   "old": {
+    "value": null,
+    "formula": "=IF(AND('Project Info'!$B$9=\"Con Edison\",'Project Info'!$B$10=TIncentiveConEd[[#Headers],[Commercial and Industrial]],'Project Info'!$B$23=TIncentiveConEd[[#This Row],[Scope of Work]]),IF('Project Info'!$B$7<='Project Info'!$B$71,MIN(F73*'Results Summary'!$F$4,'Results Summary'!$E$4*$F$78,$F$79),MIN(E73*'Results Summary'!$F$4,'Results Summary'!$E$4*$E$78,$E$79)),0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(AND('Project Info'!$B$9=\"Con Edison\",'Project Info'!$B$10=TIncentiveConEd[[#Headers],[Commercial and Industrial]],'Project Info'!$B$23=TIncentiveConEd[[#This Row],[Scope of Work]]),IF('Project Info'!$B$7<='Project Info'!$B$72,MIN(F73*'Results Summary'!$F$4,'Results Summary'!$E$4*$F$78,$F$79),MIN(E73*'Results Summary'!$F$4,'Results Summary'!$E$4*$E$78,$E$79)),0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Category 4 - Custom Full Load Space Heating Applications",
+    "Commercial and Industrial"
+   ],
+   "labels_new": [
+    "Category 4 - Custom Full Load Space Heating Applications",
+    "Commercial and Industrial"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Equipment Info",
+   "sheet_new": "Equipment Info",
+   "cells": [
+    "C11"
+   ],
+   "n_cells": 1,
+   "first": "C11",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,T_HRC_HPC[Number of Units*])",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=SUM(T_HRC_HPC[Number of Units*])",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    "Number of Units*"
+   ],
+   "labels_new": [
+    "Total",
+    "Number of Units*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Equipment Info",
+   "sheet_new": "Equipment Info",
+   "cells": [
+    "H11"
+   ],
+   "n_cells": 1,
+   "first": "H11",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,T_HRC_HPC[Cooling Capacity (Tons)*])",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=SUMPRODUCT(T_HRC_HPC[Number of Units*],T_HRC_HPC[Cooling Capacity (Tons)*])",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    "Cooling Capacity (Tons)*"
+   ],
+   "labels_new": [
+    "Total",
+    "Cooling Capacity (Tons)*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Equipment Info",
+   "sheet_new": "Equipment Info",
+   "cells": [
+    "I11"
+   ],
+   "n_cells": 1,
+   "first": "I11",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,T_HRC_HPC[Heating / Heat Recovery Capacity (MBtu/h)*])",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=SUMPRODUCT(T_HRC_HPC[Number of Units*],T_HRC_HPC[Heating / Heat Recovery Capacity (MBtu/h)*])",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    "Heating / Heat Recovery Capacity (MBtu/h)*"
+   ],
+   "labels_new": [
+    "Total",
+    "Heating / Heat Recovery Capacity (MBtu/h)*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Equipment Info",
+   "sheet_new": "Equipment Info",
+   "cells": [
+    "J11"
+   ],
+   "n_cells": 1,
+   "first": "J11",
+   "old": {
+    "value": null,
+    "formula": "=SUBTOTAL(109,T_HRC_HPC[Heating / Heat Recovery Capacity (MBtu/h)* at 17 0F])",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=SUMPRODUCT(T_HRC_HPC[Number of Units*],T_HRC_HPC[Heating / Heat Recovery Capacity (MBtu/h)* at 17 0F])",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    "Heating / Heat Recovery Capacity (MBtu/h)* at 17 0F"
+   ],
+   "labels_new": [
+    "Total",
+    "Heating / Heat Recovery Capacity (MBtu/h)* at 17 0F"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Info",
+   "sheet_new": "Project Info",
+   "cells": [
+    "B82"
+   ],
+   "n_cells": 1,
+   "first": "B82",
+   "old": {
+    "value": 2.5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2.6,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    "C&I"
+   ],
+   "labels_new": [
+    "Tool version",
+    "C&I"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Info",
+   "sheet_new": "Project Info",
+   "cells": [
+    "B83"
+   ],
+   "n_cells": 1,
+   "first": "B83",
+   "old": {
+    "value": 46174,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46266,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    "C&I"
+   ],
+   "labels_new": [
+    "Tool version date",
+    "C&I"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Project Info",
+   "cells": [
+    "A112"
+   ],
+   "n_cells": 1,
+   "first": "A112",
+   "old": null,
+   "new": {
+    "value": "2.6 HH (Sep-1-2026)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "2.5 HH (Jun-1-2026)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Project Info",
+   "cells": [
+    "B112"
+   ],
+   "n_cells": 1,
+   "first": "B112",
+   "old": null,
+   "new": {
+    "value": "Fixed problem where number of units was ignored for WSHPCs (and other types).  Changed cells C11:J11 to use sumproduct() instead of subtotal()",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "2.6 HH (Sep-1-2026)",
+    "National Grid now can have multiple program types"
+   ],
+   "flags": []
+  }
+ ]
+}

@@ -1,0 +1,708 @@
+{
+ "floor|total|applied_minus_alt": {
+  "status": "OK",
+  "max": "3.46E+7",
+  "hi": "3.46E+7",
+  "exact": true,
+  "why": "closed by close_brackets.py (case split + per-line decomposition)",
+  "cases": [
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "29132199.9878125",
+    "solve": {
+     "status": "UNKNOWN",
+     "lo": "2.90846E+7",
+     "hi": "29132199.9878125",
+     "exact": false
+    },
+    "refined": true
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.86E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.86E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "1.7E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "3.4E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "3.46E+7",
+    "solve": {
+     "status": "OK",
+     "lo": "3.46E+7",
+     "hi": "3.46E+7",
+     "exact": true
+    },
+    "closed": "exact in case"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "6E+5",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "1.7E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "6E+5",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "6E+5",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=0-4"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.04E+4",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.80104E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=5-25"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "6.5E+4",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "1.5E+5"
+    },
+    "U": "2.8215E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=26-100"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "2.2E+5",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.882E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=101-500"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.91E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=unknown"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.8E+7",
+    "closed": "U <= best"
+   }
+  ],
+  "best_case": [
+   "program=AMEEP",
+   "ameep_pathway=non_comprehensive"
+  ],
+  "seconds": 333.3,
+  "witness": {
+   "public": {
+    "bbl": "1000000001",
+    "cbl": {
+     "compliance_pathways": null
+    },
+    "ll84": {
+     "property_uses": null
+    },
+    "pluto": {
+     "num_buildings": 2,
+     "units_res": 5
+    }
+   },
+   "private": {
+    "multifamily": {
+     "measures": [
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_roof_spf"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "0",
+       "rate_id": "mf_custom_electric"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_ems_20_40"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_pipe_ge2"
+      }
+     ],
+     "ameep_pathway": "non_comprehensive",
+     "applying_program": "AMEEP",
+     "attic_insulation_present": true,
+     "be_approach": "prescriptive",
+     "dwelling_units_in_project": 100,
+     "ee_approach": "prescriptive",
+     "electrification_scope": "both",
+     "heating_fuel": "dual_fuel",
+     "min_units_per_building": 5,
+     "rent_roll_share_units_le_80ami": "0.25"
+    },
+    "prior_incentives": {
+     "applied_or_received_same_project": null
+    },
+    "project": {
+     "measures": [
+      {},
+      {},
+      {
+       "cost_usd": "0"
+      }
+     ],
+     "total_project_cost_usd": "1E+7"
+    },
+    "building": {
+     "new_construction": false
+    },
+    "events": {
+     "equipment_install_complete": "2020-03-29",
+     "equipment_install_start": "2020-01-01",
+     "mf_ntp_issued": "2020-01-01"
+    }
+   },
+   "as_of": "2026-01-01"
+  },
+  "pred_applied": {
+   "floor": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "6E+5",
+    "total": "3.46E+7"
+   },
+   "planning": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "6E+5",
+    "total": "3.46E+7"
+   },
+   "upside": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "6E+5",
+    "total": "3.46E+7"
+   }
+  },
+  "pred_alt": {
+   "floor": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "planning": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "upside": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   }
+  },
+  "bounded": "UNBOUNDED",
+  "cert": {
+   "ok": false,
+   "gap": "34600000.00",
+   "applied_ok": false,
+   "alt_ok": false,
+   "mismatches": [],
+   "intake_errors": [
+    "MEASURE_COST_EXCEEDS_PROJECT_COST"
+   ]
+  }
+ },
+ "planning|total|applied_minus_alt": {
+  "status": "OK",
+  "max": "3.46E+7",
+  "hi": "3.46E+7",
+  "exact": true,
+  "why": "closed by close_brackets.py (case split + per-line decomposition)",
+  "cases": [
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.915E+7",
+    "solve": {
+     "status": "UNKNOWN",
+     "lo": "2.904E+7",
+     "hi": "2.915E+7",
+     "exact": false
+    },
+    "refined": true
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.86E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.86E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "1.7E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "3.4E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "3.46E+7",
+    "solve": {
+     "status": "OK",
+     "lo": "3.46E+7",
+     "hi": "3.46E+7",
+     "exact": true
+    },
+    "closed": "exact in case"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "6E+5",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "1.7E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "6E+5",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "6E+5",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=0-4"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.04E+4",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.80104E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=5-25"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "6.5E+4",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "1.5E+5"
+    },
+    "U": "2.8215E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=26-100"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "2.2E+5",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "6E+5"
+    },
+    "U": "2.882E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=101-500"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.91E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive",
+     "du=unknown"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.8E+7",
+    "closed": "U <= best"
+   }
+  ],
+  "best_case": [
+   "program=AMEEP",
+   "ameep_pathway=non_comprehensive"
+  ],
+  "seconds": 324.8,
+  "witness": {
+   "public": {
+    "bbl": "1000000001",
+    "cbl": {
+     "compliance_pathways": null
+    },
+    "ll84": {
+     "property_uses": null
+    },
+    "pluto": {
+     "num_buildings": 0,
+     "units_res": 5
+    }
+   },
+   "private": {
+    "multifamily": {
+     "measures": [
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_attic_gas_none"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_secondary_oil_wx"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_secondary_steam_wx"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "0",
+       "rate_id": "mf_bas_secondary_oil"
+      }
+     ],
+     "ameep_pathway": "non_comprehensive",
+     "applying_program": "AMEEP",
+     "be_approach": "prescriptive",
+     "dwelling_units_in_project": 100,
+     "ee_approach": "custom",
+     "electrification_scope": "both",
+     "heating_fuel": "dual_fuel",
+     "min_units_per_building": 5,
+     "rent_roll_share_units_le_80ami": "0.25"
+    },
+    "prior_incentives": {
+     "applied_or_received_same_project": null
+    },
+    "project": {
+     "measures": null,
+     "total_project_cost_usd": "1200000.01"
+    },
+    "building": {
+     "new_construction": false
+    },
+    "events": {
+     "equipment_install_complete": "2020-06-28",
+     "mf_ntp_issued": "2020-01-02"
+    }
+   },
+   "as_of": "2026-01-01"
+  },
+  "pred_applied": {
+   "floor": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "planning": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "6E+5",
+    "total": "3.46E+7"
+   },
+   "upside": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "6E+5",
+    "total": "3.46E+7"
+   }
+  },
+  "pred_alt": {
+   "floor": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "planning": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "upside": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   }
+  },
+  "bounded": "UNBOUNDED",
+  "cert": {
+   "ok": false,
+   "gap": "34600000.00",
+   "applied_ok": false,
+   "alt_ok": false,
+   "mismatches": [],
+   "intake_errors": [
+    "MEASURE_COST_EXCEEDS_PROJECT_COST"
+   ]
+  }
+ }
+}

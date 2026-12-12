@@ -1,0 +1,583 @@
+{
+ "synthetic": true,
+ "id": "a2-bas-only",
+ "family": "a",
+ "note": "witness at 90% of the floor frontier, rounded down to $1,000",
+ "scenario_inputs": {
+  "label": "SCENARIO INPUTS, not program figures",
+  "building": "Office, 100000 sf ESPM GFA, one building, CBL pathway CP0",
+  "baseline_energy": {
+   "elec_grid_kwh": "2200000",
+   "natural_gas_kbtu": "4000000"
+  },
+  "rolling12_avg_peak_kw": "500",
+  "gas_service_class": "SC-2",
+  "measures": [
+   {
+    "rate_id": "bas_electric",
+    "annual_savings": "400000",
+    "peak_kw_saved": "90",
+    "replaces": "operational"
+   }
+  ],
+  "flextech_study_cost_usd": "40000",
+  "annual_energy_expenditure_usd": "600000",
+  "after_state": "elec minus electric kWh saved; gas minus 100 kBtu per therm saved",
+  "timeline": "completed_2026",
+  "as_of": "2026-12-09"
+ },
+ "search": {
+  "method": "Z3 Optimize over stackcheck.z3enc terms (handoff/v0.3), money leaves as whole cents",
+  "free_leaves": [
+   "private.project.total_project_cost_usd",
+   "private.project.measures[0].cost_usd"
+  ],
+  "largest_outlay_holding_in_target_mode": "346632",
+  "target_mode": "floor",
+  "witness_total_project_cost_usd": "311000"
+ },
+ "state": {
+  "schema_version": "0.1",
+  "as_of": "2026-12-09",
+  "public": {
+   "bbl": "4999990001",
+   "address": "SYNTHETIC: tax block 99999 is not a DOF block in this borough (PLUTO 64uk-42ks, $where=block=99999, fetched 2026-12-09, returns only 1999990009 in Manhattan)",
+   "borough": "QN",
+   "zipcode": null,
+   "pluto": {
+    "bldgclass": "O4",
+    "landuse": "5",
+    "gsf_total": "100000",
+    "res_area": "0",
+    "com_area": "100000",
+    "office_area": "100000",
+    "retail_area": "0",
+    "num_buildings": 1,
+    "units_res": 0,
+    "assessed_total_usd": "5000000",
+    "exempt_total_usd": "0",
+    "year_built": 1970,
+    "latitude": null,
+    "longitude": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "cbl": {
+    "on_ll97_cbl": true,
+    "compliance_pathways": [
+     0
+    ],
+    "bins": [],
+    "dof_gsf": "100000",
+    "dof_building_count": 1,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "ll84": {
+    "report_year": 2025,
+    "calendar_year": 2024,
+    "selection_status": "SINGLE",
+    "primary_property_type": "Office",
+    "property_uses": [
+     {
+      "espm_type": "Office",
+      "gfa_sf": "100000"
+     }
+    ],
+    "property_gfa_sf": "100000",
+    "elec_grid_kwh": "2200000",
+    "natural_gas_kbtu": "4000000",
+    "fuel_oil_2_kbtu": "0",
+    "fuel_oil_4_kbtu": "0",
+    "district_steam_kbtu": "0",
+    "annual_max_demand_kw": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "zones": {
+    "mn_south_of_96th_centerline": false,
+    "mn_south_of_59th_centerline": false,
+    "icap_special_commercial_abatement_area": null,
+    "coned_jamaica_network": true,
+    "nys_disadvantaged_community": null
+   }
+  },
+  "private": {
+   "coned_account": {
+    "account_class": "commercial",
+    "directly_metered": true,
+    "rolling12_avg_peak_kw": "500",
+    "gas_service_class": "SC-2",
+    "sbc_paid": true
+   },
+   "building": {
+    "is_multifamily_per_coned": false,
+    "commercial_share_of_mixed_use": null,
+    "in_operation_more_than_1yr": true,
+    "customer_controls_hvac": true,
+    "existing_equipment_fully_operational": true,
+    "gut_renovation": false,
+    "new_construction": false,
+    "rentable_sf_total": null,
+    "rentable_sf_residential": null,
+    "taxable_assessed_value_usd": null,
+    "sector_for_flextech": "commercial",
+    "annual_energy_expenditure_usd": "600000"
+   },
+   "study": {
+    "planned": true,
+    "study_cost_usd": "40000",
+    "service_type": "ll97_decarbonization_plan",
+    "first_time_flextech_participant": null,
+    "entity_flextech_2yr_total_usd": null
+   },
+   "project": {
+    "total_project_cost_usd": "311000.00",
+    "requires_dob_permit": null,
+    "planned_capex_usd": null,
+    "measures": [
+     {
+      "measure_id": "m1",
+      "rate_id": "bas_electric",
+      "quantity": "400000",
+      "cost_usd": "311000.00",
+      "peak_kw_saved": "90",
+      "replaces": "operational"
+     }
+    ]
+   },
+   "prior_incentives": {
+    "applied_or_received_same_project": []
+   },
+   "events": {
+    "flextech_application_complete": "2025-11-03",
+    "flextech_po_issued": "2025-12-01",
+    "flextech_study_work_start": "2025-12-15",
+    "flextech_study_complete": "2026-01-20",
+    "coned_application_submitted": "2026-02-02",
+    "coned_piol_issued": "2026-02-20",
+    "coned_piol_signed": "2026-03-01",
+    "coned_pre_inspection_complete": "2026-03-05",
+    "coned_nws_agreement_signed": "2026-03-06",
+    "coned_ntp_issued": "2026-03-10",
+    "coned_nws_pre_mv_complete": "2026-03-10",
+    "equipment_install_start": "2026-03-16",
+    "equipment_install_complete": "2026-09-15",
+    "coned_completion_submitted": "2026-09-30"
+   }
+  }
+ },
+ "state_after": {
+  "schema_version": "0.1",
+  "as_of": "2026-12-09",
+  "public": {
+   "bbl": "4999990001",
+   "address": "SYNTHETIC: tax block 99999 is not a DOF block in this borough (PLUTO 64uk-42ks, $where=block=99999, fetched 2026-12-09, returns only 1999990009 in Manhattan)",
+   "borough": "QN",
+   "zipcode": null,
+   "pluto": {
+    "bldgclass": "O4",
+    "landuse": "5",
+    "gsf_total": "100000",
+    "res_area": "0",
+    "com_area": "100000",
+    "office_area": "100000",
+    "retail_area": "0",
+    "num_buildings": 1,
+    "units_res": 0,
+    "assessed_total_usd": "5000000",
+    "exempt_total_usd": "0",
+    "year_built": 1970,
+    "latitude": null,
+    "longitude": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "cbl": {
+    "on_ll97_cbl": true,
+    "compliance_pathways": [
+     0
+    ],
+    "bins": [],
+    "dof_gsf": "100000",
+    "dof_building_count": 1,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "ll84": {
+    "report_year": 2025,
+    "calendar_year": 2024,
+    "selection_status": "SINGLE",
+    "primary_property_type": "Office",
+    "property_uses": [
+     {
+      "espm_type": "Office",
+      "gfa_sf": "100000"
+     }
+    ],
+    "property_gfa_sf": "100000",
+    "elec_grid_kwh": "1800000",
+    "natural_gas_kbtu": "4000000",
+    "fuel_oil_2_kbtu": "0",
+    "fuel_oil_4_kbtu": "0",
+    "district_steam_kbtu": "0",
+    "annual_max_demand_kw": null,
+    "provenance": {
+     "doc_id": "synthetic"
+    }
+   },
+   "zones": {
+    "mn_south_of_96th_centerline": false,
+    "mn_south_of_59th_centerline": false,
+    "icap_special_commercial_abatement_area": null,
+    "coned_jamaica_network": true,
+    "nys_disadvantaged_community": null
+   }
+  },
+  "private": {
+   "coned_account": {
+    "account_class": "commercial",
+    "directly_metered": true,
+    "rolling12_avg_peak_kw": "500",
+    "gas_service_class": "SC-2",
+    "sbc_paid": true
+   },
+   "building": {
+    "is_multifamily_per_coned": false,
+    "commercial_share_of_mixed_use": null,
+    "in_operation_more_than_1yr": true,
+    "customer_controls_hvac": true,
+    "existing_equipment_fully_operational": true,
+    "gut_renovation": false,
+    "new_construction": false,
+    "rentable_sf_total": null,
+    "rentable_sf_residential": null,
+    "taxable_assessed_value_usd": null,
+    "sector_for_flextech": "commercial",
+    "annual_energy_expenditure_usd": "600000"
+   },
+   "study": {
+    "planned": true,
+    "study_cost_usd": "40000",
+    "service_type": "ll97_decarbonization_plan",
+    "first_time_flextech_participant": null,
+    "entity_flextech_2yr_total_usd": null
+   },
+   "project": {
+    "total_project_cost_usd": "311000.00",
+    "requires_dob_permit": null,
+    "planned_capex_usd": null,
+    "measures": [
+     {
+      "measure_id": "m1",
+      "rate_id": "bas_electric",
+      "quantity": "400000",
+      "cost_usd": "311000.00",
+      "peak_kw_saved": "90",
+      "replaces": "operational"
+     }
+    ]
+   },
+   "prior_incentives": {
+    "applied_or_received_same_project": []
+   },
+   "events": {
+    "flextech_application_complete": "2025-11-03",
+    "flextech_po_issued": "2025-12-01",
+    "flextech_study_work_start": "2025-12-15",
+    "flextech_study_complete": "2026-01-20",
+    "coned_application_submitted": "2026-02-02",
+    "coned_piol_issued": "2026-02-20",
+    "coned_piol_signed": "2026-03-01",
+    "coned_pre_inspection_complete": "2026-03-05",
+    "coned_nws_agreement_signed": "2026-03-06",
+    "coned_ntp_issued": "2026-03-10",
+    "coned_nws_pre_mv_complete": "2026-03-10",
+    "equipment_install_start": "2026-03-16",
+    "equipment_install_complete": "2026-09-15",
+    "coned_completion_submitted": "2026-09-30"
+   }
+  }
+ },
+ "certificate": {
+  "totals": {
+   "floor": "331000.00",
+   "planning": "331000.00",
+   "upside": "331000.00"
+  },
+  "payouts": {
+   "floor": {
+    "CE-PAYE-001": "140000.00",
+    "CE-PAYG-001": "0",
+    "CE-PAY-001": "140000.00",
+    "CE-NWS-001": "171000.00",
+    "FT-PAY-001": "20000.00",
+    "LL97-PEN-003": "70311.086400000",
+    "STK-TOT-001": "331000.00"
+   },
+   "planning": {
+    "CE-PAYE-001": "140000.00",
+    "CE-PAYG-001": "0",
+    "CE-PAY-001": "140000.00",
+    "CE-NWS-001": "171000.00",
+    "FT-PAY-001": "20000.00",
+    "LL97-PEN-003": "70311.086400000",
+    "STK-TOT-001": "331000.00"
+   },
+   "upside": {
+    "CE-PAYE-001": "140000.00",
+    "CE-PAYG-001": "0",
+    "CE-PAY-001": "140000.00",
+    "CE-NWS-001": "171000.00",
+    "FT-PAY-001": "20000.00",
+    "LL97-PEN-003": "70311.086400000",
+    "STK-TOT-001": "331000.00"
+   }
+  },
+  "status": {
+   "floor": {
+    "CE-TIME-001": "TRUE",
+    "CE-PAYE-001": "TRUE",
+    "CE-PAYG-001": "TRUE",
+    "CE-PAY-001": "TRUE",
+    "CE-NWS-004": "TRUE",
+    "CE-NWS-001": "TRUE",
+    "MF-TIME-001": "TRUE",
+    "MF-CLK-001": "PENDING",
+    "MF-CLK-002": "PENDING",
+    "MF-CLK-003": "PENDING",
+    "MF-PAYE-001": "FALSE",
+    "MF-PAYP-001": "FALSE",
+    "MF-PAYC-001": "FALSE",
+    "MF-PAYM-001": "FALSE",
+    "FT-PAY-001": "TRUE",
+    "LL97-PEN-003": "TRUE",
+    "STK-TOT-001": "TRUE"
+   },
+   "planning": {
+    "CE-TIME-001": "TRUE",
+    "CE-PAYE-001": "TRUE",
+    "CE-PAYG-001": "TRUE",
+    "CE-PAY-001": "TRUE",
+    "CE-NWS-004": "TRUE",
+    "CE-NWS-001": "TRUE",
+    "MF-TIME-001": "TRUE",
+    "MF-CLK-001": "PENDING",
+    "MF-CLK-002": "PENDING",
+    "MF-CLK-003": "PENDING",
+    "MF-PAYE-001": "FALSE",
+    "MF-PAYP-001": "FALSE",
+    "MF-PAYC-001": "FALSE",
+    "MF-PAYM-001": "FALSE",
+    "FT-PAY-001": "TRUE",
+    "LL97-PEN-003": "TRUE",
+    "STK-TOT-001": "TRUE"
+   },
+   "upside": {
+    "CE-TIME-001": "TRUE",
+    "CE-PAYE-001": "TRUE",
+    "CE-PAYG-001": "TRUE",
+    "CE-PAY-001": "TRUE",
+    "CE-NWS-004": "TRUE",
+    "CE-NWS-001": "TRUE",
+    "MF-TIME-001": "TRUE",
+    "MF-CLK-001": "PENDING",
+    "MF-CLK-002": "PENDING",
+    "MF-CLK-003": "PENDING",
+    "MF-PAYE-001": "FALSE",
+    "MF-PAYP-001": "FALSE",
+    "MF-PAYC-001": "FALSE",
+    "MF-PAYM-001": "FALSE",
+    "FT-PAY-001": "TRUE",
+    "LL97-PEN-003": "TRUE",
+    "STK-TOT-001": "TRUE"
+   }
+  },
+  "ll97_penalty_2030_2034": {
+   "floor": {
+    "before": "70311.086400000",
+    "after": "54767.086400000",
+    "status_before": "TRUE",
+    "status_after": "TRUE",
+    "avoided_per_year": "15544.000000000",
+    "avoided_3yr": "46632.000000000"
+   },
+   "planning": {
+    "before": "70311.086400000",
+    "after": "54767.086400000",
+    "status_before": "TRUE",
+    "status_after": "TRUE",
+    "avoided_per_year": "15544.000000000",
+    "avoided_3yr": "46632.000000000"
+   },
+   "upside": {
+    "before": "70311.086400000",
+    "after": "54767.086400000",
+    "status_before": "TRUE",
+    "status_after": "TRUE",
+    "avoided_per_year": "15544.000000000",
+    "avoided_3yr": "46632.000000000"
+   }
+  },
+  "emissions_2030_2034_tco2e_per_year": {
+   "before": "531.44000000",
+   "after": "473.44000000",
+   "avoided": "58.00000000"
+  },
+  "after_state_totals": {
+   "floor": "331000.00",
+   "planning": "331000.00",
+   "upside": "331000.00"
+  },
+  "inequality": {
+   "floor": {
+    "lhs": "377632.000000000",
+    "project": {
+     "outlay": "311000.00",
+     "margin": "66632.000000000",
+     "holds": true
+    },
+    "full": {
+     "outlay": "351000.00",
+     "margin": "26632.000000000",
+     "holds": true
+    }
+   },
+   "planning": {
+    "lhs": "377632.000000000",
+    "project": {
+     "outlay": "311000.00",
+     "margin": "66632.000000000",
+     "holds": true
+    },
+    "full": {
+     "outlay": "351000.00",
+     "margin": "26632.000000000",
+     "holds": true
+    }
+   },
+   "upside": {
+    "lhs": "377632.000000000",
+    "project": {
+     "outlay": "311000.00",
+     "margin": "66632.000000000",
+     "holds": true
+    },
+    "full": {
+     "outlay": "351000.00",
+     "margin": "26632.000000000",
+     "holds": true
+    }
+   }
+  },
+  "holds_in_modes": {
+   "project": [
+    "floor",
+    "planning",
+    "upside"
+   ],
+   "full": [
+    "floor",
+    "planning",
+    "upside"
+   ]
+  },
+  "incentives_alone_cover_full_outlay": {
+   "floor": false,
+   "planning": false,
+   "upside": false
+  },
+  "intake": {
+   "state": [],
+   "state_after": []
+  },
+  "mismatches": [],
+  "consistency": [],
+  "certified": true
+ },
+ "why": {
+  "floor": [
+   {
+    "rule": "CE-PAY-001",
+    "title": "C&I base incentive, all eligible measures, capped at 50% of eligible cost and $1M per account-year",
+    "payout": "140000.00",
+    "set_by": "formula"
+   },
+   {
+    "rule": "CE-NWS-001",
+    "title": "NWS Neighborhood Program bonus: $2,000 per kW of summer coincident peak saved",
+    "payout": "171000.00",
+    "set_by": "cap: up to 100% of the total project cost, including all offers through the C&I program (C&I counted at its full 2026 rate)"
+   },
+   {
+    "rule": "FT-PAY-001",
+    "title": "NYSERDA cost-share of the study",
+    "payout": "20000.00",
+    "set_by": "formula"
+   },
+   {
+    "rule": "LL97-PEN-003",
+    "title": "avoided 2030-2034 excess-emissions penalty, 3 years (statutory maximum)",
+    "payout": "46632.000000000",
+    "set_by": "3 x (70311.086400000 before - 54767.086400000 after)"
+   }
+  ],
+  "planning": [
+   {
+    "rule": "CE-PAY-001",
+    "title": "C&I base incentive, all eligible measures, capped at 50% of eligible cost and $1M per account-year",
+    "payout": "140000.00",
+    "set_by": "formula"
+   },
+   {
+    "rule": "CE-NWS-001",
+    "title": "NWS Neighborhood Program bonus: $2,000 per kW of summer coincident peak saved",
+    "payout": "171000.00",
+    "set_by": "cap: up to 100% of the total project cost, including all offers through the C&I program (C&I counted at its full 2026 rate)"
+   },
+   {
+    "rule": "FT-PAY-001",
+    "title": "NYSERDA cost-share of the study",
+    "payout": "20000.00",
+    "set_by": "formula"
+   },
+   {
+    "rule": "LL97-PEN-003",
+    "title": "avoided 2030-2034 excess-emissions penalty, 3 years (statutory maximum)",
+    "payout": "46632.000000000",
+    "set_by": "3 x (70311.086400000 before - 54767.086400000 after)"
+   }
+  ],
+  "upside": [
+   {
+    "rule": "CE-PAY-001",
+    "title": "C&I base incentive, all eligible measures, capped at 50% of eligible cost and $1M per account-year",
+    "payout": "140000.00",
+    "set_by": "formula"
+   },
+   {
+    "rule": "CE-NWS-001",
+    "title": "NWS Neighborhood Program bonus: $2,000 per kW of summer coincident peak saved",
+    "payout": "171000.00",
+    "set_by": "cap: up to 100% of the total project cost, including all offers through the C&I program (C&I counted at its full 2026 rate)"
+   },
+   {
+    "rule": "FT-PAY-001",
+    "title": "NYSERDA cost-share of the study",
+    "payout": "20000.00",
+    "set_by": "formula"
+   },
+   {
+    "rule": "LL97-PEN-003",
+    "title": "avoided 2030-2034 excess-emissions penalty, 3 years (statutory maximum)",
+    "payout": "46632.000000000",
+    "set_by": "3 x (70311.086400000 before - 54767.086400000 after)"
+   }
+  ]
+ }
+}

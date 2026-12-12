@@ -1,0 +1,7667 @@
+{
+ "scenario": {
+  "ci": {
+   "template": "O1-295madison-stack",
+   "espm_type": "Office",
+   "gfa_sf": "1000000",
+   "elec_grid_kwh": "25000000",
+   "natural_gas_kbtu": "120000000",
+   "district_steam_kbtu": "0",
+   "fuel_oil_2_kbtu": "0",
+   "peak_kw": "5000",
+   "mix": [
+    [
+     "bas_electric",
+     "4/5",
+     "8/5",
+     "kwh"
+    ],
+    [
+     "custom_gas",
+     "1/5",
+     "1/3",
+     "therm"
+    ]
+   ],
+   "insul": [
+    "pipe_insul_le2in",
+    "1/10",
+    "1/40",
+    "3"
+   ]
+  },
+  "mf": {
+   "template": "MF-P03",
+   "base_du": "80",
+   "cost_per_du": "25000",
+   "gas_mult": "1",
+   "boiler_eff": "4/5",
+   "hp_cop": "5/2",
+   "kbtu_per_kwh": "853/250"
+  }
+ },
+ "ci": [
+  {
+   "scope": 1500000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1321599.913280000",
+      "model": "1321599.91328",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1741423.264000000",
+      "model": "1741423.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14575562.15",
+    "net_floor": "-13825562.15",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1500000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "1500000",
+      "insulation_cost": "150000",
+      "incentive": {
+       "floor": "750000.00",
+       "planning": "750000.00",
+       "upside": "750000.00"
+      },
+      "status": "TRUE",
+      "model": "750000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1334689.556952000",
+      "model": "1334689.556952",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1747105.199000000",
+      "model": "1747105.199",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "750000.00",
+    "penalty_total": "14630151.11",
+    "net_floor": "-13880151.11",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.6666666666666667,
+     "2028": 0.3333333333333333,
+     "2029": -0.0,
+     "2030": -0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "1000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.744493333333E-9",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13102801.36",
+    "net_floor": "-11602801.36",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "12908785.97",
+    "net_floor": "-11908785.97",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.6666666666666667,
+     "2028": 0.3333333333333333,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "1000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.744493333333E-9",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13102801.36",
+    "net_floor": "-11602801.36",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "12908785.97",
+    "net_floor": "-11908785.97",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.7407407407407407,
+     "2028": 0.2592592592592593,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2028
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "1000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.744493333333E-9",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13185800.00",
+    "net_floor": "-11685800.00",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "13017963.90",
+    "net_floor": "-12017963.90",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.7407407407407407,
+     "2028": 0.2592592592592593,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2028
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "1000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.744493333333E-9",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13185800.00",
+    "net_floor": "-11685800.00",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "13017963.90",
+    "net_floor": "-12017963.90",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "12908785.97",
+    "net_floor": "-11408785.97",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "12908785.97",
+    "net_floor": "-11408785.97",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "12908785.97",
+    "net_floor": "-11408785.97",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": 0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1030576.826560000",
+      "model": "1030576.82656",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1524477.264000000",
+      "model": "1524477.264",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "12908785.97",
+    "net_floor": "-11408785.97",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13017963.90",
+    "net_floor": "-11517963.90",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13017963.90",
+    "net_floor": "-11517963.90",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 3000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13017963.90",
+    "net_floor": "-11517963.90",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "3000000",
+      "insulation_cost": "300000",
+      "incentive": {
+       "floor": "1500000.00",
+       "planning": "1500000.00",
+       "upside": "1500000.00"
+      },
+      "status": "TRUE",
+      "model": "1500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1056756.113904000",
+      "model": "1056756.113904",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1535841.134000000",
+      "model": "1535841.134",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "1500000.00",
+    "penalty_total": "13017963.90",
+    "net_floor": "-11517963.90",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.4,
+     "2028": 0.4,
+     "2029": 0.19999999999999987,
+     "2030": 8.326672684688674e-17
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "836561.43541332858884",
+      "model": "836561.4354133333333333333333",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "11462479.31",
+    "net_floor": "-8962479.31",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "10686417.74",
+    "net_floor": "-9686417.74",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.4,
+     "2028": 0.39999999999999997,
+     "2029": 0.2,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "836561.43541332858884",
+      "model": "836561.4354133333333333333333",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "11462479.31",
+    "net_floor": "-8962479.31",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "10686417.74",
+    "net_floor": "-9686417.74",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.4444444444444444,
+     "2028": 0.3333333333333333,
+     "2029": 0.2222222222222222,
+     "2030": 5.551115123125783e-17
+    },
+    "insulation_year": [
+     2028
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "880193.58098667141116",
+      "model": "880193.5809866666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "11600810.37",
+    "net_floor": "-9100810.37",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "10868380.95",
+    "net_floor": "-9868380.95",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.4444444444444444,
+     "2028": 0.3333333333333333,
+     "2029": 0.22222222222222227,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2028
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "500000.00",
+       "planning": "500000.00",
+       "upside": "500000.00"
+      },
+      "status": "TRUE",
+      "model": "500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1224592.21770667141116",
+      "model": "1224592.217706666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "880193.58098667141116",
+      "model": "880193.5809866666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "11600810.37",
+    "net_floor": "-9100810.37",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalty_total": "10868380.95",
+    "net_floor": "-9868380.95",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10686417.74",
+    "net_floor": "-8186417.74",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10686417.74",
+    "net_floor": "-8186417.74",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10686417.74",
+    "net_floor": "-8186417.74",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1235215.93066667141116",
+      "model": "1235215.930666666666666666667",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10686417.74",
+    "net_floor": "-8186417.74",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": -0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10868380.95",
+    "net_floor": "-8368380.95",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10868380.95",
+    "net_floor": "-8368380.95",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 5000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 1.0000000000000002,
+     "2028": -0.0,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10868380.95",
+    "net_floor": "-8368380.95",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 1.0,
+     "2028": -0.0,
+     "2029": 0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2027
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "500000",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "686178.189840000",
+      "model": "686178.18984",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "1254155.714000000",
+      "model": "1254155.714",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0.00",
+    "incentive_total_floor": "2500000.00",
+    "penalty_total": "10868380.95",
+    "net_floor": "-8368380.95",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.5999999999999999,
+     "2028": 0.20000000000000007,
+     "2029": 0.2,
+     "2030": 5.551115123125783e-17
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "6000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "448530.653120000",
+      "model": "448530.65312",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "60499.87082667141116",
+      "model": "60499.87082666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.74449333333333E-9",
+    "incentive_total_floor": "3000000.00",
+    "penalty_total": "6294589.51",
+    "net_floor": "-3294589.51",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.8311830264955277,
+     "2028": -0.0,
+     "2029": 0.16881697350447242,
+     "2030": -8.326672684688674e-17
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1688170",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "844085.00",
+       "planning": "844085.00",
+       "upside": "844085.00"
+      },
+      "status": "TRUE",
+      "model": "844085",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "1844085.00",
+    "penalty_total": "5785559.09",
+    "net_floor": "-3941474.09",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.6,
+     "2028": 0.2,
+     "2029": 0.2,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "6000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "448530.653120000",
+      "model": "448530.65312",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "60499.87082667141116",
+      "model": "60499.87082666666666666666667",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.74449333333333E-9",
+    "incentive_total_floor": "3000000.00",
+    "penalty_total": "6294589.51",
+    "net_floor": "-3294589.51",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.8311830264955277,
+     "2028": -0.0,
+     "2029": 0.16881697350447233,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1688170",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "844085.00",
+       "planning": "844085.00",
+       "upside": "844085.00"
+      },
+      "status": "TRUE",
+      "model": "844085",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "1844085.00",
+    "penalty_total": "5785559.09",
+    "net_floor": "-3941474.09",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.6363168724279835,
+     "2028": 0.2222222222222222,
+     "2029": 0.14146090534979425,
+     "2030": -0.0
+    },
+    "insulation_year": [
+     2029
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5726852",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "2273148",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "999999.9040",
+       "planning": "999999.9040",
+       "upside": "999999.9040"
+      },
+      "status": "TRUE",
+      "model": "999999.904",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "501525.56918093445116",
+      "model": "501525.5691809297066666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "113494.78688759162884",
+      "model": "113494.7868875963733333333333",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2999999.9040",
+    "penalty_total": "6589977.18",
+    "net_floor": "-3589977.27",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.9235366961061418,
+     "2028": 0.0764633038938582,
+     "2029": -0.0,
+     "2030": 4.163336342344337e-17
+    },
+    "insulation_year": [
+     2028
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "1688170",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "620934.160",
+       "planning": "620934.160",
+       "upside": "620934.160"
+      },
+      "status": "TRUE",
+      "model": "620934.16",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0",
+      "model": "0",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1620934.160",
+    "penalty_total": "5974956.87",
+    "net_floor": "-4354022.71",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "v0.3 $1M",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.6363168724279835,
+     "2028": 0.2222222222222222,
+     "2029": 0.14146090534979427,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2029
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5726852",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "2000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000.00",
+       "planning": "1000000.00",
+       "upside": "1000000.00"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "2273148",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "999999.9040",
+       "planning": "999999.9040",
+       "upside": "999999.9040"
+      },
+      "status": "TRUE",
+      "model": "999999.904",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "501525.56918093445116",
+      "model": "501525.5691809297066666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "113494.78688759162884",
+      "model": "113494.7868875963733333333333",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "2999999.9040",
+    "penalty_total": "6589977.18",
+    "net_floor": "-3589977.27",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.923536696106142,
+     "2028": -0.0,
+     "2029": 0.076463303893858,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2029
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "status": "TRUE",
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1688170",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "620934.160",
+       "planning": "620934.160",
+       "upside": "620934.160"
+      },
+      "status": "TRUE",
+      "model": "620934.16",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1620934.160",
+    "penalty_total": "5974956.92",
+    "net_floor": "-4354022.76",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.4999999999999999,
+     "2028": 0.49999999999999994,
+     "2029": -0.0,
+     "2030": 1.6653345369377348e-16
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0",
+      "model": "0",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "5000000.00",
+    "penalty_total": "6428105.03",
+    "net_floor": "-1428105.03",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.8311830264955277,
+     "2028": 0.0,
+     "2029": 0.16881697350447242,
+     "2030": -8.326672684688674e-17
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000",
+       "planning": "2500000",
+       "upside": "2500000"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1688170",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "844085.00",
+       "planning": "844085.00",
+       "upside": "844085.00"
+      },
+      "status": "TRUE",
+      "model": "844085",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "3344085.00",
+    "penalty_total": "5785559.09",
+    "net_floor": "-2441474.09",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": false,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.5000000000000001,
+     "2028": 0.5,
+     "2029": -1.1102230246251565e-16,
+     "2030": 0.0
+    },
+    "insulation_year": [],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0",
+      "model": "0",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "5000000.00",
+    "penalty_total": "6428105.03",
+    "net_floor": "-1428105.03",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.8311830264955273,
+     "2028": 0.0,
+     "2029": 0.16881697350447267,
+     "2030": 0.0
+    },
+    "insulation_year": []
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000",
+       "planning": "2500000",
+       "upside": "2500000"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1688170",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "844085.00",
+       "planning": "844085.00",
+       "upside": "844085.00"
+      },
+      "status": "TRUE",
+      "model": "844085",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "512062.59733332858884",
+      "model": "512062.5973333333333333333333",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "3344085.00",
+    "penalty_total": "5785559.09",
+    "net_floor": "-2441474.09",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": false,
+   "plan_net": {
+    "x": {
+     "2027": 0.5555555555555556,
+     "2028": 0.4444444444444444,
+     "2029": -0.0,
+     "2030": -0.0
+    },
+    "insulation_year": [
+     2028
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "5000000",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0",
+      "model": "0",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "5000000.00",
+    "penalty_total": "6617502.86",
+    "net_floor": "-1617502.86",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.9235366961061418,
+     "2028": -0.0,
+     "2029": 0.07646330389385818,
+     "2030": 6.938893903907228e-17
+    },
+    "insulation_year": [
+     2029
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000",
+       "planning": "2500000",
+       "upside": "2500000"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1688170",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "620934.160",
+       "planning": "620934.160",
+       "upside": "620934.160"
+      },
+      "status": "TRUE",
+      "model": "620934.16",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "3120934.160",
+    "penalty_total": "5974956.92",
+    "net_floor": "-2854022.76",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 10000000,
+   "cap": "H-CAP-2.5M (not v0.3)",
+   "insulation_variant": true,
+   "pcp_preview": true,
+   "plan_net": {
+    "x": {
+     "2027": 0.5555555555555556,
+     "2028": 0.3068456127801796,
+     "2029": 0.13759883166426484,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2028
+    ],
+    "status": "Optimal"
+   },
+   "cert_net": {
+    "phases": {
+     "2027": {
+      "cost": "5000000",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000.00",
+       "planning": "2500000.00",
+       "upside": "2500000.00"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "3761611",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "1880805.500",
+       "planning": "1880805.500",
+       "upside": "1880805.500"
+      },
+      "status": "TRUE",
+      "model": "1880805.5",
+      "ok": true
+     },
+     "2029": {
+      "cost": "1238389",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "619194.500",
+       "planning": "619194.500",
+       "upside": "619194.500"
+      },
+      "status": "TRUE",
+      "model": "619194.5",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "642546.04426667141116",
+      "model": "642546.0442666666666666666667",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0",
+      "model": "0",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "4.7444933333333E-9",
+    "incentive_total_floor": "5000000.000",
+    "penalty_total": "6617502.86",
+    "net_floor": "-1617502.86",
+    "certified": true,
+    "failures": []
+   },
+   "plan_penalty_only": {
+    "x": {
+     "2027": 0.923536696106142,
+     "2028": 0.07646330389385803,
+     "2029": -0.0,
+     "2030": 0.0
+    },
+    "insulation_year": [
+     2028
+    ]
+   },
+   "cert_penalty_only": {
+    "phases": {
+     "2027": {
+      "cost": "8311830",
+      "insulation_cost": "0",
+      "incentive": {
+       "floor": "2500000",
+       "planning": "2500000",
+       "upside": "2500000"
+      },
+      "status": "TRUE",
+      "model": "2500000",
+      "ok": true
+     },
+     "2028": {
+      "cost": "1688170",
+      "insulation_cost": "1000000",
+      "incentive": {
+       "floor": "620934.160",
+       "planning": "620934.160",
+       "upside": "620934.160"
+      },
+      "status": "TRUE",
+      "model": "620934.16",
+      "ok": true
+     }
+    },
+    "penalties": {
+     "2026": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2027": {
+      "rule": "LL97-PEN-001",
+      "penalty": "1612623.000000000",
+      "model": "1612623",
+      "ok": true
+     },
+     "2028": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0.0514054016",
+      "model": "0.0514054016",
+      "ok": true
+     },
+     "2029": {
+      "rule": "LL97-PEN-001",
+      "penalty": "0",
+      "model": "0",
+      "ok": true
+     },
+     "2030": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2031": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2032": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2033": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     },
+     "2034": {
+      "rule": "LL97-PEN-003",
+      "penalty": "549942.164000000",
+      "model": "549942.164",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "3120934.160",
+    "penalty_total": "5974956.87",
+    "net_floor": "-2854022.71",
+    "certified": true,
+    "failures": []
+   }
+  }
+ ],
+ "mf": [
+  {
+   "scope": 1000000,
+   "gas_mult": "1",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 40,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 40,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "736000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "736000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1000000,
+   "gas_mult": "1",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 40,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 40,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "736000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "736000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1000000,
+   "gas_mult": "5/2",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 40,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 40,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "12843.0355992856",
+     "2027": "12843.0355992856",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "25686.07",
+    "net_floor": "710313.93",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "12843.0355992856",
+     "2027": "12843.0355992856",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "25686.07",
+    "net_floor": "710313.93",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 1000000,
+   "gas_mult": "5/2",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 40,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 40,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "12843.0355992856",
+     "2027": "12843.0355992856",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "25686.07",
+    "net_floor": "710313.93",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 40,
+      "incentive": {
+       "floor": "736000",
+       "planning": "736000",
+       "upside": "736000"
+      },
+      "model": "736000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "736000",
+    "penalties": {
+     "2026": "12843.0355992856",
+     "2027": "12843.0355992856",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "25686.07",
+    "net_floor": "710313.93",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 2000000,
+   "gas_mult": "1",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 54,
+     "2028": 26,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 80,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 54,
+      "incentive": {
+       "floor": "993600",
+       "planning": "993600",
+       "upside": "993600"
+      },
+      "model": "993600",
+      "ok": true
+     },
+     "2028": {
+      "du": 26,
+      "incentive": {
+       "floor": "478400",
+       "planning": "478400",
+       "upside": "478400"
+      },
+      "model": "478400",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1472000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1472000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 80,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 2000000,
+   "gas_mult": "1",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 80,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 80,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 80,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 80,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 2000000,
+   "gas_mult": "5/2",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 54,
+     "2028": 26,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 80,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 54,
+      "incentive": {
+       "floor": "993600",
+       "planning": "993600",
+       "upside": "993600"
+      },
+      "model": "993600",
+      "ok": true
+     },
+     "2028": {
+      "du": 26,
+      "incentive": {
+       "floor": "478400",
+       "planning": "478400",
+       "upside": "478400"
+      },
+      "model": "478400",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1472000",
+    "penalties": {
+     "2026": "25686.0711985712",
+     "2027": "25686.0711985712",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "51372.14",
+    "net_floor": "1420627.86",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 80,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "25686.0711985712",
+     "2027": "25686.0711985712",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "51372.14",
+    "net_floor": "948627.86",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 2000000,
+   "gas_mult": "5/2",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 80,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 80,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 80,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "25686.0711985712",
+     "2027": "25686.0711985712",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "51372.14",
+    "net_floor": "948627.86",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 80,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "25686.0711985712",
+     "2027": "25686.0711985712",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "51372.14",
+    "net_floor": "948627.86",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 4000000,
+   "gas_mult": "1",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 54,
+     "2028": 54,
+     "2029": 52,
+     "2030": 0
+    },
+    "total_du": 160,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 54,
+      "incentive": {
+       "floor": "993600",
+       "planning": "993600",
+       "upside": "993600"
+      },
+      "model": "993600",
+      "ok": true
+     },
+     "2028": {
+      "du": 54,
+      "incentive": {
+       "floor": "993600",
+       "planning": "993600",
+       "upside": "993600"
+      },
+      "model": "993600",
+      "ok": true
+     },
+     "2029": {
+      "du": 52,
+      "incentive": {
+       "floor": "956800",
+       "planning": "956800",
+       "upside": "956800"
+      },
+      "model": "956800",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "2944000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "2944000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 160,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 4000000,
+   "gas_mult": "1",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 160,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 160,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 160,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 160,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 4000000,
+   "gas_mult": "5/2",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 54,
+     "2028": 54,
+     "2029": 52,
+     "2030": 0
+    },
+    "total_du": 160,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 54,
+      "incentive": {
+       "floor": "993600",
+       "planning": "993600",
+       "upside": "993600"
+      },
+      "model": "993600",
+      "ok": true
+     },
+     "2028": {
+      "du": 54,
+      "incentive": {
+       "floor": "993600",
+       "planning": "993600",
+       "upside": "993600"
+      },
+      "model": "993600",
+      "ok": true
+     },
+     "2029": {
+      "du": 52,
+      "incentive": {
+       "floor": "956800",
+       "planning": "956800",
+       "upside": "956800"
+      },
+      "model": "956800",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "2.006405783821805E-8",
+    "incentive_total_floor": "2944000",
+    "penalties": {
+     "2026": "51372.1423971424",
+     "2027": "51372.1423971424",
+     "2028": "15883.829879929978712",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "118628.11",
+    "net_floor": "2825371.89",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 160,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "51372.1423971424",
+     "2027": "51372.1423971424",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "102744.28",
+    "net_floor": "897255.72",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 4000000,
+   "gas_mult": "5/2",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 160,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 160,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 160,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "51372.1423971424",
+     "2027": "51372.1423971424",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "102744.28",
+    "net_floor": "897255.72",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 160,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "51372.1423971424",
+     "2027": "51372.1423971424",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "102744.28",
+    "net_floor": "897255.72",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 6000000,
+   "gas_mult": "1",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 75,
+     "2028": 55,
+     "2029": 55,
+     "2030": 55
+    },
+    "total_du": 240,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 75,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "du": 55,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "du": 55,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     },
+     "2030": {
+      "du": 55,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "4000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "4000000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 240,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 6000000,
+   "gas_mult": "1",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 240,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 240,
+    "gas_mult": 1,
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 240,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 240,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "0",
+     "2027": "0",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "0.00",
+    "net_floor": "1000000.00",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 6000000,
+   "gas_mult": "5/2",
+   "reading": "R1",
+   "plan": {
+    "n": {
+     "2027": 75,
+     "2028": 55,
+     "2029": 55,
+     "2030": 55
+    },
+    "total_du": 240,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 75,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     },
+     "2028": {
+      "du": 55,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     },
+     "2029": {
+      "du": 55,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     },
+     "2030": {
+      "du": 55,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "1.804051582649472E-8",
+    "incentive_total_floor": "4000000",
+    "penalties": {
+     "2026": "77058.2135957136",
+     "2027": "77058.2135957136",
+     "2028": "27768.89065511928104",
+     "2029": "0",
+     "2030": "16396.105390329480",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "198281.42",
+    "net_floor": "3801718.58",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 240,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "77058.2135957136",
+     "2027": "77058.2135957136",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "154116.43",
+    "net_floor": "845883.57",
+    "certified": true,
+    "failures": []
+   }
+  },
+  {
+   "scope": 6000000,
+   "gas_mult": "5/2",
+   "reading": "R2",
+   "plan": {
+    "n": {
+     "2027": 240,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0
+    },
+    "total_du": 240,
+    "gas_mult": "5/2",
+    "status": "Optimal"
+   },
+   "cert": {
+    "phases": {
+     "2027": {
+      "du": 240,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "77058.2135957136",
+     "2027": "77058.2135957136",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "154116.43",
+    "net_floor": "845883.57",
+    "certified": true,
+    "failures": []
+   },
+   "one_shot": {
+    "phases": {
+     "2027": {
+      "du": 240,
+      "incentive": {
+       "floor": "1000000",
+       "planning": "1000000",
+       "upside": "1000000"
+      },
+      "model": "1000000",
+      "ok": true
+     }
+    },
+    "max_model_vs_solve_usd": "0",
+    "incentive_total_floor": "1000000",
+    "penalties": {
+     "2026": "77058.2135957136",
+     "2027": "77058.2135957136",
+     "2028": "0",
+     "2029": "0",
+     "2030": "0",
+     "2031": "0",
+     "2032": "0",
+     "2033": "0",
+     "2034": "0"
+    },
+    "penalty_total": "154116.43",
+    "net_floor": "845883.57",
+    "certified": true,
+    "failures": []
+   }
+  }
+ ]
+}

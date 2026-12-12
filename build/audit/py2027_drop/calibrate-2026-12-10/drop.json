@@ -1,0 +1,1080 @@
+{
+ "run_at": "2026-12-10T17:21:44+00:00",
+ "mode": "calibrate",
+ "docs": {
+  "ci_factsheet": {
+   "status": "PINNED",
+   "pinned_sha256": "d3a0261dc6c6f473ed57cefd52bab618ffb07d55088b8eed04e7d58daa463e27",
+   "sha256": "d3a0261dc6c6f473ed57cefd52bab618ffb07d55088b8eed04e7d58daa463e27"
+  },
+  "ci_manual": {
+   "status": "PINNED",
+   "pinned_sha256": "c1429825ade3a606e166af59800e7d33f4f6246c93520af91848a143d1682010",
+   "sha256": "c1429825ade3a606e166af59800e7d33f4f6246c93520af91848a143d1682010"
+  },
+  "mf_manual": {
+   "status": "PINNED",
+   "pinned_sha256": "daa34ba693b393e2838a171e2a816b60851fbb9a4dcc2ace050a81b17a2c16a3",
+   "sha256": "daa34ba693b393e2838a171e2a816b60851fbb9a4dcc2ace050a81b17a2c16a3"
+  },
+  "mf_factsheet": {
+   "status": "PINNED",
+   "pinned_sha256": "26f5af8aef006f1ec3751417e03f8cc5df9cc490a748aed57ba6310215f97b5a",
+   "sha256": "26f5af8aef006f1ec3751417e03f8cc5df9cc490a748aed57ba6310215f97b5a"
+  }
+ },
+ "rates": [
+  {
+   "rate_id": "envelope_electric",
+   "doc": "ci_factsheet",
+   "quote": "Building Envelope* Electric $0.85 / kWh",
+   "v03": [
+    "0.85"
+   ],
+   "preview": "1.10",
+   "found": [
+    "0.85"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "envelope_steam",
+   "doc": "ci_factsheet",
+   "quote": "Steam $150 / Mlbs",
+   "v03": [
+    "150"
+   ],
+   "preview": "250",
+   "found": [
+    "150"
+   ],
+   "note": "occurrence 1 of 2",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "envelope_gas",
+   "doc": "ci_factsheet",
+   "quote": "Therms $25 / Therm",
+   "v03": [
+    "25"
+   ],
+   "preview": "32.5",
+   "found": [
+    "25"
+   ],
+   "note": "occurrence 1 of 2",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "envelope_oil",
+   "doc": "ci_factsheet",
+   "quote": "Secondary Fuel Oil1 $15 / Gal of Fuel Oil",
+   "v03": [
+    "15"
+   ],
+   "preview": null,
+   "found": [
+    "15"
+   ],
+   "note": "occurrence 1 of 2",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "bas_electric",
+   "doc": "ci_factsheet",
+   "quote": "Building Automation System Electric $0.35 / kWh",
+   "v03": [
+    "0.35"
+   ],
+   "preview": "0.45",
+   "found": [
+    "0.35"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "bas_steam",
+   "doc": "ci_factsheet",
+   "quote": "Mlbs. $80 / Mlbs",
+   "v03": [
+    "80"
+   ],
+   "preview": "100",
+   "found": [
+    "80"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "bas_gas",
+   "doc": "ci_factsheet",
+   "quote": "Mlbs. $80 / Mlbs Therms $5 / Therm",
+   "v03": [
+    "5"
+   ],
+   "preview": "8",
+   "found": [
+    "5"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "hvac_fuel_switch",
+   "doc": "ci_factsheet",
+   "quote": "Fuel Switch \u2013 HVAC2 $70 / MMBtu",
+   "v03": [
+    "70"
+   ],
+   "preview": null,
+   "found": [
+    "70"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "custom_electric",
+   "doc": "ci_factsheet",
+   "quote": "Custom Measures Electric $0.35 / kWh",
+   "v03": [
+    "0.35"
+   ],
+   "preview": "0.45",
+   "found": [
+    "0.35"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "custom_gas",
+   "doc": "ci_factsheet",
+   "quote": "Custom Measures Electric $0.35 / kWh Gas $5 / Therm",
+   "v03": [
+    "5"
+   ],
+   "preview": "8",
+   "found": [
+    "5"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "boiler_oar",
+   "doc": "ci_factsheet",
+   "quote": "Boiler Outside Air Reset Controls $1 / Therm",
+   "v03": [
+    "1"
+   ],
+   "preview": null,
+   "found": [
+    "1"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "vfd_prescriptive",
+   "doc": "ci_factsheet",
+   "quote": "Variable Frequency Drives Prescriptive $0.19 / kWh",
+   "v03": [
+    "0.19"
+   ],
+   "preview": "0.45",
+   "found": [
+    "0.19"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "vfd_custom",
+   "doc": "ci_factsheet",
+   "quote": "Prescriptive $0.19 / kWh Custom $0.35 / kWh",
+   "v03": [
+    "0.35"
+   ],
+   "preview": null,
+   "found": [
+    "0.35"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "elevator_modernization",
+   "doc": "ci_factsheet",
+   "quote": "Elevator Modernization $0.30 / kWh",
+   "v03": [
+    "0.30"
+   ],
+   "preview": "0.45",
+   "found": [
+    "0.30"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "air_compressor",
+   "doc": "ci_factsheet",
+   "quote": "Air Compressor $250 / HP NWS Eligible3",
+   "v03": [
+    "250"
+   ],
+   "preview": "300",
+   "found": [
+    "250"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "elec_space_heat_full",
+   "doc": "ci_factsheet",
+   "quote": "Space Heating: Full Building Load Electrification $120 / MMBtu",
+   "v03": [
+    "120"
+   ],
+   "preview": "200",
+   "found": [
+    "120"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "elec_space_heat_phased",
+   "doc": "ci_factsheet",
+   "quote": "Space Heating: Phased Load Electrification $70 / MMBtu",
+   "v03": [
+    "70"
+   ],
+   "preview": "200",
+   "found": [
+    "70"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "elec_dhw",
+   "doc": "ci_factsheet",
+   "quote": "Domestic Hot Water Electrification $200 / MMBtu",
+   "v03": [
+    "200"
+   ],
+   "preview": null,
+   "found": [
+    "200"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "waste_heat_electric",
+   "doc": "ci_factsheet",
+   "quote": "Waste Heat Recovery Electric $0.56 / kWh",
+   "v03": [
+    "0.56"
+   ],
+   "preview": null,
+   "found": [
+    "0.56"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "pipe_insul_le2in",
+   "doc": "ci_factsheet",
+   "quote": "Bare pipe with diameter up to 2\" $7 / Linear Foot",
+   "v03": [
+    "7"
+   ],
+   "preview": "12",
+   "found": [
+    "7"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "refrig_case_replace",
+   "doc": "ci_factsheet",
+   "quote": "Refrigerated Case Replacement $0.19 / kWh NWS Eligible",
+   "v03": [
+    "0.19"
+   ],
+   "preview": "0.45",
+   "found": [
+    "0.19"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "anti_sweat_control",
+   "doc": "ci_factsheet",
+   "quote": "Reach-In Cooler or Freezer $25 / Door",
+   "v03": [
+    "25"
+   ],
+   "preview": null,
+   "found": [
+    "25"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_attic_gas_none",
+   "doc": "mf_factsheet",
+   "quote": "for gas customers with no existing insulation. $5 per sq ft",
+   "v03": [
+    "5",
+    "5"
+   ],
+   "preview": null,
+   "found": [
+    "5",
+    "5"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_attic_prewar_degraded",
+   "doc": "mf_factsheet",
+   "quote": "with =< 1\" of existing degradation. n/a $4 per sq ft",
+   "v03": [
+    "0",
+    "4"
+   ],
+   "preview": null,
+   "found": [
+    "0",
+    "4"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_attic_oil_none",
+   "doc": "mf_factsheet",
+   "quote": "for oil heating buildings (#2 or #4) with no existing insulation. n/a $5 per sq ft",
+   "v03": [
+    "0",
+    "5"
+   ],
+   "preview": null,
+   "found": [
+    "0",
+    "5"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_roof_spf",
+   "doc": "mf_factsheet",
+   "quote": "above deck roof insulation spf application. $8 per sq ft",
+   "v03": [
+    "8",
+    "8"
+   ],
+   "preview": null,
+   "found": [
+    "8",
+    "8"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_roof_rigid",
+   "doc": "mf_factsheet",
+   "quote": "(vip) application. $10 per sq ft",
+   "v03": [
+    "10",
+    "10"
+   ],
+   "preview": null,
+   "found": [
+    "10",
+    "10"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_wall_cavity",
+   "doc": "mf_factsheet",
+   "quote": "hole injection. $200 per mmbtu",
+   "v03": [
+    "200",
+    "200"
+   ],
+   "preview": null,
+   "found": [
+    "200",
+    "200"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_window",
+   "doc": "mf_factsheet",
+   "quote": "window replacement $240 per mmbtu",
+   "v03": [
+    "240",
+    "240"
+   ],
+   "preview": null,
+   "found": [
+    "240",
+    "240"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_air_sealing",
+   "doc": "mf_factsheet",
+   "quote": "general perimeter of the basement. $3 per therm $5 per therm",
+   "v03": [
+    "3",
+    "5"
+   ],
+   "preview": null,
+   "found": [
+    "3",
+    "5"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_elevator",
+   "doc": "mf_factsheet",
+   "quote": "elevator modernization $0.25 per kwh $0.35 per kwh",
+   "v03": [
+    "0.25",
+    "0.35"
+   ],
+   "preview": null,
+   "found": [
+    "0.25",
+    "0.35"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_vfd_prescriptive",
+   "doc": "mf_factsheet",
+   "quote": "prescriptive variable frequency drives $0.19 per kwh $0.29 per kwh",
+   "v03": [
+    "0.19",
+    "0.29"
+   ],
+   "preview": null,
+   "found": [
+    "0.19",
+    "0.29"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_vfd_custom",
+   "doc": "mf_factsheet",
+   "quote": "custom variable frequency drives $0.35 per kwh $0.50 per kwh",
+   "v03": [
+    "0.35",
+    "0.50"
+   ],
+   "preview": null,
+   "found": [
+    "0.35",
+    "0.50"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_vfd_booster",
+   "doc": "mf_factsheet",
+   "quote": "booster pumps variable frequency drives $0.35 per kwh $0.50 per kwh",
+   "v03": [
+    "0.35",
+    "0.50"
+   ],
+   "preview": null,
+   "found": [
+    "0.35",
+    "0.50"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_ecm",
+   "doc": "mf_factsheet",
+   "quote": "electronically commutated motors $0.35 per kwh $0.50 per kwh",
+   "v03": [
+    "0.35",
+    "0.50"
+   ],
+   "preview": null,
+   "found": [
+    "0.35",
+    "0.50"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_exhaust_fan_motor",
+   "doc": "mf_factsheet",
+   "quote": "rooftop exhaust fan motors $0.35 per kwh $0.50 per kwh",
+   "v03": [
+    "0.35",
+    "0.50"
+   ],
+   "preview": null,
+   "found": [
+    "0.35",
+    "0.50"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_adv_thermostat",
+   "doc": "mf_factsheet",
+   "quote": "advanced thermostats $0.16 per kwh $0.18 per kwh",
+   "v03": [
+    "0.16",
+    "0.18"
+   ],
+   "preview": null,
+   "found": [
+    "0.16",
+    "0.18"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_custom_electric",
+   "doc": "mf_factsheet",
+   "quote": "custom other $0.35 per kwh $0.50 per kwh",
+   "v03": [
+    "0.35",
+    "0.50"
+   ],
+   "preview": null,
+   "found": [
+    "0.35",
+    "0.50"
+   ],
+   "note": "occurrence 1 of 2",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_fuel_switch_hvac",
+   "doc": "mf_factsheet",
+   "quote": "fuel switching-hvac $70 per mmbtu",
+   "v03": [
+    "70",
+    "70"
+   ],
+   "preview": null,
+   "found": [
+    "70",
+    "70"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_steam_boiler",
+   "doc": "mf_factsheet",
+   "quote": "Et or AFUE 82% $4 per MBH $5 per MBH",
+   "v03": [
+    "4",
+    "5"
+   ],
+   "preview": null,
+   "found": [
+    "4",
+    "5"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_furnace",
+   "doc": "mf_factsheet",
+   "quote": "Furnace Replacement N/A $4 per therm",
+   "v03": [
+    "0",
+    "4"
+   ],
+   "preview": null,
+   "found": [
+    "0",
+    "4"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_storage_wh",
+   "doc": "mf_factsheet",
+   "quote": "Et>90% $4,000 per tank $6,000 per tank",
+   "v03": [
+    "4000",
+    "6000"
+   ],
+   "preview": null,
+   "found": [
+    "4000",
+    "6000"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_instant_wh",
+   "doc": "mf_factsheet",
+   "quote": "Instantaneous Water Heater $3 per therm $4 per therm",
+   "v03": [
+    "3",
+    "4"
+   ],
+   "preview": null,
+   "found": [
+    "3",
+    "4"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_ems_10_19",
+   "doc": "mf_factsheet",
+   "quote": "10-19 $1,500 $2,000",
+   "v03": [
+    "1500",
+    "2000"
+   ],
+   "preview": null,
+   "found": [
+    "1500",
+    "2000"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_ems_20_40",
+   "doc": "mf_factsheet",
+   "quote": "20-40 $3,000 $3,300",
+   "v03": [
+    "3000",
+    "3300"
+   ],
+   "preview": null,
+   "found": [
+    "3000",
+    "3300"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_ems_41_99",
+   "doc": "mf_factsheet",
+   "quote": "41-99 $6,000 $6,700",
+   "v03": [
+    "6000",
+    "6700"
+   ],
+   "preview": null,
+   "found": [
+    "6000",
+    "6700"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_ems_100_249",
+   "doc": "mf_factsheet",
+   "quote": "100-249 $9,000 $10,000",
+   "v03": [
+    "9000",
+    "10000"
+   ],
+   "preview": null,
+   "found": [
+    "9000",
+    "10000"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_ems_therm",
+   "doc": "mf_factsheet",
+   "quote": "5-9 and 250+ $3 per therm $4 per therm",
+   "v03": [
+    "3",
+    "4"
+   ],
+   "preview": null,
+   "found": [
+    "3",
+    "4"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_pipe_lt2",
+   "doc": "mf_factsheet",
+   "quote": "<2 inches diameter $5 per ft $6 per ft",
+   "v03": [
+    "5",
+    "6"
+   ],
+   "preview": null,
+   "found": [
+    "5",
+    "6"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_pipe_ge2",
+   "doc": "mf_factsheet",
+   "quote": "2 inches diameter $9 per ft $10 per ft",
+   "v03": [
+    "9",
+    "10"
+   ],
+   "preview": null,
+   "found": [
+    "9",
+    "10"
+   ],
+   "note": "occurrence 2 of 2",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_custom_gas",
+   "doc": "mf_factsheet",
+   "quote": "Custom Other $3 per therm $4 per therm",
+   "v03": [
+    "3",
+    "4"
+   ],
+   "preview": null,
+   "found": [
+    "3",
+    "4"
+   ],
+   "note": "occurrence 2 of 2",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_secondary_steam_wx",
+   "doc": "mf_factsheet",
+   "quote": "not covered above Secondary Steam $40 per MMBtu",
+   "v03": [
+    "40",
+    "40"
+   ],
+   "preview": null,
+   "found": [
+    "40",
+    "40"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_secondary_oil_wx",
+   "doc": "mf_factsheet",
+   "quote": "Secondary Steam $40 per MMBtu Secondary Oil $40 per MMBtu Building Automation",
+   "v03": [
+    "40",
+    "40"
+   ],
+   "preview": null,
+   "status": "NOT_LOCATED",
+   "note": "2 matches (pinned 2, own-value 2)"
+  },
+  {
+   "rate_id": "mf_bas_secondary_steam",
+   "doc": "mf_factsheet",
+   "quote": "Controls Secondary Steam $40 per MMBtu",
+   "v03": [
+    "40",
+    "40"
+   ],
+   "preview": null,
+   "found": [
+    "40",
+    "40"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_bas_secondary_oil",
+   "doc": "mf_factsheet",
+   "quote": "Controls Secondary Steam $40 per MMBtu Secondary Oil $40 per MMBtu",
+   "v03": [
+    "40",
+    "40"
+   ],
+   "preview": null,
+   "found": [
+    "40",
+    "40"
+   ],
+   "note": "unique",
+   "status": "UNCHANGED"
+  },
+  {
+   "rate_id": "mf_pts_air_handlers",
+   "doc": "mf_manual",
+   "quote": "Air Handlers 15",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_chiller",
+   "doc": "mf_manual",
+   "quote": "Chiller 30 Steam Traps 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_ventilation_overhaul",
+   "doc": "mf_manual",
+   "quote": "Ventilation Overhaul 30",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_cooling_tower",
+   "doc": "mf_manual",
+   "quote": "Cooling Tower 20",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_smart_tre",
+   "doc": "mf_manual",
+   "quote": "Smart Thermostatic Radiator Enclosure 20",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_hrv_erv",
+   "doc": "mf_manual",
+   "quote": "Heat Recovery Ventilators or Energy Recovery Ventilators 20",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_bms",
+   "doc": "mf_manual",
+   "quote": "Building Management System 15",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_ems",
+   "doc": "mf_manual",
+   "quote": "Energy Management System 15",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_hydronic_pumps",
+   "doc": "mf_manual",
+   "quote": "Hydronic Space Heating Pumps 15",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_dhw_pumps",
+   "doc": "mf_manual",
+   "quote": "Domestic Hot Water Pumps 15",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_exhaust_fans",
+   "doc": "mf_manual",
+   "quote": "Exhaust Fans 15",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_steam_traps",
+   "doc": "mf_manual",
+   "quote": "Steam Traps 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_orifice_plates",
+   "doc": "mf_manual",
+   "quote": "Orifice Plates 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_boiler_burner",
+   "doc": "mf_manual",
+   "quote": "Boiler Burner Replacement 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_low_flow",
+   "doc": "mf_manual",
+   "quote": "In-Unit Low Flow Devices 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_master_venting",
+   "doc": "mf_manual",
+   "quote": "Master Venting 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_trv",
+   "doc": "mf_manual",
+   "quote": "Thermostatic Radiator Valves 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_dhw_controls",
+   "doc": "mf_manual",
+   "quote": "Domestic Hot Water Controls 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_equipment_insulation",
+   "doc": "mf_manual",
+   "quote": "Equipment Insulation 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  },
+  {
+   "rate_id": "mf_pts_refrigerators",
+   "doc": "mf_manual",
+   "quote": "Refrigerators 10",
+   "v03": [
+    "0",
+    "0"
+   ],
+   "preview": null,
+   "status": "POINTS_ROW"
+  }
+ ]
+}

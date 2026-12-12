@@ -1,0 +1,3066 @@
+{
+ "handoff": "C:\\Users\\minit\\Documents\\Personal Proj\\stackcheck\\handoff\\v0.3",
+ "limit_table": "hpd_2026_80ami",
+ "grid": [
+  {
+   "du": 10,
+   "share_pct": 18,
+   "n0": 1,
+   "needed": 3,
+   "k": 2,
+   "share_before": "0.1",
+   "share_after": "0.3",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "at_line_total": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "1083.33",
+   "break_even_gap_month_stabilized_T": "180.56",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "255",
+     "monthly_reduction_usd": "21.25",
+     "arb_multiple_floor": "102.0",
+     "net_floor_usd": "25745",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "390",
+     "monthly_reduction_usd": "32.5",
+     "arb_multiple_floor": "66.7",
+     "net_floor_usd": "25610",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "765",
+     "monthly_reduction_usd": "63.75",
+     "arb_multiple_floor": "34.0",
+     "net_floor_usd": "25235",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1170",
+     "monthly_reduction_usd": "97.5",
+     "arb_multiple_floor": "22.2",
+     "net_floor_usd": "24830",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1530",
+     "monthly_reduction_usd": "127.5",
+     "arb_multiple_floor": "17.0",
+     "net_floor_usd": "24470",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2340",
+     "monthly_reduction_usd": "195",
+     "arb_multiple_floor": "11.1",
+     "net_floor_usd": "23660",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 10,
+   "share_pct": 20,
+   "n0": 2,
+   "needed": 3,
+   "k": 1,
+   "share_before": "0.2",
+   "share_after": "0.3",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "at_line_total": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2166.67",
+   "break_even_gap_month_stabilized_T": "361.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "433.3",
+     "net_floor_usd": "25940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "433.3",
+     "net_floor_usd": "25940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "25820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "25820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "72.2",
+     "net_floor_usd": "25640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "72.2",
+     "net_floor_usd": "25640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 10,
+   "share_pct": 22,
+   "n0": 2,
+   "needed": 3,
+   "k": 1,
+   "share_before": "0.2",
+   "share_after": "0.3",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "at_line_total": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2166.67",
+   "break_even_gap_month_stabilized_T": "361.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "433.3",
+     "net_floor_usd": "25940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "433.3",
+     "net_floor_usd": "25940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "25820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "25820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "72.2",
+     "net_floor_usd": "25640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "72.2",
+     "net_floor_usd": "25640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 10,
+   "share_pct": 24,
+   "n0": 2,
+   "needed": 3,
+   "k": 1,
+   "share_before": "0.2",
+   "share_after": "0.3",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "at_line_total": {
+    "floor": "26000",
+    "planning": "26000",
+    "upside": "26000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2166.67",
+   "break_even_gap_month_stabilized_T": "361.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "433.3",
+     "net_floor_usd": "25940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "433.3",
+     "net_floor_usd": "25940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "25820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "25820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "72.2",
+     "net_floor_usd": "25640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "72.2",
+     "net_floor_usd": "25640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 20,
+   "share_pct": 18,
+   "n0": 3,
+   "needed": 5,
+   "k": 2,
+   "share_before": "0.15",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "at_line_total": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2166.67",
+   "break_even_gap_month_stabilized_T": "361.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "187.44",
+     "monthly_reduction_usd": "15.62",
+     "arb_multiple_floor": "277.4",
+     "net_floor_usd": "51812.56",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "187.44",
+     "monthly_reduction_usd": "15.62",
+     "arb_multiple_floor": "277.4",
+     "net_floor_usd": "51812.56",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "562.56",
+     "monthly_reduction_usd": "46.88",
+     "arb_multiple_floor": "92.4",
+     "net_floor_usd": "51437.44",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "562.56",
+     "monthly_reduction_usd": "46.88",
+     "arb_multiple_floor": "92.4",
+     "net_floor_usd": "51437.44",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1125",
+     "monthly_reduction_usd": "93.75",
+     "arb_multiple_floor": "46.2",
+     "net_floor_usd": "50875",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1125",
+     "monthly_reduction_usd": "93.75",
+     "arb_multiple_floor": "46.2",
+     "net_floor_usd": "50875",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 20,
+   "share_pct": 20,
+   "n0": 4,
+   "needed": 5,
+   "k": 1,
+   "share_before": "0.2",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "at_line_total": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "4333.33",
+   "break_even_gap_month_stabilized_T": "722.22",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "866.7",
+     "net_floor_usd": "51940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "866.7",
+     "net_floor_usd": "51940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "288.9",
+     "net_floor_usd": "51820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "288.9",
+     "net_floor_usd": "51820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "51640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "51640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 20,
+   "share_pct": 22,
+   "n0": 4,
+   "needed": 5,
+   "k": 1,
+   "share_before": "0.2",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "at_line_total": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "4333.33",
+   "break_even_gap_month_stabilized_T": "722.22",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "866.7",
+     "net_floor_usd": "51940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "866.7",
+     "net_floor_usd": "51940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "288.9",
+     "net_floor_usd": "51820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "288.9",
+     "net_floor_usd": "51820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "51640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "51640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 20,
+   "share_pct": 24,
+   "n0": 4,
+   "needed": 5,
+   "k": 1,
+   "share_before": "0.2",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "at_line_total": {
+    "floor": "52000",
+    "planning": "52000",
+    "upside": "52000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "4333.33",
+   "break_even_gap_month_stabilized_T": "722.22",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "866.7",
+     "net_floor_usd": "51940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "866.7",
+     "net_floor_usd": "51940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "288.9",
+     "net_floor_usd": "51820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "288.9",
+     "net_floor_usd": "51820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "51640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "144.4",
+     "net_floor_usd": "51640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 40,
+   "share_pct": 18,
+   "n0": 7,
+   "needed": 10,
+   "k": 3,
+   "share_before": "0.175",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_chiller",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "at_line_total": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2444.44",
+   "break_even_gap_month_stabilized_T": "407.41",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "281.16",
+     "monthly_reduction_usd": "23.43",
+     "arb_multiple_floor": "313.0",
+     "net_floor_usd": "87718.84",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "281.16",
+     "monthly_reduction_usd": "23.43",
+     "arb_multiple_floor": "313.0",
+     "net_floor_usd": "87718.84",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "843.84",
+     "monthly_reduction_usd": "70.32",
+     "arb_multiple_floor": "104.3",
+     "net_floor_usd": "87156.16",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "843.84",
+     "monthly_reduction_usd": "70.32",
+     "arb_multiple_floor": "104.3",
+     "net_floor_usd": "87156.16",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1687.56",
+     "monthly_reduction_usd": "140.63",
+     "arb_multiple_floor": "52.1",
+     "net_floor_usd": "86312.44",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1687.56",
+     "monthly_reduction_usd": "140.63",
+     "arb_multiple_floor": "52.1",
+     "net_floor_usd": "86312.44",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 40,
+   "share_pct": 20,
+   "n0": 8,
+   "needed": 10,
+   "k": 2,
+   "share_before": "0.2",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_chiller",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "at_line_total": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "3666.67",
+   "break_even_gap_month_stabilized_T": "611.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "154.8",
+     "monthly_reduction_usd": "12.9",
+     "arb_multiple_floor": "568.5",
+     "net_floor_usd": "87845.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "154.8",
+     "monthly_reduction_usd": "12.9",
+     "arb_multiple_floor": "568.5",
+     "net_floor_usd": "87845.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "464.52",
+     "monthly_reduction_usd": "38.71",
+     "arb_multiple_floor": "189.4",
+     "net_floor_usd": "87535.48",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "464.52",
+     "monthly_reduction_usd": "38.71",
+     "arb_multiple_floor": "189.4",
+     "net_floor_usd": "87535.48",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "929.04",
+     "monthly_reduction_usd": "77.42",
+     "arb_multiple_floor": "94.7",
+     "net_floor_usd": "87070.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "929.04",
+     "monthly_reduction_usd": "77.42",
+     "arb_multiple_floor": "94.7",
+     "net_floor_usd": "87070.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 40,
+   "share_pct": 22,
+   "n0": 8,
+   "needed": 10,
+   "k": 2,
+   "share_before": "0.2",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_chiller",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "at_line_total": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "3666.67",
+   "break_even_gap_month_stabilized_T": "611.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "154.8",
+     "monthly_reduction_usd": "12.9",
+     "arb_multiple_floor": "568.5",
+     "net_floor_usd": "87845.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "154.8",
+     "monthly_reduction_usd": "12.9",
+     "arb_multiple_floor": "568.5",
+     "net_floor_usd": "87845.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "464.52",
+     "monthly_reduction_usd": "38.71",
+     "arb_multiple_floor": "189.4",
+     "net_floor_usd": "87535.48",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "464.52",
+     "monthly_reduction_usd": "38.71",
+     "arb_multiple_floor": "189.4",
+     "net_floor_usd": "87535.48",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "929.04",
+     "monthly_reduction_usd": "77.42",
+     "arb_multiple_floor": "94.7",
+     "net_floor_usd": "87070.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "929.04",
+     "monthly_reduction_usd": "77.42",
+     "arb_multiple_floor": "94.7",
+     "net_floor_usd": "87070.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 40,
+   "share_pct": 24,
+   "n0": 9,
+   "needed": 10,
+   "k": 1,
+   "share_before": "0.225",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_chiller",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "at_line_total": {
+    "floor": "88000",
+    "planning": "88000",
+    "upside": "88000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "7333.33",
+   "break_even_gap_month_stabilized_T": "1222.22",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "1466.7",
+     "net_floor_usd": "87940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "1466.7",
+     "net_floor_usd": "87940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "488.9",
+     "net_floor_usd": "87820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "488.9",
+     "net_floor_usd": "87820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "244.4",
+     "net_floor_usd": "87640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "244.4",
+     "net_floor_usd": "87640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 75,
+   "share_pct": 18,
+   "n0": 13,
+   "needed": 19,
+   "k": 6,
+   "share_before": "0.173333333334",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "at_line_total": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2291.67",
+   "break_even_gap_month_stabilized_T": "381.94",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 6,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "625.68",
+     "monthly_reduction_usd": "52.14",
+     "arb_multiple_floor": "263.7",
+     "net_floor_usd": "164374.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 6,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "838.08",
+     "monthly_reduction_usd": "69.84",
+     "arb_multiple_floor": "196.9",
+     "net_floor_usd": "164161.92",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 6,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1876.68",
+     "monthly_reduction_usd": "156.39",
+     "arb_multiple_floor": "87.9",
+     "net_floor_usd": "163123.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 6,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2514.12",
+     "monthly_reduction_usd": "209.51",
+     "arb_multiple_floor": "65.6",
+     "net_floor_usd": "162485.88",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 6,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "3753.36",
+     "monthly_reduction_usd": "312.78",
+     "arb_multiple_floor": "44.0",
+     "net_floor_usd": "161246.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 6,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "5028.12",
+     "monthly_reduction_usd": "419.01",
+     "arb_multiple_floor": "32.8",
+     "net_floor_usd": "159971.88",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 75,
+   "share_pct": 20,
+   "n0": 15,
+   "needed": 19,
+   "k": 4,
+   "share_before": "0.2",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "at_line_total": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "3437.50",
+   "break_even_gap_month_stabilized_T": "572.92",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 4,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "349.92",
+     "monthly_reduction_usd": "29.16",
+     "arb_multiple_floor": "471.5",
+     "net_floor_usd": "164650.08",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 4,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "459.6",
+     "monthly_reduction_usd": "38.3",
+     "arb_multiple_floor": "359.0",
+     "net_floor_usd": "164540.4",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 4,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1049.52",
+     "monthly_reduction_usd": "87.46",
+     "arb_multiple_floor": "157.2",
+     "net_floor_usd": "163950.48",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 4,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1379.04",
+     "monthly_reduction_usd": "114.92",
+     "arb_multiple_floor": "119.6",
+     "net_floor_usd": "163620.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 4,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2099.04",
+     "monthly_reduction_usd": "174.92",
+     "arb_multiple_floor": "78.6",
+     "net_floor_usd": "162900.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 4,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2758.08",
+     "monthly_reduction_usd": "229.84",
+     "arb_multiple_floor": "59.8",
+     "net_floor_usd": "162241.92",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 75,
+   "share_pct": 22,
+   "n0": 16,
+   "needed": 19,
+   "k": 3,
+   "share_before": "0.213333333334",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "at_line_total": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "4583.33",
+   "break_even_gap_month_stabilized_T": "763.89",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "235.8",
+     "monthly_reduction_usd": "19.65",
+     "arb_multiple_floor": "699.7",
+     "net_floor_usd": "164764.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "235.8",
+     "monthly_reduction_usd": "19.65",
+     "arb_multiple_floor": "699.7",
+     "net_floor_usd": "164764.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "707.64",
+     "monthly_reduction_usd": "58.97",
+     "arb_multiple_floor": "233.2",
+     "net_floor_usd": "164292.36",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "707.64",
+     "monthly_reduction_usd": "58.97",
+     "arb_multiple_floor": "233.2",
+     "net_floor_usd": "164292.36",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1415.16",
+     "monthly_reduction_usd": "117.93",
+     "arb_multiple_floor": "116.6",
+     "net_floor_usd": "163584.84",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1415.16",
+     "monthly_reduction_usd": "117.93",
+     "arb_multiple_floor": "116.6",
+     "net_floor_usd": "163584.84",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 75,
+   "share_pct": 24,
+   "n0": 18,
+   "needed": 19,
+   "k": 1,
+   "share_before": "0.24",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "at_line_total": {
+    "floor": "165000",
+    "planning": "165000",
+    "upside": "165000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "13750.00",
+   "break_even_gap_month_stabilized_T": "2291.67",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "2750.0",
+     "net_floor_usd": "164940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "60",
+     "monthly_reduction_usd": "5",
+     "arb_multiple_floor": "2750.0",
+     "net_floor_usd": "164940",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "916.7",
+     "net_floor_usd": "164820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "180",
+     "monthly_reduction_usd": "15",
+     "arb_multiple_floor": "916.7",
+     "net_floor_usd": "164820",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "458.3",
+     "net_floor_usd": "164640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 1,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "360",
+     "monthly_reduction_usd": "30",
+     "arb_multiple_floor": "458.3",
+     "net_floor_usd": "164640",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 150,
+   "share_pct": 18,
+   "n0": 27,
+   "needed": 38,
+   "k": 11,
+   "share_before": "0.18",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "at_line_total": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2500.00",
+   "break_even_gap_month_stabilized_T": "416.67",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 11,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1146.96",
+     "monthly_reduction_usd": "95.58",
+     "arb_multiple_floor": "287.7",
+     "net_floor_usd": "328853.04",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 11,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1589.4",
+     "monthly_reduction_usd": "132.45",
+     "arb_multiple_floor": "207.6",
+     "net_floor_usd": "328410.6",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 11,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "3440.64",
+     "monthly_reduction_usd": "286.72",
+     "arb_multiple_floor": "95.9",
+     "net_floor_usd": "326559.36",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 11,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "4768.2",
+     "monthly_reduction_usd": "397.35",
+     "arb_multiple_floor": "69.2",
+     "net_floor_usd": "325231.8",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 11,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "6881.28",
+     "monthly_reduction_usd": "573.44",
+     "arb_multiple_floor": "48.0",
+     "net_floor_usd": "323118.72",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 11,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "9537",
+     "monthly_reduction_usd": "794.75",
+     "arb_multiple_floor": "34.6",
+     "net_floor_usd": "320463",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 150,
+   "share_pct": 20,
+   "n0": 30,
+   "needed": 38,
+   "k": 8,
+   "share_before": "0.2",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "at_line_total": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "3437.50",
+   "break_even_gap_month_stabilized_T": "572.92",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 8,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "734.16",
+     "monthly_reduction_usd": "61.18",
+     "arb_multiple_floor": "449.5",
+     "net_floor_usd": "329265.84",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 8,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "951.96",
+     "monthly_reduction_usd": "79.33",
+     "arb_multiple_floor": "346.7",
+     "net_floor_usd": "329048.04",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 8,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2202.36",
+     "monthly_reduction_usd": "183.53",
+     "arb_multiple_floor": "149.8",
+     "net_floor_usd": "327797.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 8,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2855.88",
+     "monthly_reduction_usd": "237.99",
+     "arb_multiple_floor": "115.6",
+     "net_floor_usd": "327144.12",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 8,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "4404.72",
+     "monthly_reduction_usd": "367.06",
+     "arb_multiple_floor": "74.9",
+     "net_floor_usd": "325595.28",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 8,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "5711.64",
+     "monthly_reduction_usd": "475.97",
+     "arb_multiple_floor": "57.8",
+     "net_floor_usd": "324288.36",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 150,
+   "share_pct": 22,
+   "n0": 33,
+   "needed": 38,
+   "k": 5,
+   "share_before": "0.22",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "at_line_total": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "5500.00",
+   "break_even_gap_month_stabilized_T": "916.67",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 5,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "393.12",
+     "monthly_reduction_usd": "32.76",
+     "arb_multiple_floor": "839.4",
+     "net_floor_usd": "329606.88",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 5,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "421.08",
+     "monthly_reduction_usd": "35.09",
+     "arb_multiple_floor": "783.7",
+     "net_floor_usd": "329578.92",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 5,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1179.36",
+     "monthly_reduction_usd": "98.28",
+     "arb_multiple_floor": "279.8",
+     "net_floor_usd": "328820.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 5,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1263.12",
+     "monthly_reduction_usd": "105.26",
+     "arb_multiple_floor": "261.3",
+     "net_floor_usd": "328736.88",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 5,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2358.72",
+     "monthly_reduction_usd": "196.56",
+     "arb_multiple_floor": "139.9",
+     "net_floor_usd": "327641.28",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 5,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2526.36",
+     "monthly_reduction_usd": "210.53",
+     "arb_multiple_floor": "130.6",
+     "net_floor_usd": "327473.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 150,
+   "share_pct": 24,
+   "n0": 36,
+   "needed": 38,
+   "k": 2,
+   "share_before": "0.24",
+   "share_after": "0.253333333333",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "at_line_total": {
+    "floor": "330000",
+    "planning": "330000",
+    "upside": "330000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "13750.00",
+   "break_even_gap_month_stabilized_T": "2291.67",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "129.6",
+     "monthly_reduction_usd": "10.8",
+     "arb_multiple_floor": "2546.3",
+     "net_floor_usd": "329870.4",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "129.6",
+     "monthly_reduction_usd": "10.8",
+     "arb_multiple_floor": "2546.3",
+     "net_floor_usd": "329870.4",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "388.68",
+     "monthly_reduction_usd": "32.39",
+     "arb_multiple_floor": "849.0",
+     "net_floor_usd": "329611.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "388.68",
+     "monthly_reduction_usd": "32.39",
+     "arb_multiple_floor": "849.0",
+     "net_floor_usd": "329611.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "777.36",
+     "monthly_reduction_usd": "64.78",
+     "arb_multiple_floor": "424.5",
+     "net_floor_usd": "329222.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 2,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "777.36",
+     "monthly_reduction_usd": "64.78",
+     "arb_multiple_floor": "424.5",
+     "net_floor_usd": "329222.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 300,
+   "share_pct": 18,
+   "n0": 54,
+   "needed": 75,
+   "k": 21,
+   "share_before": "0.18",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "at_line_total": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "2619.05",
+   "break_even_gap_month_stabilized_T": "436.51",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 21,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2185.68",
+     "monthly_reduction_usd": "182.14",
+     "arb_multiple_floor": "302.0",
+     "net_floor_usd": "657814.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 21,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2926.2",
+     "monthly_reduction_usd": "243.85",
+     "arb_multiple_floor": "225.5",
+     "net_floor_usd": "657073.8",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 21,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "6557.04",
+     "monthly_reduction_usd": "546.42",
+     "arb_multiple_floor": "100.7",
+     "net_floor_usd": "653442.96",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 21,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "8778.72",
+     "monthly_reduction_usd": "731.56",
+     "arb_multiple_floor": "75.2",
+     "net_floor_usd": "651221.28",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 21,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "13114.2",
+     "monthly_reduction_usd": "1092.85",
+     "arb_multiple_floor": "50.3",
+     "net_floor_usd": "646885.8",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 21,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "17557.68",
+     "monthly_reduction_usd": "1463.14",
+     "arb_multiple_floor": "37.6",
+     "net_floor_usd": "642442.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 300,
+   "share_pct": 20,
+   "n0": 60,
+   "needed": 75,
+   "k": 15,
+   "share_before": "0.2",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "at_line_total": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "3666.67",
+   "break_even_gap_month_stabilized_T": "611.11",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 15,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1374.6",
+     "monthly_reduction_usd": "114.55",
+     "arb_multiple_floor": "480.1",
+     "net_floor_usd": "658625.4",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 15,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1903.2",
+     "monthly_reduction_usd": "158.6",
+     "arb_multiple_floor": "346.8",
+     "net_floor_usd": "658096.8",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 15,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "4123.8",
+     "monthly_reduction_usd": "343.65",
+     "arb_multiple_floor": "160.0",
+     "net_floor_usd": "655876.2",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 15,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "5709.72",
+     "monthly_reduction_usd": "475.81",
+     "arb_multiple_floor": "115.6",
+     "net_floor_usd": "654290.28",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 15,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "8246.88",
+     "monthly_reduction_usd": "687.24",
+     "arb_multiple_floor": "80.0",
+     "net_floor_usd": "651753.12",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 15,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "11419.08",
+     "monthly_reduction_usd": "951.59",
+     "arb_multiple_floor": "57.8",
+     "net_floor_usd": "648580.92",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 300,
+   "share_pct": 22,
+   "n0": 66,
+   "needed": 75,
+   "k": 9,
+   "share_before": "0.22",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "at_line_total": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "6111.11",
+   "break_even_gap_month_stabilized_T": "1018.52",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 9,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "706.92",
+     "monthly_reduction_usd": "58.91",
+     "arb_multiple_floor": "933.6",
+     "net_floor_usd": "659293.08",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 9,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "855.24",
+     "monthly_reduction_usd": "71.27",
+     "arb_multiple_floor": "771.7",
+     "net_floor_usd": "659144.76",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 9,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2120.64",
+     "monthly_reduction_usd": "176.72",
+     "arb_multiple_floor": "311.2",
+     "net_floor_usd": "657879.36",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 9,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "2565.6",
+     "monthly_reduction_usd": "213.8",
+     "arb_multiple_floor": "257.2",
+     "net_floor_usd": "657434.4",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 9,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "4241.28",
+     "monthly_reduction_usd": "353.44",
+     "arb_multiple_floor": "155.6",
+     "net_floor_usd": "655758.72",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 9,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "5131.2",
+     "monthly_reduction_usd": "427.6",
+     "arb_multiple_floor": "128.6",
+     "net_floor_usd": "654868.8",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  },
+  {
+   "du": 300,
+   "share_pct": 24,
+   "n0": 72,
+   "needed": 75,
+   "k": 3,
+   "share_before": "0.24",
+   "share_after": "0.25",
+   "bundle": [
+    "mf_wall_cavity",
+    "mf_window",
+    "mf_pts_ventilation_overhaul",
+    "mf_pts_cooling_tower"
+   ],
+   "certified": true,
+   "delta": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "at_line_total": {
+    "floor": "660000",
+    "planning": "660000",
+    "upside": "660000"
+   },
+   "below_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "one_turnover_total": {
+    "floor": "0",
+    "planning": "0",
+    "upside": "0"
+   },
+   "drops_to_fall_below_at_line": 1,
+   "break_even_gap_month_unregulated": "18333.33",
+   "break_even_gap_month_stabilized_T": "3055.56",
+   "scenarios": [
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "194.28",
+     "monthly_reduction_usd": "16.19",
+     "arb_multiple_floor": "3397.2",
+     "net_floor_usd": "659805.72",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 50,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "208.56",
+     "monthly_reduction_usd": "17.38",
+     "arb_multiple_floor": "3164.6",
+     "net_floor_usd": "659791.44",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "582.84",
+     "monthly_reduction_usd": "48.57",
+     "arb_multiple_floor": "1132.4",
+     "net_floor_usd": "659417.16",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 150,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "625.68",
+     "monthly_reduction_usd": "52.14",
+     "arb_multiple_floor": "1054.9",
+     "net_floor_usd": "659374.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "unregulated",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1165.68",
+     "monthly_reduction_usd": "97.14",
+     "arb_multiple_floor": "566.2",
+     "net_floor_usd": "658834.32",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    },
+    {
+     "mean_gap_usd_month": 300,
+     "roll": "every 2nd non-qualifying unit stabilized",
+     "k": 3,
+     "cp_sat": "OPTIMAL",
+     "pulled_stabilized": 0,
+     "concession_usd": "1251.36",
+     "monthly_reduction_usd": "104.28",
+     "arb_multiple_floor": "527.4",
+     "net_floor_usd": "658748.64",
+     "cash_lag_months_install_6": 7,
+     "cash_lag_months_install_12": 13
+    }
+   ]
+  }
+ ],
+ "measure_scenario": {
+  "10": {
+   "n0": 1,
+   "paid_measures": [
+    "mf_wall_cavity",
+    "mf_window"
+   ],
+   "delta": {
+    "floor": "17200",
+    "planning": "17200",
+    "upside": "17200"
+   },
+   "totals": {
+    "ameep_comprehensive": {
+     "floor": "26000",
+     "planning": "26000",
+     "upside": "26000"
+    },
+    "ameep_non_comprehensive": {
+     "floor": "8800",
+     "planning": "8800",
+     "upside": "8800"
+    },
+    "mfeep_below_line": {
+     "floor": "8800",
+     "planning": "8800",
+     "upside": "8800"
+    }
+   },
+   "certified": true,
+   "mismatches": []
+  },
+  "20": {
+   "n0": 3,
+   "paid_measures": [
+    "mf_wall_cavity",
+    "mf_window"
+   ],
+   "delta": {
+    "floor": "34400",
+    "planning": "34400",
+    "upside": "34400"
+   },
+   "totals": {
+    "ameep_comprehensive": {
+     "floor": "52000",
+     "planning": "52000",
+     "upside": "52000"
+    },
+    "ameep_non_comprehensive": {
+     "floor": "17600",
+     "planning": "17600",
+     "upside": "17600"
+    },
+    "mfeep_below_line": {
+     "floor": "17600",
+     "planning": "17600",
+     "upside": "17600"
+    }
+   },
+   "certified": true,
+   "mismatches": []
+  },
+  "40": {
+   "n0": 7,
+   "paid_measures": [
+    "mf_wall_cavity",
+    "mf_window"
+   ],
+   "delta": {
+    "floor": "52800",
+    "planning": "52800",
+    "upside": "52800"
+   },
+   "totals": {
+    "ameep_comprehensive": {
+     "floor": "88000",
+     "planning": "88000",
+     "upside": "88000"
+    },
+    "ameep_non_comprehensive": {
+     "floor": "35200",
+     "planning": "35200",
+     "upside": "35200"
+    },
+    "mfeep_below_line": {
+     "floor": "35200",
+     "planning": "35200",
+     "upside": "35200"
+    }
+   },
+   "certified": true,
+   "mismatches": []
+  },
+  "75": {
+   "n0": 13,
+   "paid_measures": [
+    "mf_wall_cavity",
+    "mf_window"
+   ],
+   "delta": {
+    "floor": "99000",
+    "planning": "99000",
+    "upside": "99000"
+   },
+   "totals": {
+    "ameep_comprehensive": {
+     "floor": "165000",
+     "planning": "165000",
+     "upside": "165000"
+    },
+    "ameep_non_comprehensive": {
+     "floor": "66000",
+     "planning": "66000",
+     "upside": "66000"
+    },
+    "mfeep_below_line": {
+     "floor": "66000",
+     "planning": "66000",
+     "upside": "66000"
+    }
+   },
+   "certified": true,
+   "mismatches": []
+  },
+  "150": {
+   "n0": 27,
+   "paid_measures": [
+    "mf_wall_cavity",
+    "mf_window"
+   ],
+   "delta": {
+    "floor": "198000",
+    "planning": "198000",
+    "upside": "198000"
+   },
+   "totals": {
+    "ameep_comprehensive": {
+     "floor": "330000",
+     "planning": "330000",
+     "upside": "330000"
+    },
+    "ameep_non_comprehensive": {
+     "floor": "132000",
+     "planning": "132000",
+     "upside": "132000"
+    },
+    "mfeep_below_line": {
+     "floor": "132000",
+     "planning": "132000",
+     "upside": "132000"
+    }
+   },
+   "certified": true,
+   "mismatches": []
+  },
+  "300": {
+   "n0": 54,
+   "paid_measures": [
+    "mf_wall_cavity",
+    "mf_window"
+   ],
+   "delta": {
+    "floor": "396000",
+    "planning": "396000",
+    "upside": "396000"
+   },
+   "totals": {
+    "ameep_comprehensive": {
+     "floor": "660000",
+     "planning": "660000",
+     "upside": "660000"
+    },
+    "ameep_non_comprehensive": {
+     "floor": "264000",
+     "planning": "264000",
+     "upside": "264000"
+    },
+    "mfeep_below_line": {
+     "floor": "264000",
+     "planning": "264000",
+     "upside": "264000"
+    }
+   },
+   "certified": true,
+   "mismatches": []
+  }
+ },
+ "failures": [],
+ "scenario_inputs": {
+  "mean_gap_cents": [
+   5000,
+   15000,
+   30000
+  ],
+  "tenancy_years": 6,
+  "install_months": [
+   6,
+   12
+  ],
+  "mmbtu_per_du_per_paid_measure": "2",
+  "roll": "scenario_roll(): deterministic, n0 qualifying units with $25-$100 headroom, gaps 0.1x-1.9x mean"
+ },
+ "seconds": 7.5
+}

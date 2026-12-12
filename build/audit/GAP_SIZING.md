@@ -139,6 +139,15 @@ than the building-based $9-22M because accounts outnumber buildings. Tenant acco
 so the selection haircut matters more here; read $14-21M as the central range. Against the plan's headroom ($12M in
 2026, rising to ~$46M), the EE pool stays undersubscribed: the conclusion holds.
 
+**Small Biz overlap in the denominator (not yet subtracted).** The March 10, 2026 Updated Non-LMI Implementation Plan
+(Case 25-M-0248, p17 fn 15): "Customers with a demand between 100-300 kW may also qualify for the Small Biz Program,
+allowing customers to participate in either program depending on the nature of the project and needs of the customer."
+So some of the ~7.8k accounts over 100 kW that never show up as C&I participants did a project through Small Biz, and
+they aren't C&I non-participants with unclaimed money. The fix is to subtract Small Biz participation in the 100-300 kW
+band (plan §3.9, Tables 23-26 for its budget; the CED scorecard for participants). A hard >300 kW floor is the wrong fix:
+the footnote says the choice is per project, so C&I serves 100-300 kW accounts too, and dropping them would undercount
+the pool. Until that count is in hand, read the $14-21M central range as an upper side.
+
 Side datum, NWS Q3 2026 (Jamaica network, with adders): 3 C&I projects vs 2,201 small businesses and 62
 multifamily buildings, the same stall as the citywide 6 C&I participants through Q3 2026. That nudges the reading
 toward a real 2026 C&I slowdown rather than Q4 bunching; one area, so not settled.

@@ -1,0 +1,2189 @@
+{
+ "bas-calculator-v27": [
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Inputs & Savings!C71",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=C67*Assumptions!$D$90/1000000+'Inputs & Savings'!C69",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L1 REF",
+   "cell": "VFD Calc!Y39",
+   "label": "",
+   "detail": "formula references a deleted range",
+   "formula": "{=IFERROR(IF('VFD Inputs'!#REF!=\"Yes\",$U39*'Inputs & Savings'!F$32/SUMPRODUCT(('VFD Inputs'!$I33:$M33=\"Yes\")*('Inputs & Savings'!$C$32:$G$32)),0),0)}",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L1 REF",
+   "cell": "VFD Calc!AI39",
+   "label": "",
+   "detail": "formula references a deleted range",
+   "formula": "{=IFERROR(IF('VFD Inputs'!#REF!=\"Yes\",$AE39*'Inputs & Savings'!F$32/SUMPRODUCT(('VFD Inputs'!$I33:$M33=\"Yes\")*('Inputs & Savings'!$C$32:$G$32)),0),0)}",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "EUI Benchmarks!F29",
+   "label": " / ",
+   "detail": "formula column F28/F30 has a constant {'frac': '341/10', 'approx': 34.1} between two copies",
+   "formula": "=E28*'Project Savings'!$D$8",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Eqp SOO!F86",
+   "label": "",
+   "detail": "formula column F85/F87 has a blank between two copies",
+   "formula": "=E85+Assumptions!$D$104",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Eqp SOO!J19",
+   "label": "",
+   "detail": "formula column J18/J20 has a constant 'cc3' between two copies",
+   "formula": "=E18",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Tables!C14",
+   "label": "",
+   "detail": "formula column C13/C15 has a constant '-' between two copies",
+   "formula": "=B13",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Saving Studies!L8",
+   "label": "",
+   "detail": "formula column L7/L9 has a blank between two copies",
+   "formula": "=J7-K7",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Saving Studies!Q9",
+   "label": "",
+   "detail": "formula column Q8/Q10 has a blank between two copies",
+   "formula": "=O8-P8",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "CHW Reset!A21",
+   "label": "",
+   "detail": "formula column A20/A22 has a blank between two copies",
+   "formula": "='DAT Reset'!A41",
+   "n": 1
+  },
+  {
+   "workbook": "bas-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "CW Reset!A27",
+   "label": "",
+   "detail": "formula column A26/A28 has a blank between two copies",
+   "formula": "='DAT Reset'!A41",
+   "n": 1
+  }
+ ],
+ "building-envelope-calculator-v27": [
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Inputs!D69",
+   "label": "BCL Building Cooling Load  (Btu/hr) \n[Eligible Loads Only] / Manual N or ACCA 183 calculations",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "='Envelope Calcs'!$C$4-'Measure Inputs'!BB39",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Inputs!D70",
+   "label": "BHL Building Heating Load (Btu/hr) \n[Eligible Loads Only] / Manual N or ACCA 183 calculations",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "='Envelope Calcs'!C5-'Measure Inputs'!BA39",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AK3",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=IF(OR(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",T_ECM[[#This Row],[Measure Name*]]=\"Window Replacement\",T_ECM[[#This Row],[Measure Name*]]=\"Opaque Shell: Wall\",T_ECM[[#This Row],[Measure Name*]]=\"Window Inserts\"),Inputs!$D$22^(-0.3),0)",
+   "n": 36,
+   "last": "Measure Inputs!AK38"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP3",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!BU3",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IF(OR(T_ECM[[#This Row],[Measure Name*]]=\"Opaque Shell: Wall\",T_ECM[[#This Row],[Measure Name*]]=\"Opaque Shell: Ceiling/Floor\"),(((1/T_ECM[[#This Row],[Effective Baseline R- Value]])-(1/T_ECM[[#This Row],[Effective Proposed R- Value]]))*T_ECM[[#This Row],[Total Sqft  of Scope of Work]]*(1-T_ECM[[#T",
+   "n": 36,
+   "last": "Measure Inputs!BU38"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!BX3",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IF(OR(A3=\"Opaque Shell: Wall\",A3=\"Opaque Shell: Ceiling/Floor\"),((1/T_ECM[[#This Row],[Effective Baseline R- Value]])-(1/T_ECM[[#This Row],[Effective Proposed R- Value]]))*(T_ECM[[#This Row],[Total Sqft  of Scope of Work]]*(1-IF(A3=\"Opaque Shell: Wall\",0.25,IF(A3=\"Opaque Shell: Ceiling/Floor\",0.07,",
+   "n": 7,
+   "last": "Measure Inputs!BX9"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP4",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP5",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP6",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP7",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP8",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP9",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP10",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!BX10",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IF(OR(A10=\"Opaque Shell: Wall\",A10=\"Opaque Shell: Ceiling/Floor\"),((1/T_ECM[[#This Row],[Effective Baseline R- Value]])-(1/T_ECM[[#This Row],[Effective Proposed R- Value]]))*(T_ECM[[#This Row],[Total Sqft  of Scope of Work]]*(1-IF(A10=\"Opaque Shell: Wall\",0.25,IF(A10=\"Opaque Shell: Ceiling/Floor\",0",
+   "n": 29,
+   "last": "Measure Inputs!BX38"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP11",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP12",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP13",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP14",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP15",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP16",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP17",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP18",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP19",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP20",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP21",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP22",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP23",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP24",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP25",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP26",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP27",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP28",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP29",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP30",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP31",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP32",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP33",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP34",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP35",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP36",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP37",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Measure Inputs!AP38",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.35'] inside a v27 formula",
+   "formula": "=IF(AND(T_ECM[[#This Row],[Measure Name*]]=\"Air Sealing\",_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)=0), 0.35, MIN(0.35,_xlfn.IFNA(T_ECM[[#This Row],[Baseline Air Leakage Rate \n(in CFM75/SQFT)]],0)))",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!P3",
+   "label": "",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(Inputs!D24=\"Bundle Set\",C4,0)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!T3",
+   "label": "",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=P3*1.1",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!C4",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "{=_xlfn.IFS(\n    NOT(ISBLANK(Inputs!D40)), Inputs!D40,\n    Inputs!D$14=\"Existing Building - Retrofit\", H15*Inputs!D$17*Inputs!D$21,\n    TRUE, VLOOKUP(Inputs!D$10,'DOE prototypical models'!$A$5:$N$17,13,FALSE)*Inputs!D$17\n)}",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!E4",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(Inputs!D23=\"4A\",IF(D4>0,(1-D4)*C4,IF(OR(Inputs!D68=\"Data per Manual N or ACCA 183 load calculations\",Inputs!D68=\"Calculated\"),Inputs!D69,\"Please provide Proposed Envelope Upgrade\")),C4)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!F4",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=+C4-E4",
+   "n": 2,
+   "last": "Envelope Calcs!F5"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!P4",
+   "label": "",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(Inputs!D24=\"Bundle Set\",E4,0)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!C5",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "{=_xlfn.IFS(\n    NOT(ISBLANK(Inputs!D41)), Inputs!D41,\n    Inputs!D$14=\"Existing Building - Retrofit\", H16*Inputs!D$17*Inputs!D$21,\n    TRUE, VLOOKUP(Inputs!D$10,'DOE prototypical models'!$A$5:$N$17,14,FALSE)*Inputs!D$17\n)}",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!E5",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(Inputs!D23=\"4A\",IF(D5>0,(1-D5)*C5,IF(OR(Inputs!D68=\"Data per Manual N or ACCA 183 load calculations\",Inputs!D68=\"Calculated\"),Inputs!D70,\"Please provide Proposed Envelope Upgrade\")),C5)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!F6",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=SUM(F4:F5)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!C15",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=P3",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!P15",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(Inputs!D24=\"Bundle Set\",C5,0)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!C16",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=P15",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!P16",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(Inputs!D24=\"Bundle Set\",E5,0)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Envelope Calcs!Z109",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=X109*($E$4)",
+   "n": 2,
+   "last": "Envelope Calcs!Z110"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Weather Data!EB79",
+   "label": " / ",
+   "detail": "formula column EB78/EB80 has a constant {'frac': '3/40', 'approx': 0.075} between two copies",
+   "formula": "=$EB$79+($EB$60-$EB$79)*(CI78-$CI$79)/($CI$60-$CI$79)",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Debug Mode!B36",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "='Envelope Calcs'!C4",
+   "n": 2,
+   "last": "Debug Mode!B37"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Debug Mode!C36",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "='Envelope Calcs'!P3",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Debug Mode!D36",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=B36-C36",
+   "n": 2,
+   "last": "Debug Mode!D37"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Debug Mode!E36",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached '\u2705 Match'",
+   "formula": "=IF(ABS(D36)<1,\"\u2705 Match\",\"\u26a0\ufe0f Diff\")",
+   "n": 2,
+   "last": "Debug Mode!E37"
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Debug Mode!C37",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "='Envelope Calcs'!C5",
+   "n": 1
+  },
+  {
+   "workbook": "building-envelope-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Peak_Consump_LF!A9",
+   "label": "",
+   "detail": "formula column A8/A10 has a constant 'Condominium' between two copies",
+   "formula": "=A7",
+   "n": 24,
+   "last": "Peak_Consump_LF!A101"
+  }
+ ],
+ "chiller-calculator-v27": [
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Chiller_Inputs!C48",
+   "label": "",
+   "detail": "formula in v26, constant '`' in v27",
+   "formula": "=IFERROR(IF(OR($C$43=\"Eligible\",$C$43=\"Not Applicable\"),MIN($C$44*$C$6,$C$7*($C$23+$C$24),1000000),\"-\"),\"-\")",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Chiller_Inputs!D48",
+   "label": "Estimated Total Incentive / These inputs are meant for proposed chillers. The baseline is code chiller at the same capac",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(IF($C$44*$C$6>1000000,\"Program rules cap total incentive at $1,000,000\",IF($C$44*$C$6>$C$7*($C$23+$C$24),\"Incentive capped at \"&$C$7*100&\"% of project cost\",\"Incentive falls under \"&$C$7*100&\"% project cost cap\")),\"\")",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Peak_Consump_LF!A9",
+   "label": "",
+   "detail": "formula column A8/A10 has a constant 'Condominium' between two copies",
+   "formula": "=A7",
+   "n": 24,
+   "last": "Peak_Consump_LF!A101"
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!I106",
+   "label": "Buliding Type #1 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(I5:I104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!J106",
+   "label": "Buliding Type #1 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(J5:J104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!K106",
+   "label": "Buliding Type #1 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(K5:K104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!L106",
+   "label": "Buliding Type #1 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(L5:L104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!M106",
+   "label": "Buliding Type #1 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(M5:M104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!N106",
+   "label": "Buliding Type #1 / HTG",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(N5:N104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!O106",
+   "label": "Buliding Type #1 / HTG,HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(O5:O104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!P106",
+   "label": "Buliding Type #1 / HTG,HW,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(P5:P104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Q106",
+   "label": "Buliding Type #1 / HTG,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Q5:Q104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!R106",
+   "label": "Buliding Type #1 / AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(R5:R104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!S106",
+   "label": "Buliding Type #1 / HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(S5:S104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!T106",
+   "label": "Buliding Type #1 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(T5:T104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!U106",
+   "label": "Buliding Type #1 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(U5:U104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!W106",
+   "label": "Buliding Type #1 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(W5:W104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!X106",
+   "label": "Buliding Type #1 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(X5:X104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Y106",
+   "label": "Buliding Type #1 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Y5:Y104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Z106",
+   "label": "Buliding Type #1 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Z5:Z104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AA106",
+   "label": "Buliding Type #1 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AA5:AA104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AB106",
+   "label": "Buliding Type #1 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AB5:AB104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AC106",
+   "label": "Buliding Type #1 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AC5:AC104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AD106",
+   "label": "Buliding Type #1 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AD5:AD104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AE106",
+   "label": "Buliding Type #1 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AE5:AE104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AF106",
+   "label": "Buliding Type #1 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AF5:AF104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AG106",
+   "label": "Buliding Type #1 / HTG",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AG5:AG104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AH106",
+   "label": "Buliding Type #1 / HTG,HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AH5:AH104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AI106",
+   "label": "Buliding Type #1 / HTG,HW,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AI5:AI104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AJ106",
+   "label": "Buliding Type #1 / HTG,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AJ5:AJ104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AK106",
+   "label": "Buliding Type #1 / AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AK5:AK104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AL106",
+   "label": "Buliding Type #1 / HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AL5:AL104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AM106",
+   "label": "Buliding Type #1 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AM5:AM104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AN106",
+   "label": "Buliding Type #1 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AN5:AN104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!I108",
+   "label": "Buliding Type #2 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(I5:I104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!J108",
+   "label": "Buliding Type #2 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(J5:J104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!K108",
+   "label": "Buliding Type #2 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(K5:K104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!L108",
+   "label": "Buliding Type #2 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(L5:L104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!M108",
+   "label": "Buliding Type #2 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(M5:M104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!N108",
+   "label": "Buliding Type #2 / HTG",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(N5:N104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!O108",
+   "label": "Buliding Type #2 / HTG,HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(O5:O104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!P108",
+   "label": "Buliding Type #2 / HTG,HW,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(P5:P104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Q108",
+   "label": "Buliding Type #2 / HTG,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Q5:Q104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!R108",
+   "label": "Buliding Type #2 / AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(R5:R104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!S108",
+   "label": "Buliding Type #2 / HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(S5:S104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!T108",
+   "label": "Buliding Type #2 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(T5:T104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!U108",
+   "label": "Buliding Type #2 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(U5:U104,$B$5:$B$104,#REF!,$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!W108",
+   "label": "Buliding Type #2 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(W5:W104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!X108",
+   "label": "Buliding Type #2 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(X5:X104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Y108",
+   "label": "Buliding Type #2 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Y5:Y104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Z108",
+   "label": "Buliding Type #2 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Z5:Z104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AA108",
+   "label": "Buliding Type #2 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AA5:AA104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AB108",
+   "label": "Buliding Type #2 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AB5:AB104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AC108",
+   "label": "Buliding Type #2 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AC5:AC104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AD108",
+   "label": "Buliding Type #2 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AD5:AD104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AE108",
+   "label": "Buliding Type #2 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AE5:AE104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AF108",
+   "label": "Buliding Type #2 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AF5:AF104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AG108",
+   "label": "Buliding Type #2 / HTG",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AG5:AG104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AH108",
+   "label": "Buliding Type #2 / HTG,HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AH5:AH104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AI108",
+   "label": "Buliding Type #2 / HTG,HW,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AI5:AI104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AJ108",
+   "label": "Buliding Type #2 / HTG,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AJ5:AJ104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AK108",
+   "label": "Buliding Type #2 / AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AK5:AK104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AL108",
+   "label": "Buliding Type #2 / HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AL5:AL104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AM108",
+   "label": "Buliding Type #2 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AM5:AM104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AN108",
+   "label": "Buliding Type #2 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AN5:AN104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!I110",
+   "label": "Buliding Type #3 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(I5:I104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!J110",
+   "label": "Buliding Type #3 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(J5:J104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!K110",
+   "label": "Buliding Type #3 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(K5:K104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!L110",
+   "label": "Buliding Type #3 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(L5:L104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!M110",
+   "label": "Buliding Type #3 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(M5:M104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!N110",
+   "label": "Buliding Type #3 / HTG",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(N5:N104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!O110",
+   "label": "Buliding Type #3 / HTG,HW",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(O5:O104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!P110",
+   "label": "Buliding Type #3 / HTG,HW,AC",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(P5:P104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Q110",
+   "label": "Buliding Type #3 / HTG,AC",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(Q5:Q104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!R110",
+   "label": "Buliding Type #3 / AC",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(R5:R104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!S110",
+   "label": "Buliding Type #3 / HW",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(S5:S104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!T110",
+   "label": "Buliding Type #3 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(T5:T104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!U110",
+   "label": "Buliding Type #3 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "{=SUMIFS(U5:U104,$B$5:$B$104,Bldg_Type,Peak_Consump_LF!$C$5:$C$104,#REF!)}",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!W110",
+   "label": "Buliding Type #3 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(W5:W104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!X110",
+   "label": "Buliding Type #3 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(X5:X104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Y110",
+   "label": "Buliding Type #3 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Y5:Y104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!Z110",
+   "label": "Buliding Type #3 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(Z5:Z104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AA110",
+   "label": "Buliding Type #3 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AA5:AA104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AB110",
+   "label": "Buliding Type #3 / Heating",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AB5:AB104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AC110",
+   "label": "Buliding Type #3 / Hot Water",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AC5:AC104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AD110",
+   "label": "Buliding Type #3 / Air Conditioning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AD5:AD104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AE110",
+   "label": "Buliding Type #3 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AE5:AE104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AF110",
+   "label": "Buliding Type #3 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AF5:AF104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AG110",
+   "label": "Buliding Type #3 / HTG",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AG5:AG104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AH110",
+   "label": "Buliding Type #3 / HTG,HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AH5:AH104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AI110",
+   "label": "Buliding Type #3 / HTG,HW,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AI5:AI104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AJ110",
+   "label": "Buliding Type #3 / HTG,AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AJ5:AJ104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AK110",
+   "label": "Buliding Type #3 / AC",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AK5:AK104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AL110",
+   "label": "Buliding Type #3 / HW",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AL5:AL104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AM110",
+   "label": "Buliding Type #3 / Dry Cleaning",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AM5:AM104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L1 REF",
+   "cell": "Peak_Consump_LF!AN110",
+   "label": "Buliding Type #3 / Manufacturing",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIFS(AN5:AN104,$B$5:$B$104,#REF!,Peak_Consump_LF!$C$5:$C$104,#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "chiller-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Weather Data!DL79",
+   "label": " / ",
+   "detail": "formula column DL78/DL80 has a constant {'frac': '3/40', 'approx': 0.075} between two copies",
+   "formula": "=$DL$79+($DL$60-$DL$79)*(CA78-$CA$79)/($CA$60-$CA$79)",
+   "n": 1
+  }
+ ],
+ "dcv-calculator-v-27": [],
+ "display-case-refrigeration-components-tool-v-27": [
+  {
+   "workbook": "display-case-refrigeration-components-tool-v-27",
+   "check": "L2 HOLE",
+   "cell": "Refrigeration Components!AE7",
+   "label": "",
+   "detail": "formula in v26, constant '-' in v27",
+   "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\", INDEX(Table_ApplianceDatabase[Watts], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model],0))/Table_EquipmentDetails[[#This Row],[Quantity per Case]])",
+   "n": 57,
+   "last": "Refrigeration Components!AE64"
+  },
+  {
+   "workbook": "display-case-refrigeration-components-tool-v-27",
+   "check": "L2 HOLE",
+   "cell": "Refrigeration Components!AG7",
+   "label": "",
+   "detail": "formula in v26, constant '-' in v27",
+   "formula": "=INDEX(Table_ApplianceDatabase[[EcoShine ULTRA]:[EcoShine II HO (High Power)]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), MATCH(Table_EquipmentDetails[[#This Row],[Canopy Light Type]], Table_ApplianceDatabase[[#Headers],[EcoShine ULTRA]:[Eco",
+   "n": 57,
+   "last": "Refrigeration Components!AG64"
+  },
+  {
+   "workbook": "display-case-refrigeration-components-tool-v-27",
+   "check": "L7 NEW_ERR",
+   "cell": "Refrigeration Components!AH7",
+   "label": "",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=INDEX(Table_ApplianceDatabase[[EcoShine ULTRA]:[EcoShine II HO (High Power)]], MATCH(Table_EquipmentDetails[[#This Row],[Make & Model]], Table_ApplianceDatabase[Make & Model], 0), MATCH(Table_EquipmentDetails[[#This Row],[Canopy Light Type]], Table_ApplianceDatabase[[#Headers],[EcoShine ULTRA]:[Eco",
+   "n": 58,
+   "last": "Refrigeration Components!AH64"
+  },
+  {
+   "workbook": "display-case-refrigeration-components-tool-v-27",
+   "check": "L6 ROW_CAP",
+   "cell": "Refrigeration Components!CE7",
+   "label": "",
+   "detail": "absolute cap inside a formula copied down 58 rows (CE7:CE64); check the project total is capped too",
+   "formula": "=IF(Table_EquipmentDetails[[#This Row],[Make]]=\"\", \"\",IF('Project Summary'!$B$10=\"Small-Biz\",MIN(Table_EquipmentDetails[[#This Row],[Annual Energy Savings (kWh)]]*1.45, 0.7*Table_EquipmentDetails[[#This Row],[Total Project Cost ($)]]),IF('Project Summary'!$B$10=\"C&I\",MIN(Table_EquipmentDetails[[#Thi",
+   "n": 1
+  },
+  {
+   "workbook": "display-case-refrigeration-components-tool-v-27",
+   "check": "L7 NEW_ERR",
+   "cell": "Appliance Database!AF841",
+   "label": "",
+   "detail": "cached #VALUE! in v27; v26 cached ' '",
+   "formula": "=IF(Table_ApplianceDatabase[[#This Row],[Status]]=\"Current\",_xlfn.CONCAT(Table_ApplianceDatabase[[#This Row],[Manufacturer]],\" \", Table_ApplianceDatabase[[#This Row],[Model]]),Table_ApplianceDatabase[[#This Row],[Status]])",
+   "n": 28,
+   "last": "Appliance Database!AF868"
+  },
+  {
+   "workbook": "display-case-refrigeration-components-tool-v-27",
+   "check": "L8 LIST_DRIFT",
+   "cell": "Refrigeration Components!F8",
+   "label": "",
+   "detail": "list validation on Refrigeration Components!F8:F64 ends at row 415; Refrigeration Components!F7 ends at row 840 (same source column 'Appliance Database'!AJ)",
+   "formula": "'Appliance Database'!$AJ$7:$AJ$415",
+   "last": "Refrigeration Components!F8:F64",
+   "n": 1
+  }
+ ],
+ "domestic-water-booster-pump-calculator-v27": [
+  {
+   "workbook": "domestic-water-booster-pump-calculator-v27",
+   "check": "L3 DATE_EQ",
+   "cell": "Booster Pump Tool!M9",
+   "label": "",
+   "detail": "equality test against a date",
+   "formula": "=IF(C7=DATE(2027,1,1),0.45,IF(ISBLANK($C$7),0,IF(AND($C$7>=Picklists!$M$8,$C$7<=Picklists!$M$9),0.45,0.35)))",
+   "n": 1
+  },
+  {
+   "workbook": "domestic-water-booster-pump-calculator-v27",
+   "check": "L4 EXPIRED",
+   "cell": "Booster Pump Tool!M9",
+   "label": "",
+   "detail": "compares against Picklists!$M$8 = date serial 45627 (before 2027-01-01)",
+   "formula": "=IF(C7=DATE(2027,1,1),0.45,IF(ISBLANK($C$7),0,IF(AND($C$7>=Picklists!$M$8,$C$7<=Picklists!$M$9),0.45,0.35)))",
+   "n": 2,
+   "last": "Booster Pump Tool!M9"
+  }
+ ],
+ "electric-measure-tool-v27": [
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Bi-Level Lighting Control!F7",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=IF(B7=\"\",\"\",VLOOKUP(B7,'Measure&Incentive Picklist'!E$140:G$140,3,FALSE))",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L5 STALE",
+   "cell": "Evaporator Fan Control!W7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.19'] inside a v27 formula",
+   "formula": "=IF(ISTEXT(B7),MIN(0.19*S7,R7),\"\")",
+   "n": 201,
+   "last": "Evaporator Fan Control!W207"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L1 REF",
+   "cell": "Evaporator Fan Control!Y8",
+   "label": "",
+   "detail": "formula references a deleted range",
+   "formula": "=IF(OR(B8>\"\",D8>\"\",E8>0,F8>0,G8>0,H8>0,I8>0,#REF!>0,#REF!>0,#REF!>0,N8>0,O8>0,P8>0,Q8>0,X8>0),1,0)",
+   "n": 200,
+   "last": "Evaporator Fan Control!Y207"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L5 STALE",
+   "cell": "Door Gaskets!N7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.19'] inside a v27 formula",
+   "formula": "=IF(ISTEXT(B7),MIN(0.19*L7,K7),\"\")",
+   "n": 201,
+   "last": "Door Gaskets!N207"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L1 REF",
+   "cell": "EC Motors - HVAC Blower Fan!AA7",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=IFERROR(MIN($U7,$V7*INDEX(#REF!,MATCH($B7,#REF!,0))),\"\")",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L1 REF",
+   "cell": "EC Motors - HVAC Blower Fan!AA8",
+   "label": "",
+   "detail": "formula references a deleted range",
+   "formula": "=IF($B8=\"\",\"\",MIN($U8,$V8*INDEX(#REF!,MATCH($B8,#REF!,0))))",
+   "n": 200,
+   "last": "EC Motors - HVAC Blower Fan!AA207"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L5 STALE",
+   "cell": "Faucet - Low Flow Aerator!P7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=E7*((IF(H7=\"Private Lavatory\",1.2,IF(H7=\"Kitchen\",1.8,\"\"))*0.83)-(F7*0.95))*(IF(H7=\"Private Lavatory\",86,IF(H7=\"Kitchen\",93,88)))*8.33/1000000*60*0.25*N7*(1/0.8)*IF(Heating_Fuel_Type=\"Electric\",0,1)*10",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L5 STALE",
+   "cell": "Faucet - Low Flow Aerator!P8",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(E8*((IF(H8=\"Private Lavatory\",1.2,IF(H8=\"Kitchen\",1.8,\"\"))*0.83)-(F8*0.95))*(IF(H8=\"Private Lavatory\",86,IF(H8=\"Kitchen\",93,88))-60.7)*8.33/1000000*60*0.25*N8*(1/0.8)*IF(Heating_Fuel_Type=\"Electric\",0,1)*10,\"\")",
+   "n": 200,
+   "last": "Faucet - Low Flow Aerator!P207"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L5 STALE",
+   "cell": "PTAC!T11",
+   "label": "Model Number / EER Baseline",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=IF(B11=\"Packaged Terminal AC - Replacement/Nonstandard Size - All Capacities\",10.9-(0.213*(G11/1000)),IF(B11=\"Packaged Terminal AC - Standard Size - All Capacities\",14-(0.3*(G11/1000)),\"\"))",
+   "n": 201,
+   "last": "PTAC!T211"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L1 REF",
+   "cell": "PTAC!AD14",
+   "label": "HVAC Error",
+   "detail": "formula references a deleted range",
+   "formula": "=IF(OR(AND(OR(J14=AF$12,J14=AF$13,J14=AF$14,J14=AF$15,J14=AF$16,J14=AF$17,J14=AF$18,J14=AF$19,J14=AF$20,J14=AF$21,J14=AF$22,J14=AF$23,J14=AF$24,J14=AF$25,J14=AF$26,J14=AF$27,J14=AF$28,J14=AF$29,J14=AF$30,J14=AF$31,J14=AF$32,J14=AF$33,J14=AF$34,J14=AF$35,J14=AF$36,J14=AF$37,J14=AF$38,J14=AF$39,J14=AF",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L5 STALE",
+   "cell": "Strip Curtains!P7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.19'] inside a v27 formula",
+   "formula": "=IF(ISTEXT(B7),MIN(0.19*N7,M7),\"\")",
+   "n": 201,
+   "last": "Strip Curtains!P207"
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L2 HOLE",
+   "cell": "Air Sourced Heat Pump!N182",
+   "label": "",
+   "detail": "formula column N181/N183 has a blank between two copies",
+   "formula": "=VLOOKUP(M181,'HVAC Picklist'!$A$2:$C$61,3,FALSE)",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L2 HOLE",
+   "cell": "Air Sourced Heat Pump!O182",
+   "label": "",
+   "detail": "formula column O181/O183 has a blank between two copies",
+   "formula": "=VLOOKUP(M181,'HVAC Picklist'!$A$2:$D$61,4,FALSE)",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Variable Frequency Drives!E7",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 0",
+   "formula": "=VLOOKUP(B7,'Measure&Incentive Picklist'!E$158:K$161,7,FALSE)",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L2 HOLE",
+   "cell": "Water Cooled Chiller!D13",
+   "label": "",
+   "detail": "formula column D12/D14 has a blank between two copies",
+   "formula": "=VLOOKUP(C12,'Measure&Incentive Picklist'!E:J,2,FALSE)",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L2 HOLE",
+   "cell": "Measure&Incentive Picklist!N159",
+   "label": "",
+   "detail": "formula column N158/N160 has a blank between two copies",
+   "formula": "=IF(M158=0,L158*1.25,IF(M158<L158,M158*1.25,L158*1.25))",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L2 HOLE",
+   "cell": "Measure&Incentive Picklist!Q159",
+   "label": "",
+   "detail": "formula column Q158/Q160 has a blank between two copies",
+   "formula": "=IFERROR(INDEX(Table1[DLC Category],MATCH('Measure&Incentive Picklist'!O158,Table1[Legend],0)),\"\")",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L8 LIST_DRIFT",
+   "cell": "Bi-Level Lighting Control!B7",
+   "label": "",
+   "detail": "list validation on Bi-Level Lighting Control!B7 ends at row 141; Bi-Level Lighting Control!B8:B207 ends at row 149 (same source column 'Measure&Incentive Picklist'!E)",
+   "formula": "'Measure&Incentive Picklist'!$E$140:$E$141",
+   "last": "Bi-Level Lighting Control!B7",
+   "n": 1
+  },
+  {
+   "workbook": "electric-measure-tool-v27",
+   "check": "L8 LIST_DRIFT",
+   "cell": "Air Sourced Heat Pump!B7",
+   "label": "",
+   "detail": "list validation on Air Sourced Heat Pump!B7 ends at row 35; Air Sourced Heat Pump!B8:B207 ends at row 36 (same source column 'Measure&Incentive Picklist'!E)",
+   "formula": "'Measure&Incentive Picklist'!$E$32:$E$35",
+   "last": "Air Sourced Heat Pump!B7",
+   "n": 1
+  }
+ ],
+ "elevator-drive-system-upgrade-v27": [],
+ "energy-valve-savings-calculator-v27": [
+  {
+   "workbook": "energy-valve-savings-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Chilled Water Pump!K34",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=IFERROR(MIN(((CHW_Pumps[[#This Row],[Average Existing Chilled Water Pump Flow (GPM)*]]-CHW_Pumps[[#This Row],[Average Proposed Chilled Water Pump Flow (GPM)*]])/CHW_Pumps[[#This Row],[Average Existing Chilled Water Pump Flow (GPM)*]]),((CHW_Pumps[[#This Row],[Average Proposed  Chilled Water \u0394T (\u00b0F)",
+   "n": 1
+  },
+  {
+   "workbook": "energy-valve-savings-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Chiller!W6",
+   "label": "NA / Existing Annual Steam Chiller Steam Consumption (Mlbs)",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(IF(INDEX('Picklists and Lookups'!$C$5:$C$13,MATCH(Chillers[[#This Row],[Chiller Type*]],'Picklists and Lookups'!$B$5:$B$13,0))<>\"Steam\",0,Chillers[[#This Row],[Peak Load Impacted by SOW (Ton)]]*12000*Chillers[[#This Row],[Effective Operating Hours]]/Chillers[[#This Row],[Fossil Fuel Chiller",
+   "n": 30,
+   "last": "Chiller!W35"
+  },
+  {
+   "workbook": "energy-valve-savings-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Chiller!X6",
+   "label": "NA / Proposed Annual Steam Chiller Steam Consumption (Mlbs)",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(IF(INDEX('Picklists and Lookups'!$C$5:$C$13,MATCH(Chillers[[#This Row],[Chiller Type*]],'Picklists and Lookups'!$B$5:$B$13,0))<>\"Steam\",0,MAX(Chillers[[#This Row],[Peak Load Impacted by SOW (Ton)]]*12000*Chillers[[#This Row],[Effective Operating Hours]]/((1+('Chilled Water Pump'!$E$41*Assum",
+   "n": 30,
+   "last": "Chiller!X35"
+  },
+  {
+   "workbook": "energy-valve-savings-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Chiller!AA6",
+   "label": "NA / Existing Annual Gas Chiller Gas Consumption (Therms)",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(IF(INDEX('Picklists and Lookups'!$C$5:$C$13,MATCH(Chillers[[#This Row],[Chiller Type*]],'Picklists and Lookups'!$B$5:$B$13,0))<>\"Gas\",0,Chillers[[#This Row],[Peak Load Impacted by SOW (Ton)]]*12000*Chillers[[#This Row],[Effective Operating Hours]]/Chillers[[#This Row],[Fossil Fuel Chiller C",
+   "n": 30,
+   "last": "Chiller!AA35"
+  },
+  {
+   "workbook": "energy-valve-savings-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Chiller!AB6",
+   "label": "NA / Proposed Annual Gas Chiller Gas Consumption (Therms)",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(IF(INDEX('Picklists and Lookups'!$C$5:$C$13,MATCH(Chillers[[#This Row],[Chiller Type*]],'Picklists and Lookups'!$B$5:$B$13,0))<>\"Gas\",0,MAX(Chillers[[#This Row],[Peak Load Impacted by SOW (Ton)]]*12000*Chillers[[#This Row],[Effective Operating Hours]]/((1+Assumptions!$B$4*'Chilled Water Pum",
+   "n": 30,
+   "last": "Chiller!AB35"
+  }
+ ],
+ "guest-room-ems-calculator-v27": [
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!P8",
+   "label": "",
+   "detail": "formula column P7/P9 has a constant 'Electric Base Incentive Rate($/kWh)' between two copies",
+   "formula": "='2027 Incentive Rate'!B1",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!B9",
+   "label": "",
+   "detail": "formula in v26, constant 'Guest Room EMS' in v27",
+   "formula": "=\"Guest Room EMS (\"&C35&\") TRM Method\"",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!C21",
+   "label": "",
+   "detail": "formula in v26, constant 'Billing Data' in v27",
+   "formula": "=Inputs!$C$10",
+   "n": 2,
+   "last": "Results Summary!C28"
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!F21",
+   "label": "",
+   "detail": "formula in v26, constant 'Safety Factor' in v27",
+   "formula": "='WSHP Updated TRM Calcs'!C20",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!G21",
+   "label": "",
+   "detail": "formula in v26, constant 'Adjusted Saving' in v27",
+   "formula": "=IFERROR(F21/C21,\"NA\")",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!C22",
+   "label": " / ",
+   "detail": "formula in v26, constant 0 in v27",
+   "formula": "=Inputs!$C$11",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!F22",
+   "label": " / ",
+   "detail": "formula in v26, constant 1 in v27",
+   "formula": "='WSHP Updated TRM Calcs'!C23",
+   "n": 2,
+   "last": "Results Summary!F23"
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!F27",
+   "label": "",
+   "detail": "formula in v26, constant 'Safety Factor' in v27",
+   "formula": "='Non-WSHP TRM Calcs'!C19",
+   "n": 3,
+   "last": "Results Summary!F30"
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!F28",
+   "label": " / ",
+   "detail": "formula in v26, constant 1 in v27",
+   "formula": "='Non-WSHP TRM Calcs'!C18",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L7 NEW_ERR",
+   "cell": "Results Summary!G29",
+   "label": " / ",
+   "detail": "cached #N/A in v27; v26 cached 'NA'",
+   "formula": "=D29*F29",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L2 HOLE",
+   "cell": "Results Summary!C34",
+   "label": " / ",
+   "detail": "formula in v26, constant 0 in v27",
+   "formula": "=IF(Inputs!C13=\"Air Source Heat Pump\",\"Air Source Heat Pump\",IF(Inputs!C13=\"Water Source Heat Pump\",\"Water Source Heat Pump\",\"Non-Heat Pump System\"))",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Fossil Fuel Chiller Calcs!C19",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(C1*C2*C7*C12/C8/100000,0)",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Fossil Fuel Chiller Calcs!C20",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(C1*C3*C7*C12/C8/C11/1000000/1.2,0)",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Fossil Fuel Chiller Calcs!C22",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(C1*C5*C9/C10*C12/100000,0)",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Fossil Fuel Chiller Calcs!C23",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(C1*C6*C9*C12/C11/1000000/1.2,0)",
+   "n": 1
+  },
+  {
+   "workbook": "guest-room-ems-calculator-v27",
+   "check": "L5 STALE",
+   "cell": "Non-WSHP & Non-FF Chiller Calcs!C22",
+   "label": "",
+   "detail": "v26 rate/cap literal(s) ['1000000'] inside a v27 formula",
+   "formula": "=IFERROR(C1*C5/(1.2*1000000*C14)*C7*C10,0)",
+   "n": 1
+  }
+ ],
+ "hrchpc-calculator-v2point6": [
+  {
+   "workbook": "hrchpc-calculator-v2point6",
+   "check": "L4 EXPIRED",
+   "cell": "Picklists & Lookups!C83",
+   "label": " / ",
+   "detail": "compares against Project Info!$C$72 = date serial 45808 (before 2027-01-01)",
+   "formula": "=IF(AND('Project Info'!$B$9=\"Con Edison\",'Project Info'!$B$10=TIncentiveConEd[[#Headers],[Small Biz]],'Project Info'!$B$23=TIncentiveConEd[[#This Row],[Scope of Work]]),IF('Project Info'!$B$7<='Project Info'!$C$72,MIN(D73*'Results Summary'!$F$4,'Results Summary'!$E$4*$D$78,$D$79),MIN(C73*'Results Su",
+   "n": 5,
+   "last": "Picklists & Lookups!C87"
+  },
+  {
+   "workbook": "hrchpc-calculator-v2point6",
+   "check": "L4 EXPIRED",
+   "cell": "Picklists & Lookups!D83",
+   "label": " / ",
+   "detail": "compares against Project Info!$B$72 = date serial 45808 (before 2027-01-01)",
+   "formula": "=IF(AND('Project Info'!$B$9=\"Con Edison\",'Project Info'!$B$10=TIncentiveConEd[[#Headers],[Commercial and Industrial]],'Project Info'!$B$23=TIncentiveConEd[[#This Row],[Scope of Work]]),IF('Project Info'!$B$7<='Project Info'!$B$72,MIN(F73*'Results Summary'!$F$4,'Results Summary'!$E$4*$F$78,$F$79),MIN",
+   "n": 5,
+   "last": "Picklists & Lookups!D87"
+  },
+  {
+   "workbook": "hrchpc-calculator-v2point6",
+   "check": "L2 HOLE",
+   "cell": "Weather Data!DL79",
+   "label": " / ",
+   "detail": "formula column DL78/DL80 has a constant {'frac': '3/40', 'approx': 0.075} between two copies",
+   "formula": "=$DL$79+($DL$60-$DL$79)*(CA78-$CA$79)/($CA$60-$CA$79)",
+   "n": 1
+  }
+ ],
+ "pipe-components-insulation-calc-v27": [
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L2 HOLE",
+   "cell": "Instructions!B19",
+   "label": "",
+   "detail": "formula column B18/B20 has a constant 'Company Surveying' between two copies",
+   "formula": "='Project Summary'!B9",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F49",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUM('Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F50",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIF('Prescriptive Pipe Insulation'!$AL$8:$AL$1007,\"Domestic Hot Water1\",'Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F51",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIF('Prescriptive Pipe Insulation'!$AL$8:$AL$1007,\"Domestic Hot Water2\",'Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F52",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIF('Prescriptive Pipe Insulation'!$AL$8:$AL$1007,\"Hot Water Heating1\",'Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F53",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIF('Prescriptive Pipe Insulation'!$AL$8:$AL$1007,\"Hot Water Heating2\",'Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F54",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIF('Prescriptive Pipe Insulation'!$AL$8:$AL$1007,\"Steam Heating1\",'Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Project Summary!F55",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=SUMIF('Prescriptive Pipe Insulation'!$AL$8:$AL$1007,\"Steam Heating2\",'Prescriptive Pipe Insulation'!#REF!)",
+   "n": 1
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Boiler!AC11",
+   "label": "% of Time Boiler Runs on Secondary Fuel",
+   "detail": "formula references a deleted range",
+   "formula": "=IF(#REF!=\"\",\"\",1-#REF!)",
+   "n": 2,
+   "last": "Boiler!AC12"
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L1 REF",
+   "cell": "Prescriptive Pipe Insulation!AV7",
+   "label": " / ",
+   "detail": "formula references a deleted range",
+   "formula": "=IFERROR(INDEX(#REF!,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - Temperature of Pipe]],#REF!,0),MATCH(TEXT($K7,\"#.00\"),#REF!,0)),\"\")",
+   "n": 1001,
+   "last": "Prescriptive Pipe Insulation!AV1007"
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L5 STALE",
+   "cell": "Custom Pipe Insulation!BP7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=0.3+((0.62*(BN7^(1/2))*(BI7^(1/3)))/((1+(0.4/(BI7))^(2/3))^(1/4)))*((1+(BN7/282000)^(5/8))^(4/5))",
+   "n": 1001,
+   "last": "Custom Pipe Insulation!BP1007"
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L5 STALE",
+   "cell": "Custom Pipe Insulation!CY7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=0.3+((0.62*(CW7^(1/2))*(CR7^(1/3)))/((1+(0.4/(CR7))^(2/3))^(1/4)))*((1+(CW7/282000)^(5/8))^(4/5))",
+   "n": 1001,
+   "last": "Custom Pipe Insulation!CY1007"
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L5 STALE",
+   "cell": "Custom Pipe Insulation!EI7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=0.3+((0.62*(EG7^(1/2))*(EB7^(1/3)))/((1+(0.4/(EB7))^(2/3))^(1/4)))*((1+(EG7/282000)^(5/8))^(4/5))",
+   "n": 1001,
+   "last": "Custom Pipe Insulation!EI1007"
+  },
+  {
+   "workbook": "pipe-components-insulation-calc-v27",
+   "check": "L5 STALE",
+   "cell": "Custom Pipe Insulation!FR7",
+   "label": " / ",
+   "detail": "v26 rate/cap literal(s) ['0.3'] inside a v27 formula",
+   "formula": "=0.3+((0.62*(FP7^(1/2))*(FK7^(1/3)))/((1+(0.4/(FK7))^(2/3))^(1/4)))*((1+(FP7/282000)^(5/8))^(4/5))",
+   "n": 1001,
+   "last": "Custom Pipe Insulation!FR1007"
+  }
+ ]
+}

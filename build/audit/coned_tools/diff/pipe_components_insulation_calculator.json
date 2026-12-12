@@ -1,0 +1,8951 @@
+{
+ "calc": "Pipe & Components Insulation Calculator",
+ "old": {
+  "file": "pipe-insulation.xlsx",
+  "sha256": "44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4"
+ },
+ "new": {
+  "file": "pipe-components-insulation-calc-v27.xlsx",
+  "sha256": "d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO7"
+   ],
+   "n_cells": 1,
+   "first": "AO7",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AQ7",
+    "AQ8",
+    "AQ9",
+    "AQ10",
+    "AQ11",
+    "AQ12",
+    "...",
+    "AQ205",
+    "AQ206",
+    "AQ207"
+   ],
+   "n_cells": 201,
+   "first": "AQ7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$G$13:$G$24,MATCH(AP7,'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$G$13:$G$25,MATCH(AP7,'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": 5
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Coding - Base $ per Unit"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Coding - Base $ per Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AR7",
+    "AR8",
+    "AR9",
+    "AR10",
+    "AR11",
+    "AR12",
+    "...",
+    "AR205",
+    "AR206",
+    "AR207"
+   ],
+   "n_cells": 201,
+   "first": "AR7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$H$13:$H$24,MATCH(AP7,'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$H$13:$H$25,MATCH(AP7,'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": 0
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Coding - Bonus $ per Unit"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Coding - Bonus $ per Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AS7",
+    "AS8",
+    "AS9",
+    "AS10",
+    "AS11",
+    "AS12",
+    "...",
+    "AS205",
+    "AS206",
+    "AS207"
+   ],
+   "n_cells": 201,
+   "first": "AS7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$I$13:$I$24,MATCH(AP7,'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$I$13:$I$25,MATCH(AP7,'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": "Per Therm"
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Incentive Unit"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Incentive Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO8"
+   ],
+   "n_cells": 1,
+   "first": "AO8",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO9"
+   ],
+   "n_cells": 1,
+   "first": "AO9",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO10"
+   ],
+   "n_cells": 1,
+   "first": "AO10",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO11"
+   ],
+   "n_cells": 1,
+   "first": "AO11",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO12"
+   ],
+   "n_cells": 1,
+   "first": "AO12",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO13"
+   ],
+   "n_cells": 1,
+   "first": "AO13",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO14"
+   ],
+   "n_cells": 1,
+   "first": "AO14",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO15"
+   ],
+   "n_cells": 1,
+   "first": "AO15",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO16"
+   ],
+   "n_cells": 1,
+   "first": "AO16",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO17"
+   ],
+   "n_cells": 1,
+   "first": "AO17",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO18"
+   ],
+   "n_cells": 1,
+   "first": "AO18",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO19"
+   ],
+   "n_cells": 1,
+   "first": "AO19",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO20"
+   ],
+   "n_cells": 1,
+   "first": "AO20",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO21"
+   ],
+   "n_cells": 1,
+   "first": "AO21",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO22"
+   ],
+   "n_cells": 1,
+   "first": "AO22",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO23"
+   ],
+   "n_cells": 1,
+   "first": "AO23",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO24"
+   ],
+   "n_cells": 1,
+   "first": "AO24",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO25"
+   ],
+   "n_cells": 1,
+   "first": "AO25",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO26"
+   ],
+   "n_cells": 1,
+   "first": "AO26",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO27"
+   ],
+   "n_cells": 1,
+   "first": "AO27",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO28"
+   ],
+   "n_cells": 1,
+   "first": "AO28",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO29"
+   ],
+   "n_cells": 1,
+   "first": "AO29",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO30"
+   ],
+   "n_cells": 1,
+   "first": "AO30",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO31"
+   ],
+   "n_cells": 1,
+   "first": "AO31",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO32"
+   ],
+   "n_cells": 1,
+   "first": "AO32",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO33"
+   ],
+   "n_cells": 1,
+   "first": "AO33",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO34"
+   ],
+   "n_cells": 1,
+   "first": "AO34",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO35"
+   ],
+   "n_cells": 1,
+   "first": "AO35",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO36"
+   ],
+   "n_cells": 1,
+   "first": "AO36",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO37"
+   ],
+   "n_cells": 1,
+   "first": "AO37",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO38"
+   ],
+   "n_cells": 1,
+   "first": "AO38",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO39"
+   ],
+   "n_cells": 1,
+   "first": "AO39",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO40"
+   ],
+   "n_cells": 1,
+   "first": "AO40",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO41"
+   ],
+   "n_cells": 1,
+   "first": "AO41",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO42"
+   ],
+   "n_cells": 1,
+   "first": "AO42",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO43"
+   ],
+   "n_cells": 1,
+   "first": "AO43",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO44"
+   ],
+   "n_cells": 1,
+   "first": "AO44",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO45"
+   ],
+   "n_cells": 1,
+   "first": "AO45",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    null,
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "K27"
+   ],
+   "n_cells": 1,
+   "first": "K27",
+   "old": null,
+   "new": {
+    "value": "Updated tool based on C&I 2027 Incentive changes: Added new 2027 C&I incentive rates to Incentive Structure tab - changed highlighted in yellow. No update needed to column AK of Prescriptive Pipe Insulation tab because Prescriptive tab does not allow input over 8\" pipe diameter & will never need the other C&I rates. Added logic to colmun AI in Custom Pipe Insulation tab to pull C&I rate based on pipe diameter & use custom rate for above 16\" - custom rate used for MF and SMB regardless of pipe diameter - Updated logic in column AO of Component Insulation tab to reference new custom rate.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "Updated Component Insulation tab to add \"eligible for bonus\" column (AV) and update bonus incentive. Previously the bonu"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "L27"
+   ],
+   "n_cells": 1,
+   "first": "L27",
+   "old": null,
+   "new": {
+    "value": "2027 C&I QA/QC: verified source rates of $12/linear ft for pipe diameters <=16 in. and $5/therm for diameters >16 in.; verified custom-tab diameter routing and component custom rate. Added the approved $2.5M C&I absolute project cap to the Project Summary total incentive formula and updated 2027 labeling.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Updated tool based on C&I 2027 Incentive changes: Added new 2027 C&I incentive rates to Incentive Structure tab - change",
+    "Confirmed that base incentive & bonus incentive now calculate line-by-line across prescriptive, custom, and component in"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Custom Pipe Insulation",
+   "sheet_new": "Custom Pipe Insulation",
+   "cells": [
+    "AI7",
+    "AI8",
+    "AI9",
+    "AI10",
+    "AI11",
+    "AI12",
+    "...",
+    "AI1005",
+    "AI1006",
+    "AI1007"
+   ],
+   "n_cells": 1001,
+   "first": "AI7",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(TableCustomPipeInsulation[[#This Row],[Incentive Code]]=\"CI\",IF(K7<=2,1,IF(K7<=8,2,IF(K7<=16,3,4))),3)",
+    "cached": 3
+   },
+   "labels_old": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Coding - Pipe incentive"
+   ],
+   "labels_new": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Coding - Pipe incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Custom Pipe Insulation",
+   "sheet_new": "Custom Pipe Insulation",
+   "cells": [
+    "AK7",
+    "AK8",
+    "AK9",
+    "AK10",
+    "AK11",
+    "AK12",
+    "...",
+    "AK1005",
+    "AK1006",
+    "AK1007"
+   ],
+   "n_cells": 1001,
+   "first": "AK7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$G$13:$G$24,MATCH(AJ7,'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$G$13:$G$25,MATCH(AJ7,'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": 12
+   },
+   "labels_old": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Coding - Base $ per Unit"
+   ],
+   "labels_new": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Coding - Base $ per Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Custom Pipe Insulation",
+   "sheet_new": "Custom Pipe Insulation",
+   "cells": [
+    "AL7",
+    "AL8",
+    "AL9",
+    "AL10",
+    "AL11",
+    "AL12",
+    "...",
+    "AL1005",
+    "AL1006",
+    "AL1007"
+   ],
+   "n_cells": 1001,
+   "first": "AL7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$H$13:$H$24,MATCH(AJ7,'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$H$13:$H$25,MATCH(AJ7,'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": 0
+   },
+   "labels_old": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Coding - Bonus $ per Unit"
+   ],
+   "labels_new": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Coding - Bonus $ per Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Custom Pipe Insulation",
+   "sheet_new": "Custom Pipe Insulation",
+   "cells": [
+    "AM7",
+    "AM8",
+    "AM9",
+    "AM10",
+    "AM11",
+    "AM12",
+    "...",
+    "AM1005",
+    "AM1006",
+    "AM1007"
+   ],
+   "n_cells": 1001,
+   "first": "AM7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$I$13:$I$24,MATCH(AJ7,'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$I$13:$I$25,MATCH(AJ7,'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": "Per Linear Foot"
+   },
+   "labels_old": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Incentive Unit"
+   ],
+   "labels_new": [
+    "850F Mineral Fiber PIPE, Type I, C547-11",
+    "Incentive Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E2"
+   ],
+   "n_cells": 1,
+   "first": "E2",
+   "old": {
+    "value": "Capping % With 2026 Bonus",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Capping % with Bonus",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Capping % without 2026 Bonus",
+    null
+   ],
+   "labels_new": [
+    "Capping % without Bonus",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "F2"
+   ],
+   "n_cells": 1,
+   "first": "F2",
+   "old": null,
+   "new": {
+    "value": "Absolute Project Cap",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Capping % with Bonus",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "F3"
+   ],
+   "n_cells": 1,
+   "first": "F3",
+   "old": null,
+   "new": {
+    "value": 2500000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "CI",
+    "Absolute Project Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "H12"
+   ],
+   "n_cells": 1,
+   "first": "H12",
+   "old": {
+    "value": "2026 Bonus",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Bonus Incentive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "2026 Base",
+    null
+   ],
+   "labels_new": [
+    "Base Incentive",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G13"
+   ],
+   "n_cells": 1,
+   "first": "G13",
+   "old": {
+    "value": 7,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 12,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Prescriptive Pipe Diameter <= 2\"",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter <= 2\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "H13"
+   ],
+   "n_cells": 1,
+   "first": "H13",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Prescriptive Pipe Diameter <= 2\"",
+    "2026 Bonus"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter <= 2\"",
+    "Bonus Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G14"
+   ],
+   "n_cells": 1,
+   "first": "G14",
+   "old": {
+    "value": 10,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 12,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Prescriptive Pipe Diameter >2\" & <=8\"",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter >2\" & <=8\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "H14"
+   ],
+   "n_cells": 1,
+   "first": "H14",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Prescriptive Pipe Diameter >2\" & <=8\"",
+    "2026 Bonus"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter >2\" & <=8\"",
+    "Bonus Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G15"
+   ],
+   "n_cells": 1,
+   "first": "G15",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 12,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "CI3",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter >8\" & <=16\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "H15"
+   ],
+   "n_cells": 1,
+   "first": "H15",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "CI3",
+    "2026 Bonus"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter >8\" & <=16\"",
+    "Bonus Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "B16"
+   ],
+   "n_cells": 1,
+   "first": "B16",
+   "old": {
+    "value": null,
+    "formula": "=$B$4",
+    "cached": "Multi Family_Market Rate"
+   },
+   "new": {
+    "value": null,
+    "formula": "=$B$3",
+    "cached": "Commercial & Industrial"
+   },
+   "labels_old": [
+    null,
+    "Program Type"
+   ],
+   "labels_new": [
+    null,
+    "Program Type"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "C16"
+   ],
+   "n_cells": 1,
+   "first": "C16",
+   "old": {
+    "value": null,
+    "formula": "=$C$4",
+    "cached": "MF"
+   },
+   "new": {
+    "value": null,
+    "formula": "=$C$3",
+    "cached": "CI"
+   },
+   "labels_old": [
+    null,
+    "Program Code"
+   ],
+   "labels_new": [
+    null,
+    "Program Code"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E16"
+   ],
+   "n_cells": 1,
+   "first": "E16",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E17"
+   ],
+   "n_cells": 1,
+   "first": "E17",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter >= 2\"",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Pipe Diameter < 2\"",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G17"
+   ],
+   "n_cells": 1,
+   "first": "G17",
+   "old": {
+    "value": 9,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter >= 2\"",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Pipe Diameter < 2\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E18"
+   ],
+   "n_cells": 1,
+   "first": "E18",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G18"
+   ],
+   "n_cells": 1,
+   "first": "G18",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 9,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J18"
+   ],
+   "n_cells": 1,
+   "first": "J18",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Therm",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "B19"
+   ],
+   "n_cells": 1,
+   "first": "B19",
+   "old": {
+    "value": null,
+    "formula": "=$B$5",
+    "cached": "Multi Family_Affordable Housing"
+   },
+   "new": {
+    "value": null,
+    "formula": "=$B$4",
+    "cached": "Multi Family_Market Rate"
+   },
+   "labels_old": [
+    null,
+    "Program Type"
+   ],
+   "labels_new": [
+    null,
+    "Program Type"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "C19"
+   ],
+   "n_cells": 1,
+   "first": "C19",
+   "old": {
+    "value": null,
+    "formula": "=$C$5",
+    "cached": "AM"
+   },
+   "new": {
+    "value": null,
+    "formula": "=$C$4",
+    "cached": "MF"
+   },
+   "labels_old": [
+    null,
+    "Program Code"
+   ],
+   "labels_new": [
+    null,
+    "Program Code"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E19"
+   ],
+   "n_cells": 1,
+   "first": "E19",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G19"
+   ],
+   "n_cells": 1,
+   "first": "G19",
+   "old": {
+    "value": 6,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Custom",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J19"
+   ],
+   "n_cells": 1,
+   "first": "J19",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Linear Foot",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Therm",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E20"
+   ],
+   "n_cells": 1,
+   "first": "E20",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter >= 2\"",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Pipe Diameter < 2\"",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G20"
+   ],
+   "n_cells": 1,
+   "first": "G20",
+   "old": {
+    "value": 10,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 6,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter >= 2\"",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Pipe Diameter < 2\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J20"
+   ],
+   "n_cells": 1,
+   "first": "J20",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Linear Foot",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E21"
+   ],
+   "n_cells": 1,
+   "first": "E21",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G21"
+   ],
+   "n_cells": 1,
+   "first": "G21",
+   "old": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 10,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J21"
+   ],
+   "n_cells": 1,
+   "first": "J21",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Therm",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "B22"
+   ],
+   "n_cells": 1,
+   "first": "B22",
+   "old": {
+    "value": null,
+    "formula": "=$B$6",
+    "cached": "Small Business"
+   },
+   "new": {
+    "value": null,
+    "formula": "=$B$5",
+    "cached": "Multi Family_Affordable Housing"
+   },
+   "labels_old": [
+    null,
+    "Program Type"
+   ],
+   "labels_new": [
+    null,
+    "Program Type"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "C22"
+   ],
+   "n_cells": 1,
+   "first": "C22",
+   "old": {
+    "value": null,
+    "formula": "=$C$6",
+    "cached": "SMB"
+   },
+   "new": {
+    "value": null,
+    "formula": "=$C$5",
+    "cached": "AM"
+   },
+   "labels_old": [
+    null,
+    "Program Code"
+   ],
+   "labels_new": [
+    null,
+    "Program Code"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E22"
+   ],
+   "n_cells": 1,
+   "first": "E22",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G22"
+   ],
+   "n_cells": 1,
+   "first": "G22",
+   "old": {
+    "value": 5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "2026 Base"
+   ],
+   "labels_new": [
+    "Custom",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J22"
+   ],
+   "n_cells": 1,
+   "first": "J22",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Therm",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Therm",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E23"
+   ],
+   "n_cells": 1,
+   "first": "E23",
+   "old": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter >= 2\"",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Pipe Diameter < 2\"",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J23"
+   ],
+   "n_cells": 1,
+   "first": "J23",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Therm",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Therm",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E24"
+   ],
+   "n_cells": 1,
+   "first": "E24",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 2,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J24"
+   ],
+   "n_cells": 1,
+   "first": "J24",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Therm",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Therm",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "B25"
+   ],
+   "n_cells": 1,
+   "first": "B25",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=$B$6",
+    "cached": "Small Business"
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Program Type"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "C25"
+   ],
+   "n_cells": 1,
+   "first": "C25",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=$C$6",
+    "cached": "SMB"
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Program Code"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "E25"
+   ],
+   "n_cells": 1,
+   "first": "E25",
+   "old": null,
+   "new": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Custom",
+    "Incentive Category"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G25"
+   ],
+   "n_cells": 1,
+   "first": "G25",
+   "old": null,
+   "new": {
+    "value": 5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Custom",
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "H25"
+   ],
+   "n_cells": 1,
+   "first": "H25",
+   "old": null,
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Custom",
+    "Bonus Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J25"
+   ],
+   "n_cells": 1,
+   "first": "J25",
+   "old": null,
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Per Therm",
+    "Using 2026 Rate"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G29"
+   ],
+   "n_cells": 1,
+   "first": "G29",
+   "old": null,
+   "new": {
+    "value": "MF 2026:",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Base Incentive"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Prescriptive Pipe Insulation",
+   "sheet_new": "Prescriptive Pipe Insulation",
+   "cells": [
+    "AN7",
+    "AN8",
+    "AN9",
+    "AN10",
+    "AN11",
+    "AN12",
+    "...",
+    "AN1005",
+    "AN1006",
+    "AN1007"
+   ],
+   "n_cells": 1001,
+   "first": "AN7",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(INDEX('Incentive Structure'!$G$13:$G$23,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - concatenate]],'Incentive Structure'!$F$13:$F$23,0)),0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(INDEX('Incentive Structure'!$G$13:$G$24,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - concatenate]],'Incentive Structure'!$F$13:$F$24,0)),0)",
+    "cached": 12
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Coding - Base $ per Unit"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Coding - Base $ per Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Prescriptive Pipe Insulation",
+   "sheet_new": "Prescriptive Pipe Insulation",
+   "cells": [
+    "AO7",
+    "AO8",
+    "AO9",
+    "AO10",
+    "AO11",
+    "AO12",
+    "...",
+    "AO1005",
+    "AO1006",
+    "AO1007"
+   ],
+   "n_cells": 1001,
+   "first": "AO7",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(INDEX('Incentive Structure'!$H$13:$H$23,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - concatenate]],'Incentive Structure'!$F$13:$F$23,0)),0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(INDEX('Incentive Structure'!$H$13:$H$24,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - concatenate]],'Incentive Structure'!$F$13:$F$24,0)),0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Coding - Bonus $ per Unit"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Coding - Bonus $ per Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Prescriptive Pipe Insulation",
+   "sheet_new": "Prescriptive Pipe Insulation",
+   "cells": [
+    "AP7",
+    "AP8",
+    "AP9",
+    "AP10",
+    "AP11",
+    "AP12",
+    "...",
+    "AP1005",
+    "AP1006",
+    "AP1007"
+   ],
+   "n_cells": 1001,
+   "first": "AP7",
+   "old": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$I$13:$I$24,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - concatenate]],'Incentive Structure'!$F$13:$F$24,0))",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=INDEX('Incentive Structure'!$I$13:$I$25,MATCH(PrescriptivePipeInsulation[[#This Row],[Coding - concatenate]],'Incentive Structure'!$F$13:$F$25,0))",
+    "cached": "Per Linear Foot"
+   },
+   "labels_old": [
+    "Sample Comments",
+    "Incentive Unit"
+   ],
+   "labels_new": [
+    "Sample Comments",
+    "Incentive Unit"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "G12"
+   ],
+   "n_cells": 1,
+   "first": "G12",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(IF(AND(Con_Edison_Program=\"Multi Family_Affordable Housing\",C15=\"Yes\"),\"\",MIN(SUM('Prescriptive Pipe Insulation'!$G$2,'Custom Pipe Insulation'!$G$2,'Component Insulation'!$G$2),$G$11*$G$9)),\"\")",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(IF(AND(Con_Edison_Program=\"Multi Family_Affordable Housing\",C15=\"Yes\"),\"\",IF(Con_Edison_Program='Incentive Structure'!$B$3,MIN(SUM('Prescriptive Pipe Insulation'!$G$2,'Custom Pipe Insulation'!$G$2,'Component Insulation'!$G$2),$G$11*$G$9,'Incentive Structure'!$F$3),MIN(SUM('Prescriptive Pipe Insulation'!$G$2,'Custom Pipe Insulation'!$G$2,'Component Insulation'!$G$2),$G$11*$G$9))),\"\")",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total Incentive",
+    null
+   ],
+   "labels_new": [
+    "Total Incentive",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Project Summary",
+   "cells": [
+    "C18"
+   ],
+   "n_cells": 1,
+   "first": "C18",
+   "old": null,
+   "new": {
+    "value": "No",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Project Eligible for Bonus?*",
+    "Commercial & Industrial"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO46"
+   ],
+   "n_cells": 1,
+   "first": "AO46",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO47"
+   ],
+   "n_cells": 1,
+   "first": "AO47",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO48"
+   ],
+   "n_cells": 1,
+   "first": "AO48",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO49"
+   ],
+   "n_cells": 1,
+   "first": "AO49",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO50"
+   ],
+   "n_cells": 1,
+   "first": "AO50",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO51"
+   ],
+   "n_cells": 1,
+   "first": "AO51",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO52"
+   ],
+   "n_cells": 1,
+   "first": "AO52",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO53"
+   ],
+   "n_cells": 1,
+   "first": "AO53",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO54"
+   ],
+   "n_cells": 1,
+   "first": "AO54",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO55"
+   ],
+   "n_cells": 1,
+   "first": "AO55",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO56"
+   ],
+   "n_cells": 1,
+   "first": "AO56",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO57"
+   ],
+   "n_cells": 1,
+   "first": "AO57",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO58"
+   ],
+   "n_cells": 1,
+   "first": "AO58",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO59"
+   ],
+   "n_cells": 1,
+   "first": "AO59",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO60"
+   ],
+   "n_cells": 1,
+   "first": "AO60",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO61"
+   ],
+   "n_cells": 1,
+   "first": "AO61",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO62"
+   ],
+   "n_cells": 1,
+   "first": "AO62",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO63"
+   ],
+   "n_cells": 1,
+   "first": "AO63",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO64"
+   ],
+   "n_cells": 1,
+   "first": "AO64",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO65"
+   ],
+   "n_cells": 1,
+   "first": "AO65",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO66"
+   ],
+   "n_cells": 1,
+   "first": "AO66",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO67"
+   ],
+   "n_cells": 1,
+   "first": "AO67",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO68"
+   ],
+   "n_cells": 1,
+   "first": "AO68",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO69"
+   ],
+   "n_cells": 1,
+   "first": "AO69",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO70"
+   ],
+   "n_cells": 1,
+   "first": "AO70",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO71"
+   ],
+   "n_cells": 1,
+   "first": "AO71",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO72"
+   ],
+   "n_cells": 1,
+   "first": "AO72",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO73"
+   ],
+   "n_cells": 1,
+   "first": "AO73",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO74"
+   ],
+   "n_cells": 1,
+   "first": "AO74",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO75"
+   ],
+   "n_cells": 1,
+   "first": "AO75",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO76"
+   ],
+   "n_cells": 1,
+   "first": "AO76",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO77"
+   ],
+   "n_cells": 1,
+   "first": "AO77",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO78"
+   ],
+   "n_cells": 1,
+   "first": "AO78",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO79"
+   ],
+   "n_cells": 1,
+   "first": "AO79",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO80"
+   ],
+   "n_cells": 1,
+   "first": "AO80",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO81"
+   ],
+   "n_cells": 1,
+   "first": "AO81",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO82"
+   ],
+   "n_cells": 1,
+   "first": "AO82",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO83"
+   ],
+   "n_cells": 1,
+   "first": "AO83",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO84"
+   ],
+   "n_cells": 1,
+   "first": "AO84",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO85"
+   ],
+   "n_cells": 1,
+   "first": "AO85",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO86"
+   ],
+   "n_cells": 1,
+   "first": "AO86",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO87"
+   ],
+   "n_cells": 1,
+   "first": "AO87",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO88"
+   ],
+   "n_cells": 1,
+   "first": "AO88",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO89"
+   ],
+   "n_cells": 1,
+   "first": "AO89",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO90"
+   ],
+   "n_cells": 1,
+   "first": "AO90",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO91"
+   ],
+   "n_cells": 1,
+   "first": "AO91",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO92"
+   ],
+   "n_cells": 1,
+   "first": "AO92",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO93"
+   ],
+   "n_cells": 1,
+   "first": "AO93",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO94"
+   ],
+   "n_cells": 1,
+   "first": "AO94",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO95"
+   ],
+   "n_cells": 1,
+   "first": "AO95",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO96"
+   ],
+   "n_cells": 1,
+   "first": "AO96",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO97"
+   ],
+   "n_cells": 1,
+   "first": "AO97",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO98"
+   ],
+   "n_cells": 1,
+   "first": "AO98",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO99"
+   ],
+   "n_cells": 1,
+   "first": "AO99",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO100"
+   ],
+   "n_cells": 1,
+   "first": "AO100",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO101"
+   ],
+   "n_cells": 1,
+   "first": "AO101",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO102"
+   ],
+   "n_cells": 1,
+   "first": "AO102",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO103"
+   ],
+   "n_cells": 1,
+   "first": "AO103",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO104"
+   ],
+   "n_cells": 1,
+   "first": "AO104",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO105"
+   ],
+   "n_cells": 1,
+   "first": "AO105",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO106"
+   ],
+   "n_cells": 1,
+   "first": "AO106",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO107"
+   ],
+   "n_cells": 1,
+   "first": "AO107",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO108"
+   ],
+   "n_cells": 1,
+   "first": "AO108",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO109"
+   ],
+   "n_cells": 1,
+   "first": "AO109",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO110"
+   ],
+   "n_cells": 1,
+   "first": "AO110",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO111"
+   ],
+   "n_cells": 1,
+   "first": "AO111",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO112"
+   ],
+   "n_cells": 1,
+   "first": "AO112",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO113"
+   ],
+   "n_cells": 1,
+   "first": "AO113",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO114"
+   ],
+   "n_cells": 1,
+   "first": "AO114",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO115"
+   ],
+   "n_cells": 1,
+   "first": "AO115",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO116"
+   ],
+   "n_cells": 1,
+   "first": "AO116",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO117"
+   ],
+   "n_cells": 1,
+   "first": "AO117",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO118"
+   ],
+   "n_cells": 1,
+   "first": "AO118",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO119"
+   ],
+   "n_cells": 1,
+   "first": "AO119",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO120"
+   ],
+   "n_cells": 1,
+   "first": "AO120",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO121"
+   ],
+   "n_cells": 1,
+   "first": "AO121",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO122"
+   ],
+   "n_cells": 1,
+   "first": "AO122",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO123"
+   ],
+   "n_cells": 1,
+   "first": "AO123",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO124"
+   ],
+   "n_cells": 1,
+   "first": "AO124",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO125"
+   ],
+   "n_cells": 1,
+   "first": "AO125",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO126"
+   ],
+   "n_cells": 1,
+   "first": "AO126",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO127"
+   ],
+   "n_cells": 1,
+   "first": "AO127",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO128"
+   ],
+   "n_cells": 1,
+   "first": "AO128",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO129"
+   ],
+   "n_cells": 1,
+   "first": "AO129",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO130"
+   ],
+   "n_cells": 1,
+   "first": "AO130",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO131"
+   ],
+   "n_cells": 1,
+   "first": "AO131",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO132"
+   ],
+   "n_cells": 1,
+   "first": "AO132",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO133"
+   ],
+   "n_cells": 1,
+   "first": "AO133",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO134"
+   ],
+   "n_cells": 1,
+   "first": "AO134",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO135"
+   ],
+   "n_cells": 1,
+   "first": "AO135",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO136"
+   ],
+   "n_cells": 1,
+   "first": "AO136",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO137"
+   ],
+   "n_cells": 1,
+   "first": "AO137",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO138"
+   ],
+   "n_cells": 1,
+   "first": "AO138",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO139"
+   ],
+   "n_cells": 1,
+   "first": "AO139",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO140"
+   ],
+   "n_cells": 1,
+   "first": "AO140",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO141"
+   ],
+   "n_cells": 1,
+   "first": "AO141",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO142"
+   ],
+   "n_cells": 1,
+   "first": "AO142",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO143"
+   ],
+   "n_cells": 1,
+   "first": "AO143",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO144"
+   ],
+   "n_cells": 1,
+   "first": "AO144",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO145"
+   ],
+   "n_cells": 1,
+   "first": "AO145",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO146"
+   ],
+   "n_cells": 1,
+   "first": "AO146",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO147"
+   ],
+   "n_cells": 1,
+   "first": "AO147",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO148"
+   ],
+   "n_cells": 1,
+   "first": "AO148",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO149"
+   ],
+   "n_cells": 1,
+   "first": "AO149",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO150"
+   ],
+   "n_cells": 1,
+   "first": "AO150",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO151"
+   ],
+   "n_cells": 1,
+   "first": "AO151",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO152"
+   ],
+   "n_cells": 1,
+   "first": "AO152",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO153"
+   ],
+   "n_cells": 1,
+   "first": "AO153",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO154"
+   ],
+   "n_cells": 1,
+   "first": "AO154",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO155"
+   ],
+   "n_cells": 1,
+   "first": "AO155",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO156"
+   ],
+   "n_cells": 1,
+   "first": "AO156",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO157"
+   ],
+   "n_cells": 1,
+   "first": "AO157",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO158"
+   ],
+   "n_cells": 1,
+   "first": "AO158",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO159"
+   ],
+   "n_cells": 1,
+   "first": "AO159",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO160"
+   ],
+   "n_cells": 1,
+   "first": "AO160",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO161"
+   ],
+   "n_cells": 1,
+   "first": "AO161",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO162"
+   ],
+   "n_cells": 1,
+   "first": "AO162",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO163"
+   ],
+   "n_cells": 1,
+   "first": "AO163",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO164"
+   ],
+   "n_cells": 1,
+   "first": "AO164",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO165"
+   ],
+   "n_cells": 1,
+   "first": "AO165",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO166"
+   ],
+   "n_cells": 1,
+   "first": "AO166",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO167"
+   ],
+   "n_cells": 1,
+   "first": "AO167",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO168"
+   ],
+   "n_cells": 1,
+   "first": "AO168",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO169"
+   ],
+   "n_cells": 1,
+   "first": "AO169",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO170"
+   ],
+   "n_cells": 1,
+   "first": "AO170",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO171"
+   ],
+   "n_cells": 1,
+   "first": "AO171",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO172"
+   ],
+   "n_cells": 1,
+   "first": "AO172",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO173"
+   ],
+   "n_cells": 1,
+   "first": "AO173",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO174"
+   ],
+   "n_cells": 1,
+   "first": "AO174",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO175"
+   ],
+   "n_cells": 1,
+   "first": "AO175",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO176"
+   ],
+   "n_cells": 1,
+   "first": "AO176",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO177"
+   ],
+   "n_cells": 1,
+   "first": "AO177",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO178"
+   ],
+   "n_cells": 1,
+   "first": "AO178",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO179"
+   ],
+   "n_cells": 1,
+   "first": "AO179",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO180"
+   ],
+   "n_cells": 1,
+   "first": "AO180",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO181"
+   ],
+   "n_cells": 1,
+   "first": "AO181",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO182"
+   ],
+   "n_cells": 1,
+   "first": "AO182",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO183"
+   ],
+   "n_cells": 1,
+   "first": "AO183",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO184"
+   ],
+   "n_cells": 1,
+   "first": "AO184",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO185"
+   ],
+   "n_cells": 1,
+   "first": "AO185",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO186"
+   ],
+   "n_cells": 1,
+   "first": "AO186",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO187"
+   ],
+   "n_cells": 1,
+   "first": "AO187",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO188"
+   ],
+   "n_cells": 1,
+   "first": "AO188",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO189"
+   ],
+   "n_cells": 1,
+   "first": "AO189",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO190"
+   ],
+   "n_cells": 1,
+   "first": "AO190",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO191"
+   ],
+   "n_cells": 1,
+   "first": "AO191",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO192"
+   ],
+   "n_cells": 1,
+   "first": "AO192",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO193"
+   ],
+   "n_cells": 1,
+   "first": "AO193",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO194"
+   ],
+   "n_cells": 1,
+   "first": "AO194",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO195"
+   ],
+   "n_cells": 1,
+   "first": "AO195",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO196"
+   ],
+   "n_cells": 1,
+   "first": "AO196",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO197"
+   ],
+   "n_cells": 1,
+   "first": "AO197",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO198"
+   ],
+   "n_cells": 1,
+   "first": "AO198",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO199"
+   ],
+   "n_cells": 1,
+   "first": "AO199",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO200"
+   ],
+   "n_cells": 1,
+   "first": "AO200",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO201"
+   ],
+   "n_cells": 1,
+   "first": "AO201",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO202"
+   ],
+   "n_cells": 1,
+   "first": "AO202",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO203"
+   ],
+   "n_cells": 1,
+   "first": "AO203",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO204"
+   ],
+   "n_cells": 1,
+   "first": "AO204",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO205"
+   ],
+   "n_cells": 1,
+   "first": "AO205",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO206"
+   ],
+   "n_cells": 1,
+   "first": "AO206",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Component Insulation",
+   "sheet_new": "Component Insulation",
+   "cells": [
+    "AO207"
+   ],
+   "n_cells": 1,
+   "first": "AO207",
+   "old": {
+    "value": 3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 4,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "B27"
+   ],
+   "n_cells": 1,
+   "first": "B27",
+   "old": null,
+   "new": {
+    "value": "C&I, MF, SMB",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "C&I, MF, SMB"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "C27"
+   ],
+   "n_cells": 1,
+   "first": "C27",
+   "old": null,
+   "new": {
+    "value": "Erik J",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "C&I, MF, SMB",
+    "Erik J"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "D27"
+   ],
+   "n_cells": 1,
+   "first": "D27",
+   "old": null,
+   "new": {
+    "value": "Erik J",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik J",
+    "Lanzy X"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "E27"
+   ],
+   "n_cells": 1,
+   "first": "E27",
+   "old": null,
+   "new": {
+    "value": 46301,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik J",
+    "Implementation Date"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "F27"
+   ],
+   "n_cells": 1,
+   "first": "F27",
+   "old": null,
+   "new": {
+    "value": "Amma C",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Erik J",
+    "Erik J"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "G27"
+   ],
+   "n_cells": 1,
+   "first": "G27",
+   "old": null,
+   "new": {
+    "value": 46303,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "QAQC Date"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "H27"
+   ],
+   "n_cells": 1,
+   "first": "H27",
+   "old": null,
+   "new": {
+    "value": 27,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "26.1 Internal"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "I27"
+   ],
+   "n_cells": 1,
+   "first": "I27",
+   "old": null,
+   "new": {
+    "value": 46303,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "n/a"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Current Status Tracker",
+   "cells": [
+    "J27"
+   ],
+   "n_cells": 1,
+   "first": "J27",
+   "old": null,
+   "new": {
+    "value": 46309,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Amma C",
+    "n/a"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D2"
+   ],
+   "n_cells": 1,
+   "first": "D2",
+   "old": {
+    "value": "Capping % without 2026 Bonus",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Capping % without Bonus",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Program Code",
+    null
+   ],
+   "labels_new": [
+    "Program Code",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "G12"
+   ],
+   "n_cells": 1,
+   "first": "G12",
+   "old": {
+    "value": "2026 Base",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Base Incentive",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Code",
+    null
+   ],
+   "labels_new": [
+    "Code",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J13"
+   ],
+   "n_cells": 1,
+   "first": "J13",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Updated to 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Linear Foot",
+    null
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J14"
+   ],
+   "n_cells": 1,
+   "first": "J14",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Updated to 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Linear Foot",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    "Updated to 2027"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D15"
+   ],
+   "n_cells": 1,
+   "first": "D15",
+   "old": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Prescriptive Pipe Diameter >8\" & <=16\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Prescriptive Pipe Diameter >2\" & <=8\""
+   ],
+   "labels_new": [
+    null,
+    "Prescriptive Pipe Diameter >2\" & <=8\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "F15"
+   ],
+   "n_cells": 1,
+   "first": "F15",
+   "old": {
+    "value": "CI3",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=CONCATENATE(C15,E15)",
+    "cached": "CI3"
+   },
+   "labels_old": [
+    "Custom",
+    "Code"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter >8\" & <=16\"",
+    "Code"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "I15"
+   ],
+   "n_cells": 1,
+   "first": "I15",
+   "old": {
+    "value": "Per Therm",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Linear Foot",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "CI3",
+    "Per Linear Foot"
+   ],
+   "labels_new": [
+    "Prescriptive Pipe Diameter >8\" & <=16\"",
+    "Per Linear Foot"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J15"
+   ],
+   "n_cells": 1,
+   "first": "J15",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Updated to 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Therm",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    "Updated to 2027"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D16"
+   ],
+   "n_cells": 1,
+   "first": "D16",
+   "old": {
+    "value": "Pipe Diameter < 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Custom"
+   ],
+   "labels_new": [
+    null,
+    "Prescriptive Pipe Diameter >8\" & <=16\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "I16"
+   ],
+   "n_cells": 1,
+   "first": "I16",
+   "old": {
+    "value": "Per Linear Foot",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Therm",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "Per Therm"
+   ],
+   "labels_new": [
+    "Custom",
+    "Per Linear Foot"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J16"
+   ],
+   "n_cells": 1,
+   "first": "J16",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Updated to 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Linear Foot",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Therm",
+    "Updated to 2027"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D17"
+   ],
+   "n_cells": 1,
+   "first": "D17",
+   "old": {
+    "value": "Pipe Diameter >= 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pipe Diameter < 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Pipe Diameter < 2\""
+   ],
+   "labels_new": [
+    null,
+    "Custom"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "J17"
+   ],
+   "n_cells": 1,
+   "first": "J17",
+   "old": {
+    "value": "Updated to 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Using 2026 Rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Per Linear Foot",
+    "Updated to 2026"
+   ],
+   "labels_new": [
+    "Per Linear Foot",
+    "Updated to 2027"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D18"
+   ],
+   "n_cells": 1,
+   "first": "D18",
+   "old": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pipe Diameter >= 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Pipe Diameter >= 2\""
+   ],
+   "labels_new": [
+    null,
+    "Pipe Diameter < 2\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "I18"
+   ],
+   "n_cells": 1,
+   "first": "I18",
+   "old": {
+    "value": "Per Therm",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Linear Foot",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "Per Linear Foot"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Per Linear Foot"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D19"
+   ],
+   "n_cells": 1,
+   "first": "D19",
+   "old": {
+    "value": "Pipe Diameter < 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Custom"
+   ],
+   "labels_new": [
+    null,
+    "Pipe Diameter >= 2\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "I19"
+   ],
+   "n_cells": 1,
+   "first": "I19",
+   "old": {
+    "value": "Per Linear Foot",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Therm",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Pipe Diameter < 2\"",
+    "Per Therm"
+   ],
+   "labels_new": [
+    "Custom",
+    "Per Linear Foot"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D20"
+   ],
+   "n_cells": 1,
+   "first": "D20",
+   "old": {
+    "value": "Pipe Diameter >= 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pipe Diameter < 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Pipe Diameter < 2\""
+   ],
+   "labels_new": [
+    null,
+    "Custom"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D21"
+   ],
+   "n_cells": 1,
+   "first": "D21",
+   "old": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pipe Diameter >= 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Pipe Diameter >= 2\""
+   ],
+   "labels_new": [
+    null,
+    "Pipe Diameter < 2\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "I21"
+   ],
+   "n_cells": 1,
+   "first": "I21",
+   "old": {
+    "value": "Per Therm",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Per Linear Foot",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Custom",
+    "Per Linear Foot"
+   ],
+   "labels_new": [
+    "Pipe Diameter >= 2\"",
+    "Per Linear Foot"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D22"
+   ],
+   "n_cells": 1,
+   "first": "D22",
+   "old": {
+    "value": "Pipe Diameter < 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Custom"
+   ],
+   "labels_new": [
+    null,
+    "Pipe Diameter >= 2\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D23"
+   ],
+   "n_cells": 1,
+   "first": "D23",
+   "old": {
+    "value": "Pipe Diameter >= 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pipe Diameter < 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Pipe Diameter < 2\""
+   ],
+   "labels_new": [
+    null,
+    "Custom"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D24"
+   ],
+   "n_cells": 1,
+   "first": "D24",
+   "old": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Pipe Diameter >= 2\"",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Pipe Diameter >= 2\""
+   ],
+   "labels_new": [
+    null,
+    "Pipe Diameter < 2\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "D25"
+   ],
+   "n_cells": 1,
+   "first": "D25",
+   "old": null,
+   "new": {
+    "value": "Custom",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Pipe Diameter >= 2\""
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "F25"
+   ],
+   "n_cells": 1,
+   "first": "F25",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=CONCATENATE(C25,E25)",
+    "cached": "SMB3"
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Custom",
+    "Code"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "I25"
+   ],
+   "n_cells": 1,
+   "first": "I25",
+   "old": null,
+   "new": {
+    "value": "Per Therm",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Custom",
+    "Per Therm"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": null,
+   "cells": [
+    "G28"
+   ],
+   "n_cells": 1,
+   "first": "G28",
+   "old": {
+    "value": "MF 2026:",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "2026 Base"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": null,
+   "cells": [
+    "T28"
+   ],
+   "n_cells": 1,
+   "first": "T28",
+   "old": {
+    "value": "SMB 2026:",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "MF 2026:",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Incentive Structure",
+   "sheet_new": null,
+   "cells": [
+    "B29"
+   ],
+   "n_cells": 1,
+   "first": "B29",
+   "old": {
+    "value": "C&I 2026 Bonus:",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Program Type"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "T29"
+   ],
+   "n_cells": 1,
+   "first": "T29",
+   "old": null,
+   "new": {
+    "value": "SMB 2026:",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "MF 2026:",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Incentive Structure",
+   "cells": [
+    "B30"
+   ],
+   "n_cells": 1,
+   "first": "B30",
+   "old": null,
+   "new": {
+    "value": "C&I 2026 Bonus:",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Program Type"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "B1"
+   ],
+   "n_cells": 1,
+   "first": "B1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Project Summary",
+   "cells": [
+    "C14"
+   ],
+   "n_cells": 1,
+   "first": "C14",
+   "old": null,
+   "new": {
+    "value": "Commercial & Industrial",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Con Edison Program*",
+    "* indicates a required field"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Project Summary",
+   "cells": [
+    "C19"
+   ],
+   "n_cells": 1,
+   "first": "C19",
+   "old": null,
+   "new": {
+    "value": "Does Not Trigger Energy Code",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Project Trigger Energy Code?*",
+    "No"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "C28"
+   ],
+   "n_cells": 1,
+   "first": "C28",
+   "old": {
+    "value": 26.2,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 27,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    "No"
+   ],
+   "labels_new": [
+    "Tool version",
+    "No"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "C29"
+   ],
+   "n_cells": 1,
+   "first": "C29",
+   "old": {
+    "value": 46280,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46303,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    "No"
+   ],
+   "labels_new": [
+    "Tool version date",
+    "No"
+   ],
+   "flags": []
+  }
+ ]
+}

@@ -1,0 +1,6223 @@
+{
+ "calc": "Guest Room EMS Calculator",
+ "old": {
+  "file": "guest-room-ems-calculator.xlsx",
+  "sha256": "e54df8816da10e73ed5111db64628b16bd7702ed915b6e2acb61dabcac6f0ecc"
+ },
+ "new": {
+  "file": "guest-room-ems-calculator-v27.xlsx",
+  "sha256": "1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262"
+ },
+ "sheets": {
+  "renamed": {
+   "Non-WSHP TRM Calcs": "Non-WSHP & Non-FF Chiller Calcs",
+   "WSHP Updated TRM Calcs": "WSHP Calcs"
+  },
+  "only_old": [
+   "Latest Revision Update"
+  ],
+  "only_new": [
+   "2027 Incentive Rate",
+   "Fossil Fuel Chiller Calcs"
+  ],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {
+   "Latest Revision Update": 52
+  },
+  "new": {
+   "2027 Incentive Rate": 14,
+   "Fossil Fuel Chiller Calcs": 62
+  }
+ },
+ "changes": [
+  {
+   "kind": "formula",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "C6"
+   ],
+   "n_cells": 1,
+   "first": "C6",
+   "old": {
+    "value": null,
+    "formula": "=IF(C5=\"No\", \"Eligible\",\"Non-Eligible\")",
+    "cached": "Non-Eligible"
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(C5=\"No\",\"Eligible\",\"Not Eligible\")",
+    "cached": "Not Eligible"
+   },
+   "labels_old": [
+    "Eligible for Incentive?",
+    null
+   ],
+   "labels_new": [
+    "Eligible for Incentive?",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D6"
+   ],
+   "n_cells": 1,
+   "first": "D6",
+   "old": null,
+   "new": {
+    "value": "If installing Guest Room EMS is required by code for this building, it is not eligible for incentive.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Eligible for Incentive?",
+    "Note"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D11"
+   ],
+   "n_cells": 1,
+   "first": "D11",
+   "old": null,
+   "new": {
+    "value": "If Applicable",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Billing Data: Annual Fossil Fuel (Therms)",
+    "If installing Guest Room EMS is required by code for this building, it is not eligible for incentive."
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "F16"
+   ],
+   "n_cells": 1,
+   "first": "F16",
+   "old": {
+    "value": null,
+    "formula": "{=IF(C14=\"Air Source Heat Pump\",Picklist!D3,IF(C14=\"Water Source Heat Pump\",Picklist!D4,IF(C15=\"Gas\",Picklist!D5:D7,IF(C15=\"District Steam\",Picklist!E4,Picklist!$D$3:$D$10))))}",
+    "cached": "Air Source Heat Pump"
+   },
+   "new": null,
+   "labels_old": [
+    "Heating System Type*",
+    null
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C1"
+   ],
+   "n_cells": 1,
+   "first": "C1",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C16<>\"Water Source Heat Pump\",Quantity,0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(AND(Inputs!$C$14<>\"Water Source Heat Pump\",Inputs!$C$14<>\"Fossil Fuel Chiller\"),Quantity,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "# of Units",
+    null
+   ],
+   "labels_new": [
+    "# of Units",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C6"
+   ],
+   "n_cells": 1,
+   "first": "C6",
+   "old": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Cooling],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$17=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Cooling],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$18=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "labels_old": [
+    "EFLH_Cooling",
+    null
+   ],
+   "labels_new": [
+    "EFLH_Cooling",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C7"
+   ],
+   "n_cells": 1,
+   "first": "C7",
+   "old": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Heating],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$17=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Heating],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$18=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "labels_old": [
+    "EFLH_Heating",
+    null
+   ],
+   "labels_new": [
+    "EFLH_Heating",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "P7"
+   ],
+   "n_cells": 1,
+   "first": "P7",
+   "old": {
+    "value": "Incentive",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Rate'!B1",
+    "cached": "2027 Incentive Rate"
+   },
+   "labels_old": [
+    "Result Summary",
+    null
+   ],
+   "labels_new": [
+    "Results Summary",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "O8"
+   ],
+   "n_cells": 1,
+   "first": "O8",
+   "old": {
+    "value": "Total Incentive (Bonus Included if Available) with Capping",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Estimated Total Base Incentives",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Estimated Base Incentives",
+    null
+   ],
+   "labels_new": [
+    "Eligible for Incentive?",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "S8"
+   ],
+   "n_cells": 1,
+   "first": "S8",
+   "old": {
+    "value": "Bonus Incentives",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cost Capping Percentage",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Steam Base Incentive Rate($/Mlbs)",
+    null
+   ],
+   "labels_new": [
+    "Steam Base Incentive Rate($/Mlbs)",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "T8"
+   ],
+   "n_cells": 1,
+   "first": "T8",
+   "old": {
+    "value": "Bonus Year",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Absolute Incentive Cap",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Bonus Incentives",
+    null
+   ],
+   "labels_new": [
+    "Cost Capping Percentage",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "G9"
+   ],
+   "n_cells": 1,
+   "first": "G9",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C16=\"Water Source Heat Pump\",I20,I27)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!$C$14=\"Water Source Heat Pump\",G22,IF(Inputs!$C$14=\"Fossil Fuel Chiller\",G28,G34))",
+    "cached": 0
+   },
+   "labels_old": [
+    null,
+    "kW Savings"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "kW Savings"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H9"
+   ],
+   "n_cells": 1,
+   "first": "H9",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C16=\"Water Source Heat Pump\",I21,I28)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!$C$14=\"Water Source Heat Pump\",G23,IF(Inputs!$C$14=\"Fossil Fuel Chiller\",G29,G35))",
+    "cached": 0
+   },
+   "labels_old": [
+    null,
+    "kWh savings"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Annual kWh savings"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "I9"
+   ],
+   "n_cells": 1,
+   "first": "I9",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C16=\"Water Source Heat Pump\",I22,I29)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!$C$14=\"Water Source Heat Pump\",G24,IF(Inputs!$C$14=\"Fossil Fuel Chiller\",G30,G36))",
+    "cached": 0
+   },
+   "labels_old": [
+    null,
+    "Therms savings"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Annual Therms savings"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "J9"
+   ],
+   "n_cells": 1,
+   "first": "J9",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C16=\"Water Source Heat Pump\",I23,I30)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!$C$14=\"Water Source Heat Pump\",G25,IF(Inputs!$C$14=\"Fossil Fuel Chiller\",G31,G37))",
+    "cached": 0
+   },
+   "labels_old": [
+    null,
+    "Mlb Savings"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Annual Mlb Savings"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "N9"
+   ],
+   "n_cells": 1,
+   "first": "N9",
+   "old": {
+    "value": null,
+    "formula": "=H9*$P9+I9*Q9+J9*R9",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$6",
+    "cached": "Not Eligible"
+   },
+   "labels_old": [
+    null,
+    "Estimated Base Incentives"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Eligible for Incentive?"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "O9"
+   ],
+   "n_cells": 1,
+   "first": "O9",
+   "old": {
+    "value": null,
+    "formula": "=MIN(N9+S9,0.5*E9,1000000)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!$C$6=\"Eligible\",MIN((H9*$P9+I9*Q9+J9*R9),$S$9*$E$9,$T$9),0)",
+    "cached": 0
+   },
+   "labels_old": [
+    null,
+    "Total Incentive (Bonus Included if Available) with Capping"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Estimated Total Base Incentives"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "P9"
+   ],
+   "n_cells": 1,
+   "first": "P9",
+   "old": {
+    "value": 0.35,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Rate'!B3",
+    "cached": 0.45
+   },
+   "labels_old": [
+    null,
+    "Electric Base Incentive Rate($/kWh)"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Electric Base Incentive Rate($/kWh)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "Q9"
+   ],
+   "n_cells": 1,
+   "first": "Q9",
+   "old": {
+    "value": 5,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Rate'!C3",
+    "cached": 8
+   },
+   "labels_old": [
+    null,
+    "Gas Base Incentive Rate($/Therm)"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Gas Base Incentive Rate($/Therm)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "R9"
+   ],
+   "n_cells": 1,
+   "first": "R9",
+   "old": {
+    "value": 80,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Rate'!D3",
+    "cached": 100
+   },
+   "labels_old": [
+    null,
+    "Steam Base Incentive Rate($/Mlbs)"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Steam Base Incentive Rate($/Mlbs)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "S9"
+   ],
+   "n_cells": 1,
+   "first": "S9",
+   "old": {
+    "value": null,
+    "formula": "=0",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Rate'!E3",
+    "cached": 0.5
+   },
+   "labels_old": [
+    null,
+    "Bonus Incentives"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Cost Capping Percentage"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "T9"
+   ],
+   "n_cells": 1,
+   "first": "T9",
+   "old": {
+    "value": null,
+    "formula": "=YEAR(Instructions!$B$60)",
+    "cached": 1900
+   },
+   "new": {
+    "value": null,
+    "formula": "='2027 Incentive Rate'!F3",
+    "cached": 2500000
+   },
+   "labels_old": [
+    null,
+    "Bonus Year"
+   ],
+   "labels_new": [
+    "Guest Room EMS",
+    "Absolute Incentive Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "O11"
+   ],
+   "n_cells": 1,
+   "first": "O11",
+   "old": {
+    "value": null,
+    "formula": "=IF((H9*$P9+I9*Q9+J9*R9)<=(0.5*(C9+D9)),\"*Incentive falls under 50% project cost cap\",\"*Incentive capped at 50% of project cost\")",
+    "cached": "*Incentive falls under 50% project cost cap"
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF((H9*$P9+I9*Q9+J9*R9)<=($S$9*(C9+D9)),\"*Incentive falls under \"&TEXT($S$9,\"0%\")&\" project cost cap\",\"*Incentive capped at \"&TEXT($S$9,\"0%\")&\" of project cost\")",
+    "cached": "*Incentive falls under 50% project cost cap"
+   },
+   "labels_old": [
+    null,
+    "Total Incentive (Bonus Included if Available) with Capping"
+   ],
+   "labels_new": [
+    null,
+    "Estimated Total Base Incentives"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D13"
+   ],
+   "n_cells": 1,
+   "first": "D13",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Inputs!$C$10/Inputs!$C$9,\"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Building Baseline Electric EUI (kWh/SF)",
+    "Labor Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F13"
+   ],
+   "n_cells": 1,
+   "first": "F13",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(Inputs!$C$10/Inputs!$C$9,\"NA\")",
+    "cached": "NA"
+   },
+   "new": null,
+   "labels_old": [
+    "Building Baseline Electric EUI",
+    "MMBtu Savings"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D14"
+   ],
+   "n_cells": 1,
+   "first": "D14",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Inputs!$C$11/Inputs!$C$9*100,\"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Building Baseline Fossil Fuel EUI (kBTU/SF,Gas)",
+    "Labor Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F14"
+   ],
+   "n_cells": 1,
+   "first": "F14",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR($H$9/Inputs!$C$10,\"NA\")",
+    "cached": "NA"
+   },
+   "new": null,
+   "labels_old": [
+    "Building level electric saving %",
+    "MMBtu Savings"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D15"
+   ],
+   "n_cells": 1,
+   "first": "D15",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(Inputs!$C$12/Inputs!$C$9*1200,\"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Building Baseline Fossil Fuel EUI (kBTU/SF,Steam)",
+    "Labor Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F15"
+   ],
+   "n_cells": 1,
+   "first": "F15",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR($I$9/Inputs!$C$11,0)",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "Building level gas saving %",
+    "MMBtu Savings"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D16"
+   ],
+   "n_cells": 1,
+   "first": "D16",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR($H$9/Inputs!$C$10,\"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Building Level Electric Saving %",
+    "Labor Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F16"
+   ],
+   "n_cells": 1,
+   "first": "F16",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR($J$9/Inputs!$C$12,0)",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "Building level Steam saving %",
+    "MMBtu Savings"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D17"
+   ],
+   "n_cells": 1,
+   "first": "D17",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR($I$9/Inputs!$C$11,\"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Building Level Gas Saving %",
+    "Labor Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D18"
+   ],
+   "n_cells": 1,
+   "first": "D18",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR($J$9/Inputs!$C$12,\"\")",
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Building Level Steam Saving %",
+    "Labor Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C21"
+   ],
+   "n_cells": 1,
+   "first": "C21",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!$C$10",
+    "cached": 0
+   },
+   "new": {
+    "value": "Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "Energy",
+    "Material Cost*"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C22"
+   ],
+   "n_cells": 1,
+   "first": "C22",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!$C$11",
+    "cached": 0
+   },
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Therms",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "kW",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C23"
+   ],
+   "n_cells": 1,
+   "first": "C23",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!$C$12",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$10",
+    "cached": 0
+   },
+   "labels_old": [
+    "Mlbs",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "kWh",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C24",
+    "C36"
+   ],
+   "n_cells": 2,
+   "first": "C24",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$11",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Therms",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C25",
+    "C31",
+    "C37"
+   ],
+   "n_cells": 3,
+   "first": "C25",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$12",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Mlbs",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C28"
+   ],
+   "n_cells": 1,
+   "first": "C28",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!$C$10",
+    "cached": 0
+   },
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "kW",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C29"
+   ],
+   "n_cells": 1,
+   "first": "C29",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!$C$11",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$10",
+    "cached": 0
+   },
+   "labels_old": [
+    "Therms",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "kWh",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C30"
+   ],
+   "n_cells": 1,
+   "first": "C30",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!$C$12",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$11",
+    "cached": 0
+   },
+   "labels_old": [
+    "Mlbs",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "Therms",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C35"
+   ],
+   "n_cells": 1,
+   "first": "C35",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=Inputs!$C$10",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kWh",
+    "Billing Data"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C1"
+   ],
+   "n_cells": 1,
+   "first": "C1",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C16=\"Water Source Heat Pump\",Quantity,0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!$C$14=\"Water Source Heat Pump\",Quantity,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "# of Units",
+    null
+   ],
+   "labels_new": [
+    "# of Units",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C8"
+   ],
+   "n_cells": 1,
+   "first": "C8",
+   "old": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Cooling],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$17=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Cooling],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$18=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "labels_old": [
+    "EFLH_Cooling",
+    null
+   ],
+   "labels_new": [
+    "EFLH_Cooling",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C9"
+   ],
+   "n_cells": 1,
+   "first": "C9",
+   "old": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Heating],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$17=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "{=INDEX(Table1[EFLH Heating],MATCH(1,(Inputs!$C$8=Table1[Building Type])*(Inputs!$C$18=Table1[HVAC AHU/Terminal Type*]),0))}",
+    "cached": {
+     "error": "#N/A"
+    }
+   },
+   "labels_old": [
+    "EFLH_Heating",
+    null
+   ],
+   "labels_new": [
+    "EFLH_Heating",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D1"
+   ],
+   "n_cells": 1,
+   "first": "D1",
+   "old": null,
+   "new": {
+    "value": "Note",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Project Information",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B2"
+   ],
+   "n_cells": 1,
+   "first": "B2",
+   "old": {
+    "value": "Utility*",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Utility",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Location",
+    null
+   ],
+   "labels_new": [
+    "Location",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D12"
+   ],
+   "n_cells": 1,
+   "first": "D12",
+   "old": null,
+   "new": {
+    "value": "If Applicable",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Billing Data: Annual Fossil Fuel (District Steam)",
+    "If Applicable"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B15"
+   ],
+   "n_cells": 1,
+   "first": "B15",
+   "old": {
+    "value": "Heating Energy Source Type*",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Primary Cooling Energy Source Type*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Cooling System Type*"
+   ],
+   "labels_new": [
+    null,
+    "Cooling System Type*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D15"
+   ],
+   "n_cells": 1,
+   "first": "D15",
+   "old": null,
+   "new": {
+    "value": "If Cooling System is Fossil Fuel Chiller, please select \"Gas\" or \"District Steam\" here.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Primary Cooling Energy Source Type*",
+    "If Applicable"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "E15"
+   ],
+   "n_cells": 1,
+   "first": "E15",
+   "old": {
+    "value": null,
+    "formula": "{=IF(OR(C14=Picklist!C4,C14=Picklist!C5),Picklist!E3,Picklist!E3:E6)}",
+    "cached": "Electric"
+   },
+   "new": null,
+   "labels_old": [
+    "Heating Energy Source Type*",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D16"
+   ],
+   "n_cells": 1,
+   "first": "D16",
+   "old": null,
+   "new": {
+    "value": "If Cooling System Type is WSHP, select WSHP for Heating System Type too.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Heating System Type*",
+    "If Cooling System is Fossil Fuel Chiller, please select \"Gas\" or \"District Steam\" here."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "E16",
+    "E17",
+    "E18"
+   ],
+   "n_cells": 3,
+   "first": "E16",
+   "old": {
+    "value": null,
+    "formula": "{array member of E15}",
+    "cached": "District Steam"
+   },
+   "new": null,
+   "labels_old": [
+    "Heating System Type*",
+    "Electric"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B17"
+   ],
+   "n_cells": 1,
+   "first": "B17",
+   "old": {
+    "value": "HVAC AHU/Terminal Type*",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Primary Heating Energy Source Type*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Heating System Type*"
+   ],
+   "labels_new": [
+    null,
+    "Heating System Type*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23"
+   ],
+   "n_cells": 7,
+   "first": "F17",
+   "old": {
+    "value": null,
+    "formula": "{array member of F16}",
+    "cached": "Water Source Heat Pump"
+   },
+   "new": null,
+   "labels_old": [
+    "HVAC AHU/Terminal Type*",
+    "Air Source Heat Pump"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "G17"
+   ],
+   "n_cells": 1,
+   "first": "G17",
+   "old": {
+    "value": null,
+    "formula": "{=IF(C14=Picklist!C4,Picklist!#REF!,IF(C14=Picklist!C5,Picklist!#REF!,Picklist!#REF!))}",
+    "cached": {
+     "error": "#REF!"
+    }
+   },
+   "new": null,
+   "labels_old": [
+    "HVAC AHU/Terminal Type*",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B18"
+   ],
+   "n_cells": 1,
+   "first": "B18",
+   "old": {
+    "value": "Water Source Heat Pump Heating Source (If WSHP)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "HVAC AHU/Terminal Type*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "HVAC AHU/Terminal Type*"
+   ],
+   "labels_new": [
+    null,
+    "Primary Heating Energy Source Type*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "B19"
+   ],
+   "n_cells": 1,
+   "first": "B19",
+   "old": null,
+   "new": {
+    "value": "Water Source Heat Pump Heating Source (If WSHP)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "HVAC AHU/Terminal Type*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "A20"
+   ],
+   "n_cells": 1,
+   "first": "A20",
+   "old": {
+    "value": "HVAC System Specification",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "HVAC System General"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "B20"
+   ],
+   "n_cells": 1,
+   "first": "B20",
+   "old": {
+    "value": "# of Guest Room EMS *",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "HVAC System Specification",
+    "Water Source Heat Pump Heating Source (If WSHP)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "A21"
+   ],
+   "n_cells": 1,
+   "first": "A21",
+   "old": null,
+   "new": {
+    "value": "HVAC System Specification",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "HVAC System General"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B21"
+   ],
+   "n_cells": 1,
+   "first": "B21",
+   "old": {
+    "value": "Cooling Capacity per Guest Room Unit (BTU/hr) *",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "# of Guest Room EMS *",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "# of Guest Room EMS *"
+   ],
+   "labels_new": [
+    "HVAC System Specification",
+    "Water Source Heat Pump Heating Source (If WSHP)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "D21"
+   ],
+   "n_cells": 1,
+   "first": "D21",
+   "old": null,
+   "new": {
+    "value": "Fill in the information if applicable. If the field is greyed out, please leave it blank.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "# of Guest Room EMS *",
+    "If Cooling System Type is WSHP, select WSHP for Heating System Type too."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B22"
+   ],
+   "n_cells": 1,
+   "first": "B22",
+   "old": {
+    "value": "Cooling Efficiency (EER)*",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooling Capacity per Guest Room Unit (BTU/hr) *",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Cooling Capacity per Guest Room Unit (BTU/hr) *"
+   ],
+   "labels_new": [
+    null,
+    "# of Guest Room EMS *"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B23"
+   ],
+   "n_cells": 1,
+   "first": "B23",
+   "old": {
+    "value": "Cooling Efficiency (IEER/SEER, ASHP)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooling Efficiency (EER)*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Cooling Efficiency (EER)*"
+   ],
+   "labels_new": [
+    null,
+    "Cooling Capacity per Guest Room Unit (BTU/hr) *"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B24"
+   ],
+   "n_cells": 1,
+   "first": "B24",
+   "old": {
+    "value": "Heating Capacity per Guest Room Unit (BTU/hr) *",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooling Efficiency (IEER/SEER)*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Cooling Efficiency (IEER/SEER, ASHP)"
+   ],
+   "labels_new": [
+    null,
+    "Cooling Efficiency (EER)*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B25"
+   ],
+   "n_cells": 1,
+   "first": "B25",
+   "old": {
+    "value": "Electric Heating Efficiency (COP)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooling Efficiency (COP) for Fossil Fuel Chiller (If applicable)*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Heating Capacity per Guest Room Unit (BTU/hr) *"
+   ],
+   "labels_new": [
+    null,
+    "Cooling Efficiency (IEER/SEER)*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B26"
+   ],
+   "n_cells": 1,
+   "first": "B26",
+   "old": {
+    "value": "Gas Heating Boiler/Furnace Efficiency (AFUE)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Heating Capacity per Guest Room Unit (BTU/hr) *",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Electric Heating Efficiency (COP)"
+   ],
+   "labels_new": [
+    null,
+    "Cooling Efficiency (COP) for Fossil Fuel Chiller (If applicable)*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "C26"
+   ],
+   "n_cells": 1,
+   "first": "C26",
+   "old": {
+    "value": 0.8,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Gas Heating Boiler/Furnace Efficiency (AFUE)",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Inputs",
+   "sheet_new": "Inputs",
+   "cells": [
+    "B27"
+   ],
+   "n_cells": 1,
+   "first": "B27",
+   "old": {
+    "value": "WSHP Feeding Boiler/Furnace Efficiency (AFUE)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Electric Heating Efficiency (COP)*",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Gas Heating Boiler/Furnace Efficiency (AFUE)"
+   ],
+   "labels_new": [
+    null,
+    "Heating Capacity per Guest Room Unit (BTU/hr) *"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "B28"
+   ],
+   "n_cells": 1,
+   "first": "B28",
+   "old": null,
+   "new": {
+    "value": "Gas Heating Boiler/Furnace Efficiency (AFUE)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Electric Heating Efficiency (COP)*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Inputs",
+   "cells": [
+    "B29"
+   ],
+   "n_cells": 1,
+   "first": "B29",
+   "old": null,
+   "new": {
+    "value": "WSHP Feeding Boiler/Furnace Efficiency (AFUE)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Gas Heating Boiler/Furnace Efficiency (AFUE)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "A1"
+   ],
+   "n_cells": 1,
+   "first": "A1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency & Building Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D10"
+   ],
+   "n_cells": 1,
+   "first": "D10",
+   "old": {
+    "value": "The Hotel Guest Room EMS Savings Calculator is an Excel based tool developed to assist Con Edison's Energy Efficiency Programs with calculating hotel guest room EMS savings for HVAC system fueled with:",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "The Hotel Guest Room EMS Savings Calculator is an Excel based tool developed to assist Con Edison's Commercial and Industrial Energy Efficiency and Building Electrification Programs with calculating hotel guest room EMS savings for HVAC system fueled with:",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Instructions"
+   ],
+   "labels_new": [
+    null,
+    "Instructions"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D11"
+   ],
+   "n_cells": 1,
+   "first": "D11",
+   "old": {
+    "value": "Con Edison Electricity for Cooling and/or Heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Electricity/Gas/District Steam for Cooling and/or Heating",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Account Holder Information",
+    "The Hotel Guest Room EMS Savings Calculator is an Excel based tool developed to assist Con Edison's Energy Efficiency Pr"
+   ],
+   "labels_new": [
+    "Account Holder Information",
+    "The Hotel Guest Room EMS Savings Calculator is an Excel based tool developed to assist Con Edison's Commercial and Indus"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Instructions",
+   "sheet_new": null,
+   "cells": [
+    "D12"
+   ],
+   "n_cells": 1,
+   "first": "D12",
+   "old": {
+    "value": "Con Edison Natural Gas for Heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Account Name",
+    "Con Edison Electricity for Cooling and/or Heating"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Instructions",
+   "sheet_new": null,
+   "cells": [
+    "D13"
+   ],
+   "n_cells": 1,
+   "first": "D13",
+   "old": {
+    "value": "Con Edison District Steam for Heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Account Number (14 Digits)",
+    "Con Edison Natural Gas for Heating"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D20"
+   ],
+   "n_cells": 1,
+   "first": "D20",
+   "old": {
+    "value": "Red and crossed out cells do not allow inputs. ",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Grey cells do not allow inputs. ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Site Information",
+    "Cells in white will auto-populate based on the inputs the user enters."
+   ],
+   "labels_new": [
+    "Site Information",
+    "Cells in white will auto-populate based on the inputs the user enters."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D25"
+   ],
+   "n_cells": 1,
+   "first": "D25",
+   "old": {
+    "value": "1.           Inputs (Cells should be completed in top-down order.\uff09",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "1.           Inputs (Cells should be completed in top-down order.)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "City",
+    "Tabs should be completed in the following order:"
+   ],
+   "labels_new": [
+    "City",
+    "Tabs should be completed in the following order:"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D41"
+   ],
+   "n_cells": 1,
+   "first": "D41",
+   "old": {
+    "value": "2. For cooling system fueled with non-electricity (for example fuel driven chiller), please contact Con Edison C&I Program for more information.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "2. For Non-Water Source Heat Pump system/Fossil Fuel Chiller cases, the calculation is based on TRM13 methodology.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "1. For heating system fueled with oil or other alternative fuel, please contact Con Edison C&I Program for more informat"
+   ],
+   "labels_new": [
+    null,
+    "1. For heating system fueled with oil or other alternative fuel, please contact Con Edison C&I Program for more informat"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D42"
+   ],
+   "n_cells": 1,
+   "first": "D42",
+   "old": {
+    "value": "3. For Non-Water Source Heat Pump system cases, the calculation is based on TRM13 methodology.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "3. For Water Source Heat Pump system with heat source from gas or district steam, natural gas or steam saving is added on top of TRM13 electricity saving.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "2. For cooling system fueled with non-electricity (for example fuel driven chiller), please contact Con Edison C&I Progr"
+   ],
+   "labels_new": [
+    null,
+    "2. For Non-Water Source Heat Pump system/Fossil Fuel Chiller cases, the calculation is based on TRM13 methodology."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "D43"
+   ],
+   "n_cells": 1,
+   "first": "D43",
+   "old": {
+    "value": "4. For Water Source Heat Pump system with heat source from gas or district steam, natural gas or steam saving is added on top of TRM13 electricity saving.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "4. For Fossil Fuel Chiller cases, the same ESF in TRM13 is used. Electric saving is based on fan consumption estimate.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "3. For Non-Water Source Heat Pump system cases, the calculation is based on TRM13 methodology."
+   ],
+   "labels_new": [
+    null,
+    "3. For Water Source Heat Pump system with heat source from gas or district steam, natural gas or steam saving is added o"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Instructions",
+   "cells": [
+    "D44"
+   ],
+   "n_cells": 1,
+   "first": "D44",
+   "old": null,
+   "new": {
+    "value": "5. This calculator estimates base incentive of the program year. Please check Con Edison website for potential limited time incentive offers.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "4. For Fossil Fuel Chiller cases, the same ESF in TRM13 is used. Electric saving is based on fan consumption estimate."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "B62"
+   ],
+   "n_cells": 1,
+   "first": "B62",
+   "old": {
+    "value": 26.1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "v27.0",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    null
+   ],
+   "labels_new": [
+    "Tool version",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "B63"
+   ],
+   "n_cells": 1,
+   "first": "B63",
+   "old": {
+    "value": 46133,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46297,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    null
+   ],
+   "labels_new": [
+    "Tool version date",
+    "v27.0"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "D1"
+   ],
+   "n_cells": 1,
+   "first": "D1",
+   "old": {
+    "value": "From Application",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Only counting if system is neither WSHP, nor fossil fuel chiller",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "# of Units",
+    null
+   ],
+   "labels_new": [
+    "# of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C2"
+   ],
+   "n_cells": 1,
+   "first": "C2",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C14=\"Other\",0,BTUh_ElecCool)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(BTUh_Cool,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "(BTU/h)ElecCool/unit",
+    null
+   ],
+   "labels_new": [
+    "(BTU/h)ElecCool/unit",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "D2"
+   ],
+   "n_cells": 1,
+   "first": "D2",
+   "old": {
+    "value": "From Application",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From Application, when it is not fossil fuel chiller, it is always electric cooling",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "(BTU/h)ElecCool/unit",
+    "From Application"
+   ],
+   "labels_new": [
+    "(BTU/h)ElecCool/unit",
+    "Only counting if system is neither WSHP, nor fossil fuel chiller"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C8"
+   ],
+   "n_cells": 1,
+   "first": "C8",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C25*3.412",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C27*3.412",
+    "cached": 0
+   },
+   "labels_old": [
+    "Eff_ElecHeat",
+    null
+   ],
+   "labels_new": [
+    "Eff_ElecHeat",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C9"
+   ],
+   "n_cells": 1,
+   "first": "C9",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C26",
+    "cached": 0.8
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C28",
+    "cached": 0
+   },
+   "labels_old": [
+    "Eff_FuelHeat",
+    null
+   ],
+   "labels_new": [
+    "Eff_FuelHeat",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "D10"
+   ],
+   "n_cells": 1,
+   "first": "D10",
+   "old": {
+    "value": "From TRM 13",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From TRM 12",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "ESF",
+    "From Application, for gas heating"
+   ],
+   "labels_new": [
+    "ESF",
+    "From Application, for gas heating"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "D11"
+   ],
+   "n_cells": 1,
+   "first": "D11",
+   "old": {
+    "value": "From TRM 13",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From TRM 12",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "CF",
+    "From TRM 13"
+   ],
+   "labels_new": [
+    "CF",
+    "From TRM 12"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C12"
+   ],
+   "n_cells": 1,
+   "first": "C12",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C23",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C24",
+    "cached": 0
+   },
+   "labels_old": [
+    "Eff_ElecCool",
+    null
+   ],
+   "labels_new": [
+    "Eff_ElecCool",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C13"
+   ],
+   "n_cells": 1,
+   "first": "C13",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C22",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C23",
+    "cached": 0
+   },
+   "labels_old": [
+    "EER",
+    null
+   ],
+   "labels_new": [
+    "EER",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "D14"
+   ],
+   "n_cells": 1,
+   "first": "D14",
+   "old": {
+    "value": "From Con Ed Engneering Guideline, for district steam heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From Con Ed Engineering Guideline, for district steam heating",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "District Steam Distribution Efficiency",
+    "From Application"
+   ],
+   "labels_new": [
+    "District Steam Distribution Efficiency",
+    "From Application"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "B16"
+   ],
+   "n_cells": 1,
+   "first": "B16",
+   "old": {
+    "value": "\u25b2kWh_cooling",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "\u25b2kWh_cooling Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "District Steam Distribution Efficiency"
+   ],
+   "labels_new": [
+    null,
+    "District Steam Distribution Efficiency"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "B17"
+   ],
+   "n_cells": 1,
+   "first": "B17",
+   "old": {
+    "value": "\u25b2kWh_heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "\u25b2kWh_heating Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "\u25b2kWh_cooling"
+   ],
+   "labels_new": [
+    null,
+    "\u25b2kWh_cooling Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "B19"
+   ],
+   "n_cells": 1,
+   "first": "B19",
+   "old": {
+    "value": "\u25b2kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "\u25b2kW Total",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "\u25b2kWh Total"
+   ],
+   "labels_new": [
+    null,
+    "\u25b2kWh_heating Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "B20"
+   ],
+   "n_cells": 1,
+   "first": "B20",
+   "old": null,
+   "new": {
+    "value": "\u25b2kWh Total",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "\u25b2kW Total"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Non-WSHP & Non-FF Chiller Calcs",
+   "cells": [
+    "C20"
+   ],
+   "n_cells": 1,
+   "first": "C20",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=C1*(C16+C17)",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "\u25b2kWh Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": null,
+   "cells": [
+    "B18"
+   ],
+   "n_cells": 1,
+   "first": "B18",
+   "old": {
+    "value": "\u25b2kWh Total",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "\u25b2kWh_heating"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Non-WSHP TRM Calcs",
+   "sheet_new": null,
+   "cells": [
+    "C18"
+   ],
+   "n_cells": 1,
+   "first": "C18",
+   "old": {
+    "value": null,
+    "formula": "=C1*(C16+C17)",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "\u25b2kWh Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklist",
+   "sheet_new": null,
+   "cells": [
+    "E6"
+   ],
+   "n_cells": 1,
+   "first": "E6",
+   "old": {
+    "value": "Other",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Hot Water Boiler",
+    "Gas"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "F7"
+   ],
+   "n_cells": 1,
+   "first": "F7",
+   "old": {
+    "value": "Other",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "PTAC/Mini-Split",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Steam Boiler",
+    "Fan Coil (2 Pipes/4 Pipes)"
+   ],
+   "labels_new": [
+    "Steam Boiler",
+    "Fan Coil (2 Pipes/4 Pipes)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "F8"
+   ],
+   "n_cells": 1,
+   "first": "F8",
+   "old": {
+    "value": "Not Applicable",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Water Source Heat Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Electric Resistance Heat",
+    "Other"
+   ],
+   "labels_new": [
+    "Electric Resistance Heat",
+    "PTAC/Mini-Split"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "C9"
+   ],
+   "n_cells": 1,
+   "first": "C9",
+   "old": {
+    "value": "Other",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fossil Fuel Chiller",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "VRF or VRV"
+   ],
+   "labels_new": [
+    null,
+    "VRF or VRV"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklist",
+   "sheet_new": null,
+   "cells": [
+    "D10"
+   ],
+   "n_cells": 1,
+   "first": "D10",
+   "old": {
+    "value": "Other",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "District Steam"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Picklist",
+   "sheet_new": null,
+   "cells": [
+    "C12"
+   ],
+   "n_cells": 1,
+   "first": "C12",
+   "old": {
+    "value": "Fuel Driven Chiller",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Other"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "C20"
+   ],
+   "n_cells": 1,
+   "first": "C20",
+   "old": {
+    "value": 1992,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1264,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Fan Coil (2 Pipes/4 Pipes)",
+    "EFLH Cooling"
+   ],
+   "labels_new": [
+    "Fan Coil (2 Pipes/4 Pipes)",
+    "EFLH Cooling"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "D20"
+   ],
+   "n_cells": 1,
+   "first": "D20",
+   "old": {
+    "value": 1264,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1992,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Fan Coil (2 Pipes/4 Pipes)",
+    "EFLH Heating"
+   ],
+   "labels_new": [
+    "Fan Coil (2 Pipes/4 Pipes)",
+    "EFLH Heating"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "B21"
+   ],
+   "n_cells": 1,
+   "first": "B21",
+   "old": {
+    "value": "Other",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "PTAC/Mini-Split",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lodging - Hotel",
+    "Fan Coil (2 Pipes/4 Pipes)"
+   ],
+   "labels_new": [
+    "Lodging - Hotel",
+    "Fan Coil (2 Pipes/4 Pipes)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "C21"
+   ],
+   "n_cells": 1,
+   "first": "C21",
+   "old": {
+    "value": 2718,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1264,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Other",
+    "EFLH Cooling"
+   ],
+   "labels_new": [
+    "PTAC/Mini-Split",
+    "EFLH Cooling"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "D21"
+   ],
+   "n_cells": 1,
+   "first": "D21",
+   "old": {
+    "value": 223,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1992,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Other",
+    "EFLH Heating"
+   ],
+   "labels_new": [
+    "PTAC/Mini-Split",
+    "EFLH Heating"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "B22"
+   ],
+   "n_cells": 1,
+   "first": "B22",
+   "old": {
+    "value": "Not Applicable",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Water Source Heat Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lodging - Hotel",
+    "Other"
+   ],
+   "labels_new": [
+    "Lodging - Hotel",
+    "PTAC/Mini-Split"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "C22"
+   ],
+   "n_cells": 1,
+   "first": "C22",
+   "old": {
+    "value": 2718,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1264,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Not Applicable",
+    "EFLH Cooling"
+   ],
+   "labels_new": [
+    "Water Source Heat Pump",
+    "EFLH Cooling"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "D22"
+   ],
+   "n_cells": 1,
+   "first": "D22",
+   "old": {
+    "value": 223,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1992,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Not Applicable",
+    "EFLH Heating"
+   ],
+   "labels_new": [
+    "Water Source Heat Pump",
+    "EFLH Heating"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "B27"
+   ],
+   "n_cells": 1,
+   "first": "B27",
+   "old": {
+    "value": "Other",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "PTAC/Mini-Split",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lodging - Motel",
+    "Fan Coil (2 Pipes/4 Pipes)"
+   ],
+   "labels_new": [
+    "Lodging - Motel",
+    "Fan Coil (2 Pipes/4 Pipes)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Picklist",
+   "sheet_new": "Picklist",
+   "cells": [
+    "B28"
+   ],
+   "n_cells": 1,
+   "first": "B28",
+   "old": {
+    "value": "Not Applicable",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Water Source Heat Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lodging - Motel",
+    "Other"
+   ],
+   "labels_new": [
+    "Lodging - Motel",
+    "PTAC/Mini-Split"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "A1"
+   ],
+   "n_cells": 1,
+   "first": "A1",
+   "old": {
+    "value": "Con Edison Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Energy Efficiency Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B7"
+   ],
+   "n_cells": 1,
+   "first": "B7",
+   "old": {
+    "value": "Result Summary",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Results Summary",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F8"
+   ],
+   "n_cells": 1,
+   "first": "F8",
+   "old": {
+    "value": "MMBtu Savings",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Annual MMBtu Savings",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Total Cost",
+    null
+   ],
+   "labels_new": [
+    "Total Cost",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H8"
+   ],
+   "n_cells": 1,
+   "first": "H8",
+   "old": {
+    "value": "kWh savings",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Annual kWh savings",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kW Savings",
+    null
+   ],
+   "labels_new": [
+    "kW Savings",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "I8"
+   ],
+   "n_cells": 1,
+   "first": "I8",
+   "old": {
+    "value": "Therms savings",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Annual Therms savings",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh savings",
+    null
+   ],
+   "labels_new": [
+    "Annual kWh savings",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "J8"
+   ],
+   "n_cells": 1,
+   "first": "J8",
+   "old": {
+    "value": "Mlb Savings",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Annual Mlb Savings",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Therms savings",
+    null
+   ],
+   "labels_new": [
+    "Annual Therms savings",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "N8"
+   ],
+   "n_cells": 1,
+   "first": "N8",
+   "old": {
+    "value": "Estimated Base Incentives",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Eligible for Incentive?",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Lifetime MMBtu Savings",
+    null
+   ],
+   "labels_new": [
+    "Lifetime MMBtu Savings",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B9"
+   ],
+   "n_cells": 1,
+   "first": "B9",
+   "old": {
+    "value": null,
+    "formula": "=\"Guest Room EMS (\"&C35&\") TRM Method\"",
+    "cached": "Guest Room EMS () TRM Method"
+   },
+   "new": {
+    "value": "Guest Room EMS",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Measure Name"
+   ],
+   "labels_new": [
+    null,
+    "Measure Name"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C9"
+   ],
+   "n_cells": 1,
+   "first": "C9",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D9"
+   ],
+   "n_cells": 1,
+   "first": "D9",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "A12"
+   ],
+   "n_cells": 1,
+   "first": "A12",
+   "old": {
+    "value": "Hide",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Con Edison Energy Efficiency & Electrification Program 2026"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "B12"
+   ],
+   "n_cells": 1,
+   "first": "B12",
+   "old": {
+    "value": "Result QA/QC",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Hide",
+    "Measure Name"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B13"
+   ],
+   "n_cells": 1,
+   "first": "B13",
+   "old": {
+    "value": "Building Baseline Electric EUI",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Building Baseline Electric EUI (kWh/SF)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Result QA/QC"
+   ],
+   "labels_new": [
+    null,
+    "Guest Room EMS"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B14"
+   ],
+   "n_cells": 1,
+   "first": "B14",
+   "old": {
+    "value": "Building level electric saving %",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Building Baseline Fossil Fuel EUI (kBTU/SF,Gas)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Building Baseline Electric EUI"
+   ],
+   "labels_new": [
+    null,
+    "Building Baseline Electric EUI (kWh/SF)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B15"
+   ],
+   "n_cells": 1,
+   "first": "B15",
+   "old": {
+    "value": "Building level gas saving %",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Building Baseline Fossil Fuel EUI (kBTU/SF,Steam)",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Building level electric saving %"
+   ],
+   "labels_new": [
+    null,
+    "Building Baseline Fossil Fuel EUI (kBTU/SF,Gas)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B16"
+   ],
+   "n_cells": 1,
+   "first": "B16",
+   "old": {
+    "value": "Building level Steam saving %",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Building Level Electric Saving %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Building level gas saving %"
+   ],
+   "labels_new": [
+    null,
+    "Building Baseline Fossil Fuel EUI (kBTU/SF,Steam)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B17"
+   ],
+   "n_cells": 1,
+   "first": "B17",
+   "old": null,
+   "new": {
+    "value": "Building Level Gas Saving %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Building Level Electric Saving %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B18"
+   ],
+   "n_cells": 1,
+   "first": "B18",
+   "old": {
+    "value": "WSHP System (Updated TRM)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Building Level Steam Saving %",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Building level Steam saving %"
+   ],
+   "labels_new": [
+    null,
+    "Building Level Gas Saving %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "B19"
+   ],
+   "n_cells": 1,
+   "first": "B19",
+   "old": {
+    "value": "Energy",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "WSHP System (Updated TRM)"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C19"
+   ],
+   "n_cells": 1,
+   "first": "C19",
+   "old": {
+    "value": "Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Energy",
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F19"
+   ],
+   "n_cells": 1,
+   "first": "F19",
+   "old": {
+    "value": "Calculated Saving",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Billing Data",
+    "MMBtu Savings"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "G19"
+   ],
+   "n_cells": 1,
+   "first": "G19",
+   "old": {
+    "value": "Calculated Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Calculated Saving",
+    "kW Savings"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "H19"
+   ],
+   "n_cells": 1,
+   "first": "H19",
+   "old": {
+    "value": "Safety Factor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Calculated Saving % of Billing Data",
+    "kWh savings"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "I19"
+   ],
+   "n_cells": 1,
+   "first": "I19",
+   "old": {
+    "value": "Adjusted Saving",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Safety Factor",
+    "Therms savings"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "J19"
+   ],
+   "n_cells": 1,
+   "first": "J19",
+   "old": {
+    "value": "Adjusted Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Adjusted Saving",
+    "Mlb Savings"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "A20"
+   ],
+   "n_cells": 1,
+   "first": "A20",
+   "old": null,
+   "new": {
+    "value": "Hide",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Con Edison Energy Efficiency Program 2027"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B20"
+   ],
+   "n_cells": 1,
+   "first": "B20",
+   "old": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Water Source Heat Pump",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Energy"
+   ],
+   "labels_new": [
+    "Hide",
+    "Building Level Steam Saving %"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C20"
+   ],
+   "n_cells": 1,
+   "first": "C20",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Billing Data"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F20"
+   ],
+   "n_cells": 1,
+   "first": "F20",
+   "old": {
+    "value": null,
+    "formula": "='WSHP Updated TRM Calcs'!C21",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Calculated Saving"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "H20"
+   ],
+   "n_cells": 1,
+   "first": "H20",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Safety Factor"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I27",
+    "I28",
+    "I29",
+    "I30"
+   ],
+   "n_cells": 8,
+   "first": "I20",
+   "old": {
+    "value": null,
+    "formula": "=F20*H20",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Adjusted Saving"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "J20",
+    "J21",
+    "J22",
+    "J23",
+    "J27",
+    "J28",
+    "J29",
+    "J30"
+   ],
+   "n_cells": 8,
+   "first": "J20",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(I20/C20,0)",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "kW",
+    "Adjusted Saving % of Billing Data"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B21"
+   ],
+   "n_cells": 1,
+   "first": "B21",
+   "old": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Energy",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "kW"
+   ],
+   "labels_new": [
+    null,
+    "Water Source Heat Pump"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D21"
+   ],
+   "n_cells": 1,
+   "first": "D21",
+   "old": null,
+   "new": {
+    "value": "Calculated Saving",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Billing Data",
+    "Labor Cost*"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "E21"
+   ],
+   "n_cells": 1,
+   "first": "E21",
+   "old": null,
+   "new": {
+    "value": "Calculated Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Calculated Saving",
+    "Total Cost"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F21"
+   ],
+   "n_cells": 1,
+   "first": "F21",
+   "old": {
+    "value": null,
+    "formula": "='WSHP Updated TRM Calcs'!C20",
+    "cached": 0
+   },
+   "new": {
+    "value": "Safety Factor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh",
+    "Calculated Saving"
+   ],
+   "labels_new": [
+    "Calculated Saving % of Billing Data",
+    "Annual MMBtu Savings"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "G21"
+   ],
+   "n_cells": 1,
+   "first": "G21",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(F21/C21,\"NA\")",
+    "cached": "NA"
+   },
+   "new": {
+    "value": "Adjusted Saving",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh",
+    "Calculated Saving % of Billing Data"
+   ],
+   "labels_new": [
+    "Safety Factor",
+    "kW Savings"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H21"
+   ],
+   "n_cells": 1,
+   "first": "H21",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Adjusted Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh",
+    "Safety Factor"
+   ],
+   "labels_new": [
+    "Adjusted Saving",
+    "Annual kWh savings"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B22"
+   ],
+   "n_cells": 1,
+   "first": "B22",
+   "old": {
+    "value": "Therms",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "kWh"
+   ],
+   "labels_new": [
+    null,
+    "Energy"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D22",
+    "D23",
+    "D24",
+    "D25"
+   ],
+   "n_cells": 4,
+   "first": "D22",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "='WSHP Calcs'!C21",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kW",
+    "Calculated Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F22",
+    "F23"
+   ],
+   "n_cells": 2,
+   "first": "F22",
+   "old": {
+    "value": null,
+    "formula": "='WSHP Updated TRM Calcs'!C23",
+    "cached": 0
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Therms",
+    "Calculated Saving"
+   ],
+   "labels_new": [
+    "kW",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "G22",
+    "G23",
+    "G28",
+    "G29",
+    "G30"
+   ],
+   "n_cells": 5,
+   "first": "G22",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(F22/C22,\"NA\")",
+    "cached": "NA"
+   },
+   "new": {
+    "value": null,
+    "formula": "=D22*F22",
+    "cached": 0
+   },
+   "labels_old": [
+    "Therms",
+    "Calculated Saving % of Billing Data"
+   ],
+   "labels_new": [
+    "kW",
+    "Adjusted Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const_to_formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H22",
+    "H23",
+    "H28",
+    "H29",
+    "H30"
+   ],
+   "n_cells": 5,
+   "first": "H22",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(G22/C22,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Therms",
+    "Safety Factor"
+   ],
+   "labels_new": [
+    "kW",
+    "Adjusted Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B23"
+   ],
+   "n_cells": 1,
+   "first": "B23",
+   "old": {
+    "value": "Mlbs",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Therms"
+   ],
+   "labels_new": [
+    null,
+    "kW"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "E23",
+    "E24",
+    "E29",
+    "E30",
+    "E35",
+    "E36"
+   ],
+   "n_cells": 6,
+   "first": "E23",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=D23/C23",
+    "cached": {
+     "error": "#DIV/0!"
+    }
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kWh",
+    "Calculated Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B24"
+   ],
+   "n_cells": 1,
+   "first": "B24",
+   "old": null,
+   "new": {
+    "value": "Therms",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "kWh"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F24"
+   ],
+   "n_cells": 1,
+   "first": "F24",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Therms",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "G24",
+    "G25",
+    "G31",
+    "G34",
+    "G35",
+    "G36",
+    "G37"
+   ],
+   "n_cells": 7,
+   "first": "G24",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=D24*F24",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Therms",
+    "Adjusted Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H24",
+    "H25",
+    "H31",
+    "H34",
+    "H35",
+    "H36",
+    "H37"
+   ],
+   "n_cells": 7,
+   "first": "H24",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(G24/C24,0)",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Therms",
+    "Adjusted Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B25"
+   ],
+   "n_cells": 1,
+   "first": "B25",
+   "old": {
+    "value": "Non-WSHP System (TRM)",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Mlbs",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Mlbs"
+   ],
+   "labels_new": [
+    null,
+    "Therms"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "E25",
+    "E31",
+    "E37"
+   ],
+   "n_cells": 3,
+   "first": "E25",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(D25/C25,0)",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Mlbs",
+    "Calculated Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F25"
+   ],
+   "n_cells": 1,
+   "first": "F25",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Mlbs",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B26"
+   ],
+   "n_cells": 1,
+   "first": "B26",
+   "old": {
+    "value": "Energy",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Fossil Fuel Chiller",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Non-WSHP System (TRM)"
+   ],
+   "labels_new": [
+    null,
+    "Mlbs"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C26"
+   ],
+   "n_cells": 1,
+   "first": "C26",
+   "old": {
+    "value": "Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Energy",
+    "Billing Data"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "F26"
+   ],
+   "n_cells": 1,
+   "first": "F26",
+   "old": {
+    "value": "Calculated Saving",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Billing Data",
+    "Calculated Saving"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "G26"
+   ],
+   "n_cells": 1,
+   "first": "G26",
+   "old": {
+    "value": "Calculated Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Calculated Saving",
+    "Calculated Saving % of Billing Data"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "H26"
+   ],
+   "n_cells": 1,
+   "first": "H26",
+   "old": {
+    "value": "Safety Factor",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Calculated Saving % of Billing Data",
+    "Safety Factor"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "I26"
+   ],
+   "n_cells": 1,
+   "first": "I26",
+   "old": {
+    "value": "Adjusted Saving",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Safety Factor",
+    "Adjusted Saving"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "J26"
+   ],
+   "n_cells": 1,
+   "first": "J26",
+   "old": {
+    "value": "Adjusted Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Adjusted Saving",
+    "Adjusted Saving % of Billing Data"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B27"
+   ],
+   "n_cells": 1,
+   "first": "B27",
+   "old": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Energy",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Energy"
+   ],
+   "labels_new": [
+    null,
+    "Fossil Fuel Chiller"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C27"
+   ],
+   "n_cells": 1,
+   "first": "C27",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kW",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "Energy",
+    "Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D27"
+   ],
+   "n_cells": 1,
+   "first": "D27",
+   "old": null,
+   "new": {
+    "value": "Calculated Saving",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Billing Data",
+    "Calculated Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "E27"
+   ],
+   "n_cells": 1,
+   "first": "E27",
+   "old": null,
+   "new": {
+    "value": "Calculated Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Calculated Saving",
+    "Calculated Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F27"
+   ],
+   "n_cells": 1,
+   "first": "F27",
+   "old": {
+    "value": null,
+    "formula": "='Non-WSHP TRM Calcs'!C19",
+    "cached": 0
+   },
+   "new": {
+    "value": "Safety Factor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kW",
+    "Calculated Saving"
+   ],
+   "labels_new": [
+    "Calculated Saving % of Billing Data",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "G27"
+   ],
+   "n_cells": 1,
+   "first": "G27",
+   "old": null,
+   "new": {
+    "value": "Adjusted Saving",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Safety Factor",
+    "Adjusted Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H27"
+   ],
+   "n_cells": 1,
+   "first": "H27",
+   "old": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Adjusted Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kW",
+    "Safety Factor"
+   ],
+   "labels_new": [
+    "Adjusted Saving",
+    "Adjusted Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B28"
+   ],
+   "n_cells": 1,
+   "first": "B28",
+   "old": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "kW"
+   ],
+   "labels_new": [
+    null,
+    "Energy"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D28",
+    "D29",
+    "D30",
+    "D31"
+   ],
+   "n_cells": 4,
+   "first": "D28",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "='Fossil Fuel Chiller Calcs'!C25",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kW",
+    "Calculated Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F28"
+   ],
+   "n_cells": 1,
+   "first": "F28",
+   "old": {
+    "value": null,
+    "formula": "='Non-WSHP TRM Calcs'!C18",
+    "cached": 0
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "kWh",
+    "Calculated Saving"
+   ],
+   "labels_new": [
+    "kW",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B29"
+   ],
+   "n_cells": 1,
+   "first": "B29",
+   "old": {
+    "value": "Therms",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "kWh"
+   ],
+   "labels_new": [
+    null,
+    "kW"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F29",
+    "F30"
+   ],
+   "n_cells": 2,
+   "first": "F29",
+   "old": {
+    "value": null,
+    "formula": "='Non-WSHP TRM Calcs'!C21",
+    "cached": 0
+   },
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Therms",
+    "Calculated Saving"
+   ],
+   "labels_new": [
+    "kWh",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B30"
+   ],
+   "n_cells": 1,
+   "first": "B30",
+   "old": {
+    "value": "Mlbs",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Therms",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Therms"
+   ],
+   "labels_new": [
+    null,
+    "kWh"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B31"
+   ],
+   "n_cells": 1,
+   "first": "B31",
+   "old": null,
+   "new": {
+    "value": "Mlbs",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Therms"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F31"
+   ],
+   "n_cells": 1,
+   "first": "F31",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Mlbs",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B32"
+   ],
+   "n_cells": 1,
+   "first": "B32",
+   "old": null,
+   "new": {
+    "value": "Non-WSHP & Non-FF Chiller",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Mlbs"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B33"
+   ],
+   "n_cells": 1,
+   "first": "B33",
+   "old": null,
+   "new": {
+    "value": "Energy",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Non-WSHP & Non-FF Chiller"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C33"
+   ],
+   "n_cells": 1,
+   "first": "C33",
+   "old": null,
+   "new": {
+    "value": "Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Energy",
+    "Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D33"
+   ],
+   "n_cells": 1,
+   "first": "D33",
+   "old": null,
+   "new": {
+    "value": "Calculated Saving",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Billing Data",
+    "Calculated Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "E33"
+   ],
+   "n_cells": 1,
+   "first": "E33",
+   "old": null,
+   "new": {
+    "value": "Calculated Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Calculated Saving",
+    "Calculated Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F33"
+   ],
+   "n_cells": 1,
+   "first": "F33",
+   "old": null,
+   "new": {
+    "value": "Safety Factor",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Calculated Saving % of Billing Data",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "G33"
+   ],
+   "n_cells": 1,
+   "first": "G33",
+   "old": null,
+   "new": {
+    "value": "Adjusted Saving",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Safety Factor",
+    "Adjusted Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "H33"
+   ],
+   "n_cells": 1,
+   "first": "H33",
+   "old": null,
+   "new": {
+    "value": "Adjusted Saving % of Billing Data",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Adjusted Saving",
+    "Adjusted Saving % of Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B34"
+   ],
+   "n_cells": 1,
+   "first": "B34",
+   "old": {
+    "value": "Heat Pump or Not",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "kW",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Mlbs"
+   ],
+   "labels_new": [
+    null,
+    "Energy"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula_to_const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "C34"
+   ],
+   "n_cells": 1,
+   "first": "C34",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C13=\"Air Source Heat Pump\",\"Air Source Heat Pump\",IF(Inputs!C13=\"Water Source Heat Pump\",\"Water Source Heat Pump\",\"Non-Heat Pump System\"))",
+    "cached": "Non-Heat Pump System"
+   },
+   "new": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Heat Pump or Not",
+    "Billing Data"
+   ],
+   "labels_new": [
+    "kW",
+    "Billing Data"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "D34",
+    "D35",
+    "D36",
+    "D37"
+   ],
+   "n_cells": 4,
+   "first": "D34",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "='Non-WSHP & Non-FF Chiller Calcs'!C19",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kW",
+    "Calculated Saving"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F34"
+   ],
+   "n_cells": 1,
+   "first": "F34",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kW",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B35"
+   ],
+   "n_cells": 1,
+   "first": "B35",
+   "old": null,
+   "new": {
+    "value": "kWh",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "kW"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F35"
+   ],
+   "n_cells": 1,
+   "first": "F35",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "kWh",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B36"
+   ],
+   "n_cells": 1,
+   "first": "B36",
+   "old": null,
+   "new": {
+    "value": "Therms",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "kWh"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F36"
+   ],
+   "n_cells": 1,
+   "first": "F36",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Therms",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "B37"
+   ],
+   "n_cells": 1,
+   "first": "B37",
+   "old": null,
+   "new": {
+    "value": "Mlbs",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "Therms"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "F37"
+   ],
+   "n_cells": 1,
+   "first": "F37",
+   "old": null,
+   "new": {
+    "value": 1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Mlbs",
+    "Safety Factor"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D1"
+   ],
+   "n_cells": 1,
+   "first": "D1",
+   "old": {
+    "value": "From Application",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Only counting when the system is WSHP",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "# of Units",
+    null
+   ],
+   "labels_new": [
+    "# of Units",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C2"
+   ],
+   "n_cells": 1,
+   "first": "C2",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C14=\"Other\",0,BTUh_ElecCool)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(BTUh_Cool,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "(BTU/h)ElecCool/unit",
+    null
+   ],
+   "labels_new": [
+    "(BTU/h)ElecCool/unit",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D2"
+   ],
+   "n_cells": 1,
+   "first": "D2",
+   "old": {
+    "value": "From Application",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Cooling Capacity per Unit if cooling is electric",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "(BTU/h)ElecCool/unit",
+    "From Application"
+   ],
+   "labels_new": [
+    "(BTU/h)ElecCool/unit",
+    "Only counting when the system is WSHP"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C7"
+   ],
+   "n_cells": 1,
+   "first": "C7",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C27",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C29",
+    "cached": 0
+   },
+   "labels_old": [
+    "WSHP Feeding Boiler/Furnace Efficiency (AFUE)",
+    null
+   ],
+   "labels_new": [
+    "WSHP Feeding Boiler/Furnace Efficiency (AFUE)",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D8"
+   ],
+   "n_cells": 1,
+   "first": "D8",
+   "old": {
+    "value": "From TRM13 Appendix G, or Application",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From TRM Appendix G, or Application",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EFLH_Cooling",
+    "From Application"
+   ],
+   "labels_new": [
+    "EFLH_Cooling",
+    "From Application"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D9"
+   ],
+   "n_cells": 1,
+   "first": "D9",
+   "old": {
+    "value": "From TRM13 Appendix G, or Application",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From TRM Appendix G, or Application",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "EFLH_Heating",
+    "From TRM13 Appendix G, or Application"
+   ],
+   "labels_new": [
+    "EFLH_Heating",
+    "From TRM Appendix G, or Application"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C10"
+   ],
+   "n_cells": 1,
+   "first": "C10",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C25*3.412",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C27*3.412",
+    "cached": 0
+   },
+   "labels_old": [
+    "Eff_ElecHeat",
+    null
+   ],
+   "labels_new": [
+    "Eff_ElecHeat",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D12"
+   ],
+   "n_cells": 1,
+   "first": "D12",
+   "old": {
+    "value": "From TRM 13, applied for both electricity and fossil fuel saving.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From TRM, applied for both electricity and fossil fuel saving.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "ESF",
+    "From Application (COP*3.412)"
+   ],
+   "labels_new": [
+    "ESF",
+    "From Application (COP*3.412)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D13"
+   ],
+   "n_cells": 1,
+   "first": "D13",
+   "old": {
+    "value": "From TRM 13",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From TRM",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "CF",
+    "From TRM 13, applied for both electricity and fossil fuel saving."
+   ],
+   "labels_new": [
+    "CF",
+    "From TRM, applied for both electricity and fossil fuel saving."
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C14"
+   ],
+   "n_cells": 1,
+   "first": "C14",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C22",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C23",
+    "cached": 0
+   },
+   "labels_old": [
+    "Eff_ElecCool",
+    null
+   ],
+   "labels_new": [
+    "Eff_ElecCool",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C15"
+   ],
+   "n_cells": 1,
+   "first": "C15",
+   "old": {
+    "value": null,
+    "formula": "=Inputs!C22",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=Inputs!C23",
+    "cached": 0
+   },
+   "labels_old": [
+    "EER",
+    null
+   ],
+   "labels_new": [
+    "EER",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D16"
+   ],
+   "n_cells": 1,
+   "first": "D16",
+   "old": {
+    "value": "From Con Ed Engneering Guideline, for district steam heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "From Con Ed Engineering Guideline, for district steam heating",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "District Steam Distribution Efficiency",
+    "From Application"
+   ],
+   "labels_new": [
+    "District Steam Distribution Efficiency",
+    "From Application"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "B18"
+   ],
+   "n_cells": 1,
+   "first": "B18",
+   "old": {
+    "value": "\u25b2kWh_cooling",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "\u25b2kWh_cooling Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "District Steam Distribution Efficiency"
+   ],
+   "labels_new": [
+    null,
+    "District Steam Distribution Efficiency"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "B19"
+   ],
+   "n_cells": 1,
+   "first": "B19",
+   "old": {
+    "value": "\u25b2kWh_heating",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "\u25b2kWh_heating Per Unit",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "\u25b2kWh_cooling"
+   ],
+   "labels_new": [
+    null,
+    "\u25b2kWh_cooling Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "B21"
+   ],
+   "n_cells": 1,
+   "first": "B21",
+   "old": {
+    "value": "\u25b2kW",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "\u25b2kW Total",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "\u25b2kWh Total"
+   ],
+   "labels_new": [
+    null,
+    "\u25b2kWh_heating Per Unit"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "B22"
+   ],
+   "n_cells": 1,
+   "first": "B22",
+   "old": null,
+   "new": {
+    "value": "\u25b2kWh Total",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "\u25b2kW Total"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C22"
+   ],
+   "n_cells": 1,
+   "first": "C22",
+   "old": null,
+   "new": {
+    "value": null,
+    "formula": "=C1*(C18+C19)",
+    "cached": 0
+   },
+   "labels_old": null,
+   "labels_new": [
+    "\u25b2kWh Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C23"
+   ],
+   "n_cells": 1,
+   "first": "C23",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C18=\"Natural Gas\",C1*C3*C9*((C6-1)/C6)/C7/100000*C12*0.78,0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!C19=\"Gas\",C1*C3*C9*((C6-1)/C6)/C7/100000*C12*0.78,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "\u25b2Therms Total",
+    null
+   ],
+   "labels_new": [
+    "\u25b2Therms Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "D23"
+   ],
+   "n_cells": 1,
+   "first": "D23",
+   "old": {
+    "value": "Assumed (COP-1)/COP for fossil fuel consumption. Assumed a factor of 0.78 (based on M&V case) to account for reduced hour due to the \"heat recovery\" from simutaneous heating and cooling season in the system.",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Assumed (COP-1)/COP for fossil fuel consumption. Assumed a factor of 0.78 (based on M&V case) to account for reduced hour due to the \"heat recovery\" from simultaneous heating and cooling season in the system.",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "\u25b2Therms Total",
+    "From Con Ed Engneering Guideline, for district steam heating"
+   ],
+   "labels_new": [
+    "\u25b2Therms Total",
+    "From Con Ed Engineering Guideline, for district steam heating"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": "WSHP Calcs",
+   "cells": [
+    "C24"
+   ],
+   "n_cells": 1,
+   "first": "C24",
+   "old": {
+    "value": null,
+    "formula": "=IF(Inputs!C18=\"District Steam\",C1*C3*C9*((C6-1)/C6)/C16/1200000*C12*0.78,0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF(Inputs!C19=\"District Steam\",C1*C3*C9*((C6-1)/C6)/C16/1200000*C12*0.78,0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "\u25b2Mlbs Total",
+    null
+   ],
+   "labels_new": [
+    "\u25b2Mlbs Total",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": null,
+   "cells": [
+    "B20"
+   ],
+   "n_cells": 1,
+   "first": "B20",
+   "old": {
+    "value": "\u25b2kWh Total",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "\u25b2kWh_heating"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "WSHP Updated TRM Calcs",
+   "sheet_new": null,
+   "cells": [
+    "C20"
+   ],
+   "n_cells": 1,
+   "first": "C20",
+   "old": {
+    "value": null,
+    "formula": "=C1*(C18+C19)",
+    "cached": 0
+   },
+   "new": null,
+   "labels_old": [
+    "\u25b2kWh Total",
+    null
+   ],
+   "labels_new": null,
+   "flags": []
+  }
+ ]
+}

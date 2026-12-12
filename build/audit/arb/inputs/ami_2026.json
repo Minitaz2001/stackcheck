@@ -1,0 +1,297 @@
+{
+ "what": "80% income limits by household size for the AMEEP rent-roll test in New York City (manual p10), FY2026",
+ "built_by": "scratch builder run with python -I over the fetched files; every quote was checked verbatim against the text extracted from the fetched bytes and every table value was parsed from that text",
+ "program_text": [
+  {
+   "doc_id": "coned_mf_manual_2026",
+   "page": 10,
+   "quote": "Twenty-five percent of the units must have a calculated household income no more than 80% of the State or area median income, whichever is higher, based on the assumption that 30% of household income is applied to housing costs (i.e., rent)."
+  },
+  {
+   "doc_id": "coned_mf_manual_2026",
+   "page": 11,
+   "quote": "must submit the annual rent, size, and occupancy for each apartment on the property. A calculation spreadsheet tool is available on the IC’s Online Portal document library for determining Rent Roll income eligibility."
+  },
+  {
+   "doc_id": "lmi_joint_ip_2027",
+   "page": 48,
+   "quote": "at least 25 percent of the units must be occupied, or can be reasonably expected to be occupied, by households earning not more than 80 percent of the AMI or SMI, whichever of the two is greater."
+  }
+ ],
+ "sources": {
+  "hpd_2026_80ami": {
+   "url": "https://www.nyc.gov/site/hpd/services-and-information/area-median-income.page",
+   "fetched": "2026-12-09",
+   "http_status": 200,
+   "sha256": "0abcd34bdd75c49edf96356498810ef387bbfea92a52093199af75a09edba044",
+   "quotes": [
+    "The 2026 AMI for the New York City region is $152,700 for a three-person family (100% AMI).",
+    "2026 New York City Area AMI",
+    "Source: U.S. Department of Housing and Urban Development"
+   ],
+   "table_rows_as_extracted": {
+    "1": "1 $23,760 $35,640 $47,520 $59,400 $71,280 $83,160 $95,040 $106,920 $118,800 $130,680 $142,560 $154,440 $196,020 $207,900",
+    "2": "2 $27,140 $40,710 $54,280 $67,850 $81,420 $94,990 $108,560 $122,130 $135,700 $149,270 $162,840 $176,410 $223,905 $237,475",
+    "3": "3 $30,540 $45,810 $61,080 $76,350 $91,620 $106,890 $122,160 $137,430 $152,700 $167,970 $183,240 $198,510 $251,955 $267,225",
+    "4": "4 $33,920 $50,880 $67,840 $84,800 $101,760 $118,720 $135,680 $152,640 $169,600 $186,560 $203,520 $220,480 $279,840 $296,800",
+    "5": "5 $36,640 $54,960 $73,280 $91,600 $109,920 $128,240 $146,560 $164,880 $183,200 $201,520 $219,840 $238,160 $302,280 $320,600",
+    "6": "6 $39,360 $59,040 $78,720 $98,400 $118,080 $137,760 $157,440 $177,120 $196,800 $216,480 $236,160 $255,840 $324,720 $344,400",
+    "7": "7 $42,080 $63,120 $84,160 $105,200 $126,240 $147,280 $168,320 $189,360 $210,400 $231,440 $252,480 $273,520 $347,160 $368,200",
+    "8": "8 $44,780 $67,170 $89,560 $111,950 $134,340 $156,730 $179,120 $201,510 $223,900 $246,290 $268,680 $291,070 $369,435 $391,825"
+   },
+   "columns_pct": [
+    "20",
+    "30",
+    "40",
+    "50",
+    "60",
+    "70",
+    "80",
+    "90",
+    "100",
+    "110",
+    "120",
+    "130",
+    "165",
+    "175"
+   ],
+   "limit_80_by_household_size": {
+    "1": 95040,
+    "2": 108560,
+    "3": 122160,
+    "4": 135680,
+    "5": 146560,
+    "6": 157440,
+    "7": 168320,
+    "8": 179120
+   },
+   "note": "HPD's 80% column (the city chart used for HPD/HDC-financed projects)."
+  },
+  "hud_fy2026_80": {
+   "url": "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/home-lihtc-income-and-rent-limits-nyc.pdf",
+   "fetched": "2026-12-09",
+   "http_status": 200,
+   "sha256": "75b68f38c5a3ccad785f4f05d76437db3eba6e1854573c67646ade259f00e648",
+   "quotes": [
+    "HOME LIHTC Utilities Effective Dates 6/1/2026 5/1/2026 1/1/2026",
+    "HOME INCOME LIMITS by HOUSEHOLD SIZE",
+    "80% $95,000 $108,600 $122,150 $135,700 $146,600 $157,450 $168,300 $179,150",
+    "80% - as published by HUD",
+    "50% - as published by HUD"
+   ],
+   "limit_80_by_household_size": {
+    "1": 95000,
+    "2": 108600,
+    "3": 122150,
+    "4": 135700,
+    "5": 146600,
+    "6": 157450,
+    "7": 168300,
+    "8": 179150
+   },
+   "note": "HUD's FY2026 published 80% (low-income) limits for New York City, as restated by HPD's HOME chart (effective 6/1/2026). Secondary source: huduser.gov itself could not be fetched (below)."
+  },
+  "nyserda_march2026_nyc": {
+   "url": "https://www.nyserda.ny.gov/empower-income",
+   "fetched": "2026-12-09",
+   "http_status": 200,
+   "sha256": "24b250305905e4a88dc2e50518b2343edcee206f37d226107c9fb8b3751ca54e",
+   "quotes": [
+    "My household income is below 80 percent of the State/Area Median Income or lower",
+    "Select your county and household size below to determine if you meet EmPower+ income eligibility requirements for 2026",
+    "The dataModerate numbers are the eligibility caps for the Empower + Moderate Income Incentive program based on county and number of people in household from 1-10.",
+    "E.G., the eligibility cap for a household of 4 people in Albany would be $106,880.",
+    "/* Moderate values as of March 2026 */",
+    "/* Low values as of March 2026 */",
+    "[\"Bronx\", [90750,103700,116650,129600,140000,150350,160750,171100,181440,191808]]",
+    "[\"Kings\", [90750,103700,116650,129600,140000,150350,160750,171100,181440,191808]]",
+    "[\"New York\",[90750,103700,116650,129600,140000,150350,160750,171100,181440,191808]]",
+    "[\"Queens\", [90750,103700,116650,129600,140000,150350,160750,171100,181440,191808]]",
+    "[\"Richmond\", [90750,103700,116650,129600,140000,150350,160750,171100,181440,191808]]",
+    "[\"NY\", [41676,54504,67332,80160,92988,105816,108216,110616,113028,115428]]",
+    "[\"Allegany\", [55568,72672,89776,106880,123984,141088,144288,147488,150704,153904]]"
+   ],
+   "limit_80_by_household_size": {
+    "1": 90750,
+    "2": 103700,
+    "3": 116650,
+    "4": 129600,
+    "5": 140000,
+    "6": 150350,
+    "7": 160750,
+    "8": 171100
+   },
+   "note": "NYSERDA EmPower+ moderate-income caps (80% of State/Area median, whichever higher) for the five NYC counties, 'as of March 2026'. Lower than both FY2026 tables above: by date they read as the prior year's limits (inference, not stated on the page)."
+  },
+  "smi_80_statewide_derived": {
+   "url": "https://www.nyserda.ny.gov/empower-income",
+   "limit_80_by_household_size": {
+    "1": 55568,
+    "2": 72672,
+    "3": 89776,
+    "4": 106880,
+    "5": 123984,
+    "6": 141088,
+    "7": 144288,
+    "8": 147488
+   },
+   "derivation": "NYSERDA's dataLow 'NY' row (the statewide floor, read as 60% of SMI per lmi_joint_ip_2027 p26: 'AMI or 60 percent SMI, whichever is higher') x 4/3. The result equals NYSERDA's own dataModerate row for Allegany County (an upstate county where the state figure governs) at every household size, which is checked by the builder.",
+   "statewide_60pct_row": {
+    "1": 41676,
+    "2": 54504,
+    "3": 67332,
+    "4": 80160,
+    "5": 92988,
+    "6": 105816,
+    "7": 108216,
+    "8": 110616
+   }
+  },
+  "hud_huduser_direct": {
+   "url": "https://www.huduser.gov/portal/datasets/il/il26/Section8-FY26.xlsx",
+   "also_tried": [
+    "https://www.huduser.gov/portal/datasets/il/il26/Statement-on-FY-2026-Income-Limits.pdf",
+    "https://www.huduser.gov/portal/datasets/il/il2026/2026summary.odn (New York County)",
+    "https://www.huduser.gov/portal/datasets/home-datasets/files/HOME_IncomeLmts_State_NY_2026.pdf"
+   ],
+   "fetched": "2026-12-09",
+   "result": "FETCH FAILED: HTTP 202 with an empty body (bot challenge) on curl; the web fetch tool also returned an empty page. HUD's own figures are taken from HPD's restatement above."
+  }
+ },
+ "by_household_size": {
+  "1": {
+   "hud_fy2026_80": 95000,
+   "hpd_2026_80ami": 95040,
+   "nyserda_march2026_nyc": 90750,
+   "smi_80_statewide_derived": 55568,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hpd_2026_80ami"
+   ],
+   "spread_hud_minus_hpd": -40,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 237500,
+    "hpd_2026_80ami": 237600,
+    "nyserda_march2026_nyc": 226875
+   }
+  },
+  "2": {
+   "hud_fy2026_80": 108600,
+   "hpd_2026_80ami": 108560,
+   "nyserda_march2026_nyc": 103700,
+   "smi_80_statewide_derived": 72672,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hud_fy2026_80"
+   ],
+   "spread_hud_minus_hpd": 40,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 271500,
+    "hpd_2026_80ami": 271400,
+    "nyserda_march2026_nyc": 259250
+   }
+  },
+  "3": {
+   "hud_fy2026_80": 122150,
+   "hpd_2026_80ami": 122160,
+   "nyserda_march2026_nyc": 116650,
+   "smi_80_statewide_derived": 89776,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hpd_2026_80ami"
+   ],
+   "spread_hud_minus_hpd": -10,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 305375,
+    "hpd_2026_80ami": 305400,
+    "nyserda_march2026_nyc": 291625
+   }
+  },
+  "4": {
+   "hud_fy2026_80": 135700,
+   "hpd_2026_80ami": 135680,
+   "nyserda_march2026_nyc": 129600,
+   "smi_80_statewide_derived": 106880,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hud_fy2026_80"
+   ],
+   "spread_hud_minus_hpd": 20,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 339250,
+    "hpd_2026_80ami": 339200,
+    "nyserda_march2026_nyc": 324000
+   }
+  },
+  "5": {
+   "hud_fy2026_80": 146600,
+   "hpd_2026_80ami": 146560,
+   "nyserda_march2026_nyc": 140000,
+   "smi_80_statewide_derived": 123984,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hud_fy2026_80"
+   ],
+   "spread_hud_minus_hpd": 40,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 366500,
+    "hpd_2026_80ami": 366400,
+    "nyserda_march2026_nyc": 350000
+   }
+  },
+  "6": {
+   "hud_fy2026_80": 157450,
+   "hpd_2026_80ami": 157440,
+   "nyserda_march2026_nyc": 150350,
+   "smi_80_statewide_derived": 141088,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hud_fy2026_80"
+   ],
+   "spread_hud_minus_hpd": 10,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 393625,
+    "hpd_2026_80ami": 393600,
+    "nyserda_march2026_nyc": 375875
+   }
+  },
+  "7": {
+   "hud_fy2026_80": 168300,
+   "hpd_2026_80ami": 168320,
+   "nyserda_march2026_nyc": 160750,
+   "smi_80_statewide_derived": 144288,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hpd_2026_80ami"
+   ],
+   "spread_hud_minus_hpd": -20,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 420750,
+    "hpd_2026_80ami": 420800,
+    "nyserda_march2026_nyc": 401875
+   }
+  },
+  "8": {
+   "hud_fy2026_80": 179150,
+   "hpd_2026_80ami": 179120,
+   "nyserda_march2026_nyc": 171100,
+   "smi_80_statewide_derived": 147488,
+   "area_exceeds_smi_on_every_area_table": true,
+   "highest_area_table": [
+    "hud_fy2026_80"
+   ],
+   "spread_hud_minus_hpd": 30,
+   "ceiling_monthly_rent_cents": {
+    "hud_fy2026_80": 447875,
+    "hpd_2026_80ami": 447800,
+    "nyserda_march2026_nyc": 427750
+   }
+  }
+ },
+ "findings": {
+  "area_vs_state": "In New York City the area figure exceeds 80% of SMI at every household size 1-8 on every area table found, so 'whichever is higher' picks an area table; SMI never binds in NYC.",
+  "which_area_table": "HUD's FY2026 published 80% limit and HPD's 2026 80% AMI differ by at most $40 a year, and which is higher flips with household size (see spread_hud_minus_hpd): a one-dollar-a-month difference in the ceiling rent at most. NYSERDA's March 2026 table is 4.5% lower at four persons (a ceiling $107 to $152 a month lower for one to four persons)."
+ },
+ "open_question": "Which table does the AMEEP rent-roll tool (the IC's spreadsheet, manual p11; not public) use: HUD's published FY2026 80% low-income limit, HPD's 80% AMI (1.6 x HUD's very-low-income limit), the prior-year figure NYSERDA still showed in March 2026, or 80% of SMI? And on what date does it roll to the new year's limits? Not resolved here: the model takes the table as a parameter, and the certified dollars do not depend on it (they depend on unit counts only).",
+ "ceiling_formula": "ceiling monthly rent = 0.30 x limit / 12, floored to a cent (a unit counts iff 12 x rent / 0.30 <= limit)"
+}

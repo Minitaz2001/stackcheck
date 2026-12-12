@@ -1,0 +1,963 @@
+{
+ "calc": "Building Envelope Calculator",
+ "old": {
+  "file": "building-envelope-calc.xlsx",
+  "sha256": "a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276"
+ },
+ "new": {
+  "file": "building-envelope-calculator-v27.xlsx",
+  "sha256": "9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33"
+ },
+ "sheets": {
+  "renamed": {
+   "WeatherData": "More Weather Data"
+  },
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "AQ2"
+   ],
+   "n_cells": 1,
+   "first": "AQ2",
+   "old": null,
+   "new": {
+    "value": "Based on C&I Email on 2027 rate",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "C&I Incentive",
+    "HIDE"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "AU2"
+   ],
+   "n_cells": 1,
+   "first": "AU2",
+   "old": null,
+   "new": {
+    "value": "Based on 2026 Program Mannual",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "MF Incentive",
+    "HIDE"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BF3"
+   ],
+   "n_cells": 1,
+   "first": "BF3",
+   "old": null,
+   "new": {
+    "value": "Incentive Cap",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Incentive Cap % Cost",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BG3"
+   ],
+   "n_cells": 1,
+   "first": "BG3",
+   "old": null,
+   "new": {
+    "value": "Column1",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Incentive Cap",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BF4"
+   ],
+   "n_cells": 1,
+   "first": "BF4",
+   "old": null,
+   "new": {
+    "value": 1000000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Multifamily Market Rate",
+    "Incentive Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "AQ5"
+   ],
+   "n_cells": 1,
+   "first": "AQ5",
+   "old": {
+    "value": 0.85,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 1.1,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "All Other Envelope Measures",
+    "Incentive Rate ($)"
+   ],
+   "labels_new": [
+    "All Other Envelope Measures",
+    "Incentive Rate ($)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BF5"
+   ],
+   "n_cells": 1,
+   "first": "BF5",
+   "old": null,
+   "new": {
+    "value": 1000000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Multifamily AMEEP",
+    "Incentive Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "AQ6"
+   ],
+   "n_cells": 1,
+   "first": "AQ6",
+   "old": {
+    "value": 150,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 250,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "\ud83d\udcc8 IMPACT SUMMARY",
+    "Incentive Rate ($)"
+   ],
+   "labels_new": [
+    "\ud83d\udcc8 IMPACT SUMMARY",
+    "Incentive Rate ($)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BF6"
+   ],
+   "n_cells": 1,
+   "first": "BF6",
+   "old": null,
+   "new": {
+    "value": 2500000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Commercial and Industrial",
+    "Incentive Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "AQ7"
+   ],
+   "n_cells": 1,
+   "first": "AQ7",
+   "old": {
+    "value": 25,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 32.5,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Raw kWh Savings:",
+    "Incentive Rate ($)"
+   ],
+   "labels_new": [
+    "Raw kWh Savings:",
+    "Incentive Rate ($)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BF7"
+   ],
+   "n_cells": 1,
+   "first": "BF7",
+   "old": null,
+   "new": {
+    "value": 1000000,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Small Biz",
+    "Incentive Cap"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "X10"
+   ],
+   "n_cells": 1,
+   "first": "X10",
+   "old": {
+    "value": null,
+    "formula": "=IFERROR(MIN(SUM(X4:X9), $F$10*INDEX(Table9[Incentive Cap], MATCH(IF(Program=\"Multifamily\", Program&\" \"&MarketRate_or_AMEEP, Program), Table9[Program], 0)), 1000000), 0)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(MIN(SUM(X4:X9), $F$10*INDEX(Table9[Incentive Cap % Cost], MATCH(IF(Program=\"Multifamily\", Program&\" \"&MarketRate_or_AMEEP, Program), Table9[Program], 0)), INDEX(Table9[Incentive Cap],MATCH(IF(Program=\"Multifamily\", Program&\" \"&MarketRate_or_AMEEP, Program), Table9[Program], 0))), 0)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total",
+    "\ud83d\udcb5 Est. Core Incentives"
+   ],
+   "labels_new": [
+    "Total",
+    "\ud83d\udcb5 Est. Core Incentives"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "AZ14"
+   ],
+   "n_cells": 1,
+   "first": "AZ14",
+   "old": {
+    "value": "Picture",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "MMBtu",
+    "SMB Core Incentive per Therm"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "AW17"
+   ],
+   "n_cells": 1,
+   "first": "AW17",
+   "old": {
+    "value": "MF Program Manual 2026:",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "program-incentives.pdf",
+    "kWh"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "AQ20"
+   ],
+   "n_cells": 1,
+   "first": "AQ20",
+   "old": {
+    "value": "C&I:",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "\u2463 INCENTIVE LOGIC",
+    "Incentive Rate ($)"
+   ],
+   "labels_new": null,
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Assumptions",
+   "sheet_new": "Assumptions",
+   "cells": [
+    "G1"
+   ],
+   "n_cells": 1,
+   "first": "G1",
+   "old": {
+    "value": "Glazing",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Window Glazing",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Assumed Default Baseline Values",
+    null
+   ],
+   "labels_new": [
+    "Assumed Default Baseline Values",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "D9"
+   ],
+   "n_cells": 1,
+   "first": "D9",
+   "old": {
+    "value": "Commercial and Industrial",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Program",
+    "Con Edison"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "D14"
+   ],
+   "n_cells": 1,
+   "first": "D14",
+   "old": {
+    "value": "Existing Building - Retrofit",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Construction Type*",
+    "Commercial and Industrial"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Inputs",
+   "sheet_new": null,
+   "cells": [
+    "D43"
+   ],
+   "n_cells": 1,
+   "first": "D43",
+   "old": {
+    "value": "Natural Gas",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "Existing Heating System Fuel*",
+    "Before Envelope upgrade"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "A2"
+   ],
+   "n_cells": 1,
+   "first": "A2",
+   "old": {
+    "value": "Con Edison Custom Building Envelope Savings Calculator 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Con Edison Custom Building Envelope Savings Calculator 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "B58"
+   ],
+   "n_cells": 1,
+   "first": "B58",
+   "old": {
+    "value": 26.3,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "v27.0",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    null
+   ],
+   "labels_new": [
+    "Tool version",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Instructions",
+   "sheet_new": "Instructions",
+   "cells": [
+    "B59"
+   ],
+   "n_cells": 1,
+   "first": "B59",
+   "old": {
+    "value": 46188,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46297,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    null
+   ],
+   "labels_new": [
+    "Tool version date",
+    "v27.0"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BE3"
+   ],
+   "n_cells": 1,
+   "first": "BE3",
+   "old": {
+    "value": "Incentive Cap",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Incentive Cap % Cost",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Program",
+    "HIDE"
+   ],
+   "labels_new": [
+    "Program",
+    "HIDE"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C4"
+   ],
+   "n_cells": 1,
+   "first": "C4",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D4"
+   ],
+   "n_cells": 1,
+   "first": "D4",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C5"
+   ],
+   "n_cells": 1,
+   "first": "C5",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D5"
+   ],
+   "n_cells": 1,
+   "first": "D5",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C6"
+   ],
+   "n_cells": 1,
+   "first": "C6",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D6"
+   ],
+   "n_cells": 1,
+   "first": "D6",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Results Summary",
+   "cells": [
+    "BG6"
+   ],
+   "n_cells": 1,
+   "first": "BG6",
+   "old": null,
+   "new": {
+    "value": "Updated based on C&I Program 2027 Incentive Rate Email",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "Commercial and Industrial",
+    "Column1"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C7"
+   ],
+   "n_cells": 1,
+   "first": "C7",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D7"
+   ],
+   "n_cells": 1,
+   "first": "D7",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C8"
+   ],
+   "n_cells": 1,
+   "first": "C8",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D8"
+   ],
+   "n_cells": 1,
+   "first": "D8",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "C9"
+   ],
+   "n_cells": 1,
+   "first": "C9",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Material Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "D9"
+   ],
+   "n_cells": 1,
+   "first": "D9",
+   "old": {
+    "value": 0,
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    null,
+    "Labor Cost*"
+   ],
+   "labels_new": null,
+   "flags": []
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "Results Summary",
+   "sheet_new": "Results Summary",
+   "cells": [
+    "O10"
+   ],
+   "n_cells": 1,
+   "first": "O10",
+   "old": {
+    "value": null,
+    "formula": "=SUMPRODUCT(O4:O8,G4:G8)/G10",
+    "cached": {
+     "error": "#DIV/0!"
+    }
+   },
+   "new": {
+    "value": null,
+    "formula": "=IFERROR(SUMPRODUCT(O4:O9,G4:G9)/G10,\"\")",
+    "cached": null
+   },
+   "labels_old": [
+    "Total",
+    "Effective Useful Life (years)"
+   ],
+   "labels_new": [
+    "Total",
+    "Effective Useful Life (years)"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "removed",
+   "sheet_old": "Results Summary",
+   "sheet_new": null,
+   "cells": [
+    "BD16"
+   ],
+   "n_cells": 1,
+   "first": "BD16",
+   "old": {
+    "value": "Small Biz Program Manual 2026:",
+    "formula": null,
+    "cached": null
+   },
+   "new": null,
+   "labels_old": [
+    "kWh",
+    "Small Biz"
+   ],
+   "labels_new": null,
+   "flags": []
+  }
+ ]
+}

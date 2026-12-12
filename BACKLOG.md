@@ -1,6 +1,10 @@
 # stackcheck backlog
 
-## v0.2 corpus swap (after 2026-12-15)
+## Current release work
+
+v0.3 is the PY2026 CLI edition. The December 15 C&I manual was still scheduled at the December 11 audit. Reconcile it against the preview workbook when published. The v0.4 scratch work already covers the NWS exclusion, comprehensive filing route and cost-base changes. The current [audit](build/audit/PRODUCT_AUDIT_2026-12-11.md) identifies the remaining bid-release and customer-validation priorities.
+
+## Historical leads from December 8
 
 Reported by travis at the 2026-12-08 gate from ConEd material; **not yet fetched, hashed or read by the research agent.**
 Treat every figure here as a lead until the documents are pinned.

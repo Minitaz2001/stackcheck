@@ -1,0 +1,322 @@
+{
+ "calc": "Demand Control Ventilation Tool",
+ "old": {
+  "file": "demand-control-ventilation-tool.xlsx",
+  "sha256": "43b4dfb24ff8da88b570b9c38093e7c10287fb6c3111f02a4bddb8fad3f22ce6"
+ },
+ "new": {
+  "file": "dcv-calculator-v-27.xlsx",
+  "sha256": "6ba85c6b9a0f60604d78a845dc14d166ecc8bd47ad33c57733da8d4957003f10"
+ },
+ "sheets": {
+  "renamed": {},
+  "only_old": [],
+  "only_new": [],
+  "visibility": {}
+ },
+ "only_sheet_cells": {
+  "old": {},
+  "new": {}
+ },
+ "changes": [
+  {
+   "kind": "formula",
+   "sheet_old": "DCV",
+   "sheet_new": "DCV",
+   "cells": [
+    "B12"
+   ],
+   "n_cells": 1,
+   "first": "B12",
+   "old": {
+    "value": null,
+    "formula": "=MIN($B$11,TableDCVCalcs[[#Totals],[Estimated Base Incentive ($)]],1000000)",
+    "cached": 0
+   },
+   "new": {
+    "value": null,
+    "formula": "=MIN($B$11,TableDCVCalcs[[#Totals],[Estimated Base Incentive ($)]],2500000)",
+    "cached": 0
+   },
+   "labels_old": [
+    "Total Estimated Base Incentive",
+    null
+   ],
+   "labels_new": [
+    "Total Estimated Base Incentive",
+    null
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "formula",
+   "sheet_old": "DCV",
+   "sheet_new": "DCV",
+   "cells": [
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "...",
+    "T214",
+    "T215",
+    "T216"
+   ],
+   "n_cells": 200,
+   "first": "T17",
+   "old": {
+    "value": null,
+    "formula": "=IF($C17<>\"\",MIN(0.35*TableDCVCalcs[[#This Row],[kWh Savings]]+80*TableDCVCalcs[[#This Row],[Secondary Steam Savings (Mlbs)]]+5*TableDCVCalcs[[#This Row],[Therms Savings]]+10*TableDCVCalcs[[#This Row],[Alterante Fuel (Gallons)]],TableDCVCalcs[[#This Row],[Total Cost  - Labor and Material ($)]]),\"\")",
+    "cached": null
+   },
+   "new": {
+    "value": null,
+    "formula": "=IF($C17<>\"\",MIN(0.45*TableDCVCalcs[[#This Row],[kWh Savings]]+100*TableDCVCalcs[[#This Row],[Secondary Steam Savings (Mlbs)]]+8*TableDCVCalcs[[#This Row],[Therms Savings]]+10*TableDCVCalcs[[#This Row],[Alterante Fuel (Gallons)]],TableDCVCalcs[[#This Row],[Total Cost  - Labor and Material ($)]]),\"\")",
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "Estimated Base Incentive ($)"
+   ],
+   "labels_new": [
+    null,
+    "Estimated Base Incentive ($)"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "B14"
+   ],
+   "n_cells": 1,
+   "first": "B14",
+   "old": null,
+   "new": {
+    "value": "Update: cosmetic labeling & password for 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "All tabs:",
+    "Update: Incorporated Engingeering team feedback\u2026 included capping based off of Program Manual guidelines"
+   ],
+   "flags": [
+    "incentive"
+   ]
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "A1"
+   ],
+   "n_cells": 1,
+   "first": "A1",
+   "old": {
+    "value": "Commercial and Industrial Energy Efficiency & Electrification Program 2026",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Commercial and Industrial Energy Efficiency & Electrification Program 2027",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    null
+   ],
+   "labels_new": [
+    null,
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "E6"
+   ],
+   "n_cells": 1,
+   "first": "E6",
+   "old": {
+    "value": "Tool Guidelines to receive incentive:\n\nThis tool is based off the TRM v13 version of Commercial Demand Control Ventilation measure, which \"assumes a demand control ventilation system with CO2 sensors will be added to an existing HVAC system with fossil fuel heating that previously had no DCV system or ventilation heat recovery equipment installed.\"(NYS TRM v13 - DCV Measure). Therefore, if Heat Pump, PTHP, or Electric Resistance Heat is selected, there will be no savings/incentive at the time. Please contact Con Ed if the Heating System Type (B14) is \u201cHeat Pump\u201d. ",
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": "Tool Guidelines to receive incentive:\n\nThis tool is based off the TRM v14 version of Commercial Demand Control Ventilation measure, which \"assumes a demand control ventilation system with CO2 sensors will be added to an existing HVAC system with fossil fuel heating that previously had no DCV system or ventilation heat recovery equipment installed.\"(NYS TRM v14 - DCV Measure). Therefore, if Heat Pump, PTHP, or Electric Resistance Heat is selected, there will be no savings/incentive at the time. Please contact Con Ed if the Heating System Type (cell B14) is \u201cHeat Pump\u201d. ",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    null,
+    "DCV"
+   ],
+   "labels_new": [
+    null,
+    "DCV"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "B68"
+   ],
+   "n_cells": 1,
+   "first": "B68",
+   "old": {
+    "value": 26,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 27,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version",
+    null
+   ],
+   "labels_new": [
+    "Tool version",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "const",
+   "sheet_old": "Project Summary",
+   "sheet_new": "Project Summary",
+   "cells": [
+    "B69"
+   ],
+   "n_cells": 1,
+   "first": "B69",
+   "old": {
+    "value": 46023,
+    "formula": null,
+    "cached": null
+   },
+   "new": {
+    "value": 46297,
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": [
+    "Tool version date",
+    null
+   ],
+   "labels_new": [
+    "Tool version date",
+    null
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "A13"
+   ],
+   "n_cells": 1,
+   "first": "A13",
+   "old": null,
+   "new": {
+    "value": "9/24/2026 Tool Version 27.0",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "DCV"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "A14"
+   ],
+   "n_cells": 1,
+   "first": "A14",
+   "old": null,
+   "new": {
+    "value": "All tabs:",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "9/24/2026 Tool Version 27.0"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "A15"
+   ],
+   "n_cells": 1,
+   "first": "A15",
+   "old": null,
+   "new": {
+    "value": "DCV",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    null,
+    "All tabs:"
+   ],
+   "flags": []
+  },
+  {
+   "kind": "added",
+   "sheet_old": null,
+   "sheet_new": "Updates Log",
+   "cells": [
+    "B15"
+   ],
+   "n_cells": 1,
+   "first": "B15",
+   "old": null,
+   "new": {
+    "value": "Updated incentives coded into formula in Column T calculation for 2027 C&I rates",
+    "formula": null,
+    "cached": null
+   },
+   "labels_old": null,
+   "labels_new": [
+    "DCV",
+    "Update: cosmetic labeling & password for 2027"
+   ],
+   "flags": []
+  }
+ ]
+}

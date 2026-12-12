@@ -4,3 +4,25 @@ __pycache__/
 build/.pytest_cache/
 build/*.egg-info/
 build/audit/ameepe/raw/
+
+# raw public-data caches and the anonymisation key for the DOB pre-permit table (never committed)
+build/audit/cats/raw/
+build/audit/dob/raw/
+
+# decompiled calculator JSON (~840 MB, regenerable via tools/xlsx_decompile.py)
+build/audit/coned_tools/json/
+
+# blind MF re-encoding bundle (built by build/blind/make_bundle_mf.py; hand to an independent model)
+blind_mf_bundle/
+build/audit/boiler/raw/
+build/audit/cache/raw/
+build/audit/rentstab/raw/
+build/audit/py2027_drop/*/docs/
+build/audit/py2027_drop/*/files/
+
+# run logs and editor backups
+*.log
+*.bak
+# ConEd calculator workbooks: public downloads, sha256-pinned in build/audit/coned_tools/MANIFEST.json, re-fetched by
+# tools/coned_tools_fetch.py
+build/audit/coned_tools/files/

@@ -1,0 +1,447 @@
+{
+ "mappings": [
+  {
+   "rate_id": "bas_electric",
+   "field": "usd_per_unit",
+   "v03": "7/20",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!D3",
+   "workbook_value": "7/20",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "bas_gas",
+   "field": "usd_per_unit",
+   "v03": "5",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!E3",
+   "workbook_value": "5",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "bas_steam",
+   "field": "usd_per_unit",
+   "v03": "80",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!F3",
+   "workbook_value": "80",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "envelope_electric",
+   "field": "usd_per_unit",
+   "v03": "17/20",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AQ5",
+   "workbook_value": "17/20",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "envelope_steam",
+   "field": "usd_per_unit",
+   "v03": "150",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AQ6",
+   "workbook_value": "150",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "envelope_gas",
+   "field": "usd_per_unit",
+   "v03": "25",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AQ7",
+   "workbook_value": "25",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "envelope_oil",
+   "field": "usd_per_unit",
+   "v03": "15",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AQ8",
+   "workbook_value": "15",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "hvac_fuel_switch",
+   "field": "usd_per_unit",
+   "v03": "70",
+   "workbook": "fuel-switch-calculator.xlsx",
+   "cell": "'Picklists & Lookups'!C139",
+   "workbook_value": "70",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "vfd_prescriptive",
+   "field": "usd_per_unit",
+   "v03": "19/100",
+   "workbook": "electric-tool.xlsx",
+   "cell": "'Measure&Incentive Picklist'!I158",
+   "workbook_value": "19/100",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "air_compressor",
+   "field": "usd_per_unit",
+   "v03": "250",
+   "workbook": "electric-tool.xlsx",
+   "cell": "'Measure&Incentive Picklist'!I169",
+   "workbook_value": "250",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "anti_sweat_control",
+   "field": "usd_per_unit",
+   "v03": "25",
+   "workbook": "electric-tool.xlsx",
+   "cell": "'Measure&Incentive Picklist'!I162",
+   "workbook_value": "25",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "elevator_modernization",
+   "field": "usd_per_unit",
+   "v03": "3/10",
+   "workbook": "elevator-modernization-calculator.xlsx",
+   "cell": "Summary!J13 formula /E13\\*([0-9.]+)/",
+   "workbook_value": "3/10",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "refrig_case_replace",
+   "field": "usd_per_unit",
+   "v03": "19/100",
+   "workbook": "ci-display-case-refrigeration-tool.xlsx",
+   "cell": "'Refrigeration Components'!BR7 formula /\"C&I\",MIN\\([^*]+\\*([0-9.]+)/",
+   "workbook_value": "19/100",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "elec_space_heat_full",
+   "field": "usd_per_unit",
+   "v03": "120",
+   "workbook": "heat-pump-chiller-calculator.xlsx",
+   "cell": "'Picklists & Lookups'!E73",
+   "workbook_value": "120",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "elec_dhw",
+   "field": "usd_per_unit",
+   "v03": "200",
+   "workbook": "heat-pump-chiller-calculator.xlsx",
+   "cell": "'Picklists & Lookups'!E76",
+   "workbook_value": "200",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "elec_space_heat_phased",
+   "field": "usd_per_unit",
+   "v03": "70",
+   "workbook": "heat-pump-chiller-calculator.xlsx",
+   "cell": "'Picklists & Lookups'!E77",
+   "workbook_value": "70",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "pipe_insul_le2in",
+   "field": "usd_per_unit",
+   "v03": "7",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G13",
+   "workbook_value": "7",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "custom_electric",
+   "field": "usd_per_unit",
+   "v03": "7/20",
+   "workbook": "chiller-calc.xlsx",
+   "cell": "'Picklists & Lookups'!C51",
+   "workbook_value": "7/20",
+   "agree": true,
+   "strength": "inference (chiller tool's C&I rate)"
+  },
+  {
+   "rate_id": "mf_window",
+   "field": "usd_mr",
+   "v03": "240",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AU4",
+   "workbook_value": "240",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_window",
+   "field": "usd_aff",
+   "v03": "240",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AV4",
+   "workbook_value": "240",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_wall_cavity",
+   "field": "usd_mr",
+   "v03": "200",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AU7",
+   "workbook_value": "240",
+   "agree": false,
+   "strength": "near measure ('Opaque Shell: Wall')"
+  },
+  {
+   "rate_id": "mf_wall_cavity",
+   "field": "usd_aff",
+   "v03": "200",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AV7",
+   "workbook_value": "240",
+   "agree": false,
+   "strength": "near measure ('Opaque Shell: Wall')"
+  },
+  {
+   "rate_id": "mf_pipe_lt2",
+   "field": "usd_mr",
+   "v03": "5",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G16",
+   "workbook_value": "5",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_pipe_ge2",
+   "field": "usd_mr",
+   "v03": "9",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G17",
+   "workbook_value": "9",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_pipe_lt2",
+   "field": "usd_aff",
+   "v03": "6",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G19",
+   "workbook_value": "6",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_pipe_ge2",
+   "field": "usd_aff",
+   "v03": "10",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G20",
+   "workbook_value": "10",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_custom_gas",
+   "field": "usd_mr",
+   "v03": "3",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G18",
+   "workbook_value": "3",
+   "agree": true,
+   "strength": "inference (pipe tool's MF custom $/therm)"
+  },
+  {
+   "rate_id": "mf_custom_gas",
+   "field": "usd_aff",
+   "v03": "4",
+   "workbook": "pipe-insulation.xlsx",
+   "cell": "'Incentive Structure'!G21",
+   "workbook_value": "4",
+   "agree": true,
+   "strength": "inference (pipe tool's AMEEP custom $/therm)"
+  },
+  {
+   "rate_id": "mf_fuel_switch_hvac",
+   "field": "usd_mr",
+   "v03": "70",
+   "workbook": "fuel-switch-calculator.xlsx",
+   "cell": "'Picklists & Lookups'!C140",
+   "workbook_value": "70",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_fuel_switch_hvac",
+   "field": "usd_aff",
+   "v03": "70",
+   "workbook": "fuel-switch-calculator.xlsx",
+   "cell": "'Picklists & Lookups'!C141",
+   "workbook_value": "70",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_bas_secondary_steam",
+   "field": "usd_mr",
+   "v03": "40",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!H4",
+   "workbook_value": "40",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_bas_secondary_steam",
+   "field": "usd_aff",
+   "v03": "40",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!H5",
+   "workbook_value": "40",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_bas_secondary_oil",
+   "field": "usd_mr",
+   "v03": "40",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!I4",
+   "workbook_value": "40",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_bas_secondary_oil",
+   "field": "usd_aff",
+   "v03": "40",
+   "workbook": "prescriptive-bas-calculator.xlsx",
+   "cell": "'2026 Incentive Calc'!I5",
+   "workbook_value": "40",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_custom_electric",
+   "field": "usd_mr",
+   "v03": "7/20",
+   "workbook": "chiller-calc.xlsx",
+   "cell": "'Picklists & Lookups'!C52",
+   "workbook_value": "7/20",
+   "agree": true,
+   "strength": "inference (chiller tool's MF rate)"
+  },
+  {
+   "rate_id": "mf_custom_electric",
+   "field": "usd_aff",
+   "v03": "1/2",
+   "workbook": "chiller-calc.xlsx",
+   "cell": "'Picklists & Lookups'!C53",
+   "workbook_value": "1/2",
+   "agree": true,
+   "strength": "inference (chiller tool's AMEEP rate)"
+  },
+  {
+   "rate_id": "mf_vfd_booster",
+   "field": "usd_mr",
+   "v03": "7/20",
+   "workbook": "domestic-water-booster-pump-tool.xlsx",
+   "cell": "Picklists!N16",
+   "workbook_value": "7/20",
+   "agree": true,
+   "strength": "same measure"
+  },
+  {
+   "rate_id": "mf_vfd_booster",
+   "field": "usd_aff",
+   "v03": "1/2",
+   "workbook": "domestic-water-booster-pump-tool.xlsx",
+   "cell": "Picklists!N15",
+   "workbook_value": "1/2",
+   "agree": true,
+   "strength": "same measure"
+  }
+ ],
+ "agree": 36,
+ "total": 38,
+ "disagree": [
+  {
+   "rate_id": "mf_wall_cavity",
+   "field": "usd_mr",
+   "v03": "200",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AU7",
+   "workbook_value": "240",
+   "agree": false,
+   "strength": "near measure ('Opaque Shell: Wall')"
+  },
+  {
+   "rate_id": "mf_wall_cavity",
+   "field": "usd_aff",
+   "v03": "200",
+   "workbook": "building-envelope-calc.xlsx",
+   "cell": "'Results Summary'!AV7",
+   "workbook_value": "240",
+   "agree": false,
+   "strength": "near measure ('Opaque Shell: Wall')"
+  }
+ ],
+ "r8_rate_mutants": 759,
+ "r8_rate_killed_by_vectors": 35,
+ "r8_rate_survivors_killed_by_oracle": 97,
+ "by_strength": {
+  "same measure": 80,
+  "inference": 12,
+  "swap": 5
+ },
+ "rate_kill_rate_vectors": "4.6%",
+ "rate_kill_rate_vectors_plus_oracle": "17.4%",
+ "rows_pinned_by_oracle": [
+  "air_compressor",
+  "anti_sweat_control",
+  "bas_electric",
+  "bas_gas",
+  "bas_steam",
+  "custom_electric",
+  "elec_dhw",
+  "elec_space_heat_full",
+  "elec_space_heat_phased",
+  "elevator_modernization",
+  "envelope_electric",
+  "envelope_gas",
+  "envelope_oil",
+  "envelope_steam",
+  "hvac_fuel_switch",
+  "mf_bas_secondary_oil",
+  "mf_bas_secondary_steam",
+  "mf_custom_electric",
+  "mf_custom_gas",
+  "mf_fuel_switch_hvac",
+  "mf_pipe_ge2",
+  "mf_pipe_lt2",
+  "mf_vfd_booster",
+  "mf_window",
+  "pipe_insul_le2in",
+  "refrig_case_replace",
+  "vfd_prescriptive"
+ ]
+}

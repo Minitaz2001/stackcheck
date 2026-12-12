@@ -1,0 +1,819 @@
+{
+ "generated_by": "tools/coned_tools_fetch.py --pairs",
+ "generated_at": "2026-12-10T03:49:45+00:00",
+ "method": "strings = every non-empty string cell (cached values, <400 chars) normalised by lowercasing and stripping version/year/rev tokens; one-to-one greedy match on string-set Jaccard, accepted when >= 0.3 and >= 1.5x the best competing score for either file. Title banner (first two strings in rows 1-6 of the first visible sheet), sheet names and strings of list/lookup/incentive/database/table sheets are reported as corroboration. Filenames are not used for matching. v26 = workbook outside the /2027/ URL folder (page sections '2026 Tools' and 'Technical Guidelines'); v27 = workbook in /2027/ (page section '2027 Tools'). Every workbook's sha256 was checked against MANIFEST.json before profiling.",
+ "pairs": [
+  {
+   "calc": "Building Automation Systems (BAS) Calculator",
+   "v26": "build/audit/coned_tools/files/prescriptive-bas-calculator.xlsx",
+   "v27": "build/audit/coned_tools/files/bas-calculator-v27.xlsx",
+   "basis": "string-cell Jaccard 0.995 (best competing score for either file 0.055); title banner ['Users must provide required information as described below.', 'Tab'] vs ['Users must provide required information as described below.', 'Tab']; sheet names 27 shared of 28/28 in the same order, only in old ['2026 Incentive Calc'], only in 2027 ['2027 Incentive Calc']; list/lookup-sheet strings Jaccard 0.960",
+   "v26_sha256": "592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450",
+   "v27_sha256": "3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Building Automation Systems (BAS) Calculator version 26.4",
+    "Building Automation Systems (BAS) Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.4",
+     "declared_tool_version": "26.4",
+     "declared_cell": "Summary!C46",
+     "declared_date": "2026-09-02",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Summary!C46",
+     "declared_date": "2026-10-02",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9946,
+   "runner_up_string_jaccard": 0.0555,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 0.9598,
+   "n_strings": [
+    1660,
+    1665
+   ],
+   "n_strings_only_in": {
+    "v26": 2,
+    "v27": 7
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "Capping Rules",
+     "Using 2026 BAS Incentive Rates from C&I program manual"
+    ],
+    "v27": [
+     "Absolute Cap",
+     "Absolute Incentive Cap",
+     "C&I 2027 Rate",
+     "Capping % Cost",
+     "Using 2027 BAS Incentive Rates and capping from C&I Program Email"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Building Envelope Calculator",
+   "v26": "build/audit/coned_tools/files/building-envelope-calc.xlsx",
+   "v27": "build/audit/coned_tools/files/building-envelope-calculator-v27.xlsx",
+   "basis": "string-cell Jaccard 0.989 (best competing score for either file 0.155); title banner ['Con Edison Custom Building Envelope Savings Calculator 2026', 'Below cells are optional'] vs ['Con Edison Custom Building Envelope Savings Calculator 2027', 'Below cells are optional']; sheet names 24 shared of 25/25 in the same order, only in old ['WeatherData'], only in 2027 ['More Weather Data']; list/lookup-sheet strings Jaccard 1.000",
+   "v26_sha256": "a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276",
+   "v27_sha256": "9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Building Envelope Calculator version 26.3",
+    "Building Envelope Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.3",
+     "declared_tool_version": "26.3",
+     "declared_cell": "Instructions!B58",
+     "declared_date": "2026-06-15",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Instructions!B58",
+     "declared_date": "2026-10-02",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9892,
+   "runner_up_string_jaccard": 0.1553,
+   "sheet_name_jaccard": 0.9231,
+   "list_sheet_string_jaccard": 1.0,
+   "n_strings": [
+    2031,
+    2033
+   ],
+   "n_strings_only_in": {
+    "v26": 10,
+    "v27": 12
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "2026-07-09 14:14",
+     "C&I:",
+     "Existing Building - Retrofit",
+     "Existing Conditions",
+     "Glazing",
+     "MF Program Manual 2026:",
+     "Natural Gas",
+     "Picture"
+    ],
+    "v27": [
+     "2026-10-09 15:18",
+     "Based on 2026 Program Mannual",
+     "Based on C&I Email on 2027 rate",
+     "Column1",
+     "Energy Code Compliance Method*",
+     "Incentive Cap % Cost",
+     "Minimum Code Efficiency",
+     "Permits"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Chiller Calculator",
+   "v26": "build/audit/coned_tools/files/chiller-calc.xlsx",
+   "v27": "build/audit/coned_tools/files/chiller-calculator-v27.xlsx",
+   "basis": "string-cell Jaccard 0.992 (best competing score for either file 0.539); title banner ['Con Edison Energy Efficiency - Chiller Calculator', 'Instructions'] vs ['Con Edison Energy Efficiency - Chiller Calculator', 'Instructions']; sheet names 12 shared of 12/13 in the same order, only in 2027 ['Incentive Rate']; list/lookup-sheet strings Jaccard 0.948",
+   "v26_sha256": "9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea",
+   "v27_sha256": "92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Chiller Calculator version 26.2",
+    "Chiller Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.2",
+     "declared_tool_version": null,
+     "declared_cell": null,
+     "declared_date": null,
+     "verdict": "agrees (version string in cells)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": null,
+     "declared_cell": null,
+     "declared_date": null,
+     "verdict": "agrees (version string in cells)"
+    }
+   },
+   "program_year_in_text": [
+    [],
+    []
+   ],
+   "string_jaccard": 0.9916,
+   "runner_up_string_jaccard": 0.5392,
+   "sheet_name_jaccard": 0.9231,
+   "list_sheet_string_jaccard": 0.9481,
+   "n_strings": [
+    712,
+    716
+   ],
+   "n_strings_only_in": {
+    "v26": 1,
+    "v27": 5
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "Date: 9/17/2026"
+    ],
+    "v27": [
+     "C&I 2027 incentive rate",
+     "Date: 10/2/2026",
+     "MF AMEEP 2026 incentive rate",
+     "Updated based on C&I 2027 Incentive rate based on program's email.",
+     "`"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Demand Control Ventilation Tool",
+   "v26": "build/audit/coned_tools/files/demand-control-ventilation-tool.xlsx",
+   "v27": "build/audit/coned_tools/files/dcv-calculator-v-27.xlsx",
+   "basis": "string-cell Jaccard 0.983 (best competing score for either file 0.176); title banner ['Commercial and Industrial Energy Efficiency & Electrification Program 2026', 'HIDE'] vs ['Commercial and Industrial Energy Efficiency & Electrification Program 2027', 'HIDE']; sheet names 8 shared of 8/8 in the same order; list/lookup-sheet strings Jaccard 1.000",
+   "v26_sha256": "43b4dfb24ff8da88b570b9c38093e7c10287fb6c3111f02a4bddb8fad3f22ce6",
+   "v27_sha256": "6ba85c6b9a0f60604d78a845dc14d166ecc8bd47ad33c57733da8d4957003f10",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Demand Control Ventilation Tool version 26.0",
+    "Demand Control Ventilation Tool version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.0",
+     "declared_tool_version": "26.0",
+     "declared_cell": "Project Summary!B68",
+     "declared_date": "2026-01-01",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Project Summary!B68",
+     "declared_date": "2026-10-02",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9832,
+   "runner_up_string_jaccard": 0.1762,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 1.0,
+   "n_strings": [
+    352,
+    356
+   ],
+   "n_strings_only_in": {
+    "v26": 1,
+    "v27": 5
+   },
+   "sample_strings_only_in": {
+    "v26": [],
+    "v27": [],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Display Case Refrigeration Components Tool",
+   "v26": "build/audit/coned_tools/files/ci-display-case-refrigeration-tool.xlsx",
+   "v27": "build/audit/coned_tools/files/display-case-refrigeration-components-tool-v-27.xlsx",
+   "basis": "string-cell Jaccard 0.988 (best competing score for either file 0.013); title banner ['Energy Efficiency and Building Electrification Program 2026 - Version 26.2 - Updated 3-23-2026', 'Data Input Tool'] vs ['Energy Efficiency and Building Electrification Program 2027 - Version 27.0 - Updated 10-8-2026', 'Data Input Tool']; sheet names 6 shared of 6/6 in the same order; list/lookup-sheet strings Jaccard 0.998",
+   "v26_sha256": "417f5f1e48d3f4d4ffdfc53fcbcc64fd13c8de8f1339f923117def38ba4bcb49",
+   "v27_sha256": "da90effb2fbdc3dc682ac2bc3e31bbc08178efd4ac4d6c27cd0d89b2ed542e80",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Display Case Refrigeration Components Tool version 26.2",
+    "Display Case Refrigeration Components Tool version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.2",
+     "declared_tool_version": null,
+     "declared_cell": null,
+     "declared_date": null,
+     "verdict": "agrees (version string in cells)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": null,
+     "declared_cell": null,
+     "declared_date": null,
+     "verdict": "agrees (version string in cells)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9878,
+   "runner_up_string_jaccard": 0.0128,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 0.9981,
+   "n_strings": [
+    1782,
+    1794
+   ],
+   "n_strings_only_in": {
+    "v26": 5,
+    "v27": 17
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "3-23-2026 - Con Edison Display Case Refrigeration Components Tool 2026 Appliance Database",
+     "Energy Efficiency and Building Electrification Program 2026 - Version 26.2 - Updated 3-23-2026",
+     "Unit Energy Consumption (kWh/Day)",
+     "Version 26.2 - Updated 3-23-2026",
+     "Version 26.2- Updated 3/23/2026"
+    ],
+    "v27": [
+     "Anti-Sweat Power (kWh/Day) %",
+     "Application",
+     "Condensate Pan+Condensate Pump Power (kWh/Day) %",
+     "Defrost Heater Power (kWh/Day) %",
+     "Display Case without Compressor (kWh/Day)",
+     "Drain Heaters (kWh/Day) %",
+     "Energy Efficiency and Building Electrification Program 2027 - Version 27.0 - Updated 10-8-2026",
+     "Energy Use Limit (kWh/Day/Case) [Code] [Compressor Only]"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Domestic Water Booster Pump Calculator",
+   "v26": "build/audit/coned_tools/files/domestic-water-booster-pump-tool.xlsx",
+   "v27": "build/audit/coned_tools/files/domestic-water-booster-pump-calculator-v27.xlsx",
+   "basis": "string-cell Jaccard 0.963 (best competing score for either file 0.060); title banner ['DOMESTIC WATER BOOSTER PUMP CALCULATOR', 'Project Details'] vs ['DOMESTIC WATER BOOSTER PUMP CALCULATOR', 'Project Details']; sheet names 5 shared of 5/5 in the same order; list/lookup-sheet strings Jaccard 1.000",
+   "v26_sha256": "cc3a912b6fdf4212f99a961c21b892651345de8e8be777719d83fe9cfe20165e",
+   "v27_sha256": "8f48a681f02daddc78545f8eb8ef469d7a6d661bac254b3f96755ee331328ea7",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Domestic Water Booster Pump Calculator version 26.0",
+    "Domestic Water Booster Pump Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.0",
+     "declared_tool_version": "26.0",
+     "declared_cell": "Booster Pump Tool!C45",
+     "declared_date": "2025-12-08",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Booster Pump Tool!C45",
+     "declared_date": "2026-10-08",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [],
+    []
+   ],
+   "string_jaccard": 0.9627,
+   "runner_up_string_jaccard": 0.0598,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 1.0,
+   "n_strings": [
+    156,
+    160
+   ],
+   "n_strings_only_in": {
+    "v26": 1,
+    "v27": 5
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "List_BuildingType"
+    ],
+    "v27": [],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Electric Measure Tool",
+   "v26": "build/audit/coned_tools/files/electric-tool.xlsx",
+   "v27": "build/audit/coned_tools/files/electric-measure-tool-v27.xlsx",
+   "basis": "string-cell Jaccard 0.998 (best competing score for either file 0.054); title banner ['Commercial and Industrial Energy Efficiency & Electrification Program 2026', 'Please use these links to get to the concerned measure tab(s)'] vs ['Commercial and Industrial Energy Efficiency & Electrification Program 2027', 'Please use these links to get to the concerned measure tab(s)']; sheet names 47 shared of 47/47 in the same order; list/lookup-sheet strings Jaccard 0.999",
+   "v26_sha256": "dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26",
+   "v27_sha256": "d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Electric Measure Tool version 26.5",
+    "Electric Measure Tool version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.5",
+     "declared_tool_version": "26.5",
+     "declared_cell": "Project Summary!B53",
+     "declared_date": "2026-08-05",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Project Summary!B53",
+     "declared_date": "2026-10-02",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9985,
+   "runner_up_string_jaccard": 0.0536,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 0.9995,
+   "n_strings": [
+    4595,
+    4598
+   ],
+   "n_strings_only_in": {
+    "v26": 2,
+    "v27": 5
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "Per Compressor"
+    ],
+    "v27": [
+     "Per Horsepower"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Elevator Modernization Estimator",
+   "v26": "build/audit/coned_tools/files/elevator-modernization-calculator.xlsx",
+   "v27": "build/audit/coned_tools/files/elevator-drive-system-upgrade-v27.xlsx",
+   "basis": "string-cell Jaccard 0.985 (best competing score for either file 0.015); title banner ['Con Edison Energy Efficiency & Electrification Program 2026', 'Facility Name'] vs ['Con Edison Energy Efficiency & Electrification Program 2027', 'Facility Name']; sheet names 5 shared of 5/5 in the same order; list/lookup-sheet strings Jaccard 1.000",
+   "v26_sha256": "9cf3640d0be08f18831039a32be3fe066549a5043b4de66805160c1d0f4f1010",
+   "v27_sha256": "b3af6a810774e86cb463e956f5af4fdaf3d9037cd1d8f743e1cbf2465c02329b",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Elevator Modernization Estimator version 26.1",
+    "Elevator Modernization Estimator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.1",
+     "declared_tool_version": null,
+     "declared_cell": null,
+     "declared_date": null,
+     "verdict": "agrees (version string in cells)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": null,
+     "declared_cell": null,
+     "declared_date": null,
+     "verdict": "agrees (version string in cells)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9853,
+   "runner_up_string_jaccard": 0.0147,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 1.0,
+   "n_strings": [
+    271,
+    271
+   ],
+   "n_strings_only_in": {
+    "v26": 2,
+    "v27": 2
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "Last Updated: 6/2/2026",
+     "Tool Version: 26.1"
+    ],
+    "v27": [
+     "Last Updated: 10/8/2026",
+     "Tool Version: 27.0"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Energy Valve Savings Calculator",
+   "v26": "build/audit/coned_tools/files/energy-valve-savings-calculator.xlsx",
+   "v27": "build/audit/coned_tools/files/energy-valve-savings-calculator-v27.xlsx",
+   "basis": "string-cell Jaccard 0.991 (best competing score for either file 0.133); title banner ['Con Edison Energy Efficiency & Electrification Program 2026', 'Hide'] vs ['Con Edison Energy Efficiency & Electrification Program 2027', 'Hide']; sheet names 10 shared of 11/11 in the same order, only in old ['2026 Incentive Calc'], only in 2027 ['2026-2027 Incentive Calc']; list/lookup-sheet strings Jaccard 0.992",
+   "v26_sha256": "c1247175d9d2a14d047f1ce665eb2a30e789cd6b63612a160ee50876c9b8722e",
+   "v27_sha256": "ba8a3c04d0dc91ea5774817204e0e4dd17022e9f460922345b0131bbf6c776ad",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Energy Valve Savings Calculator version 26.1",
+    "Energy Valve Savings Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.1",
+     "declared_tool_version": "26.1",
+     "declared_cell": "Project Summary!B51",
+     "declared_date": "2026-08-04",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Project Summary!B51",
+     "declared_date": "2026-10-02",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9913,
+   "runner_up_string_jaccard": 0.1331,
+   "sheet_name_jaccard": 0.8333,
+   "list_sheet_string_jaccard": 0.9918,
+   "n_strings": [
+    455,
+    457
+   ],
+   "n_strings_only_in": {
+    "v26": 1,
+    "v27": 3
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "Using 2026 BAS Incentive Rates from C&I program manual"
+    ],
+    "v27": [
+     "Updated to 2027 C&I Incentive based on Program Email"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Guest Room EMS Calculator",
+   "v26": "build/audit/coned_tools/files/guest-room-ems-calculator.xlsx",
+   "v27": "build/audit/coned_tools/files/guest-room-ems-calculator-v27.xlsx",
+   "basis": "string-cell Jaccard 0.531 (best competing score for either file 0.080); title banner ['Con Edison Energy Efficiency & Electrification Program 2026', 'Welcome to the Con Edison Hotel Guest Room EMS Savings Calculator'] vs ['Con Edison Energy Efficiency & Building Electrification Program 2027', 'Welcome to the Con Edison Hotel Guest Room EMS Savings Calculator']; sheet names 4 shared of 7/8 in the same order, only in old ['WSHP Updated TRM Calcs', 'Non-WSHP TRM Calcs', 'Latest Revision Update'], only in 2027 ['2027 Incentive Rate', 'WSHP Calcs', 'Fossil Fuel Chiller Calcs', 'Non-WSHP & Non-FF Chiller Calcs']; list/lookup-sheet strings Jaccard 0.765",
+   "v26_sha256": "e54df8816da10e73ed5111db64628b16bd7702ed915b6e2acb61dabcac6f0ecc",
+   "v27_sha256": "1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Guest Room EMS Calculator version 26.1",
+    "Guest Room EMS Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.1",
+     "declared_tool_version": "26.1",
+     "declared_cell": "Instructions!B62",
+     "declared_date": "2026-04-21",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Instructions!B62",
+     "declared_date": "2026-10-02",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.531,
+   "runner_up_string_jaccard": 0.0798,
+   "sheet_name_jaccard": 0.3636,
+   "list_sheet_string_jaccard": 0.7647,
+   "n_strings": [
+    212,
+    232
+   ],
+   "n_strings_only_in": {
+    "v26": 58,
+    "v27": 78
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "#REF!",
+     "1. Inputs (Cells should be completed in top-down order.）",
+     "2. For cooling system fueled with non-electricity (for example fuel driven chiller), please contact Con Edison C&I Progr",
+     "3. For Non-Water Source Heat Pump system cases, the calculation is based on TRM13 methodology.",
+     "4. For Water Source Heat Pump system with heat source from gas or district steam, natural gas or steam saving is added o",
+     "Assumed (COP-1)/COP for fossil fuel consumption. Assumed a factor of 0.78 (based on M&V case) to account for reduced hou",
+     "Bonus Incentives",
+     "Bonus Year"
+    ],
+    "v27": [
+     "#DIV/0!",
+     "(BTU/h)Gas_Cool/unit",
+     "(BTU/h)Steam_Cool/unit",
+     "1. Inputs (Cells should be completed in top-down order.)",
+     "2. For Non-Water Source Heat Pump system/Fossil Fuel Chiller cases, the calculation is based on TRM13 methodology.",
+     "2027 Incentive Rate",
+     "3. For Water Source Heat Pump system with heat source from gas or district steam, natural gas or steam saving is added o",
+     "4. For Fossil Fuel Chiller cases, the same ESF in TRM13 is used. Electric saving is based on fan consumption estimate."
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Heat Recovery/Pump Chiller Savings Calculator",
+   "v26": "build/audit/coned_tools/files/heat-pump-chiller-calculator.xlsx",
+   "v27": "build/audit/coned_tools/files/hrchpc-calculator-v2point6.xlsx",
+   "basis": "string-cell Jaccard 0.998 (best competing score for either file 0.315); title banner ['Heat Recovery Chiller/ Heat Pump Chiller Savings Calculator', 'Dependent Picklists'] vs ['Heat Recovery Chiller/ Heat Pump Chiller Savings Calculator', 'Dependent Picklists']; sheet names 13 shared of 13/13 in the same order; list/lookup-sheet strings Jaccard 1.000",
+   "v26_sha256": "acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63",
+   "v27_sha256": "d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Heat Recovery/Pump Chiller Savings Calculator version 2.4",
+    "Heat Recovery/Pump Chiller Savings Calculator version 2.6"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "2.4",
+     "declared_tool_version": "2.5",
+     "declared_cell": "Project Info!B82",
+     "declared_date": "2026-06-01",
+     "verdict": "DIFFERS (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "2.6",
+     "declared_tool_version": "2.6",
+     "declared_cell": "Project Info!B82",
+     "declared_date": "2026-09-01",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [],
+    []
+   ],
+   "string_jaccard": 0.9977,
+   "runner_up_string_jaccard": 0.3147,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 1.0,
+   "n_strings": [
+    880,
+    882
+   ],
+   "n_strings_only_in": {
+    "v26": 0,
+    "v27": 2
+   },
+   "sample_strings_only_in": {
+    "v26": [],
+    "v27": [
+     "2.6 HH (Sep-1-2026)",
+     "Fixed problem where number of units was ignored for WSHPCs (and other types). Changed cells C11:J11 to use sumproduct() "
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  },
+  {
+   "calc": "Pipe & Components Insulation Calculator",
+   "v26": "build/audit/coned_tools/files/pipe-insulation.xlsx",
+   "v27": "build/audit/coned_tools/files/pipe-components-insulation-calc-v27.xlsx",
+   "basis": "string-cell Jaccard 0.988 (best competing score for either file 0.059); title banner ['Welcome to the Pipe and Component Insulation Survey'] vs ['Welcome to the Pipe and Component Insulation Survey']; sheet names 18 shared of 18/18 in the same order; list/lookup-sheet strings Jaccard 0.985",
+   "v26_sha256": "44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4",
+   "v27_sha256": "d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f",
+   "page_sections": [
+    "2026 Tools",
+    "2027 Tools"
+   ],
+   "page_labels": [
+    "Pipe & Components Insulation Calculator version 26.2",
+    "Pipe & Components Insulation Calculator version 27.0"
+   ],
+   "versions": {
+    "v26": {
+     "page_label_version": "26.2",
+     "declared_tool_version": "26.2",
+     "declared_cell": "Project Summary!C28",
+     "declared_date": "2026-09-15",
+     "verdict": "agrees (declared cell)"
+    },
+    "v27": {
+     "page_label_version": "27.0",
+     "declared_tool_version": "27.0",
+     "declared_cell": "Project Summary!C28",
+     "declared_date": "2026-10-08",
+     "verdict": "agrees (declared cell)"
+    }
+   },
+   "program_year_in_text": [
+    [
+     "2026"
+    ],
+    [
+     "2027"
+    ]
+   ],
+   "string_jaccard": 0.9876,
+   "runner_up_string_jaccard": 0.0586,
+   "sheet_name_jaccard": 1.0,
+   "list_sheet_string_jaccard": 0.9855,
+   "n_strings": [
+    1277,
+    1281
+   ],
+   "n_strings_only_in": {
+    "v26": 6,
+    "v27": 10
+   },
+   "sample_strings_only_in": {
+    "v26": [
+     "2026 Base",
+     "2026 Bonus",
+     "FALSE2",
+     "FALSE3",
+     "FALSENo Input",
+     "Typical Domestic Hot Water Heating2"
+    ],
+    "v27": [
+     "Absolute Project Cap",
+     "Base Incentive",
+     "Bonus Incentive",
+     "CI4",
+     "CINo Input",
+     "Prescriptive Pipe Diameter >8\" & <=16\"",
+     "Typical Domestic Hot Water Heating1",
+     "Using 2026 Rate"
+    ],
+    "note": "up to 8, alphabetical; change-log/comment sheets excluded"
+   }
+  }
+ ],
+ "unpaired": [
+  {
+   "file": "build/audit/coned_tools/files/fuel-switch-calculator.xlsx",
+   "side": "old",
+   "page_section": "2026 Tools",
+   "page_label": "Fuel Switch Calculator version 26.2",
+   "sha256": "9b3b6a52297bc91ca85f81e854849080c567720de951b367a259debf58f46c02",
+   "title_banner": [
+    "Con Edison Energy Efficiency - Fuel Switch Calculator",
+    "Instructions"
+   ],
+   "best_2027_string_jaccard": [
+    "build/audit/coned_tools/files/chiller-calculator-v27.xlsx",
+    0.5392
+   ],
+   "n_strings_unique_among_old": 242,
+   "max_share_of_those_in_any_2027_workbook": 0.0,
+   "2027_workbooks_with_nonzero_share": {}
+  },
+  {
+   "file": "build/audit/coned_tools/files/sample-project.xlsx",
+   "side": "old",
+   "page_section": "Technical Guidelines",
+   "page_label": "Sample Project Information Template",
+   "sha256": "a50feab822289cff35e5d90680219aa21943599450132769e41b79851e290eac",
+   "title_banner": [
+    "This should be the total savings for the energy conservation measure",
+    "ECM # -"
+   ],
+   "best_2027_string_jaccard": [
+    "build/audit/coned_tools/files/elevator-drive-system-upgrade-v27.xlsx",
+    0.0146
+   ],
+   "n_strings_unique_among_old": 67,
+   "max_share_of_those_in_any_2027_workbook": 0.0,
+   "2027_workbooks_with_nonzero_share": {}
+  }
+ ],
+ "unpaired_note": "no counterpart among the workbooks linked from the page on the fetch date; this does not mean a measure was deleted from PY2027"
+}

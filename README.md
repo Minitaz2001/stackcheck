@@ -1,65 +1,42 @@
 # stackcheck
 
-A formally verified calculator for the NYC building-incentive stack, for one tax lot on one date. It answers four
-questions:
+Stackcheck helps an NYC retrofit estimator review an incentive allowance before sending a bid or releasing equipment for installation. Start with the lot, the quote, the account bills and the filing record. The bid attachment shows the owner's modeled net cost, the missing evidence, and the sequence that preserves eligibility.
 
-- What money is available? ConEd C&I, the ConEd Jamaica NWS bonus, and the NYSERDA FlexTech cost-share.
-- What LL97 exposure sits beside it?
-- Which irreversible step would forfeit something? The DOB permit, ConEd's NTP, or the FlexTech application.
-- Which ICAP traps apply?
+The CLI uses the PY2026 v0.3 rules for Con Edison commercial and multifamily incentives, the Jamaica bonus, NYSERDA FlexTech study cost-share, LL97 exposure and ICAP timing. Select a frozen edition with `--handoff`. The 485-x module is opt-in. PY2027 workbook previews belong to research until the applicable manual and rates are pinned.
 
-Every verdict traces to a quoted sentence in one of 31 hash-pinned sources, and the rule engine is checked three ways:
-against an independent oracle, against a Z3 encoding of itself, and against a blind re-encoding by a second model
-family.
+[Product and technical audit](build/audit/PRODUCT_AUDIT_2026-12-11.md) · [Illustrative contractor sheet with synthetic owner inputs](build/examples/contractor/O3.pdf)
 
-Program year 2026 only (see [known limits](#known-limits)).
+## Reading the estimate
 
-## Three numbers, not one
+| column | what counts |
+|---|---|
+| model floor | the strict rule reading on the supplied facts. On a contractor sheet only event dates through the evaluation date count. |
+| planning | the base reading and supplied schedule. Pending payouts contribute zero to the sum. |
+| upside | the named favorable readings that can change an amount. |
 
-| | what it is | guarantee |
-|---|---|---|
-| **floor** | strict: only what the recorded facts already secure. Undated filings, unanswered measure fields and FATAL sequence steps whose dates are not both recorded count $0 | no fact you can still learn lowers it (T9) |
-| **planning** | the rules as written: a deadline you can still meet counts as met; anything PENDING counts $0 | the reading a careful analyst would plan on |
-| **upside** | the looser reading of each open ambiguity, only where a named `upside_assumption` covers it | every dollar lists the assumption it rides on |
-
-floor ≤ planning ≤ upside at every state (T2, proved). The floor is the lender's number. The gap between floor and
-upside is what you don't know yet, and the dossier ranks the inputs that close it.
-
-A project that hasn't started has a floor of $0 for ConEd and FlexTech. The floor rises as the sequence is recorded
-(application, PIOL, pre-inspection, NTP, install start), because before then a date still to come could void the
-incentive.
+These are conditional estimates. Utility authorization, inspection, completion, and payment each have their own evidence. The audit dossier and research API can replay a hypothetical schedule in full, including future dates in the scenario floor. The output identifies the ruleset and floor basis. Installation net cost runs from gross less upside installation incentives to gross less floor installation incentives. FlexTech pays for a separate study. LL97 is an annual exposure at the modeled energy use.
 
 ## Quick start
 
-```
-python -m venv .venv && .venv/Scripts/pip install pyyaml jsonschema z3-solver pytest
-cd build && ../.venv/Scripts/pip install -e .            # optional: puts `stackcheck` on PATH
+From this checkout in PowerShell, install the engine with its versioned data directories beside it.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -e ./build
+.\.venv\Scripts\python -m stackcheck solve build/examples/O3.json --audience contractor
 ```
 
-From `build/` (or anywhere, with the package installed):
+For the complete local test environment use `pip install -e "./build[test,opt,geo]"` in the activated environment. PDF printing uses a Chromium-family browser. From the activated environment, work through a bid with:
 
 ```
-python -m stackcheck fetch "295 Madison Ave, Manhattan" -o lot.json --mn-zone south59
-                                                         # public records -> BuildingState, private UNKNOWN
-python -m stackcheck ingest lot.json --bill bill.pdf --quote quote.pdf -o draft.json
-                                                         # candidate private.* fields + a review table
-python -m stackcheck review draft.json --approve         # sign the extracted fields off (bound to the file's bytes)
-python -m stackcheck solve draft.json --audience contractor -f pdf -o bid.pdf
-                                                         # the two-page contractor bid sheet
-python -m stackcheck template -o lot.json                # or start blank: every leaf null (= UNKNOWN)
-python -m stackcheck check lot.json                      # schema + intake consistency (exit 1 on findings)
-python -m stackcheck solve lot.json                      # the dossier, markdown
-python -m stackcheck solve lot.json -f html -o lot.html  # ... or a standalone page, or -f json
-python -m stackcheck whatif lot.json --set private.events.coned_ntp_issued=2026-03-10
-python -m stackcheck explain lot.json CE-PAY-001         # every expression of one rule, evaluated, all three modes
-python -m stackcheck diff before.json after.json
-python -m stackcheck rules --program CE                  # the rule catalogue
-python -m stackcheck verify                              # gates + tests; --full adds theorems and T7
+stackcheck fetch "295 Madison Ave, Manhattan" -o lot.json --mn-zone south59
+stackcheck ingest lot.json --bill bill.pdf --quote quote.pdf -o draft.json
+stackcheck review draft.json --approve
+stackcheck check draft.json
+stackcheck solve draft.json --audience contractor -f pdf -o bid.pdf
 ```
 
-`--set PATH=VALUE` works on `solve`, `explain` and `whatif`. Paths are dotted, with list indices
-(`private.project.measures[0].replaces=operational`). VALUE is JSON when it parses (`true`, `null`), otherwise a
-string. Money stays a decimal string: `--set 'private.study.study_cost_usd="50000"'`.
+`template` starts a blank state, `explain STATE RULE` shows the arithmetic, and `whatif STATE --set PATH=VALUE` compares a scenario against its base. Money inputs are decimal strings. `solve -f json` exports the analysis and `verify --full` runs the longer verification suite.
 
 ## From an address to a bid sheet
 
@@ -80,16 +57,9 @@ computes an incentive. The sidecar `draft.extract.json` holds the provenance, th
 and the schema + intake check. `--extractor llm` lets a local model (the Qwen on :8096; `--spawn-llm` starts it for the
 pass and tears it down after) propose fields, which then face the same checks at confidence 0.5.
 
-**The review gate.** `solve --audience contractor` refuses an ingested state until `stackcheck review STATE --approve`
-has signed it; the approval is bound to the file's sha256, so any later edit needs a new one. `--draft` renders it
-anyway with a DRAFT stamp. The audit dossier is never gated.
+**Review and release.** Keep the state and its extraction sidecar together. Approval is bound to the state's bytes. On contractor exports, an outstanding extraction review, an override on an approved file, a material pricing exception or an intake error requires a labeled draft. The JSON export includes the draft reason. The audit view preserves the input and the solver result for investigation.
 
-**The contractor sheet** (`--audience contractor`; the default stays `audit`) is two printed pages: the Bid Net Cost
-Summary when the quote has a total (gross, ConEd expected and upside, net range; FlexTech beside because it pays for
-the study, not the install; the 2030 LL97 fine at current energy use beside, never netted), the three columns as
-Secured Today / Expected (If Sequenced) / Upside Potential, a pre-start callout when the floor is $0 only because the
-program dates are open, what to send in plain English, and on page 2 the Do-Not-Forfeit Sequence Checklist ordered from
-the live FATAL/RISK edges. Every row names its rule. Samples: `build/examples/contractor/O4.pdf`, `O3.pdf`.
+**The contractor sheet** puts the bid range, conditions and missing documents on the first page and the sequencing checklist on the second. Each priced line names the rule used. Samples use real public lot data with synthetic project and owner inputs.
 
 ## What the dossier says
 
@@ -113,7 +83,7 @@ in the mode asked for, plus the assumptions that mode applies and every cited qu
 
 ## The BuildingState
 
-`handoff/v0.1/schema/building_state.json`. `public` is what NYC open data says about the lot (PLUTO, the LL97
+`handoff/v0.3/schema/building_state.json`. `public` is what NYC open data says about the lot (PLUTO, the LL97
 covered-buildings list, LL84); `private` is what the owner knows. **Every leaf may be null, and null means UNKNOWN.** It
 is never false and never 0; the logic is three-valued throughout. Money and rates are decimal strings. Dates are ISO
 strings in `private.events` (vocabulary in `schema/events.yaml`).
@@ -126,37 +96,24 @@ Per measure, `replaces` is `operational | failed | nothing | null`:
 
 ## How it is verified
 
-| check | what it establishes | run |
-|---|---|---|
-| gates G0–G8 | sources hash-locked, every citation quote found on its page, tables re-derived, chronology a DAG, every DSL expression lints | `cd handoff/v0.1 && python gates.py` |
-| 189 golden vectors | solver = independent oracle (`tools/derive_expected.py`): every rule, edge, output, payout and missing input, the floor verdict of the 23 rules the floor reading touches, and all three totals | `pytest` |
-| T1–T9 (Z3) | sequencing, caps, one outcome per rule, mode order (T2), monotonicity (T5a/b), invariants from review (T8), strict floor never decreases under refinement (T9: PROVED for every line under intake; the CE lines by lemma abstraction) | `python -m stackcheck.theorems --out THEOREMS.json` |
-| T7 | the Python interpreter and the Z3 encoding agree to 28 digits on 10k random states | `python -m stackcheck.t7 --n 10000` |
-| T9 fuzz | T9 by sampling on the interpreter, 20k refinement pairs in ~15 s; mutation-checked | `python -m stackcheck.t9fuzz` |
-| mutation | how many rule mutants the vectors kill; survivors classified | `python -m stackcheck.mutate` then `mutclass` |
-| blind diff | a second model family re-encoded the rules from the sources alone; Z3 diffs the two encodings | `python -m stackcheck.blind_diff` |
+| check | evidence and boundary |
+|---|---|
+| source gates | v0.3 checks 71 rules, 287 citation occurrences, 315 table rows and 230 golden vectors. Run `python gates.py` from `handoff/v0.3/`. |
+| interpreter and oracle | replaying vectors checks the encoded reading, arithmetic and outputs. Official calculator cells give a second source for selected rates. |
+| Z3 | bounded checks cover mode order, sequence, caps and refinement, on each theorem's stated domain. Some checks use lemmas or a grid. |
+| T7 and T9 sampling | exact-encoding comparison and floor-refinement testing catch implementation drift. |
+| mutation and blind review | v0.3 r9 killed 1,379 of 1,603 generated mutants. The historical blind C&I comparison covers one program. An independent blind multifamily reading remains open. |
 
-Results and their reading are in `build/THEOREMS.md`, `build/MUTATION.md` and `build/BLIND_DIFF.md`. Every
-disagreement found, and how it was decided, is in `build/DISAGREEMENTS.md`.
+Read [the proof assumptions](build/THEOREMS.md), [the v0.3 stress results](build/audit/V03_STRESS.md), and [the newer r9 mutation breakdown](build/audit/V03_R9_MUTATION.md).
 
 ## Changing a rule
 
-Rules are YAML in `handoff/v0.1/rules/`, written in the DSL of `handoff/v0.1/schema/rule_dsl.md`, the contract
-between the rules and the solver. A change goes:
-
-1. edit the rule;
-2. `gates.py`, for the lint and the citations;
-3. update the oracle if the reading changed;
-4. `python tools/build_vectors.py`;
-5. `stackcheck verify --full`.
-
-If the new rule reads an unknown favourably, for example "you can still do X", it needs a `floor_assumptions` entry
-giving the strict reading. Without one, T9 and the fuzz will find it.
+Start a new handoff from the selected edition. Pin the source bytes, quote the applicable provision and document its effective cohort. Update the rule, any independent expected calculation and boundary vectors. Re-run that edition's gates and verification. Compare changed dollar lines and ambiguities before making the edition the CLI default. The v0.4 scratch changes are described in [the staging spec](build/audit/V04_STAGING_SPEC.md).
 
 ## Layout
 
 ```
-handoff/v0.1/   the citation-pinned IR: sources, schema, rules, golden vectors, gates  (start at HANDOFF.md)
+handoff/v0.3/   the current CLI ruleset and citation-pinned IR: sources, schema, rules, golden vectors, gates  (start at HANDOFF.md)
 build/          the engine: stackcheck/{dsl,solve,intake,dossier,cli}.py, the intake pipeline fetch/enrich/ingest
                 and contractor labels, the Z3 side z3enc/theorems/t7/t9fuzz,
                 mutation and blind-diff tooling, tests/, and the result write-ups
@@ -164,10 +121,51 @@ tools/          fetch/parse/fixture tools, the vector builder and the independen
 review/         docs bundle (build_docs.py → docs.html)
 ```
 
+## Option: RPTL 485-x (handoff/x485-v0.3)
+
+`handoff/x485-v0.3` is v0.3 plus RPTL 485-x (Affordable Neighborhoods for New Yorkers) as an opt-in module, ported
+from the xcliff statute model, with notes where 485-x meets what stackcheck already knows. v0.3 stays the default and
+is untouched. A state without `private.residential.x485_project = true` evaluates exactly as on v0.3.
+
+```
+python -m stackcheck x485 prefill lot.json --project         # zone (485-x 1(uu)/(vv)) and zoned units from uapcap
+python -m stackcheck --handoff ../handoff/x485-v0.3 solve lot.json --set private.residential.dwelling_units=120 ...
+```
+
+The dossier gains a "RPTL 485-x (ANNY)" table, which covers:
+
+- eligibility windows;
+- the affordability option the unit count requires (B 20% below 100 units, A 25% at 100+, 60% weighted AMI for
+  150+ in Zones A/B);
+- the construction wage at 100/150, escalated to `as_of`;
+- the building-service wage at 30 units per building;
+- the filing fee (the encoded schedule leaves 11 units unresolved);
+- whether zoned UAP capacity crosses 100.
+
+Five fusion notes:
+
+- **485-x and ICAP.** 485-x §11 bars any other exemption, ICAP included.
+- **ConEd.** ConEd C&I and multifamily exclude new construction.
+- **AMEEP.** A 485-x regulatory agreement is not on Table 3. The rent roll needs 25% of units at or below 80% AMI,
+  which Option B's 20% does not reach.
+- **LL97.** 485-x affordable units stay rent stabilized (8(c)), so a building over 35% regulated goes to Article 321
+  and 1–35% to Article 320 from 2026. Exactly 35% is a law/guide conflict, reported as such.
+- **UAP double counting.** Planning counts UAP units once, upside twice.
+
+The exemption amount is not computed: it needs the post-completion assessed value.
+
+Upside readings:
+
+| ambiguity | planning reads | upside reads |
+|---|---|---|
+| A-X485-S1 | very-large terms for 150+ in Zone A/B | large terms |
+| A-X485-UAP-DOUBLE | UAP units count once | count twice |
+| A-X485-YEAR | one year = 365 days | 366 days |
+| A-X485-COMPLETE | completion by 2038 PENDING until dated | assumed in time |
+
 ## Known limits
 
-- PY2026 only. ConEd's PY2027 manual changes the completion deadline and the account cap; v0.2 swaps the corpus
-  (`BACKLOG.md`).
+- The utility dollars use PY2026 source schedules. Confirm the applicable schedule for each filing or offer. The PY2027 workbooks are preview material.
 - LL97 uses LL84 as reported (NA fuels read as 0) and assumes today's energy use for 2030. Penalties are upper bounds.
 - ConEd's 100 kW test is per account and not knowable from public data; electric measures stay PENDING without bills.
 - Zones (Jamaica network, disadvantaged community) are hand-set or UNKNOWN.
@@ -179,12 +177,11 @@ review/         docs bundle (build_docs.py → docs.html)
   planning and full rate in upside (A-CE-AFTER-OCT15).
 - Bounded proofs cover up to 4 measures, 6 LL84 property uses and 5 prior incentives (K in THEOREMS.md).
 
-Pinned sources (31, sha256 in `handoff/v0.1/sources.lock.json`):
+The v0.3 lock includes 34 documents, with hashes in `handoff/v0.3/sources.lock.json`. Its source families include:
 
 - **LL97:** LL97/2019 as enacted, 1 RCNY 103-14 and 103-18, the DOB Article 320 guide, the CBL 2026, and DOB
   enforcement pages.
-- **ConEd:** the C&I EE&E Program Manual 2026, the 2026 incentive fact sheet, the application, and the Neighborhood
-  Program summary.
+- **ConEd:** the C&I EE&E Program Manual 2026, the 2026 incentive fact sheet, the application, the Neighborhood Program summary, and the multifamily manual and fact sheet.
 - **NYSERDA:** the PON 4192 summary and revisions, Attachments B-2 and B-3, and the FlexTech eligibility and fact
   sheets.
 - **ICAP:** the DOF rules adopted 2025-09-18, the DOF page, and RPTL 489-aaaaaa through 489-gggggg.

@@ -1,0 +1,989 @@
+# PREVIEW_UNPINNED_UNTIL_DEC15 -- generated, do not edit by hand
+status: PREVIEW_UNPINNED_UNTIL_DEC15
+warning: Read from ConEd's posted PY2027 calculators, not from a program manual. The PY2027 manual is not live (program-manual.pdf is byte-identical
+  to the v0.3 PY2026 v1.1 pin). The tools-page notice says rates take effect with the manual scheduled for 2026-12-15 and remain subject to change.
+  Never load this into handoff/ rules.
+source_page_fetched: '2026-12-10T03:45:24+00:00'
+generator: 'tools/xlsx_verify_claims.py --yaml (claims: tools/coned_v27_claims.py)'
+summary:
+  ci_energy_rates: electric 0.35->0.45 $/kWh, gas 5->8 $/therm, steam 80->100 $/Mlb across BAS, DCV, energy valve, guest EMS, chiller; elevator
+    0.30->0.45; envelope 0.85->1.10 / 25->32.5 / 150->250
+  ci_absolute_cap: 1,000,000 -> 2,500,000 per project in every C&I calculator that carries an absolute cap
+  mf: every v27 workbook that carries MF rows marks them as 2026 rates carried forward; MF absolute cap stays 1,000,000
+entries:
+- id: bas.ci.elec
+  category: rate
+  label: C&I electric
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!D3
+  verified: true
+  value: 0.45
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!D3
+    value: 0.35
+  unit: $/kWh
+- id: bas.ci.gas
+  category: rate
+  label: C&I gas
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!E3
+  verified: true
+  value: 8
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!E3
+    value: 5
+  unit: $/therm
+- id: bas.ci.steam
+  category: rate
+  label: C&I steam
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!F3
+  verified: true
+  value: 100
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!F3
+    value: 80
+  unit: $/Mlb
+- id: bas.ci.oil
+  category: rate
+  label: C&I oil (unchanged)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!G3
+  verified: true
+  value: 10
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!G3
+    value: 10
+  unit: $/gal
+- id: bas.ci.capshare
+  category: cap
+  label: C&I cap % cost (unchanged)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!J3
+  verified: true
+  value: 0.5
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!J3
+    value: 0.5
+- id: bas.mfmr.elec
+  category: rate
+  label: MF market-rate electric (2026 rate carried)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!D4
+  verified: true
+  value: 0.35
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!D4
+    value: 0.35
+  unit: $/kWh
+- id: bas.ameep.elec
+  category: rate
+  label: MF AMEEP electric (2026 rate carried)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!D5
+  verified: true
+  value: 0.5
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!D5
+    value: 0.5
+  unit: $/kWh
+- id: bas.ci.abscap
+  category: cap
+  label: C&I absolute cap (new column)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!K3
+  verified: true
+  value: 2500000
+  unit: $
+- id: bas.mfmr.abscap
+  category: cap
+  label: MF market-rate absolute cap (new column)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!K4
+  verified: true
+  value: 1000000
+  unit: $
+- id: bas.ameep.abscap
+  category: cap
+  label: MF AMEEP absolute cap (new column)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!K5
+  verified: true
+  value: 1000000
+  unit: $
+- id: bas.smb.abscap
+  category: cap
+  label: Small Biz absolute cap (new column)
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!K6
+  verified: true
+  value: 1000000
+  unit: $
+- id: bas.abscap
+  category: structure
+  label: v27 absolute cap lookup
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!D39
+  verified: true
+  formula_contains:
+  - VLOOKUP(C21,C3:K6,9,FALSE)
+- id: bas.total
+  category: structure
+  label: v27 total adds absolute cap
+  file: bas-calculator-v27.xlsx
+  sha256: 3fca0fe6ca767588149adacaa1fbe6c2776bb9af7222a9e02169037a8f4d5077
+  cell: 2027 Incentive Calc!D40
+  verified: true
+  formula_contains:
+  - MIN(D37,D38,D39)
+  v26:
+    file: prescriptive-bas-calculator.xlsx
+    sha256: 592eb5f785e9151427e9c993523eab2c43ff98735c482b4cd68776051ff23450
+    cell: 2026 Incentive Calc!D39
+    value: null
+- id: chiller.ci.elec
+  category: rate
+  label: C&I electric
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Incentive Rate!C2
+  verified: true
+  value: 0.45
+  v26:
+    file: chiller-calc.xlsx
+    sha256: 9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea
+    cell: Picklists & Lookups!C51
+    value: 0.35
+  unit: $/kWh
+- id: chiller.mfmr.elec
+  category: rate
+  label: MF market-rate electric (2026 carried)
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Incentive Rate!C3
+  verified: true
+  value: 0.35
+  v26:
+    file: chiller-calc.xlsx
+    sha256: 9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea
+    cell: Picklists & Lookups!C52
+    value: 0.35
+  unit: $/kWh
+- id: chiller.ameep.elec
+  category: rate
+  label: MF AMEEP electric (2026 carried)
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Incentive Rate!C4
+  verified: true
+  value: 0.5
+  v26:
+    file: chiller-calc.xlsx
+    sha256: 9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea
+    cell: Picklists & Lookups!C53
+    value: 0.5
+  unit: $/kWh
+- id: chiller.ci.capshare
+  category: cap
+  label: C&I cap % cost
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Incentive Rate!G2
+  verified: true
+  value: 0.5
+  v26:
+    file: chiller-calc.xlsx
+    sha256: 9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea
+    cell: Picklists & Lookups!G51
+    value: 0.5
+- id: chiller.total
+  category: bug
+  label: v27 Estimated Total Incentive is a stray backtick constant, not a formula
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Chiller_Inputs!C48
+  verified: true
+  value: '`'
+  v26:
+    file: chiller-calc.xlsx
+    sha256: 9abe1817d38b14cb281fdbabe4375867d0d6120764619b4024427102a811ebea
+    cell: Chiller_Inputs!C48
+    value: null
+- id: chiller.msg
+  category: bug
+  label: v27 cap message still tests the $1M cap
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Chiller_Inputs!D48
+  verified: true
+  formula_contains:
+  - $C$44*$C$6>1000000
+  - $1,000,000
+- id: chiller.rate
+  category: structure
+  label: v27 rate lookup moved to 'Incentive Rate'
+  file: chiller-calculator-v27.xlsx
+  sha256: 92396a5384a344cd82cd68f58e6492426c8a43563153eb972a7c97f383f8468e
+  cell: Chiller_Inputs!C6
+  verified: true
+  formula_contains:
+  - '''Incentive Rate''!$C$2:$C$4'
+- id: elev.row
+  category: rate
+  label: v27 per-set rate 0.45 $/kWh
+  file: elevator-drive-system-upgrade-v27.xlsx
+  sha256: b3af6a810774e86cb463e956f5af4fdaf3d9037cd1d8f743e1cbf2465c02329b
+  cell: Summary!J13
+  verified: true
+  formula_contains:
+  - E13*0.45
+  v26:
+    file: elevator-modernization-calculator.xlsx
+    sha256: 9cf3640d0be08f18831039a32be3fe066549a5043b4de66805160c1d0f4f1010
+    cell: Summary!J13
+    value: null
+- id: elev.total
+  category: cap
+  label: v27 total adds $2.5M cap
+  file: elevator-drive-system-upgrade-v27.xlsx
+  sha256: b3af6a810774e86cb463e956f5af4fdaf3d9037cd1d8f743e1cbf2465c02329b
+  cell: Summary!J19
+  verified: true
+  formula_contains:
+  - MIN(SUM(J13:J18),0.5*I19,2500000)
+- id: dcv.cap
+  category: cap
+  label: v27 total cap $2.5M
+  file: dcv-calculator-v-27.xlsx
+  sha256: 6ba85c6b9a0f60604d78a845dc14d166ecc8bd47ad33c57733da8d4957003f10
+  cell: DCV!B12
+  verified: true
+  formula_contains:
+  - '2500000'
+  v26:
+    file: demand-control-ventilation-tool.xlsx
+    sha256: 43b4dfb24ff8da88b570b9c38093e7c10287fb6c3111f02a4bddb8fad3f22ce6
+    cell: DCV!B12
+    value: null
+- id: dcv.rate
+  category: rate
+  label: v27 row rate 0.45/kWh, 100/Mlb, 8/therm
+  file: dcv-calculator-v-27.xlsx
+  sha256: 6ba85c6b9a0f60604d78a845dc14d166ecc8bd47ad33c57733da8d4957003f10
+  cell: DCV!T17
+  verified: true
+  formula_contains:
+  - 0.45*
+  - 100*
+  - 8*
+  v26:
+    file: demand-control-ventilation-tool.xlsx
+    sha256: 43b4dfb24ff8da88b570b9c38093e7c10287fb6c3111f02a4bddb8fad3f22ce6
+    cell: DCV!T17
+    value: null
+- id: valve.ci.elec
+  category: rate
+  label: C&I electric
+  file: energy-valve-savings-calculator-v27.xlsx
+  sha256: ba8a3c04d0dc91ea5774817204e0e4dd17022e9f460922345b0131bbf6c776ad
+  cell: 2026-2027 Incentive Calc!D3
+  verified: true
+  value: 0.45
+  v26:
+    file: energy-valve-savings-calculator.xlsx
+    sha256: c1247175d9d2a14d047f1ce665eb2a30e789cd6b63612a160ee50876c9b8722e
+    cell: 2026 Incentive Calc!D3
+    value: 0.35
+  unit: $/kWh
+- id: valve.ci.gas
+  category: rate
+  label: C&I gas
+  file: energy-valve-savings-calculator-v27.xlsx
+  sha256: ba8a3c04d0dc91ea5774817204e0e4dd17022e9f460922345b0131bbf6c776ad
+  cell: 2026-2027 Incentive Calc!E3
+  verified: true
+  value: 8
+  v26:
+    file: energy-valve-savings-calculator.xlsx
+    sha256: c1247175d9d2a14d047f1ce665eb2a30e789cd6b63612a160ee50876c9b8722e
+    cell: 2026 Incentive Calc!E3
+    value: 5
+  unit: $/therm
+- id: valve.ci.steam
+  category: rate
+  label: C&I steam
+  file: energy-valve-savings-calculator-v27.xlsx
+  sha256: ba8a3c04d0dc91ea5774817204e0e4dd17022e9f460922345b0131bbf6c776ad
+  cell: 2026-2027 Incentive Calc!F3
+  verified: true
+  value: 100
+  v26:
+    file: energy-valve-savings-calculator.xlsx
+    sha256: c1247175d9d2a14d047f1ce665eb2a30e789cd6b63612a160ee50876c9b8722e
+    cell: 2026 Incentive Calc!F3
+    value: 80
+  unit: $/Mlb
+- id: valve.total
+  category: cap
+  label: v27 total adds $2.5M cap (applies to every program row)
+  file: energy-valve-savings-calculator-v27.xlsx
+  sha256: ba8a3c04d0dc91ea5774817204e0e4dd17022e9f460922345b0131bbf6c776ad
+  cell: Project Summary!E36
+  verified: true
+  formula_contains:
+  - MIN(E34,E35*E30,2500000)
+- id: booster.rate
+  category: bug
+  label: 'v27 rate: 0.45 only if submission date is exactly 2027-01-01'
+  file: domestic-water-booster-pump-calculator-v27.xlsx
+  sha256: 8f48a681f02daddc78545f8eb8ef469d7a6d661bac254b3f96755ee331328ea7
+  cell: Booster Pump Tool!M9
+  verified: true
+  formula_contains:
+  - C7=DATE(2027,1,1),0.45
+  v26:
+    file: domestic-water-booster-pump-tool.xlsx
+    sha256: cc3a912b6fdf4212f99a961c21b892651345de8e8be777719d83fe9cfe20165e
+    cell: Booster Pump Tool!M9
+    value: null
+- id: booster.window.lo
+  category: structure
+  label: bonus window start
+  file: domestic-water-booster-pump-calculator-v27.xlsx
+  sha256: 8f48a681f02daddc78545f8eb8ef469d7a6d661bac254b3f96755ee331328ea7
+  cell: Picklists!M8
+  verified: true
+  value: '2024-12-01'
+  v26:
+    file: domestic-water-booster-pump-tool.xlsx
+    sha256: cc3a912b6fdf4212f99a961c21b892651345de8e8be777719d83fe9cfe20165e
+    cell: Picklists!M8
+    value: '2024-12-01'
+- id: booster.window.hi
+  category: structure
+  label: bonus window end
+  file: domestic-water-booster-pump-calculator-v27.xlsx
+  sha256: 8f48a681f02daddc78545f8eb8ef469d7a6d661bac254b3f96755ee331328ea7
+  cell: Picklists!M9
+  verified: true
+  value: '2025-05-01'
+  v26:
+    file: domestic-water-booster-pump-tool.xlsx
+    sha256: cc3a912b6fdf4212f99a961c21b892651345de8e8be777719d83fe9cfe20165e
+    cell: Picklists!M9
+    value: '2025-05-01'
+- id: booster.cap
+  category: cap
+  label: v27 C&I branch adds $2.5M cap
+  file: domestic-water-booster-pump-calculator-v27.xlsx
+  sha256: 8f48a681f02daddc78545f8eb8ef469d7a6d661bac254b3f96755ee331328ea7
+  cell: Booster Pump Tool!L9
+  verified: true
+  formula_contains:
+  - MIN($L$7*M9,$C$23*0.5,2500000)
+- id: env.ci.film
+  category: rate
+  label: C&I window film (unchanged)
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!AQ4
+  verified: true
+  value: 1
+  v26:
+    file: building-envelope-calc.xlsx
+    sha256: a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276
+    cell: Results Summary!AQ4
+    value: 1
+  unit: $/sqft
+- id: env.ci.elec
+  category: rate
+  label: C&I other envelope electric
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!AQ5
+  verified: true
+  value: 1.1
+  v26:
+    file: building-envelope-calc.xlsx
+    sha256: a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276
+    cell: Results Summary!AQ5
+    value: 0.85
+  unit: $/kWh
+- id: env.ci.steam
+  category: rate
+  label: C&I other envelope steam
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!AQ6
+  verified: true
+  value: 250
+  v26:
+    file: building-envelope-calc.xlsx
+    sha256: a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276
+    cell: Results Summary!AQ6
+    value: 150
+  unit: $/Mlb
+- id: env.ci.gas
+  category: rate
+  label: C&I other envelope gas
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!AQ7
+  verified: true
+  value: 32.5
+  v26:
+    file: building-envelope-calc.xlsx
+    sha256: a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276
+    cell: Results Summary!AQ7
+    value: 25
+  unit: $/therm
+- id: env.ci.oil
+  category: rate
+  label: C&I other envelope oil (unchanged)
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!AQ8
+  verified: true
+  value: 15
+  v26:
+    file: building-envelope-calc.xlsx
+    sha256: a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276
+    cell: Results Summary!AQ8
+    value: 15
+  unit: $/gal
+- id: env.ci.abscap
+  category: cap
+  label: C&I absolute cap (new column)
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!BF6
+  verified: true
+  value: 2500000
+  unit: $
+- id: env.mfmr.abscap
+  category: cap
+  label: MF market-rate absolute cap (new column)
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!BF4
+  verified: true
+  value: 1000000
+  unit: $
+- id: env.total
+  category: structure
+  label: 'v27 total: absolute cap looked up per program'
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!X10
+  verified: true
+  formula_contains:
+  - Table9[Incentive Cap % Cost]
+  - INDEX(Table9[Incentive Cap],MATCH(
+  v26:
+    file: building-envelope-calc.xlsx
+    sha256: a9f0dccbce12465e3385f8180f8e6805b60f059773a20ec730b1f3b6f5cff276
+    cell: Results Summary!X10
+    value: null
+- id: env.mfsource
+  category: provenance
+  label: MF rates explicitly still 2026
+  file: building-envelope-calculator-v27.xlsx
+  sha256: 9aabb97078112e2e88c9eded625e6cf5d0e916fea93daf4dce1e6274c02c8e33
+  cell: Results Summary!AU2
+  verified: true
+  value: Based on 2026 Program Mannual
+- id: pipe.ci.le2.base
+  category: rate
+  label: C&I prescriptive <=2" base
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!G13
+  verified: true
+  value: 12
+  v26:
+    file: pipe-insulation.xlsx
+    sha256: 44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4
+    cell: Incentive Structure!G13
+    value: 7
+  unit: $/lf
+- id: pipe.ci.le2.bonus
+  category: rate
+  label: C&I prescriptive <=2" bonus
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!H13
+  verified: true
+  value: 0
+  v26:
+    file: pipe-insulation.xlsx
+    sha256: 44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4
+    cell: Incentive Structure!H13
+    value: 2
+  unit: $/lf
+- id: pipe.ci.gt2.base
+  category: rate
+  label: C&I prescriptive >2" base
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!G14
+  verified: true
+  value: 12
+  v26:
+    file: pipe-insulation.xlsx
+    sha256: 44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4
+    cell: Incentive Structure!G14
+    value: 10
+  unit: $/lf
+- id: pipe.ci.gt8.base
+  category: rate
+  label: C&I prescriptive >8" (new band)
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!G15
+  verified: true
+  value: 12
+  unit: $/lf
+- id: pipe.ci.custom
+  category: rate
+  label: C&I custom
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!G16
+  verified: true
+  value: 5
+  v26:
+    file: pipe-insulation.xlsx
+    sha256: 44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4
+    cell: Incentive Structure!G15
+    value: 2
+  unit: $/therm
+- id: pipe.mf.custom
+  category: rate
+  label: MF market-rate custom (2026 carried; row shifted)
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!G19
+  verified: true
+  value: 3
+  v26:
+    file: pipe-insulation.xlsx
+    sha256: 44adad8341ce0a8e2e696681e72fff51fed6f221b3f76200a5de914265e89dd4
+    cell: Incentive Structure!G18
+    value: 3
+  unit: $/therm
+- id: pipe.ci.abscap
+  category: cap
+  label: C&I absolute project cap (new column)
+  file: pipe-components-insulation-calc-v27.xlsx
+  sha256: d850d5043fa955818713cc2000500e910b96fa82ee5983467ba929c70298624f
+  cell: Incentive Structure!F3
+  verified: true
+  value: 2500000
+  unit: $
+- id: gems.ci.elec
+  category: rate
+  label: C&I electric
+  file: guest-room-ems-calculator-v27.xlsx
+  sha256: 1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262
+  cell: 2027 Incentive Rate!B3
+  verified: true
+  value: 0.45
+  unit: $/kWh
+- id: gems.ci.gas
+  category: rate
+  label: C&I gas
+  file: guest-room-ems-calculator-v27.xlsx
+  sha256: 1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262
+  cell: 2027 Incentive Rate!C3
+  verified: true
+  value: 8
+  unit: $/therm
+- id: gems.ci.steam
+  category: rate
+  label: C&I steam
+  file: guest-room-ems-calculator-v27.xlsx
+  sha256: 1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262
+  cell: 2027 Incentive Rate!D3
+  verified: true
+  value: 100
+  unit: $/Mlb
+- id: gems.ci.abscap
+  category: cap
+  label: C&I absolute cap
+  file: guest-room-ems-calculator-v27.xlsx
+  sha256: 1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262
+  cell: 2027 Incentive Rate!F3
+  verified: true
+  value: 2500000
+  unit: $
+- id: gems.total
+  category: structure
+  label: v27 total, caps from rate sheet
+  file: guest-room-ems-calculator-v27.xlsx
+  sha256: 1da7e9d22969fc8009be9c8e266117f8bd623c08adb55dc1afe1806d410e1262
+  cell: Results Summary!O9
+  verified: true
+  formula_contains:
+  - MIN((H9*$P9+I9*Q9+J9*R9),$S$9*$E$9,$T$9)
+  v26:
+    file: guest-room-ems-calculator.xlsx
+    sha256: e54df8816da10e73ed5111db64628b16bd7702ed915b6e2acb61dabcac6f0ecc
+    cell: Results Summary!O9
+    value: null
+- id: hrc.ci.E73
+  category: rate
+  label: C&I Cat 4 full-load space heat
+  file: hrchpc-calculator-v2point6.xlsx
+  sha256: d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0
+  cell: Picklists & Lookups!E73
+  verified: true
+  value: 200
+  v26:
+    file: heat-pump-chiller-calculator.xlsx
+    sha256: acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63
+    cell: Picklists & Lookups!E73
+    value: 120
+  unit: $/MMBtu-equivalent (per sheet)
+- id: hrc.ci.E74
+  category: rate
+  label: C&I Cat 4a full-load space heat
+  file: hrchpc-calculator-v2point6.xlsx
+  sha256: d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0
+  cell: Picklists & Lookups!E74
+  verified: true
+  value: 200
+  v26:
+    file: heat-pump-chiller-calculator.xlsx
+    sha256: acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63
+    cell: Picklists & Lookups!E74
+    value: 120
+  unit: $/MMBtu-equivalent (per sheet)
+- id: hrc.ci.E75
+  category: rate
+  label: C&I Cat 4a (2nd row) full-load space heat
+  file: hrchpc-calculator-v2point6.xlsx
+  sha256: d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0
+  cell: Picklists & Lookups!E75
+  verified: true
+  value: 200
+  v26:
+    file: heat-pump-chiller-calculator.xlsx
+    sha256: acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63
+    cell: Picklists & Lookups!E75
+    value: 150
+  unit: $/MMBtu-equivalent (per sheet)
+- id: hrc.ci.E77
+  category: rate
+  label: C&I Cat 10 partial-load space heat
+  file: hrchpc-calculator-v2point6.xlsx
+  sha256: d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0
+  cell: Picklists & Lookups!E77
+  verified: true
+  value: 200
+  v26:
+    file: heat-pump-chiller-calculator.xlsx
+    sha256: acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63
+    cell: Picklists & Lookups!E77
+    value: 70
+  unit: $/MMBtu-equivalent (per sheet)
+- id: hrc.ci.lto77
+  category: rate
+  label: C&I LTO Cat 10 (unchanged)
+  file: hrchpc-calculator-v2point6.xlsx
+  sha256: d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0
+  cell: Picklists & Lookups!F77
+  verified: true
+  value: 70
+  v26:
+    file: heat-pump-chiller-calculator.xlsx
+    sha256: acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63
+    cell: Picklists & Lookups!F77
+    value: 70
+- id: hrc.ver
+  category: provenance
+  label: declared tool version cell
+  file: hrchpc-calculator-v2point6.xlsx
+  sha256: d8bd98baf92d73329fc7e161451efdc03bf269e84db0aaeaaaf89533b83409b0
+  cell: Project Info!B82
+  verified: true
+  value: 2.6
+  v26:
+    file: heat-pump-chiller-calculator.xlsx
+    sha256: acc55dec61203f5b150448f7c8c61006f89c89d637a7daad4ced4079a222ac63
+    cell: Project Info!B82
+    value: 2.5
+- id: case.rate
+  category: rate
+  label: v27 C&I 0.45 + $2.5M (per row), Small Biz 1.45
+  file: display-case-refrigeration-components-tool-v-27.xlsx
+  sha256: da90effb2fbdc3dc682ac2bc3e31bbc08178efd4ac4d6c27cd0d89b2ed542e80
+  cell: Refrigeration Components!CE7
+  verified: true
+  formula_contains:
+  - '*0.45'
+  - '*1.45'
+  - '2500000'
+  v26:
+    file: ci-display-case-refrigeration-tool.xlsx
+    sha256: 417f5f1e48d3f4d4ffdfc53fcbcc64fd13c8de8f1339f923117def38ba4bcb49
+    cell: Refrigeration Components!BR7
+    value: null
+- id: elec.kwh.VFD_chilled_water_pump
+  category: rate
+  label: VFD chilled water pump
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I162
+  verified: true
+  value: 0.45
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I158
+    value: 0.19
+  unit: $/kWh saved
+- id: elec.kwh.VFD_condenser_water_pump
+  category: rate
+  label: VFD condenser water pump
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I163
+  verified: true
+  value: 0.45
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I159
+    value: 0.19
+  unit: $/kWh saved
+- id: elec.kwh.VFD_hot_water_pump
+  category: rate
+  label: VFD hot water pump
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I164
+  verified: true
+  value: 0.45
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I160
+    value: 0.19
+  unit: $/kWh saved
+- id: elec.kwh.VFD_fan
+  category: rate
+  label: VFD fan
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I165
+  verified: true
+  value: 0.45
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I161
+    value: 0.19
+  unit: $/kWh saved
+- id: elec.kwh.evaporator_fan_control
+  category: rate
+  label: evaporator fan control
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I167
+  verified: true
+  value: 0.45
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I163
+    value: 0.19
+  unit: $/kWh saved
+- id: elec.aircomp.AC000003
+  category: rate
+  label: air compressor AC000003
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I173
+  verified: true
+  value: 300
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I169
+    value: 250
+  unit: v26 $/compressor -> v27 $/HP
+- id: elec.aircomp_unit.AC000003
+  category: structure
+  label: air compressor unit basis AC000003
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!J173
+  verified: true
+  value: Per Horsepower
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!J169
+    value: Per Compressor
+- id: elec.aircomp.AC000004
+  category: rate
+  label: air compressor AC000004
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I174
+  verified: true
+  value: 300
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I170
+    value: 250
+  unit: v26 $/compressor -> v27 $/HP
+- id: elec.aircomp_unit.AC000004
+  category: structure
+  label: air compressor unit basis AC000004
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!J174
+  verified: true
+  value: Per Horsepower
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!J170
+    value: Per Compressor
+- id: elec.aircomp.AC000006
+  category: rate
+  label: air compressor AC000006
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I175
+  verified: true
+  value: 300
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I171
+    value: 250
+  unit: v26 $/compressor -> v27 $/HP
+- id: elec.aircomp_unit.AC000006
+  category: structure
+  label: air compressor unit basis AC000006
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!J175
+  verified: true
+  value: Per Horsepower
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!J171
+    value: Per Compressor
+- id: elec.aircomp.AC000007
+  category: rate
+  label: air compressor AC000007
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I176
+  verified: true
+  value: 300
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I172
+    value: 250
+  unit: v26 $/compressor -> v27 $/HP
+- id: elec.aircomp_unit.AC000007
+  category: structure
+  label: air compressor unit basis AC000007
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!J176
+  verified: true
+  value: Per Horsepower
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!J172
+    value: Per Compressor
+- id: elec.aircomp.AC000005
+  category: rate
+  label: air compressor AC000005
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I177
+  verified: true
+  value: 300
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I173
+    value: 250
+  unit: v26 $/compressor -> v27 $/HP
+- id: elec.aircomp_unit.AC000005
+  category: structure
+  label: air compressor unit basis AC000005
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!J177
+  verified: true
+  value: Per Horsepower
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!J173
+    value: Per Compressor
+- id: elec.ecm_blower
+  category: rate
+  label: EC motor HVAC blower fan (not raised)
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: Measure&Incentive Picklist!I186
+  verified: true
+  value: 0.35
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: Measure&Incentive Picklist!I182
+    value: 0.35
+  unit: $/kWh saved
+- id: elec.ecm
+  category: bug
+  label: v27 EC motor incentive lookup broken (#REF!, Table14 deleted)
+  file: electric-measure-tool-v27.xlsx
+  sha256: d5595644f0b811c61e58e524971a3678ea17be96f918785989fc8aaff3edc1ad
+  cell: EC Motors - HVAC Blower Fan!AA8
+  verified: true
+  formula_contains:
+  - INDEX(#REF!,MATCH($B8,#REF!,0))
+  v26:
+    file: electric-tool.xlsx
+    sha256: dd333325d068b28e87ef734fadbe9aeb128f035d5b2f1e69393b29fdb08cad26
+    cell: EC Motors - HVAC Blower Fan!AA8
+    value: null

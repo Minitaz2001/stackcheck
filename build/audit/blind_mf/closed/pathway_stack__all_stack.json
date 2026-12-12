@@ -1,0 +1,566 @@
+{
+ "floor|total|alt_minus_applied": {
+  "status": "OK",
+  "max": "3.4E+7",
+  "hi": "3.4E+7",
+  "exact": true,
+  "why": "closed by close_brackets.py (case split + per-line decomposition)",
+  "cases": [
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.91E+7",
+    "solve": {
+     "status": "OK",
+     "lo": "2.91E+7",
+     "hi": "2.91E+7",
+     "exact": true
+    },
+    "closed": "exact in case"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.8E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.8E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "1.1E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "3.4E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "3.4E+7",
+    "solve": {
+     "status": "OK",
+     "lo": "3.4E+7",
+     "hi": "3.4E+7",
+     "exact": true
+    },
+    "closed": "exact in case"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "0",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "1.1E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "0",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "0",
+    "closed": "U <= best"
+   }
+  ],
+  "best_case": [
+   "program=AMEEP",
+   "ameep_pathway=non_comprehensive"
+  ],
+  "seconds": 23.6,
+  "witness": {
+   "public": {
+    "bbl": "1000000001",
+    "cbl": {
+     "compliance_pathways": null
+    },
+    "ll84": {
+     "property_uses": null
+    },
+    "pluto": {
+     "num_buildings": 0,
+     "units_res": 5
+    }
+   },
+   "private": {
+    "multifamily": {
+     "measures": [
+      {
+       "cost_usd": "1E+7",
+       "quantity": "7.25E+5",
+       "rate_id": "mf_bas_secondary_oil"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "0",
+       "rate_id": "mf_pipe_lt2"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_air_sealing"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "0",
+       "rate_id": "mf_attic_gas_none"
+      }
+     ],
+     "affordable_proxy_documented": true,
+     "ameep_pathway": "non_comprehensive",
+     "ameepe_pathway": "comprehensive",
+     "applying_program": "AMEEP",
+     "attic_insulation_installed": true,
+     "attic_insulation_sqft": "0",
+     "be_approach": "custom",
+     "common_area_only": false,
+     "dwelling_units_in_project": 0,
+     "ee_approach": "custom",
+     "electrification_scope": "dhw",
+     "fossil_measures_included": true,
+     "heating_fuel": "oil",
+     "min_units_per_building": 5,
+     "received_redi_or_ira_funding": false,
+     "rent_roll_share_units_le_80ami": "0.25"
+    },
+    "prior_incentives": {
+     "applied_or_received_same_project": null
+    },
+    "project": {
+     "measures": null,
+     "total_project_cost_usd": "0"
+    },
+    "building": {
+     "new_construction": false
+    },
+    "events": {
+     "equipment_install_complete": "2020-01-01",
+     "equipment_install_start": "2020-01-01",
+     "mf_ntp_issued": "2020-01-01"
+    }
+   },
+   "as_of": "2026-01-01"
+  },
+  "pred_applied": {
+   "floor": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "planning": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "upside": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   }
+  },
+  "pred_alt": {
+   "floor": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "3.4E+7"
+   },
+   "planning": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "3.4E+7"
+   },
+   "upside": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "3.4E+7"
+   }
+  },
+  "bounded": "UNBOUNDED",
+  "cert": {
+   "ok": true,
+   "gap": "34000000",
+   "mismatches": [],
+   "intake_errors_r8": [],
+   "v04_intake_valid": false,
+   "intake_errors_v04": [
+    "MEASURE_COST_EXCEEDS_PROJECT_COST"
+   ]
+  }
+ },
+ "planning|total|alt_minus_applied": {
+  "status": "OK",
+  "max": "3.4E+7",
+  "hi": "3.4E+7",
+  "exact": true,
+  "why": "closed by close_brackets.py (case split + per-line decomposition)",
+  "cases": [
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.91E+7",
+    "solve": {
+     "status": "OK",
+     "lo": "2.91E+7",
+     "hi": "2.91E+7",
+     "exact": true
+    },
+    "closed": "exact in case"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.8E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=MFEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "2.8E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "2.8E+7",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "1.1E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "3.4E+7",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "3.4E+7",
+    "solve": {
+     "status": "OK",
+     "lo": "3.4E+7",
+     "hi": "3.4E+7",
+     "exact": true
+    },
+    "closed": "exact in case"
+   },
+   {
+    "case": [
+     "program=AMEEP",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "0",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "1.1E+6",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "1.1E+6",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=non_comprehensive"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "0",
+    "closed": "U <= best"
+   },
+   {
+    "case": [
+     "program=None",
+     "ameep_pathway=None"
+    ],
+    "line_bounds": {
+     "MF-PAYP-001": "0",
+     "MF-PAYC-001": "0",
+     "MF-PAYE-001": "0",
+     "MF-PAYM-001": "0"
+    },
+    "U": "0",
+    "closed": "U <= best"
+   }
+  ],
+  "best_case": [
+   "program=AMEEP",
+   "ameep_pathway=non_comprehensive"
+  ],
+  "seconds": 15.7,
+  "witness": {
+   "public": {
+    "bbl": "1000000001",
+    "cbl": {
+     "compliance_pathways": null
+    },
+    "ll84": {
+     "property_uses": null
+    },
+    "pluto": {
+     "num_buildings": 1,
+     "units_res": 5
+    }
+   },
+   "private": {
+    "multifamily": {
+     "measures": [
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_secondary_steam_wx"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_wall_cavity"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_custom_gas"
+      },
+      {
+       "cost_usd": "1E+7",
+       "quantity": "1E+6",
+       "rate_id": "mf_ems_100_249"
+      }
+     ],
+     "ameep_pathway": "non_comprehensive",
+     "ameepe_pathway": "comprehensive",
+     "applying_program": "AMEEP",
+     "attic_insulation_installed": true,
+     "attic_insulation_present": true,
+     "attic_insulation_sqft": "0",
+     "be_approach": "custom",
+     "common_area_only": false,
+     "dwelling_units_in_project": 5,
+     "ee_approach": "prescriptive",
+     "electrification_scope": "dhw",
+     "fossil_measures_included": true,
+     "hdfc_coop": true,
+     "heating_fuel": "oil",
+     "received_redi_or_ira_funding": false
+    },
+    "prior_incentives": {
+     "applied_or_received_same_project": null
+    },
+    "project": {
+     "measures": [
+      {}
+     ],
+     "total_project_cost_usd": "0"
+    },
+    "building": {
+     "new_construction": false
+    },
+    "events": {
+     "equipment_install_complete": "2020-01-01",
+     "mf_ntp_issued": "2020-01-01"
+    }
+   },
+   "as_of": "2026-01-01"
+  },
+  "pred_applied": {
+   "floor": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "planning": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "upside": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   }
+  },
+  "pred_alt": {
+   "floor": {
+    "MF-PAYP-001": "0",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "0"
+   },
+   "planning": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "3.4E+7"
+   },
+   "upside": {
+    "MF-PAYP-001": "3.4E+7",
+    "MF-PAYC-001": "0",
+    "MF-PAYE-001": "0",
+    "MF-PAYM-001": "0",
+    "total": "3.4E+7"
+   }
+  },
+  "bounded": "UNBOUNDED",
+  "cert": {
+   "ok": true,
+   "gap": "34000000.00",
+   "mismatches": [],
+   "intake_errors_r8": [],
+   "v04_intake_valid": false,
+   "intake_errors_v04": [
+    "MEASURE_COST_EXCEEDS_PROJECT_COST"
+   ]
+  }
+ }
+}
