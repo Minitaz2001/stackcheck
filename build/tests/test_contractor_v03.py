@@ -115,7 +115,7 @@ def test_inapplicable_mf_lines_hidden(analyses, cat):
 
 def test_open_edge_pre_start_callout_names_multifamily_ntp(analyses, cat):
     md = _md(analyses, cat, "MF-P11")
-    assert "$0 locked until the install start is dated" in md and "$576,000" in md
+    assert "the floor is $0 until the install start is dated" in md and "$576,000" in md
 
 
 def test_multifamily_ntp_in_checklist(analyses, cat):

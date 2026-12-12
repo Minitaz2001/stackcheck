@@ -34,6 +34,18 @@ def enc():
 
 
 @pytest.fixture(scope="module")
+def enc_x485():
+    """the x485-v0.3 option: the ANNY / STK-ANNY labels in T5A_ALLOW are checked against the handoff that holds them"""
+    e = Encoder(T.HANDOFF.parent / "x485-v0.3")
+    e.model()
+    return e
+
+
+def _enc_for(rid, enc, enc_x485):
+    return enc_x485 if rid.startswith(("ANNY-", "STK-ANNY")) else enc
+
+
+@pytest.fixture(scope="module")
 def prover(enc):
     return T.Prover(enc, 5000)
 
@@ -213,7 +225,8 @@ def _downstream(solver, rid):
 
 
 @pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW))
-def test_t5a_allowlisted_rules_feed_no_total(enc, rid):
+def test_t5a_allowlisted_rules_feed_no_total(enc, enc_x485, rid):
+    enc = _enc_for(rid, enc, enc_x485)
     rule = enc.solver.rules[rid]
     assert not rule.get("payout_formula"), f"{rid} has a payout"
     down = _downstream(enc.solver, rid)
@@ -284,7 +297,10 @@ def test_k10_generator_reaches_the_guards(gen10):
 # --- the T5 labels are syntactic: check each against the rule's own text ------------------------------------------
 # (a Laya second opinion agreed on 14/20 and was wrong on all 6 disagreements; a pattern check is the right tool)
 
-_LABEL_PATTERN = {T._KNOWN_GATE: r"known\(", T._PROXY: r"coalesce\(private\.[^,]+,\s*public\.", T._WARN: r"not is_(true|false)\("}
+_LABEL_PATTERN = {T._KNOWN_GATE: r"known\(", T._PROXY: r"coalesce\(private\.[^,]+,\s*public\.", T._WARN: r"not is_(true|false)\(",
+                  T._OPT_IN: r"is_true\(private\.residential\.x485_project\)"}
+_OPT_IN_WINDOW = {"ANNY-WIN-001": r"if\(as_of <= date\(", "ANNY-APP-001": r"if\(as_of <= deadline",
+                  "ANNY-WIN-002": r"not is_true\(private\.events\.x485_commencement > date\("}
 
 
 _GATE_PATTERN = {T._ACTION: r"if\(as_of <= date\(", T._OUTCOME: r"not is_true\(private\.events\.[a-z_]+ > date\(",
@@ -292,8 +308,9 @@ _GATE_PATTERN = {T._ACTION: r"if\(as_of <= date\(", T._OUTCOME: r"not is_true\(p
 
 
 @pytest.mark.parametrize("rid", sorted(T.T5A_ALLOW) + sorted(T.T5A_GATE))
-def test_t5a_label_matches_rule_text(enc, rid):
+def test_t5a_label_matches_rule_text(enc, enc_x485, rid):
     import re
+    enc = _enc_for(rid, enc, enc_x485)
     text = json.dumps({k: enc.solver.rules[rid].get(k) for k in ("let", "preconditions")}, default=str)
     if rid in T.T5A_GATE:
         label = T.T5A_GATE[rid]
@@ -303,6 +320,8 @@ def test_t5a_label_matches_rule_text(enc, rid):
     label = T.T5A_ALLOW[rid]
     pat = next(p for prefix, p in _LABEL_PATTERN.items() if label.startswith(prefix))
     assert re.search(pat, text), f"{rid}: label '{label[:40]}' but text {text[:300]}"
+    if "planning/upside:" in label:
+        assert re.search(_OPT_IN_WINDOW[rid], text), f"{rid}: window label but text {text[:300]}"
 
 
 def test_t9_strict_floor_proved_for_every_line_under_intake():

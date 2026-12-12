@@ -142,6 +142,7 @@ class RunTerms:
 # ---------------------------------------------------------------------------
 
 class Encoder:
+    STAGED_V04 = True  # v0.4 staging in valid_state("domain") / intake_valid (V04_STAGING_SPEC.md §1); False = r8 domain
     def __init__(self, handoff_dir, rules_dir=None, K=None, codes=None):
         self.solver = Solver(handoff_dir) if rules_dir is None else _solver_with_rules(handoff_dir, rules_dir)
         s = self.solver
@@ -604,6 +605,14 @@ class Encoder:
                     cs.append(z3.Implies(k, v >= 0))
                 if kind == "num" and "share" in leaf:
                     cs.append(z3.Implies(k, z3.And(v >= 0, v <= 1)))
+            # v0.4 staging (2026-12-10): PLUTO facts the world fixes. A known year_built is a construction year
+            # (PLUTO's 0 placeholder is not passed through as a value); a lot with residential units has a building.
+            yb = self.leaves.get("public.pluto.year_built") if self.STAGED_V04 else None
+            if yb is not None:
+                cs.append(z3.Implies(yb[2], yb[1] >= 1600))
+            ur, nb = self.leaves.get("public.pluto.units_res"), self.leaves.get("public.pluto.num_buildings")
+            if ur is not None and nb is not None and self.STAGED_V04:
+                cs.append(z3.Implies(z3.And(ur[2], ur[1] > 0), z3.And(nb[2], nb[1] >= 1)))
             zone = [p for p in self.leaves if p.startswith("public.zones.mn_south_of_")]
             if "public.borough" in self.leaves:
                 _, bv, bk, _ = self.leaves["public.borough"]
@@ -627,6 +636,32 @@ class Encoder:
                 costs.append(z3.If(z3.And(z3.IntVal(i) < ml.n, c[2]), c[1], 0))
         return z3.Implies(z3.And(tpc[2], ml.k), z3.Sum(costs) <= tpc[1]) if costs else TRUE
 
+    def mf_cost_consistency(self):
+        """v0.4 staging: Σ known C&I + multifamily measure cost <= total_project_cost when a multifamily cost is known
+        (intake MEASURE_COST_EXCEEDS_PROJECT_COST, multifamily form)."""
+        self.model()
+        tpc = self.leaves.get("private.project.total_project_cost_usd")
+        ml = self.lists.get("private.multifamily.measures")
+        if tpc is None or ml is None:
+            return TRUE
+        mcost, anyk = [], []
+        for i in range(len(ml.items)):
+            c = self.leaves.get(f"private.multifamily.measures[{i}].cost_usd")
+            if c is not None:
+                live = z3.And(z3.IntVal(i) < ml.n, c[2])
+                mcost.append(z3.If(live, c[1], 0))
+                anyk.append(live)
+        if not mcost:
+            return TRUE
+        cl = self.lists.get("private.project.measures")
+        ccost = []
+        if cl is not None:
+            for i in range(len(cl.items)):
+                c = self.leaves.get(f"private.project.measures[{i}].cost_usd")
+                if c is not None:
+                    ccost.append(z3.If(z3.And(cl.k, z3.IntVal(i) < cl.n, c[2]), c[1], 0))
+        return z3.Implies(z3.And(tpc[2], ml.k, z3.Or(anyk)), z3.Sum(ccost + mcost) <= tpc[1])
+
     def date_consistency(self):
         """ConEd completion is not dated before its own install (intake COMPLETION_BEFORE_INSTALL). A named antecedent,
         like cost_consistency, never part of valid_state."""
@@ -639,7 +674,9 @@ class Encoder:
 
     def intake_valid(self):
         """Every intake check passes (stackcheck/intake.py): the antecedent the strict floor is sound under."""
-        return z3.And(self.cost_consistency(), self.date_consistency())
+        if not self.STAGED_V04:  # the r8 domain (AMBIGUITY_PRICING_MF was priced on it)
+            return z3.And(self.cost_consistency(), self.date_consistency())
+        return z3.And(self.cost_consistency(), self.mf_cost_consistency(), self.date_consistency())
 
     # -- concrete states ----------------------------------------------------
 

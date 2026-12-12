@@ -7,6 +7,7 @@ import ast
 import json
 import shutil
 import subprocess
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -36,7 +37,7 @@ def test_bill_fields(run):
     draft, _ = run
     acct = draft["private"]["coned_account"]
     assert acct["account_class"] == "commercial"
-    assert acct["rolling12_avg_peak_kw"] == "231.67"  # mean of the 12 synthetic readings, 2780 / 12
+    assert acct["rolling12_avg_peak_kw"] == str(Decimal(2780) / 12)  # mean of the 12 synthetic readings, 2780 / 12
     assert acct["gas_service_class"] == "SC-2"
     assert acct["directly_metered"] is None  # not an ingest field, even though the bill says "direct metered"
 
@@ -138,6 +139,21 @@ def test_peak_needs_exactly_twelve_months():
     assert any("exactly 12" in d["reason"] for d in side["dropped"])
 
 
+def test_duplicate_months_and_numeric_substrings_do_not_support_an_input():
+    page = "\n".join("Jan 2026 130 kW" for _ in range(12))
+    draft, side = I.ingest(BASE, [page], None)
+    assert draft["private"]["coned_account"]["rolling12_avg_peak_kw"] is None
+    assert any("consecutive" in d["reason"] for d in side["dropped"])
+    assert not I._contains("Total price $21,000", "1000")
+
+
+def test_small_peak_excess_survives_the_strict_100_kw_gate():
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    page = "\n".join(f"{m} 2026 {'100.01' if i == 0 else '100'} kW" for i, m in enumerate(months))
+    draft, _ = I.ingest(BASE, [page], None)
+    assert Decimal(draft["private"]["coned_account"]["rolling12_avg_peak_kw"]) > 100
+
+
 def test_quantity_only_in_the_rates_unit():
     page = "1 Variable frequency drives on 3 fans, replacing fully operational starters, 40 HP total $30,000"
     draft, side = I.ingest(BASE, None, [page])
@@ -174,7 +190,7 @@ def test_cli_ingest_writes_draft_sidecar_and_review_gate(tmp_path, capsys):
     assert cli.main(["ingest", str(FX / "fetch" / "295madison.json"), "--bill", str(FX / "ingest" / "synthetic_bill.pdf"),
                      "--quote", str(FX / "ingest" / "synthetic_quote.pdf"), "-o", str(out)]) == 0
     text = capsys.readouterr().out
-    assert "rolling12_avg_peak_kw" in text and "231.67" in text and "check: schema valid" in text
+    assert "rolling12_avg_peak_kw" in text and "231.666" in text and "check: schema valid" in text
     side = json.loads(I.sidecar_path(out).read_text(encoding="utf-8"))
     assert side["review"]["status"] == "pending" and side["documents"]["bill"]["pages"] == 2
     assert cli.review_status(str(out)) == "pending"
@@ -184,6 +200,8 @@ def test_cli_ingest_writes_draft_sidecar_and_review_gate(tmp_path, capsys):
     assert cli.main(["review", str(out), "--approve"]) == 0
     assert cli.review_status(str(out)) == "approved"
     assert cli.main(["solve", str(out), "--audience", "contractor"]) == 0
+    with pytest.raises(SystemExit, match="overrides"):
+        cli.main(["solve", str(out), "--audience", "contractor", "--set", 'private.study.study_cost_usd="1000"', "-f", "json"])
     d = json.loads(out.read_text(encoding="utf-8"))
     d["private"]["coned_account"]["account_class"] = "industrial"
     out.write_text(json.dumps(d), encoding="utf-8")

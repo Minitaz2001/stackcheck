@@ -81,6 +81,28 @@ def test_trace_agrees_with_solve(solver):
             assert solver.trace(state, rid, "UPSIDE")["status"] == res["upside"]["rules"][rid]
 
 
+def test_bid_floor_excludes_future_events_and_cost_range_includes_floor(tmp_path, capsys):
+    state = tmp_path / "lot.json"
+    state.write_text(json.dumps(BY_ID["O3"]["building_state"]), encoding="utf-8")
+    for audience, expected in [("audit", "24000"), ("contractor", "0")]:
+        cli.main(["solve", str(state), "--audience", audience, "-f", "json"])
+        data = json.loads(capsys.readouterr().out)
+        assert Decimal(data["totals"]["floor"]) == Decimal(expected)
+        assert Decimal(data["totals"]["planning"]) == Decimal("128000")
+    cli.main(["solve", str(state), "--audience", "contractor"])
+    md = capsys.readouterr().out
+    assert "$194,000 – $298,000" in md and "planned 2026-03-10" in md
+
+
+def test_contractor_mf_demo_requires_date_matched_rates(capsys):
+    state = str(HANDOFF.parents[1] / "build/examples/MF-P14.json")
+    with pytest.raises(SystemExit, match="October 2026"):
+        cli.main(["solve", state, "--audience", "contractor", "-f", "json"])
+    cli.main(["solve", state, "--audience", "contractor", "-f", "json", "--draft"])
+    data = json.loads(capsys.readouterr().out)
+    assert data["draft"] and data["handoff"] == "v0.3"
+
+
 def test_template_is_schema_valid_once_bbl_is_set(cat):
     t = cat.template("2026-12-08")
     errs = cli.schema_errors(t, HANDOFF)

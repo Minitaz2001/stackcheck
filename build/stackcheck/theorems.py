@@ -68,6 +68,7 @@ class Result:
     cex: dict = field(default_factory=dict)
     seconds: float = 0.0
     tier: str = "domain"
+    attempts: list = field(default_factory=list)  # T9: each method tried, in order ({method, status, seconds, detail})
 
 
 class Prover:
@@ -342,20 +343,43 @@ T9_AS_WRITTEN = ("as written, without the intake antecedent: a completion dated 
                  "and the next result holds under it")
 
 
+T9_LINES = ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001", "MF-PAYP-001", "MF-PAYC-001", "MF-PAYE-001", "MF-PAYM-001")
+
+
+def t9_lines(enc):
+    """{rule id: FLOOR dollars of that program line}, for the lines present in the rules (MF-* from v0.3)."""
+    run = enc.model()["FLOOR"]
+    return {rid: z3.If(run.rules[rid].t, run.rules[rid].payout.v, 0) for rid in T9_LINES if rid in run.rules}
+
+
+def _lemma_then_exact(enc, P, rid, name, line, intake, exact):
+    """t9_lemma first; PROVED by it stands (sound: the abstraction only drops constraints and adds proved lemmas).
+    Anything else falls back to `exact()`, the two-copy query. Both attempts are recorded on the result."""
+    lem = t9_lemma(enc, P, rid, line, intake)
+    first = {"method": "lemma", "status": lem.status, "seconds": lem.seconds, "detail": lem.detail}
+    if lem.status == "PROVED":
+        lem.name, lem.attempts = name, [first]
+        return lem
+    r = exact()
+    r.name = name
+    r.attempts = [first, {"method": "exact", "status": r.status, "seconds": r.seconds}]
+    r.seconds = round(lem.seconds + r.seconds, 2)
+    return r
+
+
 def t9(enc, P):
     """The strict floor never decreases as facts arrive. Copy 2 refines copy 1 (every known leaf keeps its value, any
     unknown leaf may become anything valid); FLOOR dollars(copy 1) <= FLOOR dollars(copy 2) for each program line. The
-    floor total is the sum of the three lines (checked on one copy, T9-sum), so the per-line results compose into the
+    floor total is the sum of the lines (checked on one copy, T9-sum), so the per-line results compose into the
     total without asking Z3 for the two-copy total, which the grid fallback could not finish (12-08 run). With
     floor <= conservative at every state (T2-floor<=conservative), the floor is <= the planning total of every state
-    the owner can reach. stackcheck.t9fuzz samples the same claim on the interpreter."""
+    the owner can reach. stackcheck.t9fuzz samples the same claim on the interpreter.
+    Both statements (as written; given intake on the refined state) try t9_lemma first and fall back to the exact
+    two-copy query when the lemma does not prove (12-09: MF-PAYP-001 as written was UNKNOWN after 300 s exact)."""
     out = []
-    m = enc.model()
-    run = m["FLOOR"]
-    lines = ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001")
-    lines += tuple(r for r in ("MF-PAYP-001", "MF-PAYC-001", "MF-PAYE-001", "MF-PAYM-001") if r in run.rules)  # v0.3
-    line = {rid: z3.If(run.rules[rid].t, run.rules[rid].payout.v, 0) for rid in lines}
-    out.append(P.check("T9-sum", "STK-TOT-001 FLOOR total = " + " + ".join(lines) + " FLOOR dollars", "FLOOR",
+    run = enc.model()["FLOOR"]
+    line = t9_lines(enc)
+    out.append(P.check("T9-sum", "STK-TOT-001 FLOOR total = " + " + ".join(line) + " FLOOR dollars", "FLOOR",
                        TRUE, run.total == sum(line.values()), grid=False))
     for rid, total in line.items():
         intake = enc.intake_valid()
@@ -364,19 +388,72 @@ def t9(enc, P):
         total2, intake2 = z3.substitute(total, pairs), z3.substitute(intake, pairs)
         ref = refinement(enc, qc, [], pairs)
         show = {"floor (copy 1)": total, "floor (refined)": total2}
-        r = P.check("T9", f"{rid}: floor never decreases under refinement (as written)", "FLOOR", TRUE, total <= total2,
-                    extra=ref, copy2=pairs, show=show, grid=False)
+        name = f"{rid}: floor never decreases under refinement (as written)"
+        r = _lemma_then_exact(enc, P, rid, name, total, TRUE, lambda: P.check(
+            "T9", name, "FLOOR", TRUE, total <= total2, extra=ref, copy2=pairs, show=show, grid=False))
         if r.status == "COUNTEREXAMPLE":
             r.detail = T9_AS_WRITTEN
         out.append(r)
         name = f"{rid}: floor never decreases under refinement, given intake passes on the refined state"
-        r = t9_lemma(enc, P, rid, total, intake)
-        if r.status != "PROVED":  # the abstraction is only ever weaker: fall back to the exact two-copy query
-            r = P.check("T9", name, "FLOOR", TRUE, total <= total2, extra=tuple(ref) + (intake2,), copy2=pairs, show=show,
-                        grid=False)
-        r.name = name
-        out.append(r)
+        out.append(_lemma_then_exact(enc, P, rid, name, total, intake, lambda: P.check(
+            "T9", name, "FLOOR", TRUE, total <= total2, extra=tuple(ref) + (intake2,), copy2=pairs, show=show,
+            grid=False)))
     return out
+
+
+# ---------------------------------------------------------------------------
+# T9 teeth: the same methods on an encoder whose FLOOR edge-hold is removed must NOT prove the floor
+# ---------------------------------------------------------------------------
+
+_HOLD_LINE = "held.append(both)"
+
+
+def encoder_without_floor_hold(handoff, rules_dir=None, K=None):
+    """Test-only. An Encoder identical to z3enc.Encoder except that FLOOR no longer holds a TRUE rule at PENDING on an
+    OPEN FATAL edge (z3enc._eval_rule: `if mode == "FLOOR": held.append(both)`, the D15 item 3 fix). Built by
+    re-compiling _eval_rule's own source with that one statement replaced by `pass`, so it tracks the real encoder;
+    raises if the statement is not found exactly once (a refactor then breaks the teeth check loudly). z3enc.py is
+    not touched."""
+    import inspect
+    import textwrap
+    from . import z3enc
+    src = textwrap.dedent(inspect.getsource(z3enc.Encoder._eval_rule))
+    if src.count(_HOLD_LINE) != 1:
+        raise RuntimeError(f"teeth: expected one '{_HOLD_LINE}' in z3enc.Encoder._eval_rule, found {src.count(_HOLD_LINE)}")
+    ns = dict(vars(z3enc))
+    exec(compile(src.replace(_HOLD_LINE, "pass  # teeth: FLOOR edge-hold removed"), z3enc.__file__ + " (teeth)", "exec"), ns)
+    cls = type("EncoderWithoutFloorHold", (z3enc.Encoder,), {"_eval_rule": ns["_eval_rule"]})
+    return cls(handoff, rules_dir=rules_dir, K=K)
+
+
+def t9_teeth(handoff, timeout_ms=60000, lines=None, rules_dir=None):
+    """Run T9's two methods on the hold-removed encoder: for each line and both statements, the lemma (must not be
+    PROVED) and the exact two-copy query (should find the drop). Returns a JSON-able dict with statuses and times."""
+    t0 = time.time()
+    enc = encoder_without_floor_hold(handoff, rules_dir=rules_dir)
+    P = Prover(enc, timeout_ms)
+    rows = []
+    for rid, total in t9_lines(enc).items():
+        if lines and rid not in lines:
+            continue
+        intake = enc.intake_valid()
+        qc = consts(total, intake)
+        pairs = [(c, prime(c)) for c in qc]
+        total2, intake2 = z3.substitute(total, pairs), z3.substitute(intake, pairs)
+        ref = refinement(enc, qc, [], pairs)
+        show = {"floor (copy 1)": total, "floor (refined)": total2}
+        for stmt, ante, extra in (("as written", TRUE, tuple(ref)), ("given intake", intake, tuple(ref) + (intake2,))):
+            lem = t9_lemma(enc, P, rid, total, ante)
+            ex = P.check("T9-teeth", f"{rid} ({stmt})", "FLOOR", TRUE, total <= total2, extra=extra, copy2=pairs,
+                         show=show, grid=False)
+            rows.append({"line": rid, "statement": stmt, "lemma": lem.status, "lemma_seconds": lem.seconds,
+                         "lemma_detail": lem.detail, "exact": ex.status, "exact_seconds": ex.seconds, "exact_cex": ex.cex})
+    bad = [f"{r['line']} ({r['statement']})" for r in rows if r["lemma"] == "PROVED"]
+    return {"what": "T9 on z3enc with the FLOOR edge-hold removed (encoder_without_floor_hold): the lemma must not "
+                    "prove any line, and the exact query should find the floor drop",
+            "timeout_ms": timeout_ms, "rows": rows, "lemma_proved_without_hold": bad,
+            "exact_found_drop": sum(r["exact"] == "COUNTEREXAMPLE" for r in rows), "queries": len(rows),
+            "seconds": round(time.time() - t0, 2)}
 
 
 def _sub_ids(e):
@@ -498,6 +575,21 @@ T5A_GATE = {
     "CE-NWS-002": _D15,
     "CE-NWS-001": _D8,
 }
+
+
+# x485-v0.3 option: every ANNY / STK-ANNY rule opens with is_true(private.residential.x485_project), a relevance gate
+# by design (a state that declares no 485-x project evaluates exactly as v0.3, ANNY rules FALSE = not applicable, no
+# new missing inputs). Declaring the project flips FALSE -> TRUE/PENDING in every mode. The ANNY rules carry no dollars.
+_OPT_IN = ("x485 opt-in gate is_true(private.residential.x485_project): FALSE means 'no 485-x project declared', not "
+           "'lost'; declaring one opens the rule. No ANNY rule feeds a payout")
+for _rid in ("ANNY-CLS-001", "ANNY-AFF-001", "ANNY-ELIG-001", "ANNY-WAGE-001", "ANNY-BSW-001", "ANNY-FEE-001",
+             "ANNY-CLIFF-001", "ANNY-ZON-001", "STK-ANNYICAP-001", "STK-ANNYCONED-001", "STK-ANNYAMEEP-001",
+             "STK-ANNYLL97-001", "STK-ANNYUAP-001"):
+    T5A_ALLOW[_rid] = _OPT_IN
+T5A_ALLOW["ANNY-WIN-001"] = _OPT_IN + "; planning/upside: " + _ACTION
+T5A_ALLOW["ANNY-APP-001"] = _OPT_IN + "; planning/upside: " + _ACTION
+T5A_ALLOW["ANNY-WIN-002"] = (_OPT_IN + "; planning/upside: outcome deadline, a commencement dated after 2038-06-15 beside "
+                             "a completion dated on or before it is an inconsistent pair (completion before commencement)")
 
 
 def t5a(enc, P, rules=None):
@@ -714,19 +806,40 @@ SOUNDNESS = ("T1", "T2-caps", "T2-STK", "T3-one-outcome", "T3-known-payout", "T3
 SLOW_STEPS = {"T2-NWS": 30000, "T8-1": 30000, "T9": 300000}  # ms; the nonlinear NWS cap needs longer than the 5 s default (12-08 run: UNKNOWN at 5 s)
 
 
-def run_all(enc, P, log=print, only=None):
+STEPS = [("T1", t1), ("T2-caps", t2_caps), ("T2-STK", t2_stk), ("T3", t3), ("T2-NWS", t2_nws),
+         ("T2-cons<=upside", t2_cons_le_up), ("T2-floor<=conservative", t2_floor_le_cons), ("T9", t9), ("T8-1", t8_1),
+         ("T8-2", t8_2), ("T8-3", t8_3), ("T8-4", t8_4), ("T8-5", t8_5), ("T5b", t5b), ("T5a", t5a)]
+MODES = ("FLOOR", "CONSERVATIVE", "UPSIDE")
+MODE_STEPS = {"T1", "T2-caps", "T2-STK", "T3", "T2-NWS", "T8-1", "T8-2", "T8-4", "T8-5", "T5b"}  # loop over enc.model()
+
+
+class _ModeView:
+    """The encoder with model() restricted to some modes: lets one step run as per-mode chunks (--modes)."""
+
+    def __init__(self, enc, modes):
+        self._enc, self._modes = enc, tuple(modes)
+
+    def model(self):
+        return {m: r for m, r in self._enc.model().items() if m in self._modes}
+
+    def __getattr__(self, k):
+        return getattr(self._enc, k)
+
+
+def run_all(enc, P, log=print, only=None, modes=None):
     results, notes = [], {}
-    steps = [("T1", t1), ("T2-caps", t2_caps), ("T2-STK", t2_stk), ("T3", t3), ("T2-NWS", t2_nws),
-             ("T2-cons<=upside", t2_cons_le_up), ("T2-floor<=conservative", t2_floor_le_cons), ("T9", t9), ("T8-1", t8_1), ("T8-2", t8_2), ("T8-3", t8_3), ("T8-4", t8_4),
-             ("T8-5", t8_5), ("T5b", t5b), ("T5a", t5a)]
-    for name, fn in steps:
+    if modes:
+        bad = [n for n, _ in STEPS if (not only or n in only) and n not in MODE_STEPS]
+        if bad:
+            raise SystemExit(f"--modes splits only {sorted(MODE_STEPS)}; also selected: {bad}")
+    for name, fn in STEPS:
         if only and name not in only:
             continue
         t0 = time.time()
         saved = P.timeout
         if name in SLOW_STEPS:
             P.timeout = max(P.timeout, SLOW_STEPS[name])
-        rs = fn(enc, P)
+        rs = fn(_ModeView(enc, modes) if modes else enc, P)
         P.timeout = saved
         results += rs
         counts = {}
@@ -738,6 +851,37 @@ def run_all(enc, P, log=print, only=None):
     return results, notes
 
 
+def _step_of(theorem):
+    names = [n for n, _ in STEPS]
+    if theorem in names:
+        return names.index(theorem)
+    if theorem.startswith("T3-"):
+        return names.index("T3")
+    if theorem.startswith("T9"):
+        return names.index("T9")
+    raise ValueError(theorem)
+
+
+def merge(out, parts):
+    """One THEOREMS file from chunk files (--only / --modes runs): results in run_all's order (step, then mode, each
+    chunk's own order kept within a step and mode), notes unioned, the chunks listed."""
+    docs = [(p, json.loads(Path(p).read_text(encoding="utf-8"))) for p in parts]
+    rs = [r for _p, d in docs for r in d["results"]]
+    rs.sort(key=lambda r: (_step_of(r["theorem"]), MODES.index(r["mode"]) if r["mode"] in MODES else 0))
+    keys = [(r["theorem"], r["name"], r["mode"]) for r in rs]
+    dup = {k for k in keys if keys.count(k) > 1}
+    if dup:
+        raise SystemExit(f"merge: results in more than one chunk: {sorted(dup)[:5]}")
+    notes = {}
+    for _p, d in docs:
+        notes.update(d.get("notes") or {})
+    first = docs[0][1]
+    Path(out).write_text(json.dumps({"rules_dir": first.get("rules_dir"), "K": first.get("K"), "results": rs, "notes": notes,
+                                     "chunks": [{"file": Path(p).name, "only": d.get("only"), "modes": d.get("modes"),
+                                                 "seconds": d.get("seconds"), "results": len(d["results"])}
+                                                for p, d in docs]}, indent=1, default=str), encoding="utf-8")
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -745,12 +889,28 @@ def main():
     ap.add_argument("--out", default="THEOREMS.json")
     ap.add_argument("--timeout", type=int, default=5000)
     ap.add_argument("--only", default=None, help="comma-separated step names")
+    ap.add_argument("--modes", default=None, help="comma-separated modes, for chunking the per-mode steps "
+                                                   f"({', '.join(sorted(MODE_STEPS))})")
+    ap.add_argument("--teeth", action="store_true", help="with T9: also run t9_teeth (FLOOR edge-hold removed) into notes")
+    ap.add_argument("--merge", nargs="+", default=None, metavar="CHUNK", help="merge chunk files into --out, run nothing")
     a = ap.parse_args()
+    if a.merge:
+        merge(a.out, a.merge)
+        return
+    t0 = time.time()
+    only = a.only.split(",") if a.only else None
+    modes = a.modes.split(",") if a.modes else None
     enc = Encoder(HANDOFF, rules_dir=a.rules)
     P = Prover(enc, a.timeout)
-    results, notes = run_all(enc, P, only=a.only.split(",") if a.only else None)
+    results, notes = run_all(enc, P, only=only, modes=modes)
+    if a.teeth and (not only or "T9" in only):
+        notes["T9 teeth"] = t9_teeth(HANDOFF, rules_dir=a.rules)
+        print(f"T9 teeth: lemma proved without hold: {notes['T9 teeth']['lemma_proved_without_hold']}; exact found the "
+              f"drop {notes['T9 teeth']['exact_found_drop']}/{notes['T9 teeth']['queries']} "
+              f"({notes['T9 teeth']['seconds']} s)")
     Path(a.out).write_text(json.dumps({"rules_dir": a.rules, "K": enc.K, "results": [asdict(r) for r in results],
-                                       "notes": notes}, indent=1, default=str), encoding="utf-8")
+                                       "notes": notes, "handoff": str(HANDOFF), "only": only, "modes": modes,
+                                       "seconds": round(time.time() - t0, 1)}, indent=1, default=str), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -19,14 +19,14 @@ comparison with solve.py means something):
 
 Measure costs are not in any program document. Without a cost table opt maximizes certified payout, then minimizes
 the number of measures; with one (`Costs`) it can maximize payout - cost, respect a budget, or maximize payout per
-capex dollar (Dinkelbach). Cliff searches (`cliffs()`) report the payout jump of crossing each threshold, which is
+capex dollar by checking the cheapest feasible bundle in each payout tier. Cliff searches (`cliffs()`) report the payout jump of crossing each threshold, which is
 the break-even cost of the added scope: no cost assumption needed.
 """
 from __future__ import annotations
 
 import copy
 import json
-import math
+import time
 from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
@@ -102,7 +102,7 @@ class Certified:
 
     @property
     def ok(self):
-        return not self.mismatches
+        return not self.mismatches and not any(f["severity"] == "error" for f in self.intake)
 
 
 class Menu:
@@ -139,15 +139,14 @@ def search(menu: Menu, b: Building, objective: str = "max", costs: Costs | None 
            force: dict | None = None, exclude_bundles: list | None = None, time_limit: float = 10.0,
            allowed: set | None = None) -> Candidate | None:
     """One CP-SAT candidate. objective: "max" (payout, then fewest measures), "net" (payout - cost), "ratio"
-    (payout / cost, Dinkelbach), "min_measures" (fewest measures meeting `force`). force: {"tier": "A"|"B"|"C"|None,
+    (payout / cost), "min_measures" (fewest measures meeting `force`). force: {"tier": "A"|"B"|"C"|None,
     "ameepe_comp": bool, "payc": bool, "max_tier": "A"|"B"|"C"} restricts the pathway mix (for cliff searches)."""
     if objective == "ratio":
-        return _dinkelbach(menu, b, costs, end_use_groups, force, time_limit)  # (allowed: not yet for ratio)
-    return _solve(menu, b, objective, costs, end_use_groups, force or {}, exclude_bundles or [], time_limit, lam=None,
-                  allowed=allowed)
+        return _ratio(menu, b, costs, end_use_groups, force or {}, exclude_bundles or [], time_limit, allowed)
+    return _solve(menu, b, objective, costs, end_use_groups, force or {}, exclude_bundles or [], time_limit, allowed)
 
 
-def _solve(menu, b, objective, costs, groups, force, exclude, time_limit, lam, allowed=None):
+def _solve(menu, b, objective, costs, groups, force, exclude, time_limit, allowed=None):
     m = cp_model.CpModel()
     hte = b.hte_ok()
     ms = [x for x in menu.measures if not (x.hte and hte is None)]  # an unknown HTE gate would hold the rule PENDING
@@ -221,31 +220,45 @@ def _solve(menu, b, objective, costs, groups, force, exclude, time_limit, lam, a
     if "ameepe_comp" in f:
         m.Add(ce == int(f["ameepe_comp"]))
     for bundle in exclude:  # no-good cuts: find the next-best different mix
-        m.AddBoolOr([x[r].Not() for r in bundle if r in x] + [x[r] for r in x if r not in bundle])
+        if all(r in x for r in bundle):
+            m.AddBoolOr([x[r].Not() for r in bundle] + [x[r] for r in x if r not in bundle])
 
     pay = payc + paye
     nsel = sum(x.values())
     sv = cp_model.CpSolver()
     sv.parameters.max_time_in_seconds = time_limit
     sv.parameters.num_workers = 8
+    primary_proved = True
+    primary_solver = None
     if objective == "max":
         m.Maximize(pay)
-        if sv.Solve(m) not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        primary = sv.Solve(m)
+        if primary not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             return None
-        m.Add(pay >= int(sv.ObjectiveValue()))
+        primary_proved = primary == cp_model.OPTIMAL
+        m.Add(pay >= sv.Value(pay))
+        primary_solver = sv
+        sv = cp_model.CpSolver()
+        sv.parameters.copy_from(primary_solver.parameters)
         m.Minimize(nsel * 1000 + pa)  # fewest measures, then least overshoot
     elif objective == "net":
         if cost_u is None:
             raise ValueError("objective 'net' needs a cost table")
         m.Maximize(pay - cost_u)
-    elif objective == "lam":
-        num, den = lam
-        m.Maximize(den * pay - num * cost_u)
+    elif objective == "min_positive_cost":
+        m.Add(cost_u >= 1)
+        m.Minimize(cost_u)
     elif objective == "min_measures":
         m.Minimize(nsel * 1000 + pa)
     else:
         raise ValueError(objective)
     st = sv.Solve(m)
+    if st == cp_model.MODEL_INVALID:
+        raise ValueError(m.Validate())
+    if st == cp_model.UNKNOWN and objective == "min_positive_cost":
+        raise TimeoutError("cost minimum unproved")
+    if st == cp_model.UNKNOWN and primary_solver is not None:
+        sv, st = primary_solver, cp_model.FEASIBLE
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None
     sel = [mm.rid for mm in ms if sv.Value(x[mm.rid])]
@@ -263,27 +276,58 @@ def _solve(menu, b, objective, costs, groups, force, exclude, time_limit, lam, a
                               "ameepe_pathway": "comprehensive" if sv.Value(ce) else "non_comprehensive"},
                      pred, pc, {"ameep": sv.Value(pa), "ameepe": sv.Value(pe),
                                 "tier": next((t for t in TIER_PTS if sv.Value(zc[t])), None)},
-                     note="" if st == cp_model.OPTIMAL else "feasible (time limit)")
+                     note="" if primary_proved and st == cp_model.OPTIMAL else "feasible (time limit)")
 
 
-def _dinkelbach(menu, b, costs, groups, force, time_limit):
+def _ratio(menu, b, costs, groups, force, exclude, time_limit, allowed):
+    """At fixed tier and electrification pathway, each payout / C is min(raw / C, cap / C, 0.85).
+    Every term is nonincreasing for C > 0, so the cheapest feasible bundle maximizes their sum."""
     if costs is None:
         raise ValueError("objective 'ratio' needs a cost table")
-    lam = (0, 1)
+    paths = [(tier, False) for tier in (None, *TIER_PTS)]
+    if b.track == "ameepe":
+        paths.append((None, True))
     best = None
-    for _ in range(30):
-        c = _solve(menu, b, "lam", costs, groups, force or {}, [], time_limit, lam)
-        if c is None or c.project_cost <= 0:
-            return best
-        r = c.total / c.project_cost
-        if best is not None and r <= best.total / best.project_cost:
-            return best
-        best = c
-        frac = r.as_integer_ratio() if hasattr(r, "as_integer_ratio") else None
-        num, den = (frac if frac else (int(r * 10**6), 10**6))
-        g = math.gcd(num, den)
-        lam = (num // g, den // g)
+    complete = True
+    deadline = time.monotonic() + time_limit
+    for tier, electrification in paths:
+        config = {"payc": tier is not None, "ameepe_comp": electrification}
+        if tier is not None:
+            config["tier"] = tier
+        if force.get("tier") and tier != force["tier"]:
+            continue
+        if any(k in force and force[k] != v for k, v in config.items() if k != "tier"):
+            continue
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            complete = False
+            break
+        try:
+            c = _solve(menu, b, "min_positive_cost", costs, groups, {**force, **config}, exclude, remaining, allowed)
+        except TimeoutError:
+            complete = False
+            break
+        if c is not None:
+            complete &= not bool(c.note)
+            if best is None or _u(c.total) * _u(best.project_cost) > _u(best.total) * _u(c.project_cost):
+                best = c
+    if best is not None and not complete:
+        best.note = "feasible (ratio optimum unproved)"
     return best
+
+
+def _measure_cost(c: Candidate, r: str, i: int, costs: Costs | None) -> str | None:
+    """With a cost table, the table's figure. Without one, the project cost (the smallest at which no 85% cap binds)
+    split evenly over the bundle in whole dollars, remainder on the last record, so the measure costs sum to exactly
+    the project cost: v0.4 staging S5 caps MF-PAYC-001 on the sum of measure costs (MF manual p6), and the no-cost
+    assumption has to hold there too. Points-only records carry cost like any other measure in the approved scope."""
+    if costs:
+        return str(costs.per_measure[r]) if r in costs.per_measure else None
+    n = len(c.measures)
+    if n == 0:
+        return None
+    base = (c.project_cost // n)
+    return str(base + (c.project_cost - base * n if i == n - 1 else 0))
 
 
 def to_state(menu: Menu, c: Candidate, as_of: str = "2026-06-01", costs: Costs | None = None) -> dict:
@@ -303,11 +347,12 @@ def to_state(menu: Menu, c: Candidate, as_of: str = "2026-06-01", costs: Costs |
               fossil_measures_included=any(MF_GROUP_OF.get(r) in ("boiler_furnace", "dhw_heater", "boiler_burner")
                                            for r in c.measures),
               common_area_only=False, received_redi_or_ira_funding=False,
-              measures=[{"rate_id": r, "quantity": None,
-                         "cost_usd": str(costs.per_measure[r]) if costs and r in costs.per_measure else None}
-                        for r in c.measures])
+              measures=[{"rate_id": r, "quantity": None, "cost_usd": _measure_cost(c, r, i, costs)}
+                        for i, r in enumerate(c.measures)])
     s["private"]["events"] = dict(DATED)
     s["private"]["project"]["total_project_cost_usd"] = str(c.project_cost)
+    if reg:  # v0.4 staging S5: AMEEP-E caps on the electrification scope's cost; opt's bundle is that whole scope
+        mf["electrification_cost_usd"] = str(c.project_cost)
     return s
 
 

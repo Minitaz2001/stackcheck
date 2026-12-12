@@ -111,3 +111,52 @@ class Geo:
                 return {"dac": str(p.get("dac_designation", "")).strip().lower().startswith("designated"),
                         "geoid": p.get("geoid")}
         return {"dac": None, "geoid": None}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# ConEd non-wires-solution networks (staged for v0.4 A6 / zone leaves; not read by any v0.1-v0.3 rule)
+# ---------------------------------------------------------------------------------------------------------------------
+
+NWS_CACHE = Path(__file__).resolve().parents[1] / "audit" / "cache" / "coned_nws_networks.geojson"
+NWS_SHA256 = "b4839ab2d376477ead59d32dbedf221703c9c7e61fa5f28efe659ee3bd3d31d2"
+# ConEd's Project_Name -> the zone leaf it would answer. Jamaica answers v0.3's public.zones.coned_jamaica_network;
+# bqdm / newtown are the v0.4 staged leaves. Projects not listed (Water/Plymouth, Avenue A) map to their own key.
+NWS_PROJECT_ZONE = {"Jamaica Substation Project": "jamaica", "Brooklyn Queens Demand Management (BQDM)": "bqdm",
+                    "Newtown": "newtown"}
+
+
+class NWS:
+    """Point-in-polygon on ConEd's NWS_IMPACTED_NETWORKS layer (CE_NWS_Networks_Prod FeatureServer, pinned by sha256).
+
+    The polygons are network service areas (the electric network a building is fed from), which is what the NWS bonus
+    and the A6 fuel-switch exclusion key on. A point in no polygon is False only inside ConEd territory; the caller
+    decides that (this class says None when the borough is unknown). Edges: a lot within `margin_m` of a boundary is
+    the weak case, same convention as mn_zones.
+    """
+
+    def __init__(self, path: Path = NWS_CACHE, verify: bool = True):
+        import hashlib
+        b = Path(path).read_bytes()
+        if verify and hashlib.sha256(b).hexdigest() != NWS_SHA256:
+            raise ValueError(f"{path}: sha256 does not match the pinned NWS layer")
+        fs = json.loads(b)["features"]
+        self.geoms = [shape(f["geometry"]) for f in fs]
+        self.props = [f["properties"] for f in fs]
+        self.tree = STRtree(self.geoms)
+
+    def zones(self, lon: float, lat: float, in_coned: bool | None = True) -> dict:
+        """{"jamaica", "bqdm", "newtown": True/False/None, "network": name or None, "project", "margin_m"}."""
+        pt = Point(lon, lat)
+        hit = None
+        for i in self.tree.query(pt, predicate="intersects"):
+            if self.geoms[i].contains(pt):
+                hit = i
+                break
+        margin = min(_metres(pt, g.boundary) for g in self.geoms)
+        if hit is None:
+            v = False if in_coned else None
+            return {"jamaica": v, "bqdm": v, "newtown": v, "network": None, "project": None, "margin_m": round(margin, 1)}
+        p = self.props[hit]
+        z = NWS_PROJECT_ZONE.get(p["Project_Name"], p["Project_Name"])
+        return {"jamaica": z == "jamaica", "bqdm": z == "bqdm", "newtown": z == "newtown", "network": p["NETWORK"],
+                "project": p["Project_Name"], "margin_m": round(margin, 1)}

@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "stackcheck"
 version = "0.1.0"
-description = "Formally verified NYC building-incentive stack calculator (ConEd C&I, NWS, FlexTech, LL97, ICAP), PY2026"
+description = "NYC retrofit incentive bid review with versioned program rules and bounded verification"
 requires-python = ">=3.10"
-dependencies = ["pyyaml", "jsonschema", "z3-solver"]
+dependencies = ["pyyaml", "jsonschema", "z3-solver", "requests", "openpyxl", "pypdf"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "hypothesis", "highspy"]
 opt = ["ortools>=9.15"]   # stackcheck.opt (CP-SAT bundle search)
 geo = ["shapely>=2.1"]    # stackcheck.geo (offline zone polygons)
 

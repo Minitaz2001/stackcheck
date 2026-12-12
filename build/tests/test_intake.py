@@ -7,6 +7,13 @@ def _bs(tpc, costs):
                                     "measures": [{"measure_id": f"m{i}", "cost_usd": c} for i, c in enumerate(costs)]}}}
 
 
+def test_amount_domain_matches_bid_assumptions():
+    bs = {"private": {"study": {"study_cost_usd": "-1000"}, "multifamily": {"rent_roll_share_units_le_80ami": "25"}},
+          "public": {"pluto": {"longitude": "-73.9"}}}
+    assert {f["paths"][0] for f in check(bs)} == {
+        "private.study.study_cost_usd", "private.multifamily.rent_roll_share_units_le_80ami"}
+
+
 def test_consistent_costs_pass():
     assert check(_bs("100000", ["60000", "40000"])) == []
 

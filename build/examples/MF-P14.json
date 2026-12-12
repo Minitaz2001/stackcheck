@@ -1,0 +1,158 @@
+{
+ "schema_version": "0.1",
+ "as_of": "2026-06-01",
+ "public": {
+  "bbl": "1006370081",
+  "address": "167 PERRY STREET",
+  "borough": "MN",
+  "zipcode": "10014",
+  "pluto": {
+   "bldgclass": "D4",
+   "landuse": "3",
+   "gsf_total": "60000",
+   "res_area": "60000",
+   "com_area": "0",
+   "office_area": "0",
+   "retail_area": "0",
+   "num_buildings": 1,
+   "units_res": 40,
+   "assessed_total_usd": "8893350",
+   "exempt_total_usd": "74412",
+   "year_built": 1987,
+   "latitude": "40.7348983",
+   "longitude": "-74.0095441",
+   "provenance": {
+    "doc_id": "opendata_pluto_meta",
+    "query": "https://data.cityofnewyork.us/resource/64uk-42ks.json?bbl=1006370081.00000000",
+    "retrieved_at": "2026-12-08T13:16:50+00:00",
+    "fixture": "fixtures/1006370081.json"
+   }
+  },
+  "cbl": {
+   "on_ll97_cbl": true,
+   "compliance_pathways": [
+    0
+   ],
+   "bins": [
+    "1012011"
+   ],
+   "dof_gsf": "60000",
+   "dof_building_count": 1,
+   "provenance": {
+    "doc_id": "ll97_cbl26",
+    "query": null,
+    "retrieved_at": "2026-12-08T13:16:50+00:00",
+    "fixture": "fixtures/1006370081.json"
+   }
+  },
+  "ll84": {
+   "report_year": 2025,
+   "calendar_year": null,
+   "selection_status": "SINGLE",
+   "primary_property_type": "Multifamily Housing",
+   "property_uses": [
+    {
+     "espm_type": "Multifamily Housing",
+     "gfa_sf": "60393"
+    }
+   ],
+   "property_gfa_sf": "60393",
+   "elec_grid_kwh": "356138.2",
+   "natural_gas_kbtu": "3017028",
+   "fuel_oil_2_kbtu": "0",
+   "fuel_oil_4_kbtu": "0",
+   "district_steam_kbtu": "0",
+   "annual_max_demand_kw": null,
+   "provenance": {
+    "doc_id": "opendata_ll84_meta",
+    "query": "https://data.cityofnewyork.us/resource/5zyy-y8am.json?%24select=report_year%2Cproperty_id%2Cproperty_name%2Cnyc_borough_block_and_lot%2Cnyc_building_identification%2Cprimary_property_type%2Clist_of_all_property_use%2Clargest_property_use_type%2Clargest_property_use_type_1%2C_2nd_largest_property_use%2C_2nd_largest_property_use_1%2C_3rd_largest_property_use%2C_3rd_largest_property_use_1%2Cproperty_gfa_self_reported%2Cproperty_gfa_calculated%2Cnumber_of_buildings%2Celectricity_use_grid_purchase%2Celectricity_use_grid_purchase_1%2Cnatural_gas_use_kbtu%2Cfuel_oil_2_use_kbtu%2Cfuel_oil_4_use_kbtu%2Cdistrict_steam_use_kbtu%2Cannual_maximum_demand_kw%2Cannual_maximum_demand_mm%2Celectric_distribution_utility%2Ctotal_location_based_ghg%2Csite_eui_kbtu_ft&%24where=nyc_borough_block_and_lot+like+%27%251006370081%25%27&%24order=report_year+DESC&%24limit=10",
+    "retrieved_at": "2026-12-08T13:16:50+00:00",
+    "fixture": "fixtures/1006370081.json"
+   }
+  },
+  "zones": {
+   "mn_south_of_96th_centerline": true,
+   "mn_south_of_59th_centerline": true,
+   "icap_special_commercial_abatement_area": null,
+   "coned_jamaica_network": false,
+   "nys_disadvantaged_community": null
+  }
+ },
+ "private": {
+  "coned_account": {
+   "account_class": null,
+   "directly_metered": null,
+   "rolling12_avg_peak_kw": null,
+   "gas_service_class": null,
+   "sbc_paid": null
+  },
+  "building": {
+   "is_multifamily_per_coned": null,
+   "commercial_share_of_mixed_use": null,
+   "in_operation_more_than_1yr": null,
+   "customer_controls_hvac": null,
+   "existing_equipment_fully_operational": null,
+   "gut_renovation": null,
+   "new_construction": false,
+   "rentable_sf_total": null,
+   "rentable_sf_residential": null,
+   "taxable_assessed_value_usd": null,
+   "sector_for_flextech": null,
+   "annual_energy_expenditure_usd": null
+  },
+  "study": {
+   "planned": null,
+   "study_cost_usd": null,
+   "service_type": null,
+   "first_time_flextech_participant": null,
+   "entity_flextech_2yr_total_usd": null
+  },
+  "project": {
+   "total_project_cost_usd": null,
+   "requires_dob_permit": null,
+   "planned_capex_usd": null,
+   "measures": null
+  },
+  "prior_incentives": {
+   "applied_or_received_same_project": null
+  },
+  "events": {
+   "mf_ntp_issued": "2026-03-01",
+   "equipment_install_start": "2026-03-10",
+   "equipment_install_complete": "2026-05-20"
+  },
+  "multifamily": {
+   "min_units_per_building": null,
+   "affordable_proxy_documented": false,
+   "hdfc_coop": false,
+   "rent_roll_share_units_le_80ami": "0.50",
+   "heating_fuel": "gas",
+   "applying_program": "MFEEP",
+   "dwelling_units_in_project": null,
+   "measures": [
+    {
+     "rate_id": "mf_elevator",
+     "quantity": "50000",
+     "cost_usd": "15000"
+    },
+    {
+     "rate_id": "mf_window",
+     "quantity": "100",
+     "cost_usd": "25000"
+    }
+   ],
+   "ameep_pathway": null,
+   "ee_approach": "prescriptive",
+   "steam_distribution": null,
+   "electrification_scope": null,
+   "be_approach": null,
+   "ameepe_pathway": null,
+   "attic_insulation_present": null,
+   "attic_insulation_installed": null,
+   "attic_insulation_sqft": null,
+   "fossil_measures_included": null,
+   "common_area_only": null,
+   "received_redi_or_ira_funding": null
+  }
+ }
+}

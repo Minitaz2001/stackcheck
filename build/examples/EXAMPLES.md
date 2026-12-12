@@ -15,7 +15,7 @@ $ stackcheck solve examples/O4.json --top 8
 
 ### stackcheck dossier
 
-295 MADISON AVENUE · BBL 1012750050 · as of 2026-12-08
+295 MADISON AVENUE · BBL 1012750050 · as of 2026-12-08 · rules v0.3
 
 #### before you rely on this
 
@@ -25,7 +25,7 @@ LL97 figures are from LL84 as reported; confirm the building has no unmetered fu
 
 #### the stack
 
-floor: no fact you can still learn lowers it. planning: the rules as written. upside: the looser reading of each open ambiguity. floor ≤ planning ≤ upside, always.
+The scenario floor includes every supplied event date. Planning uses the rules as encoded. Upside applies the favorable readings listed below.
 
 | program | floor | planning | upside |
 |---|---|---|---|
@@ -57,18 +57,18 @@ floor: no fact you can still learn lowers it. planning: the rules as written. up
 
 #### what to find out next
 
-ranked by the upside-minus-floor dollars of the program lines each input holds (an attribution, not a marginal value: two inputs holding one line each carry its whole gap).
+ranked by the upside-minus-floor dollars of the program lines each input holds (an attribution, not a marginal value: two inputs holding one line each carry its whole gap). 3 more in the JSON output.
 
 | input | holds | gap | missing in | what it is |
 |---|---|---|---|---|
+| `private.events.equipment_install_complete` | CE-PAY-001 | $305,000 | floor, planning, upside | 100% of incentivized measures installed and operational |
 | `private.events.coned_application_submitted` | CE-PAY-001 | $305,000 | floor, planning | complete C&I application package submitted |
 | `private.events.coned_completion_submitted` | CE-PAY-001 | $305,000 | floor, planning, upside | completion paperwork submitted; ready for post-inspection |
-| `private.events.equipment_install_complete` | CE-PAY-001 | $305,000 | floor, planning, upside | 100% of incentivized measures installed and operational |
 | `private.events.flextech_application_complete` | FT-PAY-001 | $40,000 | floor | NYSERDA receives the complete application (application + Scope of Work + schedule + budget) |
 | `private.events.dob_first_permit_issued` | ICAP-SEQ-001, ICAP-SEQ-003, ICAP-SEQ-004 | — | floor | first DOB building permit issued for the work (point of no return) |
 | `private.events.icap_preliminary_filed` | ICAP-SEQ-001, ICAP-SEQ-003, ICAP-SEQ-004 | — | floor | ICAP preliminary application filed with DOF |
-| `private.project.measures[0].peak_kw_saved` | CE-NWS-002 | — | floor, planning, upside | summer coincident network peak kW (NWS bonus) |
-| `private.project.measures[1].peak_kw_saved` | CE-NWS-002 | — | floor, planning, upside | summer coincident network peak kW (NWS bonus) |
+| `private.events.mf_ntp_issued` | MF-CLK-001, MF-CLK-002, MF-CLK-003 | — | floor, planning, upside | multifamily Implementation Contractor issues the Notice to Proceed (installation clock starts, manual Table 2) |
+| `private.multifamily.be_approach` | MF-CLK-003 | — | floor, planning, upside | building electrification project type, for the installation clock (manual Table 2: 12 / 24 months) and MFEEP-E prescriptive rates |
 
 #### points of no return
 
@@ -82,6 +82,10 @@ FATAL edges: taking the later step before the earlier one forfeits the rule. OPE
 | OPEN | flextech_application_complete (?) | flextech_study_work_start (?) | FT-PAY-001 | Study work completed before NYSERDA receives the complete application (application, Scope of Work, schedule and budget) is ineligible for cost-share. |
 | OPEN | icap_preliminary_filed (?) | dob_first_permit_issued (?) | ICAP-SEQ-001 | No ICAP benefits for any construction work whose first building permit issued before the preliminary application was filed (statute: 'on or before'). Irreversible. |
 | DEAD | coned_nws_pre_mv_complete (?) | equipment_install_start (?) | CE-NWS-001 | Custom NWS pathway: installation may not start before NWS pre-installation measurement is completed or waived (bonus is lost, base C&I incentive unaffected). |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYE-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYP-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYC-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYM-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
 
 #### deadlines
 
@@ -229,7 +233,7 @@ $ stackcheck solve examples/O3.json --top 8
 
 ### stackcheck dossier
 
-310 TIFFANY STREET · BBL 2027740152 · as of 2026-03-01
+310 TIFFANY STREET · BBL 2027740152 · as of 2026-03-01 · rules v0.3
 
 #### before you rely on this
 
@@ -243,7 +247,7 @@ ConEd's Small and Medium Business program is an alternative this tool does not m
 
 #### the stack
 
-floor: no fact you can still learn lowers it. planning: the rules as written. upside: the looser reading of each open ambiguity. floor ≤ planning ≤ upside, always.
+The scenario floor includes every supplied event date. Planning uses the rules as encoded. Upside applies the favorable readings listed below.
 
 | program | floor | planning | upside |
 |---|---|---|---|
@@ -276,7 +280,10 @@ ranked by the upside-minus-floor dollars of the program lines each input holds (
 |---|---|---|---|---|
 | `private.events.coned_application_submitted` | CE-PAY-001 | $104,000 | floor | complete C&I application package submitted |
 | `private.coned_account.rolling12_avg_peak_kw` | CE-PAY-001 | $104,000 | floor, planning, upside | per ACCOUNT, from 12 months of ConEd bills |
-| `private.events.equipment_install_complete` | CE-NWS-004 | — | floor | 100% of incentivized measures installed and operational |
+| `private.events.equipment_install_complete` | CE-NWS-004, MF-CLK-001, MF-CLK-002 | — | floor, planning, upside | 100% of incentivized measures installed and operational |
+| `private.events.mf_ntp_issued` | MF-CLK-001, MF-CLK-002, MF-CLK-003 | — | floor, planning, upside | multifamily Implementation Contractor issues the Notice to Proceed (installation clock starts, manual Table 2) |
+| `private.multifamily.be_approach` | MF-CLK-003 | — | floor, planning, upside | building electrification project type, for the installation clock (manual Table 2: 12 / 24 months) and MFEEP-E prescriptive rates |
+| `private.multifamily.ee_approach` | MF-CLK-001 | — | floor, planning, upside | non-comprehensive EE project type, for the installation clock (manual Table 2: 3 / 6 months from NTP) |
 | `private.project.measures[2].peak_kw_saved` | CE-NWS-002 | — | floor, planning, upside | summer coincident network peak kW (NWS bonus) |
 
 #### points of no return
@@ -291,6 +298,10 @@ FATAL edges: taking the later step before the earlier one forfeits the rule. OPE
 | SATISFIED | flextech_application_complete (2026-03-10) | flextech_study_work_start (2026-03-10) | FT-PAY-001 | Study work completed before NYSERDA receives the complete application (application, Scope of Work, schedule and budget) is ineligible for cost-share. |
 | SATISFIED | icap_preliminary_filed (2026-04-01) | dob_first_permit_issued (2026-04-01) | ICAP-SEQ-001 | No ICAP benefits for any construction work whose first building permit issued before the preliminary application was filed (statute: 'on or before'). Irreversible. |
 | DEAD | coned_nws_pre_mv_complete (?) | equipment_install_start (?) | CE-NWS-001 | Custom NWS pathway: installation may not start before NWS pre-installation measurement is completed or waived (bonus is lost, base C&I incentive unaffected). |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYE-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYP-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYC-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
+| DEAD | mf_ntp_issued (?) | equipment_install_start (?) | MF-PAYM-001 | New equipment cannot be installed before a Notice to Proceed is issued. |
 
 #### deadlines
 

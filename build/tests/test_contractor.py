@@ -79,7 +79,7 @@ def test_audit_dossier_keeps_raw_paths(sheets):
 
 def test_contractor_column_names(sheets, cat):
     inc = next(s for s in _sheet(sheets, cat, BY_ID["O4"]["id"]) if s["h"] == "Incentives")
-    assert inc["table"]["cols"] == ["program", "Secured Today", "Expected (If Sequenced)", "Upside Potential"]
+    assert inc["table"]["cols"] == ["program", "Model floor", "Planning", "Upside"]
 
 
 def test_sequence_respects_every_edge(sheets):

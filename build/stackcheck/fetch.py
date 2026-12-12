@@ -14,6 +14,7 @@ Network access goes through one injectable `get(url, params) -> (json, full_url)
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -92,18 +93,25 @@ def geosearch(address: str, get: Getter) -> dict:
 
 def cbl_rows(bbl: str, workbook: Path) -> list[dict]:
     import openpyxl
-    wb = openpyxl.load_workbook(workbook, read_only=True)
-    try:
-        hdr, out = None, []
-        for row in wb["Sustainability_CBL"].iter_rows(values_only=True):
-            if row[0] == "BBL":
-                hdr = [str(h).strip() for h in row]
-                continue
-            if hdr and row[0] is not None and str(row[0]) == bbl:
-                out.append(dict(zip(hdr, [str(v) if v is not None else None for v in row])))
-        return out
-    finally:
-        wb.close()
+    # The 2026 publication formats nearly a million trailing rows. Its last populated BBL is on
+    # row 61,149. Restrict only these exact bytes; later releases and replacement workbooks scan in full.
+    with Path(workbook).open("rb") as src:
+        digest = hashlib.sha256()
+        for block in iter(lambda: src.read(1 << 20), b""):
+            digest.update(block)
+        last = 61149 if digest.hexdigest() == "5593fd422fa4688fb48c50263ade31215a8e671b33cdd119a46fe668a6dd780a" else None
+        src.seek(0)
+        wb = openpyxl.load_workbook(src, read_only=True)
+        try:
+            hdr, out = None, []
+            for row in wb["Sustainability_CBL"].iter_rows(max_row=last, values_only=True):
+                if row[0] == "BBL":
+                    hdr = [str(h).strip() for h in row]
+                elif hdr and row[0] is not None and str(row[0]) == bbl:
+                    out.append(dict(zip(hdr, [str(v) if v is not None else None for v in row])))
+            return out
+        finally:
+            wb.close()
 
 
 def capture(bbl: str, get: Getter, workbook, captured_at: str | None = None) -> dict:

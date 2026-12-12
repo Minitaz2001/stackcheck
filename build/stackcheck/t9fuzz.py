@@ -26,12 +26,13 @@ from .t7 import _get, _set, literal_pools, random_state
 from .z3enc import Encoder
 
 LINES = ("CE-PAY-001", "CE-NWS-001", "FT-PAY-001")
+MF_LINES = ("MF-PAYP-001", "MF-PAYC-001", "MF-PAYE-001", "MF-PAYM-001")  # --lines all: those present in the rules (v0.3)
 _W: dict = {}
 
 
-def _floor(res):
+def _floor(res, lines=LINES):
     f = res["floor"]
-    return res["totals"]["floor"], {r: (f["payouts"].get(r, Decimal(0)) if f["rules"][r] == "TRUE" else Decimal(0)) for r in LINES}
+    return res["totals"]["floor"], {r: (f["payouts"].get(r, Decimal(0)) if f["rules"][r] == "TRUE" else Decimal(0)) for r in lines}
 
 
 def _leaf_paths(enc, state):
@@ -83,15 +84,16 @@ def refine(enc, rng, s, donor, p_fill=0.6):
     return r
 
 
-def _init(handoff):
+def _init(handoff, lines=LINES):
     enc = Encoder(Path(handoff))
     enc.model()  # populates enc.leaves
+    lines = tuple(r for r in lines if r in enc.solver.rules)
     doc = json.loads((Path(handoff) / "test_vectors" / "golden_bbls.json").read_text(encoding="utf-8"))
     bases = [v["building_state"] for v in doc["vectors"]]
     fatal = sorted({e[k] for r in enc.solver.rules.values() for e in r.get("chronological_prerequisites") or []
                     if e["severity"] == "FATAL" for k in ("before", "after")})
     paid = [b for b in bases if enc.solver.solve(b)["totals"]["conservative"] > 0]
-    _W.update(enc=enc, pools=literal_pools(enc), bases=bases, fatal=fatal, paid=paid)
+    _W.update(enc=enc, pools=literal_pools(enc), bases=bases, fatal=fatal, paid=paid, lines=lines)
 
 
 def _job(seed):
@@ -130,8 +132,9 @@ def _job(seed):
         r1, r2 = enc.solver.solve(s), enc.solver.solve(s2)
     except Exception as exc:
         return seed, kind, "error", {"error": f"{type(exc).__name__}: {exc}"[:300], "s": s, "s2": s2}
-    (t1, l1), (t2, l2) = _floor(r1), _floor(r2)
-    bad = [r for r in LINES if l2[r] < l1[r]]
+    lines = _W.get("lines", LINES)
+    (t1, l1), (t2, l2) = _floor(r1, lines), _floor(r2, lines)
+    bad = [r for r in lines if l2[r] < l1[r]]
     if t2 < t1 or bad or t2 > r2["totals"]["conservative"]:
         return seed, kind, "violation", {"floor": [str(t1), str(t2)], "lines": {r: [str(l1[r]), str(l2[r])] for r in bad},
                                          "planning_refined": str(r2["totals"]["conservative"]), "s": s, "s2": s2}
@@ -146,18 +149,25 @@ def main():
     ap.add_argument("--n", type=int, default=20000)
     ap.add_argument("--out", default="T9FUZZ.json")
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 2))
+    ap.add_argument("--seed-offset", type=int, default=0, help="first seed; the run uses seeds [offset, offset + n)")
+    ap.add_argument("--lines", default=",".join(LINES),
+                    help="comma-separated program lines checked one by one (the floor total is always checked); "
+                         "'all' = these plus the v0.3 multifamily lines present in the rules, as theorems.t9")
     a = ap.parse_args()
     from .handoff import handoff_dir
     handoff = str(handoff_dir())
     t0 = time.time()
-    with mp.Pool(a.workers, initializer=_init, initargs=(handoff,)) as pool:
-        rows = pool.map(_job, range(a.n), chunksize=50)
+    lines = tuple(a.lines.split(",")) if a.lines != "all" else LINES + MF_LINES
+    from .solve import Solver
+    lines = tuple(r for r in lines if r in Solver(Path(handoff)).rules)
+    with mp.Pool(a.workers, initializer=_init, initargs=(handoff, lines)) as pool:
+        rows = pool.map(_job, range(a.seed_offset, a.seed_offset + a.n), chunksize=50)
     tally: dict = {}
     for _s, k, outcome, _d in rows:
         tally.setdefault(k, {}).setdefault(outcome, 0)
         tally[k][outcome] += 1
     bad = [{"seed": s, "kind": k, "outcome": o, **d} for s, k, o, d in rows if o in ("violation", "error")]
-    out = {"pairs": a.n, "by_kind": tally, "violations": sum(1 for b in bad if b["outcome"] == "violation"),
+    out = {"pairs": a.n, "seeds": [a.seed_offset, a.seed_offset + a.n], "lines": list(lines), "by_kind": tally, "violations": sum(1 for b in bad if b["outcome"] == "violation"),
            "errors": sum(1 for b in bad if b["outcome"] == "error"), "first": bad[:10],
            "seconds": round(time.time() - t0, 1)}
     Path(a.out).write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")

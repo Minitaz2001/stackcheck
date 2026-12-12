@@ -14,6 +14,8 @@
     stackcheck diff STATE_A STATE_B                        what changed between two states
     stackcheck rules [--program P]                         the rule catalogue
     stackcheck verify [--full] [--mutation]                gates, tests, and (full) the theorem suite and T7
+    stackcheck mutate --out M.json [--all] [--files F ...] [--workers N] [--report M.run.txt]
+                                                           mutation analysis of the golden vectors (rules + rate records)
 
 PATH is dotted, with list indices: private.events.coned_ntp_issued, private.project.measures[0].replaces.
 VALUE is read as JSON when it parses (true, null, 3) and as a string otherwise (2026-03-10, operational).
@@ -40,7 +42,7 @@ MODE_OF = {"floor": "FLOOR", "planning": "CONSERVATIVE", "conservative": "CONSER
 
 
 def _handoff(a) -> Path:
-    p = Path(a.handoff or os.environ.get("STACKCHECK_HANDOFF") or D.HANDOFF)
+    p = Path(a.handoff or os.environ.get("STACKCHECK_HANDOFF") or ROOT / "handoff" / "v0.3")
     return p if p.is_absolute() or p.exists() else ROOT / p  # relative paths: cwd first, then the repo root
 
 
@@ -158,7 +160,7 @@ def cmd_check(a):
     errs = schema_errors(state, _handoff(a))
     for e in errs:
         print(f"schema  {e}")
-    found = check(state)
+    found = [] if errs else check(state)
     for f in found:
         print(f"intake  {f['code']}: {f['message']}")
     if not errs and not found:
@@ -193,14 +195,17 @@ def html_to_pdf(html_text: str, out: str) -> None:
     if not exe:
         raise SystemExit("no Chromium-family browser found for --format pdf; set STACKCHECK_BROWSER, or render html "
                          "and print it")
-    with tempfile.TemporaryDirectory() as td:
+    target = Path(out).resolve()
+    with tempfile.TemporaryDirectory(dir=target.parent) as td:
+        rendered = Path(td) / "bid.pdf"
         src = Path(td) / "page.html"
         src.write_text(html_text, encoding="utf-8")
         cmd = [exe, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
-               f"--user-data-dir={Path(td) / 'profile'}", f"--print-to-pdf={Path(out).resolve()}", src.resolve().as_uri()]
-        subprocess.run(cmd, capture_output=True, timeout=120)
-    if not Path(out).exists():
-        raise SystemExit(f"the browser did not write {out}")
+               f"--user-data-dir={Path(td) / 'profile'}", f"--print-to-pdf={rendered}", src.resolve().as_uri()]
+        result = subprocess.run(cmd, capture_output=True, timeout=120)
+        if result.returncode or not rendered.is_file() or rendered.stat().st_size == 0:
+            raise SystemExit(f"the browser did not write {out} (exit {result.returncode})")
+        rendered.replace(target)
     print(f"wrote {out}", file=sys.stderr)
 
 
@@ -255,7 +260,8 @@ def cmd_review(a):
         raise SystemExit(f"{a.state} has no ingest sidecar ({sp.name}); nothing to review")
     side = json.loads(sp.read_text(encoding="utf-8"))
     state = _load(a.state)
-    side["check"] = {"schema_errors": schema_errors(state, _handoff(a)), "intake": check(state)}
+    errors = schema_errors(state, _handoff(a))
+    side["check"] = {"schema_errors": errors, "intake": [] if errors else check(state)}
     print(I.review_table(side))
     if a.approve:
         if side["check"]["schema_errors"]:
@@ -272,18 +278,25 @@ def cmd_review(a):
 def cmd_solve(a):
     state = apply_sets(_load(a.state), a.set)
     _guard(state, a)
-    an = D.analyse(state, _solver(a))
+    cat = D.Catalogue(_handoff(a))
+    an = D.analyse(state, _solver(a), cat, floor_as_of=a.audience == "contractor")
     if a.format == "pdf" and not a.out:
         raise SystemExit("--format pdf needs --out FILE.pdf")
     if a.audience == "contractor":
-        draft = None
-        if review_status(a.state) == "pending" and a.format != "json":
-            if not a.draft:
-                raise SystemExit("this state came from `stackcheck ingest` and its extracted fields are not reviewed yet: "
-                                 "check the review table, then `stackcheck review STATE --approve` (or pass --draft "
-                                 "for a watermarked draft)")
-            draft = "extracted fields not yet reviewed by a person"
-        cat = D.Catalogue(_handoff(a))
+        review = review_status(a.state)
+        reasons = []
+        if review == "pending":
+            reasons.append("extracted fields are not reviewed")
+        if review == "approved" and a.set:
+            reasons.append("scenario overrides are outside the approved file")
+        if an["pricing_review"]:
+            reasons.append("pricing requires source confirmation")
+        if an["intake"]:
+            reasons.append("resolve intake findings")
+        if reasons and not a.draft:
+            raise SystemExit("; ".join(reasons + an["pricing_review"]) + ". Use --draft to inspect the estimate.")
+        draft = "; ".join(reasons) or ("scenario for review" if a.draft else None)
+        an["draft"] = draft
         S = D.contractor_sections(an, cat.describe, top=min(a.top, 8), draft=draft)
         if a.format == "json":
             text = json.dumps(D.jsonable(an), indent=2, ensure_ascii=False)
@@ -367,7 +380,7 @@ def cmd_verify(a):
     tag = "" if hd == (ROOT / "handoff" / "v0.1").resolve() else "_" + hd.name.replace(".", "")  # v0.1 keeps its files
     steps = [("gates G0-G8", [py, "gates.py"], hd),
              ("pytest", [py, "-m", "pytest", "-q"], BUILD),
-             ("T9 fuzz, 5000 refinements", [py, "-m", "stackcheck.t9fuzz", "--n", "5000", "--out", f"T9FUZZ{tag}.json"], BUILD)]
+             ("T9 fuzz, 5000 refinements", [py, "-m", "stackcheck.t9fuzz", "--n", "5000", "--lines", "all", "--out", f"T9FUZZ{tag}.json"], BUILD)]
     if a.full:
         steps += [("theorems T1-T9", [py, "-m", "stackcheck.theorems", "--out", f"THEOREMS{tag}.json"], BUILD),
                   ("T7 exactness, 2000 states", [py, "-m", "stackcheck.t7", "--n", "2000", "--out", f"T7{tag}.json"], BUILD)]
@@ -387,12 +400,35 @@ def cmd_verify(a):
     return 1 if failed else 0
 
 
+def cmd_x485(a):
+    from . import x485 as X
+    state = json.loads(Path(a.state).read_text(encoding="utf-8"))
+    state, side = X.prefill(state, Path(a.db) if a.db else X.DEFAULT_DB)
+    if a.project:
+        state["private"]["residential"]["x485_project"] = True
+    out = Path(a.out or a.state)
+    out.write_text(json.dumps(state, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8")
+    out.with_suffix(".x485.json").write_text(json.dumps(side, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8")
+    for k, v in side["filled"].items():
+        print(f"{k} = {v['value']!r}  ({v['source']})")
+    if not side["filled"]:
+        print(f"no uapcap row for BBL {side['bbl']}")
+    return 0
+
+
+def cmd_mutate(a):
+    from . import mutate as M
+    argv = ["--out", a.out, "--workers", str(a.workers)] + (["--all"] if a.all else []) + (["--rates"] if a.rates else [])
+    argv += (["--files", *a.files] if a.files else []) + (["--report", a.report] if a.report else [])
+    return M.main(argv, handoff=_handoff(a))
+
+
 # ---------------------------------------------------------------------------
 
 def build_parser():
     ap = argparse.ArgumentParser(prog="stackcheck", description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split("\n", 2)[2])
-    ap.add_argument("--handoff", help="rules/schema directory (default: handoff/v0.1, or $STACKCHECK_HANDOFF)")
+    ap.add_argument("--handoff", help="rules/schema directory (default: handoff/v0.3, or $STACKCHECK_HANDOFF)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def out_opts(p, fmt=True):
@@ -448,6 +484,17 @@ def build_parser():
     p.add_argument("--full", action="store_true", help="also theorems (~15 min) and T7")
     p.add_argument("--mutation", action="store_true", help="also mutation analysis (slow)")
     p.add_argument("--verbose", "-v", action="store_true"); p.set_defaults(fn=cmd_verify)
+    p = sub.add_parser("x485", help="x485-v0.3 option: prefill private.residential from the uapcap zoning database")
+    p.add_argument("action", choices=["prefill"]); p.add_argument("state")
+    p.add_argument("--db", help="uapcap.sqlite (default: ../uapcap/build/db/uapcap.sqlite)")
+    p.add_argument("--project", action="store_true", help="also declare x485_project = true")
+    p.add_argument("--out", "-o"); p.set_defaults(fn=cmd_x485)
+    p = sub.add_parser("mutate", help="mutation analysis of the golden vectors (rule files and rate records)")
+    p.add_argument("--out", "-o", default="MUTATION.json"); p.add_argument("--report", help="by-file / by-class summary")
+    p.add_argument("--all", action="store_true", help="every rule file plus the rate records")
+    p.add_argument("--rates", action="store_true", help="add the rate records to the default rule files")
+    p.add_argument("--files", nargs="+", help="rule files to mutate (coned_rates.yaml = rate records)")
+    p.add_argument("--workers", type=int, default=1); p.set_defaults(fn=cmd_mutate)
     return ap
 
 

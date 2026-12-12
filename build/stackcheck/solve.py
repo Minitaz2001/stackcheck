@@ -14,6 +14,7 @@ from pathlib import Path
 
 import yaml
 
+from . import dsl
 from .dsl import UNKNOWN, evaluate, parse
 from .intake import check as intake_check
 
@@ -170,25 +171,75 @@ def _as_bool(v, where):
 # solver
 # ---------------------------------------------------------------------------
 
+class ForwardLetError(ValueError):
+    """A let (or the floor / upside replacement of one) reads a let defined after it. Lets evaluate in order and an
+    unbound name is UNKNOWN, so this would silently turn the rule PENDING; it is refused when the rules load."""
+
+
+def _bare_names(node, bound=frozenset()):
+    """Single-segment paths in a parsed expression (let references), minus sum_over loop variables in scope."""
+    if isinstance(node, dsl.Path):
+        if len(node.segs) == 1 and node.segs[0] not in bound:
+            yield node.segs[0]
+        return
+    if isinstance(node, dsl.SumOver):
+        yield from _bare_names(node.list_path, bound)
+        yield from _bare_names(node.body, bound | {node.var})
+        return
+    for k in getattr(type(node), "__slots__", ()):
+        v = getattr(node, k, None)
+        for x in (v if isinstance(v, (list, tuple)) else (v,)):
+            if isinstance(x, dsl.Node):
+                yield from _bare_names(x, bound)
+
+
+def check_let_order(rule_id: str, lets: list, replacements: dict) -> None:
+    """Refuse a let that reads itself or a later let, directly or through a floor / upside replacement it reads
+    (replacements resolve at read time; one may name the let it replaces, which then reads the real let)."""
+    names = [k for k, _ in lets]
+    for i, (k, node) in enumerate(lets):
+        bound = set(names[:i])
+        reads = set(_bare_names(node))
+        via = {}
+        for n in reads & set(replacements):
+            for kind, r in replacements[n]:
+                for x in set(_bare_names(r)) - {n}:
+                    via.setdefault(x, f"{kind} assumption for `{n}`")
+        for x in sorted((reads | set(via)) & set(names)):
+            if x not in bound:
+                how = f" (through the {via[x]})" if x in via and x not in reads else ""
+                raise ForwardLetError(f"{rule_id}: let `{k}` reads `{x}`{how}, "
+                                      f"{'itself' if x == k else 'a let defined after it'}; lets evaluate in order and "
+                                      f"an unbound name is UNKNOWN, so the rule would go silently PENDING. Move `{x}` up.")
+
+
+def load_yaml(path):
+    # Both loaders use PyYAML's safe constructors. Wheels with libyaml can parse the corpus in C.
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
+
+
 class Solver:
     def __init__(self, handoff_dir):
         h = Path(handoff_dir)
         self.handoff = h
         self.typer = _Typer(json.loads((h / "schema" / "building_state.json").read_text(encoding="utf-8")))
-        self.events = yaml.safe_load((h / "schema" / "events.yaml").read_text(encoding="utf-8"))["events"]
-        rates = yaml.safe_load((h / "rules" / "coned_rates.yaml").read_text(encoding="utf-8"))["rates"]
+        self.events = load_yaml(h / "schema" / "events.yaml")["events"]
+        rates = load_yaml(h / "rules" / "coned_rates.yaml")["rates"]
         # numeric rate fields are named usd_* or points_* (rule_dsl.md §2; v0.1/v0.2 have only usd_per_unit)
         self.rates = {rid: {k: (Decimal(str(v)) if k.startswith(("usd_", "points_")) else v) for k, v in rec.items()}
                       for rid, rec in rates.items()}
-        periods = yaml.safe_load((h / "rules" / "ll97_factors.yaml").read_text(encoding="utf-8"))["periods"]
+        periods = load_yaml(h / "rules" / "ll97_factors.yaml")["periods"]
         self.factors = {p: {t: Decimal(str(row["factor_tco2e_per_sf"])) for t, row in body["rows"].items()}
                         for p, body in periods.items()}
         self.rules: dict[str, dict] = {}
         self.params: dict[str, dict] = {}
         for f in sorted((h / "rules").glob("*.yaml")):
-            doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            doc = load_yaml(f) or {}
             params = _decimalize(doc.get("params") or {})
             for r in doc.get("rules") or []:
+                if r["rule_id"] in self.rules:
+                    raise ValueError(f"duplicate rule {r['rule_id']} in {f}")
                 self.rules[r["rule_id"]] = r
                 self.params[r["rule_id"]] = params
         self._compiled = {rid: self._compile(r) for rid, r in self.rules.items()}
@@ -207,6 +258,11 @@ class Solver:
             "upside": {u["replace"]: parse(str(u["with"])) for u in (r.get("upside_assumptions") or {}).values()},
             "floor": {u["replace"]: parse(str(u["with"])) for u in (r.get("floor_assumptions") or {}).values()},
         }
+        repl = {}
+        for kind, key in (("floor", "floor"), ("upside", "upside")):
+            for name, node in c[key].items():
+                repl.setdefault(name, []).append((kind, node))
+        check_let_order(r["rule_id"], c["let"], repl)
         text = json.dumps({k: r.get(k) for k in ("let", "preconditions", "exceptions", "payout_formula", "caps",
                                                    "outputs", "upside_assumptions", "floor_assumptions")}, default=str)
         c["deps"] = {d for d in _OUT_REF.findall(text) if d != r["rule_id"]}
@@ -413,9 +469,15 @@ class Solver:
         })
         return out
 
-    def solve(self, building_state):
+    def solve(self, building_state, *, floor_as_of=False):
         state = self.typed_state(building_state)
-        floor = self._run(state, "FLOOR")
+        floor_state = state
+        if floor_as_of:
+            private = state.get("private") or {}
+            events = private.get("events") or {}
+            observed = {k: None if isinstance(v, date) and v > state["as_of"] else v for k, v in events.items()}
+            floor_state = {**state, "private": {**private, "events": observed}}
+        floor = self._run(floor_state, "FLOOR")
         cons = self._run(state, "CONSERVATIVE")
         up = self._run(state, "UPSIDE")
         return {

@@ -64,6 +64,32 @@ def test_cost_objectives_certify(menu, solver, b, obj):
     _assert(certify(menu, c, solver, costs=TEST_COSTS))
 
 
+def test_ratio_respects_plant_and_excluded_bundles(menu):
+    b = Building(40)
+    costs = Costs(base=D("100000"))
+    c = search(menu, b, "ratio", costs, allowed=set())
+    assert c.measures == [] and c.total == 0
+    assert search(menu, b, "ratio", costs, allowed=set(), exclude_bundles=[[]]) is None
+
+
+def test_ratio_matches_exhaustive_restricted_plant(menu):
+    from fractions import Fraction
+    b = Building(40)
+    measures = ["mf_window", "mf_wall_cavity", "mf_elevator", "mf_pts_ventilation_overhaul", "mf_pts_chiller"]
+    prices = {rid: D(20001 + i * 20000) for i, rid in enumerate(measures)}
+    costs = Costs(prices, base=D("131111.11"))
+    expected = Fraction(0)
+    for flags in product((False, True), repeat=len(measures)):
+        selected = [r for r, flag in zip(measures, flags) if flag]
+        points = sum(m.pts_ameep for m in menu.measures if m.rid in selected)
+        cost = costs.base + sum(prices[r] for r in selected)
+        tier = "C" if points >= 130 else "B" if points >= 100 else "A" if points >= 80 else None
+        pay = min(menu.tier_rate(tier, b.du) * b.du, cost * D("0.85")) if tier else D(0)
+        expected = max(expected, Fraction(pay) / Fraction(cost))
+    c = search(menu, b, "ratio", costs, allowed=set(measures))
+    assert expected > 0 and Fraction(c.total) / Fraction(c.project_cost) == expected
+
+
 def test_cap_binding_certifies(menu, solver):
     """a project cost small enough that 85% binds: opt's capped dollars must still equal the engine's"""
     tight = Costs(TEST_COSTS.per_measure, base=D("1000.01"), budget=D("400000"))
@@ -87,7 +113,8 @@ def test_stuffed_list_engine_pays_intake_flags(menu, solver):
     strict = search(menu, b, "min_measures", force={"tier": "C"})
     stuffed = search(menu, b, "min_measures", force={"tier": "C"}, end_use_groups=False)
     cert = certify(menu, stuffed, solver)
-    assert cert.ok  # the engine really pays the stuffed list (encoding matches)
+    assert not cert.mismatches  # the counterfactual can match the engine and still be invalid at intake
+    assert cert.ok == (not any(f["severity"] == "error" for f in cert.intake))
     codes = {f["code"] for f in cert.intake}
     if len(stuffed.measures) < len(strict.measures):
         assert "MF_MEASURE_SAME_END_USE" in codes

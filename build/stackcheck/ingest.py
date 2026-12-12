@@ -115,9 +115,11 @@ def _dec(s: str) -> str | None:
 
 def _contains(quote: str, token: str) -> bool:
     q, t = norm(quote).lower(), norm(str(token)).lower()
-    if t in q:
-        return True
-    return bool(re.fullmatch(r"[\d.,$]+", t)) and t.replace(",", "").replace("$", "") in q.replace(",", "").replace("$", "")
+    if re.fullmatch(r"\$?[\d,]+(?:\.\d+)?", t):
+        value = Decimal(t.replace("$", "").replace(",", ""))
+        return any(Decimal(n.replace(",", "")) == value
+                   for n in re.findall(r"(?<![\w.\-])\d[\d,]*(?:\.\d+)?(?![\w.])", q))
+    return t in q
 
 
 def verify(c: Candidate, docs: dict[str, list[str]]) -> str | None:
@@ -174,8 +176,19 @@ def extract_bill(pages: list[str], doc: str = "bill") -> tuple[list[Candidate], 
             dropped.append({"path": "private.coned_account.rolling12_avg_peak_kw", "doc": doc, "page": page,
                             "quote": rows[0][0], "reason": f"found {len(rows)} monthly kW readings; the field needs exactly 12"})
             continue
+        months = []
+        for _, m in rows:
+            period = re.fullmatch(r"([a-z]+)\.?\s*(\d{4})", m.group(1), re.I)
+            if period:
+                abbr = period.group(1)[:3].lower()
+                month = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(abbr)
+                months.append(int(period.group(2)) * 12 + month)
+        if len(set(months)) != 12 or max(months) - min(months) != 11:
+            dropped.append({"path": "private.coned_account.rolling12_avg_peak_kw", "doc": doc, "page": page,
+                            "quote": rows[0][0], "reason": "need 12 distinct consecutive billing months with years"})
+            continue
         vals = [m.group(2) for _, m in rows]
-        mean = (sum(Decimal(v.replace(",", "")) for v in vals) / 12).quantize(Decimal("0.01"))
+        mean = sum(Decimal(v.replace(",", "")) for v in vals) / 12
         out.append(Candidate("private.coned_account.rolling12_avg_peak_kw", format(mean.normalize(), "f"), 0.85, doc, page,
                              " ".join(ln for ln, _ in rows), evidence=[f"{v} kW" for v in vals],
                              note=f"mean of 12 billed-demand readings ({rows[0][1].group(1)} – {rows[-1][1].group(1)})"))

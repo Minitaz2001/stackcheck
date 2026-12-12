@@ -19,9 +19,7 @@ import re
 from decimal import Decimal
 from pathlib import Path
 
-import yaml
-
-from .solve import Solver
+from .solve import Solver, load_yaml
 
 from .handoff import handoff_dir
 HANDOFF = handoff_dir()
@@ -72,6 +70,10 @@ def jsonable(x):
     return str(x)  # UNKNOWN, dates
 
 
+def _unknown(v) -> bool:
+    return v is None or type(v).__name__ == "_Unknown" or str(v) == "UNKNOWN"
+
+
 def show(v) -> str:
     if v is None or type(v).__name__ == "_Unknown" or str(v) == "UNKNOWN":
         return "UNKNOWN"
@@ -111,8 +113,8 @@ def cite(r: dict, i: int = 0, n: int | None = None) -> str:
     return head + _quote(c.get("quote", ""), None if n is None else n - len(head))
 
 
-def _page_text(doc_id: str, page) -> str:
-    p = HANDOFF / "sources" / "text" / doc_id / f"p{int(page):04d}.txt"
+def _page_text(doc_id: str, page, handoff=HANDOFF) -> str:
+    p = handoff / "sources" / "text" / doc_id / f"p{int(page):04d}.txt"
     return " ".join(p.read_text(encoding="utf-8").split()) if p.exists() else ""
 
 
@@ -134,28 +136,39 @@ FT_SECTOR_QUOTES = {
 }
 FT_CAP_CITATION = 4  # sector-neutral: "up to $500,000 or up to 20% Annual Energy Expenditure"
 _FOOTNOTE = re.compile(r"(?<=[A-Za-z])\d{1,2}(?![0-9])")
+_MONEY_FOOTNOTE = re.compile(r"(\$\d{1,3}(?:,\d{3})+)\d{1,2}(?![0-9])")  # "$500,00010" = $500,000 + footnote 10
 
 
-def ft_sector_quote(sector) -> tuple[str, int, str] | None:
+def defoot(text: str) -> str:
+    """Strip PDF superscript footnote markers that text extraction glued onto words and dollar figures."""
+    return _FOOTNOTE.sub("", _MONEY_FOOTNOTE.sub(r"\1", text))
+
+
+def ft_sector_quote(sector, handoff=HANDOFF) -> tuple[str, int, str] | None:
     spec = FT_SECTOR_QUOTES.get(sector)
     if not spec:
         return None
     doc, page, frags = spec
-    text = _page_text(doc, page)
+    text = _page_text(doc, page, handoff)
     if not text or not all(f in text for f in frags):
         return None
     return doc, page, " … ".join(_FOOTNOTE.sub("", f) for f in frags)
 
 
-def cite_for(rid: str, r: dict, state: dict, n: int | None = None) -> str:
+def cite_for(rid: str, r: dict, state: dict, n: int | None = None, *, handoff=HANDOFF) -> str:
     """The citation that supports this rule's number for this building (sector-matched for FT-PAY-001)."""
     if rid == "FT-PAY-001":
         sector = (((state.get("private") or {}).get("building") or {}).get("sector_for_flextech"))
-        q = ft_sector_quote(sector)
+        q = ft_sector_quote(sector, handoff)
         if q:
             head = f"{q[0]} p{q[1]}: "
             return head + _quote(q[2], None if n is None else n - len(head))
-        return cite(r, FT_CAP_CITATION, n)
+        cs = r.get("citation") or []
+        if cs:
+            c = cs[min(FT_CAP_CITATION, len(cs) - 1)]
+            head = f'{c["doc_id"]} p{c.get("page")}: '
+            return head + _quote(defoot(c.get("quote", "")), None if n is None else n - len(head))
+        return ""
     return cite(r, 0, n)
 
 
@@ -166,7 +179,7 @@ def cite_for(rid: str, r: dict, state: dict, n: int | None = None) -> str:
 class Catalogue:
     def __init__(self, handoff: Path):
         self.schema = json.loads((handoff / "schema" / "building_state.json").read_text(encoding="utf-8"))
-        self.events = yaml.safe_load((handoff / "schema" / "events.yaml").read_text(encoding="utf-8"))["events"]
+        self.events = load_yaml(handoff / "schema" / "events.yaml")["events"]
 
     def _resolve(self, node):
         while isinstance(node, dict) and "$ref" in node:
@@ -219,11 +232,11 @@ def dollars(mode_res: dict, rid: str) -> Decimal:
     return mode_res["payouts"].get(rid, Decimal(0)) if mode_res["rules"].get(rid) == "TRUE" else Decimal(0)
 
 
-def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = None) -> dict:
+def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = None, *, floor_as_of=False) -> dict:
     """Structured analysis (JSON-able after jsonable()); the renderers read only this."""
     solver = solver or Solver(HANDOFF)
     cat = cat or Catalogue(solver.handoff)
-    res = solver.solve(state)
+    res = solver.solve(state, floor_as_of=floor_as_of)
     by = {"floor": res["floor"], "planning": {k: res[k] for k in ("rules", "outputs", "payouts", "edges",
                                                                   "missing_inputs", "missing_by_rule")},
           "upside": res["upside"]}
@@ -286,7 +299,7 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
         deadlines.append({"rule": rid, "title": R[rid]["title"], "dates": sorted(set(_DATE.findall(text))),
                           "status": {m: by[m]["rules"][rid] for m, _ in MODES}})
 
-    traps = [{"rule": rid, "title": R[rid]["title"], "status": by["planning"]["rules"][rid], "cite": cite_for(rid, R[rid], state)}
+    traps = [{"rule": rid, "title": R[rid]["title"], "status": by["planning"]["rules"][rid], "cite": cite_for(rid, R[rid], state, handoff=solver.handoff)}
              for rid in solver.order if R[rid].get("kind") == "trap" and by["planning"]["rules"][rid] != "FALSE"]
 
     # why the three numbers differ: assumptions on rules whose verdict or dollars move between modes
@@ -307,37 +320,44 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
     verdicts = []
     for rid in shown:
         verdicts.append({"rule": rid, "title": R[rid]["title"], "status": by["planning"]["rules"][rid],
-                         "cite": cite_for(rid, R[rid], state), "flag": R[rid].get("determinism_flag")})
+                         "cite": cite_for(rid, R[rid], state, handoff=solver.handoff), "flag": R[rid].get("determinism_flag")})
 
     # wording the 2026-12-08 gate requires (HANDOFF.md, "Dossier wording required by the gate")
     P = by["planning"]["rules"]
-    advice = []
+    advice, advice_needs = [], []
+
+    class _Advice(list):  # advice.append(text, needs): needs = programs that must be on the sheet ("!MF" = not multifamily)
+        def append(self, text, needs=()):
+            super().append(text)
+            advice_needs.append(list(needs))
+    advice = _Advice()
     if P.get("STK-EXCL-001") in ("TRUE", "PENDING"):
         advice.append("Get ConEd's written confirmation that the FlexTech study is a separate project before filing the "
-                      "FlexTech application (ConEd's same-project clause says \"applied for\").")
+                      "FlexTech application (ConEd's same-project clause says \"applied for\").", ("CE", "FT"))
     if any(e["status"] == "TRUE" for e in exposure) or any(P.get(r) in ("TRUE", "PENDING") for r in ("LL97-EMI-001", "LL97-LIM-001")):
         advice.append("LL97 figures are from LL84 as reported; confirm the building has no unmetered fuel-oil deliveries "
                       "(A-LL84-NA-ZERO). Penalties are upper bounds.")
     if P.get("CE-ELIG-003") == "PENDING":
-        advice.append("Send 12 months of ConEd bills to unlock the electric-measure estimate (A-CE-PEAK-ACCOUNT).")
+        advice.append("Send 12 months of ConEd bills to unlock the electric-measure estimate (A-CE-PEAK-ACCOUNT).", ("CE",))
     if P.get("CE-ELIG-003") in ("FALSE", "PENDING"):
         advice.append("ConEd's Small and Medium Business program is an alternative this tool does not model; a $0 C&I "
-                      "electric line is not $0 utility eligibility.")
+                      "electric line is not $0 utility eligibility.", ("!MF",))
     for rid, ev, deadline in (("CE-WIN-001", "coned_application_submitted", "2026-12-31"),
                               ("FT-WIN-001", "flextech_application_complete", "2030-12-31"),
                               ("ICAP-WIN-001", "icap_preliminary_filed", "2029-03-01")):
+        needs = (program(rid),)
         if P.get(rid) == "PENDING" and ((state.get("private") or {}).get("events") or {}).get(ev) is None:
             advice.append(f"Did you file before {deadline}? Enter `private.events.{ev}`; until then this counts $0 in "
-                          "the planning stack (D11).")
+                          "the planning stack (D11).", needs)
     if P.get("MF-TIME-001") == "FALSE" and any(P.get(r) == "PENDING" for _, r in MF_LINES):
         advice.append("Installed after ConEd's 2026-10-30 multifamily deadline: the fact sheet says incentives may be "
-                      "\"revised or reduced\", so the affected lines count $0 until ConEd confirms an amount (MF-TIME-001).")
+                      "\"revised or reduced\", so the affected lines count $0 until ConEd confirms an amount (MF-TIME-001).", ("MF",))
     codes = {f["code"] for f in res["intake"]}
     if "MEASURE_COST_EXCEEDS_PROJECT_COST" in codes:
-        advice.append("ConEd C&I + NWS are not shown as bounded by project cost until the measure costs fit inside it (D14).")
+        advice.append("ConEd C&I + NWS are not shown as bounded by project cost until the measure costs fit inside it (D14).", ("CE",))
     if "COMPLETION_BEFORE_INSTALL" in codes:
         advice.append("The 2026-10-15 rate guarantee and the NWS ready-by verdicts are unstable until the completion and "
-                      "install dates agree.")
+                      "install dates agree.", ("CE",))
 
     pub = state.get("public") or {}
     priv = state.get("private") or {}
@@ -352,8 +372,44 @@ def analyse(state: dict, solver: Solver | None = None, cat: Catalogue | None = N
         o = by["planning"]["outputs"]
         mf_trap = {"status": P.get(MF_TRAP), "forfeited": o.get(f"{MF_TRAP}.forfeited_usd"),
                    "ameep": o.get(f"{MF_TRAP}.ameep_usd"), "mfeep": o.get(f"{MF_TRAP}.mfeep_usd")}
+    # x485-v0.3 option: the 485-x module and its fusion notes, only when a 485-x project is declared
+    anny = None
+    anny_ids = [rid for rid in solver.order if rid.startswith(("ANNY-", "STK-ANNY"))]
+    if anny_ids and any(P.get(rid) != "FALSE" for rid in anny_ids):
+        o = by["planning"]["outputs"]
+        anny = {"rows": [{"rule": rid, "title": R[rid]["title"], "kind": R[rid].get("kind"),
+                          "status": {m: by[m]["rules"][rid] for m, _ in MODES},
+                          "outputs": {k.split(".", 1)[1]: v for k, v in o.items() if k.startswith(rid + ".")}}
+                         for rid in anny_ids]}
+    # Exceptions that can change a bid even when the frozen rules agree with their oracle.
+    pricing_review = []
+    mf = priv.get("multifamily") or {}
+    if any(dollars(by[mode], rid) > 0 for mode in by for _, rid in MF_LINES):
+        if state["as_of"] < "2026-10-01":
+            pricing_review.append("The multifamily rate sheet took effect in October 2026, after this evaluation date. Confirm the earlier schedule.")
+    if any(dollars(by[mode], "MF-PAYC-001") > 0 for mode in by):
+        costs = [m.get("cost_usd") for m in mf.get("measures") or []]
+        if mf.get("applying_program") != "AMEEP":
+            pricing_review.append("Confirm an AMEEP filing before including comprehensive tiers (MF-PAYC-001).")
+        awards = [dollars(by[m], "MF-PAYC-001") for m in by]
+        if not costs or any(c is None for c in costs) or max(awards) > Decimal("0.85") * sum(Decimal(c) for c in costs):
+            pricing_review.append("Reconcile the comprehensive cap against eligible measure costs (MF-PAYC-001).")
+    if any(m.get("rate_id") == "hvac_fuel_switch" for m in (priv.get("project") or {}).get("measures") or []):
+        zones = pub.get("zones") or {}
+        if not all(zones.get(k) is False for k in ("coned_jamaica_network", "coned_bqdm_network", "coned_newtown_network")):
+            pricing_review.append("Verify the HVAC fuel-switch service network. The C&I manual excludes NWS areas (p. 20).")
+    if any(m.get("rate_id") == "mf_wall_cavity" for m in mf.get("measures") or []) and any(
+            dollars(by[m], "MF-PAYP-001") > 0 for m in by):
+        pricing_review.append("Confirm the wall-cavity measure mapping. The fact sheet lists $200/MMBtu and the envelope workbook lists $240/MMBtu for its wall category.")
+    if tpc is not None and any(sum(dollars(by[m], r) for r in INSTALL_LINES) > tpc for m in by):
+        pricing_review.append("Combined installation incentives exceed the bid. Confirm separate eligible costs and stacking before quoting.")
+    if state["as_of"][:4] != "2026":
+        pricing_review.append("This run uses PY2026 utility rates. Confirm the project’s applicable program year.")
     return {
-        "advice": advice,
+        "pricing_review": pricing_review,
+        "handoff": solver.handoff.name, "floor_basis": "events_through_as_of" if floor_as_of else "scenario_events",
+        "anny": anny,
+        "advice": list(advice), "advice_needs": advice_needs,
         "mf_trap": mf_trap,
         "project": {"total_project_cost_usd": tpc,
                     "sector_for_flextech": (priv.get("building") or {}).get("sector_for_flextech")},
@@ -403,12 +459,15 @@ def _usd_cell(line, m):
 
 def sections(a: dict, top: int = 15) -> list[dict]:
     S = []
-    head = " · ".join(x for x in (a.get("address"), f"BBL {a['bbl']}" if a.get("bbl") else None, f"as of {a['as_of']}") if x)
+    head = " · ".join(x for x in (a.get("address"), f"BBL {a['bbl']}" if a.get("bbl") else None, f"as of {a['as_of']}", f"rules {a['handoff']}") if x)
     S.append({"h": "stackcheck dossier", "p": [head]})
 
     if a["intake"]:
         S.append({"h": "intake: fix before relying on any number",
                   "p": [f"**{f['code']}** — {f['message']}" for f in a["intake"]]})
+
+    if a.get("pricing_review"):
+        S.append({"h": "Verify pricing before quoting", "p": a["pricing_review"]})
 
     if a.get("advice"):
         S.append({"h": "before you rely on this", "p": a["advice"]})
@@ -416,9 +475,25 @@ def sections(a: dict, top: int = 15) -> list[dict]:
     rows = [[f"{l['label']} ({l['rule']})"] + [_usd_cell(l, m) for m, _ in MODES] for l in a["lines"]]
     rows.append(["**incentive stack**"] + [f"**{money(a['totals'][m])}**" for m, _ in MODES])
     S.append({"h": "the stack",
-              "p": ["floor: no fact you can still learn lowers it. planning: the rules as written. upside: the looser "
-                    "reading of each open ambiguity. floor ≤ planning ≤ upside, always."],
+              "p": ["The scenario floor includes every supplied event date. Planning uses the rules as encoded. "
+                    "Upside applies the favorable readings listed below."],
               "table": {"cols": ["program", "floor", "planning", "upside"], "rows": rows}})
+
+    if a.get("anny"):
+        def _o(v):
+            if isinstance(v, Decimal):
+                v = v.quantize(Decimal("0.0001")) if v.as_tuple().exponent < -4 else v
+                return format(v.normalize(), "f")
+            return show(v)
+        S.append({"h": "RPTL 485-x (ANNY): opt-in module, no dollars in the stack",
+                  "p": ["485-x eligibility, the obligations it brings at the 100 and 150 unit lines, and where it meets "
+                        "ICAP, ConEd, AMEEP, LL97 and the zoning UAP. The exemption amount is not computed (it needs the "
+                        "post-completion assessed value). Upside readings: A-X485-S1, A-X485-UAP-DOUBLE, A-X485-YEAR, "
+                        "A-X485-COMPLETE."],
+                  "table": {"cols": ["rule", "what", "floor", "planning", "upside", "values"],
+                            "rows": [[r["rule"], r["title"]] + [_st(r["status"][m]) for m, _ in MODES]
+                                     + ["; ".join(f"{k} {_o(v)}" for k, v in r["outputs"].items() if not _unknown(v))]
+                                     for r in a["anny"]["rows"]]}})
 
     if a["exposure"]:
         S.append({"h": "LL97 exposure (beside the stack, never netted)",
@@ -512,7 +587,7 @@ def explain_sections(t: dict) -> list[dict]:
 # contractor audience: a two-page bid attachment (stackcheck solve --audience contractor)
 # ---------------------------------------------------------------------------
 
-CONTRACTOR_COLS = ["Secured Today", "Expected (If Sequenced)", "Upside Potential"]  # floor, planning, upside
+CONTRACTOR_COLS = ["Model floor", "Planning", "Upside"]  # floor, planning, upside
 CE_LINES = ("CE-PAY-001", "CE-NWS-001")  # paid against the installed work; FlexTech pays for a study, not the install
 INSTALL_LINES = CE_LINES + tuple(r for _, r in MF_LINES)  # every ConEd line paid against the installed work
 LL97_2030 = "LL97-PEN-003"
@@ -531,15 +606,73 @@ SHORT = {"coned_application_submitted": "ConEd application", "coned_piol_issued"
          "dob_first_permit_issued": "first DOB permit"}
 
 
-def checklist(a: dict) -> list[dict]:
-    """Do-not-forfeit steps: every event on a live (not DEAD) project sequence edge, in SEQUENCE order."""
+NEUTRAL = {"LL97", "STK"}  # not a program a contractor files: kept whenever what they qualify is on the sheet
+STK_NEEDS = {"STK-EXCL-001": ("CE", "FT"), "STK-CAP-001": ("CE",), "STK-SEQ-001": ("ICAP", "CE")}
+ICAP_BARS = ("ICAP-EXCL-001", "ICAP-INFO-002")  # TRUE = ICAP is barred (residential share) or has nothing to abate
+
+
+def program(rid: str) -> str:
+    """CE, NWS (the Jamaica bonus, its own line), FT, ICAP, MF, LL97, STK."""
+    return "NWS" if rid.startswith("CE-NWS-") else rid.split("-", 1)[0]
+
+
+def active_programs(a: dict) -> set[str]:
+    """The programs a contractor sheet talks about: any with Expected or Upside dollars; multifamily when the building
+    is on the multifamily track (MF-ELIG-001 or the routing trap); on a building that is not, every program whose line
+    is still live (a PENDING C&I line on a commercial lot is an ask, not noise); ICAP unless a bar fires."""
+    P = a["rules"]["planning"]
+    act = {program(l["rule"]) for l in a["lines"]
+           if any(l["status"][m] == "TRUE" and l["usd"][m] > 0 for m in ("planning", "upside"))}
+    mt = a.get("mf_trap") or {}
+    mf = "MF" in act or P.get("MF-ELIG-001") == "TRUE" or mt.get("status") == "TRUE"
+    if mf:
+        act.add("MF")
+    else:
+        act |= {program(l["rule"]) for l in a["lines"] if l["status"]["planning"] != "FALSE"}
+    if any(program(r) == "ICAP" for r in P) and not any(P.get(r) == "TRUE" for r in ICAP_BARS):
+        act.add("ICAP")
+    return act
+
+
+def relevant(rid: str, act: set[str]) -> bool:
+    p = program(rid)
+    if p == "STK":
+        return all(x in act for x in STK_NEEDS.get(rid, ()))
+    return p in NEUTRAL or p in act
+
+
+def _needs_ok(needs, act) -> bool:
+    return all((x[1:] not in act) if x.startswith("!") else (x in act) for x in needs)
+
+
+def _same_day_strict_only(e: dict, edges: list[dict], events: dict) -> bool:
+    """A violated strict RISK edge ('<') whose two events fall on the same day while a FATAL '<=' edge on the same
+    pair holds: the governing text ('on or before') is met, only a secondary source's 'prior to' is not (ICAP-SEQ-001,
+    A-ICAP-PRELIM-SAMEDAY). The audit dossier still lists it; the contractor sheet treats the step as done."""
+    if e["severity"] != "RISK" or e["relation"] != "<" or e["status"] != "VIOLATED":
+        return False
+    d1, d2 = events.get(e["before"]), events.get(e["after"])
+    if not d1 or d1 != d2:
+        return False
+    return any(f is not e and f["rule"] == e["rule"] and f["before"] == e["before"] and f["after"] == e["after"]
+               and f["severity"] == "FATAL" and f["relation"] == "<=" and f["status"] not in ("VIOLATED", "DEAD")
+               for f in edges)
+
+
+def checklist(a: dict, programs: set[str] | None = None, statute_governs: bool = False) -> list[dict]:
+    """Do-not-forfeit steps: every event on a live (not DEAD) project sequence edge, in SEQUENCE order (only the
+    programs given, when given). statute_governs drops same-day strict RISK violations (see _same_day_strict_only)."""
     from . import labels as L
-    live = [e for e in a["edges"] if e["status"] != "DEAD" and not e["rule"].startswith("LL97")]
+    live = [e for e in a["edges"] if e["status"] != "DEAD" and not e["rule"].startswith("LL97")
+            and (programs is None or relevant(e["rule"], programs))]
+    if statute_governs:
+        live = [e for e in live if not _same_day_strict_only(e, a["edges"], a["events"])]
     steps = {}
     for e in live:
         for ev in (e["before"], e["after"]):
             steps.setdefault(ev, {"event": ev, "label": L.step(ev), "date": a["events"].get(ev),
-                                  "after": [], "rules": set(), "fatal": False, "violated": False, "effects": []})
+                                  "after": [], "rules": set(), "fatal": False, "violated": False, "effects": [],
+                                  "risk_notes": []})
         st = steps[e["after"]]
         st["after"].append((e["before"], e["relation"], e["severity"], e["status"]))
         for ev in (e["before"], e["after"]):
@@ -551,6 +684,8 @@ def checklist(a: dict) -> list[dict]:
                 st["effects"].append(e["effect"])
         if e["status"] == "VIOLATED":
             st["violated"] = "FATAL" if e["severity"] == "FATAL" or st["violated"] == "FATAL" else "RISK"
+            if e["severity"] != "FATAL" and e["effect"] and e["effect"] not in st["risk_notes"]:
+                st["risk_notes"].append(e["effect"])
     order = {ev: i for i, ev in enumerate(SEQUENCE)}
     out = sorted(steps.values(), key=lambda s: (order.get(s["event"], len(SEQUENCE)), s["event"]))
     for s in out:
@@ -595,7 +730,7 @@ def _c_usd(line, m):
     if s == "TRUE":
         return money(line["usd"][m])
     if s == "PENDING":
-        return "$0 locked" if m == "floor" and line["status"]["planning"] == "TRUE" else "$0 (pending)"
+        return "$0 (awaiting evidence)" if m == "floor" and line["status"]["planning"] == "TRUE" else "$0 (pending)"
     return "—"
 
 
@@ -611,17 +746,24 @@ def _plain(text: str, describe=None) -> str:
     return re.sub(r"`((?:private|public)\.[^`]+)`", lambda m: "“" + L.label(m.group(1), describe) + "”", text)
 
 
+_INTERNAL_TAG = re.compile(r"\s*\((?:A-[A-Z0-9-]+|D\d+)\)")  # ambiguity-log ids and design refs: not contractor copy
+
+
 def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None = None) -> list[dict]:
-    """Two printed pages. Page 1: the money and what to send. Page 2: the sequence that keeps it, and the sources."""
+    """Two printed pages. Page 1: the money and what to send. Page 2: the sequence that keeps it, and the sources.
+    Asks, conditions, checklist steps and traps are limited to the programs on this building (active_programs)."""
     from . import labels as L
     S = []
+    act = active_programs(a)
     head = " · ".join(x for x in (a.get("address"), f"BBL {a['bbl']}" if a.get("bbl") else None,
                                    f"evaluated {a['as_of']}") if x)
-    p0 = [head]
+    p0 = [head + f" · rules {a['handoff']} · PY2026"]
     if draft:
         p0.insert(0, f"**DRAFT — {draft}**")
     S.append({"h": "Incentive Bid Sheet", "p": p0, "cls": "cover"})
 
+    if a["pricing_review"]:
+        S.append({"h": "Verify pricing before quoting", "cls": "intake", "p": a["pricing_review"]})
     if a["intake"]:
         S.append({"h": "Fix before relying on these numbers", "cls": "intake",
                   "p": [f"**{f['code']}** — {f['message']}" for f in a["intake"]]})
@@ -637,59 +779,73 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
     tpc = a["project"]["total_project_cost_usd"]
     if tpc is not None:
         rows = [["Gross project cost (this bid)", money(tpc)],
-                [f"ConEd incentives, expected if sequenced ({ids})", money(ce["planning"])],
+                [f"ConEd incentives, planning ({ids})", money(ce["planning"])],
                 [f"ConEd incentives, upside ({ids})", money(ce["upside"])],
-                [f"**Net owner cost range ({ids})**", f"**{money(tpc - ce['upside'])}" + (f" – {money(tpc - ce['planning'])}**"
-                                                if ce["upside"] != ce["planning"] else "**")],
-                [f"Net owner cost on today's secured incentives only ({ids}, floor)", money(tpc - ce["floor"])]]
+                [f"**Net owner cost range ({ids})**", f"**{money(tpc - ce['upside'])}" + (f" – {money(tpc - ce['floor'])}**"
+                                                if ce["upside"] != ce["floor"] else "**")],
+                [f"Net owner cost at planning incentives ({ids})", money(tpc - ce["planning"])]]
         if ft["status"]["planning"] == "TRUE" or ft["status"]["upside"] == "TRUE":
-            rows.append(["NYSERDA FlexTech study cost-share, expected (FT-PAY-001) — offsets the energy study, not the install",
+            rows.append(["NYSERDA FlexTech study cost-share, planning (FT-PAY-001) — offsets the energy study, not the install",
                          _c_usd(ft, "planning")])
-        rows.append([f"2030 LL97 annual fine at current energy use ({LL97_2030}) — shown beside, never netted",
+        rows.append([f"2030 LL97 maximum annual penalty at current energy use ({LL97_2030}) — never netted",
                      (money(l97_usd) + " / yr") if l97_usd is not None else
-                     ("$0 / yr" if l97 and l97["status"] == "FALSE" else "not computed (see LL84)")])
+                     ("outside this penalty rule" if l97 and l97["status"] == "FALSE" else "unknown")])
         S.append({"h": "Bid Net Cost Summary", "table": {"cols": ["", "amount"], "rows": rows}, "cls": "summary"})
 
-    rows = [[f"{l['label']} ({l['rule']})"] + [_c_usd(l, m) for m, _ in MODES] for l in a["lines"]]
+    mt = a.get("mf_trap")
+    if mt and mt["status"] == "TRUE" and isinstance(mt["forfeited"], Decimal) and mt["forfeited"] > 0:
+        # boxed, directly under the cost summary: the one line on the sheet that costs money if ignored
+        S.append({"h": "Routing trap: file under AMEEP", "cls": "trap",
+                  "p": [f"**Filed as market-rate MFEEP, this scope forfeits {money(mt['forfeited'])}: {money(mt['ameep'])} "
+                        f"under AMEEP vs {money(mt['mfeep'])} under MFEEP ({MF_TRAP}). File under AMEEP.**",
+                        "Confirm the affordable filing route with the program team before quoting the higher amount."]})
+    def _shown(l):  # another program's line only shows if it pays something
+        return relevant(l["rule"], act) or any(isinstance(l["usd"][m], Decimal) and l["usd"][m] > 0
+                                               and l["status"][m] == "TRUE" for m, _ in MODES)
+    rows = [[f"{l['label']} ({l['rule']})"] + [_c_usd(l, m) for m, _ in MODES] for l in a["lines"] if _shown(l)]
     rows.append(["**Incentive total (STK-TOT-001)**"] + [f"**{money(T[m])}**" for m, _ in MODES])
-    p = ["Secured Today counts only what the recorded paperwork already locks in; no later fact lowers it. "
-         "Expected assumes every open date in the checklist lands in time. Upside takes the looser reading where a "
-         "program document is ambiguous."]
+    timing = ("The floor uses event dates through the evaluation date." if a["floor_basis"] == "events_through_as_of"
+              else "The scenario floor uses all supplied event dates, including future dates.")
+    p = [timing + " Planning uses the published rules as encoded. Upside includes the listed favorable assumptions. "
+         "All amounts depend on the supplied facts and program approval."]
     hold = _sequence_hold(a)
     if hold:
         short = [SHORT.get(e, L.step(e).lower()) for e in hold]
-        p.append(f"**Pre-start bid: $0 locked until the {_and(short)} {'is' if len(short) == 1 else 'are'} dated; "
-                 f"{money(T['planning'])}–{money(T['upside'])} available by following the sequence on page 2.**")
-    mt = a.get("mf_trap")
-    if mt and mt["status"] == "TRUE" and isinstance(mt["forfeited"], Decimal) and mt["forfeited"] > 0:
-        p.append(f"**Filed as market-rate MFEEP, this scope forfeits {money(mt['forfeited'])}: {money(mt['ameep'])} "
-                 f"under AMEEP vs {money(mt['mfeep'])} under MFEEP ({MF_TRAP}). File under AMEEP.**")
+        p.append(f"**Pre-start bid: the floor is $0 until the {_and(short)} {'is' if len(short) == 1 else 'are'} dated; "
+                 f"Planning estimate {money(T['planning'])}.**")
     if tpc is None and l97_usd is not None:
-        p.append(f"2030 LL97 annual fine at current energy use ({LL97_2030}): {money(l97_usd)} / yr — beside the stack, never netted.")
+        p.append(f"2030 LL97 maximum annual penalty at current energy use ({LL97_2030}): {money(l97_usd)} / yr — beside the stack, never netted.")
     S.append({"h": "Incentives", "p": p, "table": {"cols": ["program"] + CONTRACTOR_COLS, "rows": rows}})
+    shown_rules = {l["rule"] for l in a["lines"] if _shown(l)}
 
-    conds = [_plain(x, describe) for x in a.get("advice", [])]
+    needs = a.get("advice_needs") or [[] for _ in a.get("advice", [])]
+    conds = [_INTERNAL_TAG.sub("", _plain(x, describe)) for x, nd in zip(a.get("advice", []), needs) if _needs_ok(nd, act)]
     names = {rid: lab for lab, rid in LINES + MF_LINES}
     seen = set()
     for w in a["why"]:
-        if w["rule"] in names and w["mode"] == "upside" and (w["rule"], w["name"]) not in seen:
+        if w["rule"] in names and w["mode"] == "upside" and relevant(w["rule"], act) and (w["rule"], w["name"]) not in seen:
             seen.add((w["rule"], w["name"]))
-            conds.append(f"Upside only — {names[w['rule']]} ({w['rule']}): {clip(w['basis'], 230)}")
+            conds.append(f"Upside only — {names[w['rule']]} ({w['rule']}): {clip(_INTERNAL_TAG.sub('', w['basis']), 230)}")
     if conds:
         S.append({"h": "Conditions on these numbers", "p": conds})
 
-    if a["missing"]:
+    def _asks(e):
+        ps = {program(g) for g in e["gates"]} - NEUTRAL
+        return not ps or bool(ps & act) or e["usd"] > 0
+    missing = [e for e in a["missing"] if _asks(e)]
+    if missing:
         rows = []
-        for e in a["missing"][:top]:
-            ids = e["holds"] or e["gates"][:2]
+        for e in missing[:top]:
+            ids = e["holds"] or e["gates"]
+            ids = ([r for r in ids if relevant(r, act)] or ids)[:2]
             rows.append([L.label(e["path"], describe),
                          ", ".join(f"{names.get(r) or clip(_untrap(a['titles'].get(r, r)), 48)} ({r})" for r in ids),
                          money(e["usd"]) if e["usd"] else "—"])
         S.append({"h": "What we need from you",
-                  "p": ["Ranked by the dollars each answer can move from Upside into Secured."],
-                  "table": {"cols": ["send us", "for", "can move"], "rows": rows}})
+                  "p": ["Each amount is the gap on the affected lines. Several answers can share the same dollars."],
+                  "table": {"cols": ["send us", "for", "associated gap"], "rows": rows}})
 
-    steps = checklist(a)
+    steps = checklist(a, act, statute_governs=True)
     if steps:
         rows = []
         for i, st in enumerate(steps, 1):
@@ -697,16 +853,18 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
             for b, _, sev, _ in st["after"]:
                 pre[b] = pre.get(b) == "FATAL" and "FATAL" or sev
             prereq = [f"{SHORT.get(b, L.step(b))}{' ✕' if sev == 'FATAL' else ''}" for b, sev in pre.items()]
-            status = (f"**OUT OF ORDER — forfeits** ({st['date']})" if st["violated"] == "FATAL" else
-                      f"out of order, at owner's risk ({st['date']})" if st["violated"] == "RISK" else
-                      (f"done {st['date']}" if st["date"] else "☐"))
+            dated = "planned" if st["date"] and st["date"] > a["as_of"] else "done"
+            status = (f"**OUT OF ORDER — forfeits** ({dated} {st['date']})" if st["violated"] == "FATAL" else
+                      f"{dated} {st['date']}, owner's risk †{i}" if st["violated"] == "RISK" else
+                      (f"{dated} {st['date']}" if st["date"] else "☐"))
             rows.append([str(i), ("**" + st["label"] + "**") if st["fatal"] else st["label"],
                          "after " + _and(prereq) if prereq else "—", status, ", ".join(st["rules"])])
         S.append({"h": "Do-Not-Forfeit Sequence Checklist", "cls": "page",
                   "p": ["Do these in this order. **Bold** steps are points of no return. ✕ marks an order that forfeits "
                         "the incentive if broken; no paperwork afterwards repairs it."],
                   "table": {"cols": ["#", "step", "must come", "status", "rule"], "rows": rows}})
-        eff = []
+        eff = [f"†{i} {st['label']} — not a forfeit, owner's risk: {clip(x, 150)}"
+               for i, st in enumerate(steps, 1) if st["violated"] == "RISK" for x in st["risk_notes"][:1]]
         for st in steps:
             for x in st["effects"]:
                 if x not in eff:
@@ -714,17 +872,19 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
         if eff:
             S.append({"h": "What a wrong order costs", "cls": "small", "p": [" · ".join(clip(x, 170) for x in eff)]})
 
-    if a["traps"]:
-        tr = sorted(a["traps"], key=lambda t: (t["status"] != "TRUE", t["rule"]))[:4]
+    traps = [t for t in a["traps"] if relevant(t["rule"], act)]
+    if traps:
+        tr = sorted(traps, key=lambda t: (t["status"] != "TRUE", t["rule"]))[:4]
         S.append({"h": "Traps on this building",
                   "table": {"cols": ["trap", "rule"], "rows": [[clip(_untrap(t["title"]), 120) + _trap_usd(a, t), t["rule"]]
                                                               for t in tr]}})
 
     S.append({"h": "Sources",
               "table": {"cols": ["rule", "program document, page and quote"],
-                        "rows": [[v["rule"], _clip_cite(v["cite"], 150)] for v in a["verdicts"]]},
+                        "rows": [[v["rule"], _clip_cite(v["cite"], 150)] for v in a["verdicts"]
+                                 if relevant(v["rule"], act) or v["rule"] in shown_rules]},
               "p": ["Estimates under the published PY2026 program documents; not a commitment by ConEd or NYSERDA. "
-                    "Every figure traces to the rule named beside it; `stackcheck explain` shows the arithmetic."]})
+                    "Every figure traces to the rule named beside it; rule-by-rule arithmetic available on request."]})
     return S
 
 
@@ -744,6 +904,7 @@ strong{color:var(--accent)}section.intake{border:1.5px solid var(--bad);padding:
 code{font:11px Consolas,monospace}
 @page{size:Letter;margin:0}
 section.small p{font-size:10.5px;margin:1px 0;line-height:1.3}
+section.trap{border:2px solid var(--bad);background:#fbf1f1;padding:4px 10px 6px;margin-top:10px}section.trap h2{color:var(--bad);margin-top:4px}section.trap strong{color:var(--bad)}
 section.page td:nth-child(2),section.page td:nth-child(5){white-space:nowrap}section.page td{padding-top:1px;padding-bottom:1px}
 @media print{main{padding:.38in .45in}section.page{break-before:page}tr{break-inside:avoid}h2{break-after:avoid}}
 """

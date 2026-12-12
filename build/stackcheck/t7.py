@@ -332,6 +332,8 @@ def main():
     ap.add_argument("--out", default="T7.json")
     ap.add_argument("--rules", default=None)
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count() - 2))
+    ap.add_argument("--seed-offset", type=int, default=0, help="first seed; the run uses seeds [offset, offset + n)")
+    ap.add_argument("--skip-vectors", action="store_true", help="skip the golden vectors (chunked runs compare them once)")
     a = ap.parse_args()
     from .handoff import handoff_dir
     handoff = str(handoff_dir())
@@ -339,18 +341,19 @@ def main():
     _init(handoff, a.rules)
     enc = _W["enc"]
     vec_bad = {}
-    for v in json.loads((_P(handoff) / "test_vectors" / "golden_bbls.json").read_text(encoding="utf-8"))["vectors"]:
+    for v in ([] if a.skip_vectors else json.loads((_P(handoff) / "test_vectors" / "golden_bbls.json").read_text(encoding="utf-8"))["vectors"]):
         b = compare(enc, v["building_state"])
         if b:
             vec_bad[v["id"]] = b
     with mp.Pool(a.workers, initializer=_init, initargs=(handoff, a.rules)) as pool:
-        rows = pool.map(_job, range(a.n), chunksize=50)
+        rows = pool.map(_job, range(a.seed_offset, a.seed_offset + a.n), chunksize=50)
     bad = [{"seed": s, "kind": k, "mismatches": b, "state": st} for s, k, b, st in rows if b]
     kinds = {}
     for _s, k, _b, _st in rows:
         kinds[k] = kinds.get(k, 0) + 1
-    out = {"vectors": len(json.loads((_P(handoff) / "test_vectors" / "golden_bbls.json").read_text(encoding="utf-8"))["vectors"]),
-           "vector_mismatches": vec_bad, "random_states": a.n, "by_kind": kinds, "random_mismatches": len(bad),
+    out = {"vectors": 0 if a.skip_vectors else len(json.loads((_P(handoff) / "test_vectors" / "golden_bbls.json").read_text(encoding="utf-8"))["vectors"]),
+           "vector_mismatches": vec_bad, "random_states": a.n, "seeds": [a.seed_offset, a.seed_offset + a.n],
+           "by_kind": kinds, "random_mismatches": len(bad),
            "first_mismatches": bad[:20], "seconds": round(time.time() - t0, 1), "rules_dir": a.rules,
            "leaves": len(enc.leaves), "K": enc.K}
     _P(a.out).write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")

@@ -12,14 +12,14 @@ code{font:12.5px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-
 strong{color:var(--accent)}section.intake strong{color:var(--bad)}
 </style></head><body><main>
 <section><h1>stackcheck dossier</h1>
-<p>295 MADISON AVENUE · BBL 1012750050 · as of 2026-12-08</p>
+<p>295 MADISON AVENUE · BBL 1012750050 · as of 2026-12-08 · rules v0.3</p>
 </section>
 <section><h2>before you rely on this</h2>
 <p>Get ConEd&#x27;s written confirmation that the FlexTech study is a separate project before filing the FlexTech application (ConEd&#x27;s same-project clause says &quot;applied for&quot;).</p>
 <p>LL97 figures are from LL84 as reported; confirm the building has no unmetered fuel-oil deliveries (A-LL84-NA-ZERO). Penalties are upper bounds.</p>
 </section>
 <section><h2>the stack</h2>
-<p>floor: no fact you can still learn lowers it. planning: the rules as written. upside: the looser reading of each open ambiguity. floor ≤ planning ≤ upside, always.</p>
+<p>The scenario floor includes every supplied event date. Planning uses the rules as encoded. Upside applies the favorable readings listed below.</p>
 <div class=tw><table><thead><tr><th>program</th><th>floor</th><th>planning</th><th>upside</th></tr></thead><tbody>
 <tr><td>ConEd C&amp;I incentive (CE-PAY-001)</td><td class=n>$0 (pending)</td><td class=n>$0 (pending)</td><td class=n>$305,000</td></tr>
 <tr><td>ConEd Jamaica NWS bonus (CE-NWS-001)</td><td class=n>—</td><td class=n>—</td><td class=n>—</td></tr>
@@ -49,12 +49,15 @@ strong{color:var(--accent)}section.intake strong{color:var(--bad)}
 <section><h2>what to find out next</h2>
 <p>ranked by the upside-minus-floor dollars of the program lines each input holds (an attribution, not a marginal value: two inputs holding one line each carry its whole gap).</p>
 <div class=tw><table><thead><tr><th>input</th><th>holds</th><th>gap</th><th>missing in</th><th>what it is</th></tr></thead><tbody>
+<tr><td><code>private.<wbr>events.<wbr>equipment_install_complete</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning, upside</td><td>100% of incentivized measures installed and operational</td></tr>
 <tr><td><code>private.<wbr>events.<wbr>coned_application_submitted</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning</td><td>complete C&amp;I application package submitted</td></tr>
 <tr><td><code>private.<wbr>events.<wbr>coned_completion_submitted</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning, upside</td><td>completion paperwork submitted; ready for post-inspection</td></tr>
-<tr><td><code>private.<wbr>events.<wbr>equipment_install_complete</code></td><td class=n>CE-PAY-001</td><td class=n>$305,000</td><td class=n>floor, planning, upside</td><td>100% of incentivized measures installed and operational</td></tr>
 <tr><td><code>private.<wbr>events.<wbr>flextech_application_complete</code></td><td class=n>FT-PAY-001</td><td class=n>$40,000</td><td class=n>floor</td><td>NYSERDA receives the complete application (application + Scope of Work + schedule + budget)</td></tr>
 <tr><td><code>private.<wbr>events.<wbr>dob_first_permit_issued</code></td><td>ICAP-SEQ-001, ICAP-SEQ-003, ICAP-SEQ-004</td><td class=n>—</td><td class=n>floor</td><td>first DOB building permit issued for the work (point of no return)</td></tr>
 <tr><td><code>private.<wbr>events.<wbr>icap_preliminary_filed</code></td><td>ICAP-SEQ-001, ICAP-SEQ-003, ICAP-SEQ-004</td><td class=n>—</td><td class=n>floor</td><td>ICAP preliminary application filed with DOF</td></tr>
+<tr><td><code>private.<wbr>events.<wbr>mf_ntp_issued</code></td><td>MF-CLK-001, MF-CLK-002, MF-CLK-003</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>multifamily Implementation Contractor issues the Notice to Proceed (installation clock starts, manual Table 2)</td></tr>
+<tr><td><code>private.<wbr>multifamily.<wbr>be_approach</code></td><td class=n>MF-CLK-003</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>building electrification project type, for the installation clock (manual Table 2: 12 / 24 months) and MFEEP-E prescriptive rates</td></tr>
+<tr><td><code>private.<wbr>multifamily.<wbr>ee_approach</code></td><td class=n>MF-CLK-001</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>non-comprehensive EE project type, for the installation clock (manual Table 2: 3 / 6 months from NTP)</td></tr>
 <tr><td><code>private.<wbr>project.<wbr>measures[0].<wbr>peak_kw_saved</code></td><td class=n>CE-NWS-002</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>summer coincident network peak kW (NWS bonus)</td></tr>
 <tr><td><code>private.<wbr>project.<wbr>measures[1].<wbr>peak_kw_saved</code></td><td class=n>CE-NWS-002</td><td class=n>—</td><td class=n>floor, planning, upside</td><td>summer coincident network peak kW (NWS bonus)</td></tr>
 </tbody></table></div>
@@ -68,6 +71,10 @@ strong{color:var(--accent)}section.intake strong{color:var(--bad)}
 <tr><td class=n>OPEN</td><td>flextech_application_complete (?)</td><td>flextech_study_work_start (?)</td><td class=n>FT-PAY-001</td><td>Study work completed before NYSERDA receives the complete application (application, Scope of Work, schedule and budget) is ineligible for cost-share.</td></tr>
 <tr><td class=n>OPEN</td><td>icap_preliminary_filed (?)</td><td>dob_first_permit_issued (?)</td><td class=n>ICAP-SEQ-001</td><td>No ICAP benefits for any construction work whose first building permit issued before the preliminary application was filed (statute: &#x27;on or before&#x27;). Irreversible.</td></tr>
 <tr><td class=n>DEAD</td><td>coned_nws_pre_mv_complete (?)</td><td>equipment_install_start (?)</td><td class=n>CE-NWS-001</td><td>Custom NWS pathway: installation may not start before NWS pre-installation measurement is completed or waived (bonus is lost, base C&amp;I incentive unaffected).</td></tr>
+<tr><td class=n>DEAD</td><td class=n>mf_ntp_issued (?)</td><td>equipment_install_start (?)</td><td class=n>MF-PAYE-001</td><td>New equipment cannot be installed before a Notice to Proceed is issued.</td></tr>
+<tr><td class=n>DEAD</td><td class=n>mf_ntp_issued (?)</td><td>equipment_install_start (?)</td><td class=n>MF-PAYP-001</td><td>New equipment cannot be installed before a Notice to Proceed is issued.</td></tr>
+<tr><td class=n>DEAD</td><td class=n>mf_ntp_issued (?)</td><td>equipment_install_start (?)</td><td class=n>MF-PAYC-001</td><td>New equipment cannot be installed before a Notice to Proceed is issued.</td></tr>
+<tr><td class=n>DEAD</td><td class=n>mf_ntp_issued (?)</td><td>equipment_install_start (?)</td><td class=n>MF-PAYM-001</td><td>New equipment cannot be installed before a Notice to Proceed is issued.</td></tr>
 </tbody></table></div>
 </section>
 <section><h2>deadlines</h2>
