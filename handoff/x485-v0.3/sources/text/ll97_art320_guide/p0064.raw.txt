@@ -1,0 +1,29 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 63 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+o The building has excessive energy use due to special circumstances (§28-320.8), or the building is a not-for-
+profit hospital or health care facility (§28-320.9). Requests for such adjustments were due by January 1, 2025.
+o It is not reasonable to achieve strict compliance with the emissions limits because of a constraint imposed by
+another provision of law or a physical condition of the building site (aka external constraints), or if a building
+faces financial circumstances that prevent compliance (aka financial constraints). Guidance for §28-320.7
+adjustment requests is available for Article 320 building owners here and for Article 321 owners here.
+o The corresponding Rule for LL97 adjustments is 1 RCNY §103-12.
+• Emissions methodologies that may result in more favorable coefficients, such as…
+o Time of Use (“TOU”), which uses hourly emissions coefficients and hourly energy use to create a list of 8,760
+(the number of hours in a year) emissions values. TOU is addressed in 1 RCNY §103-14(d)(3)(iii);
+o Campus-style, where a central plant generates electricity and/or other energy types to be distributed among
+multiple buildings. Campus is addressed in Section III(D) of this Guide;
+o DERs, including cogeneration and fuel cells, as addressed in 1 RCNY §103-14(d)(3)(vi)(a) and Section III(E) of
+this Guide;
+o Differential emissions from natural gas-powered fuel cells older than January 19, 2023, as addressed in 1
+RCNY §103-14(d)(3)(vi)(d);
+o Purchased electricity from off-site solar in conjunction with TOU, as addressed in Section V(B) of this Guide;
+o Energy storage in conjunction with TOU, as addressed in Section V(B) of this Guide; and
+o Beneficial electrification (“BE”), as covered in more detail in Section V(A) of this Guide.
+• Deductions, as covered in more detail in Section V of this Guide.
+NOTE: Energy used during a state of emergency, as declared by NYC under an Emergency Executive Order or by NYS under a
+“Disaster Emergency” Executive Order, must be specifically measured and documented in narrative form if it is to be proposed
+to be deducted from overall emissions.
+

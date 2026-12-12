@@ -1,0 +1,315 @@
+program: RPTL_485X
+description: >
+  x485-v0.3 (2026-12-10): RPTL 485-x (Affordable Neighborhoods for New Yorkers, "ANNY") for a new-construction rental
+  site, ported from the xcliff statute model (Personal Proj/xcliff/xcliff/statute.py) into the stackcheck DSL. An
+  OPTION beside v0.3: every rule here first reads is_true(private.residential.x485_project), so a lot that does not
+  declare a 485-x project evaluates exactly as in v0.3. Scope: eligibility windows, the affordability option the
+  site's class requires, the construction-wage and building-service-wage triggers, the filing fee and the 100/150 unit
+  cliffs. Out of scope: the exemption amount (it needs the post-completion assessed value, which no source fixes; xcliff
+  prices it from neighborhood medians as a scenario), option C (small) and D (homeownership) beyond a flag, eligible
+  conversions, and the unit-mix test of 8(b). No rule here contributes dollars to STK-TOT-001.
+params:
+  min_share_modest: "0.20"
+  min_share_large: "0.25"
+  max_wami_large: "0.80"
+  max_wami_very_large: "0.60"
+  max_bands: "3"
+  max_band: "1.00"
+param_citations:
+  min_share_modest: {doc_id: rptl_485x, page: 1, section: "485-x 1(b)(i) Affordability option B", quote: "(i) not less than twenty percent of the dwelling units are affordable housing units;"}
+  min_share_large: {doc_id: rptl_485x, page: 1, section: "485-x 1(a)(i)(A) Affordability option A, large rental project", quote: "for a large rental project, that, within any eligible site: (A) not less than twenty-five percent of the dwelling units are affordable housing units;"}
+  max_wami_large: {doc_id: rptl_485x, page: 1, section: "485-x 1(a)(i)(B)", quote: "the weighted average of all income bands for all of the affordable housing units does not exceed eighty percent of the area median income, adjusted for family size;"}
+  max_wami_very_large: {doc_id: rptl_485x, page: 1, section: "485-x 1(a)(ii)(B)", quote: "the weighted average of all income bands for all of the affordable housing units does not exceed sixty percent of the area median income, adjusted for family size;"}
+  max_bands: {doc_id: rptl_485x, page: 1, section: "485-x 1(b)(iii)", quote: "(iii) there are no more than three income bands for all of the affordable housing units; and"}
+  max_band: {doc_id: rptl_485x, page: 1, section: "485-x 1(b)(iv)", quote: "(iv) no income band for affordable housing units exceeds one hundred percent of the area median income, adjusted for family size."}
+
+rules:
+  - rule_id: ANNY-WIN-001
+    program: RPTL_485X
+    kind: window
+    title: "Commencement after 2022-06-15 and on or before 2034-06-15 (eligible multiple dwelling)"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      started_in_time: "coalesce(private.events.x485_commencement <= date('2034-06-15'), if(as_of <= date('2034-06-15'), true, null))"
+      started_after_2022: "not is_true(private.events.x485_commencement <= date('2022-06-15'))"
+    preconditions: ["is_true(private.residential.x485_project)", "started_after_2022", "started_in_time"]
+    floor_assumptions:
+      undated_commencement_window: {replace: "started_in_time", with: "private.events.x485_commencement <= date('2034-06-15')", basis: "Strict floor: only a dated commencement counts; 'you can still start in time' is a planning reading (D9/D11)."}
+      undated_commencement_floor: {replace: "started_after_2022", with: "private.events.x485_commencement > date('2022-06-15')", basis: "Strict floor: an undated commencement is not known to fall after 2022-06-15."}
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "after June fifteenth, two thousand twenty-two and on or before June fifteenth, two thousand thirty-four"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(r) Eligible multiple dwelling", quote: "“Eligible multiple dwelling” shall mean a multiple dwelling or homeownership project containing six or more dwelling units created through new construction or eligible conversion for which the commencement date is after June fifteenth, two thousand twenty-two and on or before June fifteenth, two thousand thirty-four and the completion date is on or before June fifteenth, two thousand thirty-eight."}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(l) Commencement date", quote: "“Commencement date” shall mean, with respect to any eligible multiple dwelling, the date upon which excavation and construction of initial footings and foundations lawfully begins in good faith"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "When did (or will) excavation and construction of initial footings and foundations begin?"
+    notes: "Action window (rule_dsl §2): undated -> TRUE while as_of <= 2034-06-15. The 2022 floor is 'after', so 2022-06-15 itself fails (vector)."
+
+  - rule_id: ANNY-WIN-002
+    program: RPTL_485X
+    kind: window
+    title: "Completion (first certificate of occupancy for all residential areas) on or before 2038-06-15"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      completed_in_time: "private.events.x485_completion <= date('2038-06-15') and not is_true(private.events.x485_commencement > date('2038-06-15'))"
+    preconditions: ["is_true(private.residential.x485_project)", "completed_in_time"]
+    upside_assumptions:
+      completes_in_time: {replace: "completed_in_time", with: "not is_true(private.events.x485_completion > date('2038-06-15')) and not is_true(private.events.x485_commencement > date('2038-06-15'))", basis: "Upside: a project not yet completed is assumed to receive its first CO by 2038-06-15 (A-X485-COMPLETE)."}
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "the completion date is on or before June fifteenth, two thousand thirty-eight"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(r) Eligible multiple dwelling", quote: "“Eligible multiple dwelling” shall mean a multiple dwelling or homeownership project containing six or more dwelling units created through new construction or eligible conversion for which the commencement date is after June fifteenth, two thousand twenty-two and on or before June fifteenth, two thousand thirty-four and the completion date is on or before June fifteenth, two thousand thirty-eight."}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(m) Completion date", quote: "“Completion date” shall mean, with respect to any eligible multiple dwelling, the date upon which the local department of buildings issues the first temporary or permanent certificate of occupancy covering all residential areas of an eligible multiple dwelling."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-COMPLETE]
+    missing_input_prompt: "When did DOB issue (or when do you expect) the first certificate of occupancy covering all residential areas?"
+    notes: "Outcome deadline (rule_dsl §2): PENDING until the CO is dated, whatever as_of is; the commencement date is a lower bound on completion."
+
+  - rule_id: ANNY-APP-001
+    program: RPTL_485X
+    kind: window
+    title: "485-x application filed not later than one year after the completion date"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      deadline: "add_days(private.events.x485_completion, 365)"
+      filed_in_time: "coalesce(private.events.x485_application_filed <= deadline, if(as_of <= deadline, true, null))"
+    preconditions: ["is_true(private.residential.x485_project)", "filed_in_time"]
+    floor_assumptions:
+      undated_application: {replace: "filed_in_time", with: "private.events.x485_application_filed <= deadline", basis: "Strict floor: only a dated application counts (D9/D11)."}
+    upside_assumptions:
+      leap_year: {replace: "deadline", with: "add_days(private.events.x485_completion, 366)", basis: "Upside: 'one year' read as 366 days, which is what a calendar year after a date before 29 February in a leap year spans (A-X485-YEAR)."}
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - {before: x485_completion, after: x485_application_filed, relation: "<=", severity: RISK, effect: "The application is filed against a completed building; filing before the CO is not contemplated by 17(a)."}
+    operator_text: "not later than one year after the completion date"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 17(a) Applications", quote: "The application with respect to any eligible multiple dwelling shall be filed with the agency not later than one year after the completion date of such eligible multiple dwelling."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-YEAR]
+    missing_input_prompt: "When was (or will) the 485-x application be filed with HPD, and when was the first residential CO?"
+    notes: "Action window relative to completion. 'One year' is 365 days in planning, 366 in upside; the exact calendar anniversary sits between them (vector X-APP-365/366)."
+
+  - rule_id: ANNY-CLS-001
+    program: RPTL_485X
+    kind: info
+    title: "Statutory rental class of the eligible site (modest / large / very large; a 150+ site in Zone A or B is both large and very large)"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+    preconditions: ["is_true(private.residential.x485_project)", "private.residential.all_rental == true", "u > 5"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "more than five and less than one hundred; one hundred or more; one hundred fifty or more"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(ee) Modest rental project", quote: "“Modest rental project” shall mean an eligible site consisting of more than five and less than one hundred residential dwelling units in which all dwelling units included in any application are operated as rental housing, other than a small rental project."}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(bb) Large rental project", quote: "“Large rental project” shall mean an eligible site consisting of one hundred or more residential dwelling units in which all dwelling units included in any application are operated as rental housing."}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(ss) Very large rental project", quote: "“Very large rental project” shall mean an eligible site located in Zone A or Zone B consisting of one hundred fifty or more residential dwelling units in which all dwelling units included in any application are operated as rental housing."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-S1, A-X485-SITE]
+    missing_input_prompt: "How many residential dwelling units are on the eligible site, and are they all rentals?"
+    outputs:
+      class: "if(private.residential.elects_option_c == true, 'small_option_c_not_encoded', if(u >= 150 and private.residential.zone_485x in ['A','B'], 'large_and_very_large', if(u >= 100, 'large', 'modest')))"
+      units_over_99: "max(u - 99, 0)"
+    notes: "1(bb) has no upper bound and no zone condition, so a 150+ unit site in Zone A or B satisfies both definitions; the statute never says which governs (xcliff S1). ANNY-AFF-001 applies the very-large terms in planning and the large terms in upside."
+
+  - rule_id: ANNY-AFF-001
+    program: RPTL_485X
+    kind: eligibility
+    title: "The affordability option the site's class requires is met (B: 20% of units, 80% weighted AMI; A: 25%, 80%, or 60% for a very large site)"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+      a: "private.residential.affordable_units - private.residential.uap_units"
+      very_large: "u >= 150 and private.residential.zone_485x in ['A','B']"
+      min_share: "if(u >= 100, params.min_share_large, params.min_share_modest)"
+      max_wami: "if(very_large, params.max_wami_very_large, params.max_wami_large)"
+    preconditions:
+      - "is_true(private.residential.x485_project)"
+      - "private.residential.all_rental == true"
+      - "private.residential.elects_option_c == false"
+      - "u > 5"
+      - "a >= min_share * u"
+      - "private.residential.weighted_ami <= max_wami"
+      - "private.residential.income_bands <= params.max_bands"
+      - "private.residential.max_income_band <= params.max_band"
+    upside_assumptions:
+      uap_units_count_twice: {replace: "a", with: "private.residential.affordable_units", basis: "Upside: UAP affordable units also count toward the 485-x share (A-X485-UAP-DOUBLE)."}
+      large_terms_govern: {replace: "max_wami", with: "params.max_wami_large", basis: "Upside: a 150+ site in Zone A/B takes the large-project terms, 80% weighted AMI (A-X485-S1)."}
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "not less than twenty percent / twenty-five percent of the dwelling units; does not exceed eighty / sixty percent; no more than three income bands; no income band exceeds one hundred percent"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 8 Affordability requirements", quote: "a large rental project and a very large rental project shall comply with affordability option A, a modest rental project shall comply with affordability option B"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(b)(i) Affordability option B", quote: "(i) not less than twenty percent of the dwelling units are affordable housing units;"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(b)(ii)", quote: "(ii) the weighted average of all income bands for all of the affordable housing units does not exceed eighty percent of the area median income, adjusted for family size"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(a)(i) Affordability option A, large", quote: "for a large rental project, that, within any eligible site: (A) not less than twenty-five percent of the dwelling units are affordable housing units;"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(a)(ii) Affordability option A, very large", quote: "the weighted average of all income bands for all of the affordable housing units does not exceed sixty percent of the area median income, adjusted for family size;"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-S1, A-X485-UAP-DOUBLE, A-X485-WAMI, A-X485-SITE]
+    missing_input_prompt: "How many units are income-restricted, how many of those satisfy UAP, and what are their weighted-average AMI, number of bands and highest band?"
+    outputs:
+      required_share: "min_share"
+      required_max_wami: "max_wami"
+      share_485x_only: "a / u"
+      share_all_affordable: "private.residential.affordable_units / u"
+    notes: "Equality points are vectors: 18 of 90 (exactly 20%) qualifies; 25 of 100 qualifies; weighted AMI exactly 0.80 / 0.60 qualifies. The unit-mix test of 8(b) is not encoded."
+
+  - rule_id: ANNY-ELIG-001
+    program: RPTL_485X
+    kind: eligibility
+    title: "485-x eligible: windows met and the required affordability option satisfied"
+    effective_window: {start: 2024-04-20, end: null}
+    preconditions:
+      - "is_true(private.residential.x485_project)"
+      - "outputs.ANNY-WIN-001.fires == true"
+      - "outputs.ANNY-WIN-002.fires == true"
+      - "outputs.ANNY-APP-001.fires == true"
+      - "outputs.ANNY-AFF-001.fires == true"
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: [ICAP]
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(r) Eligible multiple dwelling", quote: "“Eligible multiple dwelling” shall mean a multiple dwelling or homeownership project containing six or more dwelling units created through new construction or eligible conversion for which the commencement date is after June fifteenth, two thousand twenty-two and on or before June fifteenth, two thousand thirty-four and the completion date is on or before June fifteenth, two thousand thirty-eight."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "See the 485-x window and affordability questions."
+    notes: "No dollars: the exemption depends on the post-completion assessed value (benefit schedule in 485-x 2; xcliff prices it as a scenario). Eligibility is what the rest of the stack reads."
+
+  - rule_id: ANNY-WAGE-001
+    program: RPTL_485X
+    kind: trap
+    title: "Construction wage floor: an eligible site of 100 or more units pays at least $40/hr (escalating 2.5% each July 1 from 2025); 150+ in Zone A $72.45, Zone B $63.00 (or 65% / 60% of the greatest prevailing rate, if lower)"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+    preconditions: ["is_true(private.residential.x485_project)", "u >= 100"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "containing one hundred units or more; one hundred fifty units or more, within Zone A / Zone B"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 3(a) Construction work requirements", quote: "Construction work on any eligible site containing one hundred units or more shall be subject to requirements in accordance with sections two hundred twenty and two hundred twenty-b of the labor law; provided, however, that the minimum hourly rate of wages and supplements required to be paid to construction employees shall be forty dollars, which shall increase by two and one-half percent on the first day of July in the year two thousand twenty-five and by two and one-half percent on the first day of July in each year thereafter."}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 3(b) Zone A", quote: "the minimum hourly rate of wages and supplements required to be paid to construction employees shall be the lesser of seventy-two dollars and forty-five cents, which shall increase by two and one-half percent on the first day of July in the year two thousand twenty-five"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 3(c) Zone B", quote: "the minimum hourly rate of wages and supplements required to be paid to construction employees shall be the lesser of sixty-three dollars, which shall increase by two and one-half percent on the first day of July in the year two thousand twenty-five"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "How many dwelling units are on the eligible site, and in which 485-x zone?"
+    outputs:
+      tier: "if(u >= 150 and private.residential.zone_485x == 'A', 'A', if(u >= 150 and private.residential.zone_485x == 'B', 'B', 'base'))"
+      base_floor_usd_per_hr: "if(as_of < date('2025-07-01'), 40, if(as_of < date('2026-07-01'), 41, if(as_of < date('2027-07-01'), 42.025, if(as_of < date('2028-07-01'), 43.075625, if(as_of < date('2029-07-01'), 44.152516, if(as_of < date('2030-07-01'), 45.256329, if(as_of < date('2031-07-01'), 46.387737, if(as_of < date('2032-07-01'), 47.54743, if(as_of < date('2033-07-01'), 48.736116, if(as_of < date('2034-07-01'), 49.954519, if(as_of < date('2035-07-01'), 51.203382, if(as_of < date('2036-07-01'), 52.483466, if(as_of < date('2037-07-01'), 53.795553, if(as_of < date('2038-07-01'), 55.140442, 56.518953))))))))))))))"
+      zone_a_ceiling_usd_per_hr: "if(as_of < date('2025-07-01'), 72.45, if(as_of < date('2026-07-01'), 74.26125, if(as_of < date('2027-07-01'), 76.117781, if(as_of < date('2028-07-01'), 78.020726, if(as_of < date('2029-07-01'), 79.971244, if(as_of < date('2030-07-01'), 81.970525, if(as_of < date('2031-07-01'), 84.019788, if(as_of < date('2032-07-01'), 86.120283, if(as_of < date('2033-07-01'), 88.27329, if(as_of < date('2034-07-01'), 90.480122, if(as_of < date('2035-07-01'), 92.742125, if(as_of < date('2036-07-01'), 95.060678, if(as_of < date('2037-07-01'), 97.437195, if(as_of < date('2038-07-01'), 99.873125, 102.369953))))))))))))))"
+      zone_b_ceiling_usd_per_hr: "if(as_of < date('2025-07-01'), 63, if(as_of < date('2026-07-01'), 64.575, if(as_of < date('2027-07-01'), 66.189375, if(as_of < date('2028-07-01'), 67.844109, if(as_of < date('2029-07-01'), 69.540212, if(as_of < date('2030-07-01'), 71.278717, if(as_of < date('2031-07-01'), 73.060685, if(as_of < date('2032-07-01'), 74.887202, if(as_of < date('2033-07-01'), 76.759383, if(as_of < date('2034-07-01'), 78.678367, if(as_of < date('2035-07-01'), 80.645326, if(as_of < date('2036-07-01'), 82.661459, if(as_of < date('2037-07-01'), 84.727996, if(as_of < date('2038-07-01'), 86.846196, 89.017351))))))))))))))"
+    notes: "Wage floors are reported at as_of as base x 1.025^k, each written as one literal, the exact value rounded once half-even to $0.000001/hr (chained x 1.025 products drift in the 28th digit between the interpreter and Z3, and 28-digit literals leak that drift into every rule through T7's literal pool: T7 2026-12-10); the statute states no rounding and this is far below the Comptroller's cents; the Comptroller's tables round half-up to cents. Zone A/B rates are the lesser of the escalated figure and 65% / 60% of the greatest prevailing rate in the classification, which is not an input here. The wage keys on the site's unit count and zone, not on its rental class."
+
+  - rule_id: ANNY-BSW-001
+    program: RPTL_485X
+    kind: trap
+    title: "Building service employees: prevailing wage applies to an eligible multiple dwelling of 30 or more units"
+    effective_window: {start: 2024-04-20, end: null}
+    preconditions: ["is_true(private.residential.x485_project)", "private.residential.largest_building_units >= 30"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "an eligible multiple dwelling containing less than thirty dwelling units (not applicable)"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 9(d)(i) Building service employees", quote: "(i) an eligible multiple dwelling containing less than thirty dwelling units"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "How many dwelling units are in the largest building on the site?"
+    notes: "Per building, not per site (xcliff). 9(d)'s other carve-out (all units affordable at 90% AMI or less) is not an input; this trap can overstate for a fully affordable building."
+
+  - rule_id: ANNY-FEE-001
+    program: RPTL_485X
+    kind: info
+    title: "Filing fee the agency may require, per dwelling unit, at most: $3,000 (6-10 rental), $4,000 (12-99), $5,000 (100+); no bracket covers an 11-unit rental site"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+      per_unit: "if(u > 5 and u < 11, 3000, if(u > 11 and u < 100, 4000, if(u >= 100, 5000, null)))"
+    preconditions: ["is_true(private.residential.x485_project)", "u > 5"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "more than five and less than eleven; more than eleven units and less than one hundred; one hundred or more"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 18(a) Filing fee", quote: "(a) The agency may require a filing fee of:"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 18(a)(i) Filing fee", quote: "(i) three thousand dollars per dwelling unit in connection with any application for an eligible site consisting of more than five and less than eleven residential rental dwelling units;"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 18(a)(ii)", quote: "(ii) four thousand dollars per dwelling unit in connection with any application for an eligible site consisting of more than eleven units and less than one hundred residential dwelling units;"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 18(a)(iv)", quote: "(iv) five thousand dollars per dwelling unit in connection with any application for an eligible site consisting of one hundred or more residential dwelling units."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-FEE11]
+    missing_input_prompt: "How many dwelling units are on the eligible site?"
+    outputs:
+      max_fee_per_unit_usd: "per_unit"
+      max_fee_usd: "per_unit * u"
+    notes: "11 units: 'less than eleven' and 'more than eleven' leave 11 uncovered (xcliff S4); fee is UNKNOWN there, by the text. 'May require': these are the most the agency can charge, not a fee owed; 18(b) lets it set a lesser fee for subsidised sites."
+
+  - rule_id: ANNY-CLIFF-001
+    program: RPTL_485X
+    kind: trap
+    title: "At 100 units the site takes on the construction wage and the affordable share rises from 20% to 25% of units"
+    effective_window: {start: 2024-04-20, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+    preconditions: ["is_true(private.residential.x485_project)", "private.residential.all_rental == true", "u >= 100"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "one hundred or more residential dwelling units"
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(bb) Large rental project", quote: "“Large rental project” shall mean an eligible site consisting of one hundred or more residential dwelling units in which all dwelling units included in any application are operated as rental housing."}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 3(a) Construction work requirements", quote: "Construction work on any eligible site containing one hundred units or more shall be subject to requirements in accordance with sections two hundred twenty and two hundred twenty-b of the labor law"}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "How many dwelling units are on the eligible site?"
+    outputs:
+      units_over_99: "u - 99"
+      required_share_at_99: "params.min_share_modest"
+      required_share_here: "params.min_share_large"
+    notes: "Decision support, not law: the outputs show the step a 99-unit site avoids. 164 new buildings were filed at exactly 99 units under 485-x against 6 at 100-109 (xcliff B1)."
+
+  - rule_id: ANNY-ZON-001
+    program: RPTL_485X
+    kind: info
+    title: "Zoned capacity crosses a 485-x unit line: UAP floor area takes the site from 99 or fewer units to 100 or more"
+    effective_window: {start: 2024-12-05, end: null}
+    preconditions: ["is_true(private.residential.x485_project)", "known(private.residential.zoned_units_uap)", "private.residential.zoned_units_uap >= 100"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "one hundred or more residential dwelling units"
+    citation:
+      - {doc_id: zr_art2_ch7, page: 1, section: "ZR 27-111 UAP development", quote: "is a development or enlargement outside of a Mandatory Inclusionary Housing area that provides affordable housing or a supportive housing project that satisfies the requirements of this Chapter."}
+      - {doc_id: zr_art2_ch7, page: 1, section: "ZR 27-111 UAP floor area", quote: "only by the amount of affordable housing provided, either on the UAP zoning lot"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(bb) Large rental project", quote: "“Large rental project” shall mean an eligible site consisting of one hundred or more residential dwelling units in which all dwelling units included in any application are operated as rental housing."}
+    determinism_flag: DETERMINISTIC
+    missing_input_prompt: "What are the zoned maximum units at the standard and UAP FAR (stackcheck x485 prefill fills them from uapcap)?"
+    outputs:
+      crosses_100_via_uap: "private.residential.zoned_units_standard <= 99 and private.residential.zoned_units_uap >= 100"
+      zoned_units_lost_at_99: "private.residential.zoned_units_uap - 99"
+    notes: "Relevance gate known(zoned_units_uap) (rule_dsl §2 allows known() for this). Capacities are per tax lot, FAR x lot area / 680 with ZR 23-52's three-quarter rule; height, setback and the DUF exemptions are not modelled (uapcap REPORT)."

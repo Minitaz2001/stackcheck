@@ -1,0 +1,125 @@
+program: STACK
+description: >
+  x485-v0.3 (2026-12-10): where RPTL 485-x meets the programs stackcheck already encodes. Information fusion only:
+  every rule is a trap or an info note keyed on a declared 485-x project; none changes a v0.3 verdict or dollar, and
+  STK-TOT-001 is untouched (485-x contributes no dollars here). Each note cites the sentence on both sides.
+params: {}
+param_citations: {}
+
+rules:
+  - rule_id: STK-ANNYICAP-001
+    program: STACK
+    kind: trap
+    title: "485-x and ICAP cannot both apply: a 485-x building receives no other real property tax exemption or abatement"
+    effective_window: {start: 2024-04-20, end: null}
+    preconditions: ["is_true(private.residential.x485_project)", "not is_false(outputs.ANNY-ELIG-001.fires)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: [ICAP, RPTL_485X]
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: rptl_485x, page: 1, section: "485-x 11 Concurrent exemptions or abatements", quote: "An eligible multiple dwelling receiving ANNY Program benefits shall not receive any exemption from or abatement of real property taxation under any other law."}
+      - {doc_id: rptl_489_cccccc, page: 1, section: "489-cccccc(3)(a) Residential", quote: "twenty percent or more of the total rentable square footage of such property is or will be dedicated to residential purposes"}
+    determinism_flag: DETERMINISTIC
+    notes: "ICAP already bars a property 20%+ residential (ICAP rules); a mixed-use 485-x building below that line still cannot stack ICAP, by 485-x 11. Decide the tax program before the first DOB permit, which is ICAP's point of no return (ICAP-SEQ-001)."
+
+  - rule_id: STK-ANNYCONED-001
+    program: STACK
+    kind: info
+    title: "New construction: the ConEd C&I and multifamily programs this tool models open only once the building exists; LL97 and those programs are the retrofit horizon"
+    effective_window: {start: 2026-01-01, end: null}
+    preconditions: ["is_true(private.residential.x485_project)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: coned_mf_manual_2026, page: 9, section: "2. Eligibility, Building Eligibility", quote: "New Construction is not eligible for the Program."}
+      - {doc_id: coned_ci_manual_2026, page: 9, section: "1.5 Project Eligibility", quote: "New construction is not eligible for this program."}
+    determinism_flag: DETERMINISTIC
+    notes: "So a 485-x project's ConEd and multifamily lines read as of its first retrofit, not its construction. The MF and C&I rules are not changed here. Not a statement that new construction gets no efficiency money: new-construction programs (NYSERDA and others) are outside this corpus and unmodelled."
+
+  - rule_id: STK-ANNYAMEEP-001
+    program: STACK
+    kind: info
+    title: "AMEEP after completion: a 485-x regulatory agreement is not on ConEd's Table 3 proxy list; the rent-roll route needs 25% of units at or below 80% AMI"
+    effective_window: {start: 2026-01-01, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+    preconditions: ["is_true(private.residential.x485_project)", "private.residential.all_rental == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "Twenty-five percent of the units must have a calculated household income no more than 80% of the State or area median income"
+    citation:
+      - {doc_id: coned_mf_manual_2026, page: 10, section: "2. Eligibility, Affordable Housing Requirements", quote: "Affordable housing is defined as projects in which at least 25% of the units are, or are expected to be, occupied by households earning not more than 80% of the area or State median income, whichever is higher."}
+      - {doc_id: coned_mf_manual_2026, page: 12, section: "Table 3, NYCHPD-Regulated Affordable Housing", quote: "Properties with loans, mortgages, or deeds of purchase (HDFC incorporation) from NYCHPD or other local housing agencies"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 1(b)(i) Affordability option B", quote: "(i) not less than twenty percent of the dwelling units are affordable housing units;"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-AMEEP-PROXY]
+    missing_input_prompt: "How many units are income-restricted, and is every band at or below 80% AMI?"
+    outputs:
+      affordable_share: "private.residential.affordable_units / u"
+      may_clear_rent_roll: "private.residential.affordable_units >= 0.25 * u and private.residential.max_income_band <= 0.80"
+    notes: "Option B's 20% does not reach AMEEP's 25% on its own; Option A's 25% does when no band exceeds 80% AMI (485-x allows bands up to 100%, which the rent roll would not count). may_clear_rent_roll is a necessary condition read from the plan, not ConEd's screener."
+
+  - rule_id: STK-ANNYLL97-001
+    program: STACK
+    kind: info
+    title: "LL97 pathway of a 485-x building: rent-regulated share over 35% -> Article 321 (prescriptive measures); 1 unit to 35% -> Article 320 limits from 2026; never the 2035 income-restricted extension"
+    effective_window: {start: 2024-01-01, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+      reg: "private.residential.regulated_units"
+    preconditions: ["is_true(private.residential.x485_project)", "private.residential.planned_gsf > 25000"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "at least 1 but fewer than 35% (law) / at least one, but not more than 35% (DOB guide)"
+    citation:
+      - {doc_id: ll97_law_2019, page: 5, section: "§ 28-320.1 COVERED BUILDING (i)-(ii)", quote: "(i) a building that exceeds 25,000 gross square feet or (ii) two or more buildings on the same tax lot that together exceed 50,000 gross square feet"}
+      - {doc_id: ll97_ll88_combined, page: 13, section: "28-320.3 (8)(i) Extension for certain income-restricted housing", quote: "For a covered building that has at least 1 but fewer than 35% of dwelling units required by law or by an agreement with a governmental entity to be regulated"}
+      - {doc_id: ll97_art320_guide, page: 12, section: "II.C 2026 Rent Regulated <= 35% pathway", quote: "residential buildings where at least one dwelling unit, but not more than 35% of all units, are rent regulated"}
+      - {doc_id: ll97_art320_guide, page: 12, section: "II.C note on Article 321", quote: "an Article 321 building can become a 2026 pathway building if its percentage of rent-regulated units falls from above"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 8(c)", quote: "(c) Notwithstanding any provision of rent stabilization to the contrary, (i) all restricted units shall remain fully subject to rent stabilization both during and subsequent to the restriction period, and"}
+    conflicts:
+      - {doc_id: ll97_art320_guide, page: 12, section: "II.C", quote: "residential buildings where at least one dwelling unit, but not more than 35% of all units, are rent regulated", resolution: "At exactly 35% the law reads 'fewer than' and the guide 'not more than'; output pathway names the conflict instead of choosing (A-X485-LL97-35)."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-LL97-35]
+    missing_input_prompt: "What is the planned gross floor area, and how many units will be rent-regulated at completion?"
+    outputs:
+      regulated_share: "reg / u"
+      regulated_share_floor: "private.residential.affordable_units / u"
+      pathway: "if(reg / u > 0.35, 'article_321', if(reg >= 1 and reg / u < 0.35, 'article_320_from_2026', if(reg / u == 0.35, 'conflict_at_35pct', 'article_320_from_2024')))"
+    notes: "485-x affordable units stay rent stabilized (8(c)), so the regulated share is at least the affordable share. The 2035 income-restricted pathway covers only buildings 'not also subject to Article 321 or the 2026 pathway' (guide p12), which a 485-x rental with a stabilized unit always is. UAP on top of 485-x is what pushes the share past 35% (R6 narrow-street UAP is 43.6% of floor area, uapcap F3)."
+
+  - rule_id: STK-ANNYUAP-001
+    program: STACK
+    kind: info
+    title: "UAP and 485-x on one site: whether one affordable unit counts toward both is not stated; planning counts UAP units once"
+    effective_window: {start: 2024-12-05, end: null}
+    let:
+      u: "private.residential.dwelling_units"
+    preconditions: ["is_true(private.residential.x485_project)", "private.residential.uap_units > 0"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: zr_art2_ch7, page: 1, section: "ZR 27-111 UAP floor area", quote: "only by the amount of affordable housing provided, either on the UAP zoning lot"}
+      - {doc_id: zr_art2_ch3, page: 1, section: "ZR 23-22", quote: "Any given floor area shall be counted only once in meeting the floor area requirements"}
+      - {doc_id: rptl_485x, page: 1, section: "485-x 11 Concurrent exemptions or abatements", quote: "An eligible multiple dwelling receiving ANNY Program benefits shall not receive any exemption from or abatement of real property taxation under any other law."}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-X485-UAP-DOUBLE]
+    missing_input_prompt: "How many of the affordable units are provided for UAP?"
+    outputs:
+      share_counted_once: "(private.residential.affordable_units - private.residential.uap_units) / u"
+      share_counted_twice: "private.residential.affordable_units / u"
+    notes: "485-x 11 bars only other tax exemptions; ZR 23-22's 'counted only once' speaks to zoning floor area. Neither text addresses a unit counted for zoning and for the tax program. HPD's practice decides it (uapcap F3)."

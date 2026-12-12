@@ -1,0 +1,63 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+
+ apply for the Early Replacement incentive. In this category, the measure is eligible for maximum energy
+ savings and incentives. Energy savings are based on the existing equipment efficiency and operating
+ conditions. Early Replacement energy efficiency upgrades may be eligible for performance-based Custom
+ incentives at custom measure rate. Final custom measure eligibility, savings and incentives are determined at
+ the sole discretion of Con Edison.
+
+ Projects applying for incentives using the Early Replacement path are required to satisfy any measure eligibility
+ criteria identified in other sections of this manual as applicable. For example, a project involving the installation
+ of a new chiller must meet all the program eligibility requirements for chillers in addition to the requirements
+ listed in this section.
+
+ In addition to required program documentation, all Early Replacement projects must submit the following
+ information:
+
+    A. List of all proposed measures with related technical specifications
+                o Please provide a brief write-up of the existing equipment and its operation parameters
+
+    B. Documented proof of equipment installation date
+    C. At the time of application, the existing equipment cannot exceed its Effective Useful Life (EUL) and should
+
+         have at least 25% of EUL remaining
+    D. The existing equipment must be fully functioning
+    E. Calculated energy savings and cost of upgrading existing equipment to energy efficient equipment
+
+                o All calculations must be in unlocked spreadsheet (PDFs not accepted) with all equations,
+                     parameters and assumption values used to calculate savings
+
+                o All calculations must be clear and transparent utilizing standard engineering methodologies
+                o Must list source of values
+    F. All other applicable data and supporting documentation used to calculate savings and/or assumptions
+    G. Any other documentation requested by Con Edison for calculation of savings
+    H. Equipment downsizing - Baseline Efficiency of the existing equipment will be calculated at the current
+         demand load and will be compared against the proposed equipment’s name plate/specification
+         efficiencies.
+                o Ex: If the output of the systems capacity is 360, but the demand is 300, then the efficiency of the
+
+                     existing equipment should be recognized as 80% capacity (300/360 = 80%), and not the existing
+                     equipment’s nameplate specifications which are typically rated at 100% load.
+                o The name plate specification on the proposed equipment will be used because it has been sized
+                     correctly for the intended process and represents operating at full load efficiencies.
+
+                               • Note: the normal replacement of existing equipment that does not comply with the
+                                    extended life criteria will
+
+Program documents and TRM are not explicit in requiring existing equipment to be lower than code to qualify for
+early replacement. However, this is the intent of this type of replacement.
+
+Detailed guidelines for early replacement measure submission can be found in the custom measure guidelines
+reference documents at www.coned.com/largecommercial.
+
+                  2.6.4 Extended Life-Custom
+
+Energy efficiency upgrades for equipment that has surpassed its Effective Useful Life (EUL) are able to apply for
+
+2026 Version 1.1                                                            Page 27 of 42
+
+                  Con Edison Commercial & Industrial Energy Efficiency and
+                                          Electrification Program
+
+                                        Commercial@coned.com
+

@@ -1,0 +1,32 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 59 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+[refer to Article 320 for list of 2030-2034 building emissions intensity limits]
+§28-320.3.2.1 Greenhouse gas coefficients of energy consumption for calendar years 2030 through 2034.
+(…) When developing such coefficients, the commissioner shall consider factors, including but not limited to the best
+available New York state energy research and development authority and State Energy Plan marginal forecasts for Zone
+J for the end of the compliance period and beneficial electrification.
+§28-320.3.3 Reserved.
+§28-320.3.4 Building emissions limits for calendar years 2035 through 2050.
+…the commissioner shall establish by rule annual building emissions limits and building emissions intensity limits applicable
+for calendar years 2035 through 2039 and building emissions limits and building emissions intensity limits applicable for
+calendar years 2040 through 2049. (…)
+§28-320.3.5 Building emissions limits on and after calendar year 2050.
+…the commissioner shall establish by rule annual building emissions limits and building emissions intensity limits applicable
+for calendar years commencing on and after January 1, 2050. (…)
+1 RCNY §103-14
+(a) Definitions. (…)
+(…)
+Emissions factor. An emissions factor is the building emissions intensity limit for an occupancy group or property type as
+determined in accordance with section 28-320.3 of the Administrative Code.
+(…)
+(c) Occupancy groups and emissions factors. (…)
+(…)
+(3) Annual emission factors. For purposes of reporting annual greenhouse gas emissions pursuant to this section, emissions
+factors shall be determined in accordance with this paragraph.
+[refer to Rule for lists of 2024-2029, 2030-2034, 2035-2039, and 2040-2049 emissions factors]
+(vi) For purposes of reporting for calendar years 2050 or later, an emissions factor of 0.00 applies to all Energy Star Portfolio
+Manager property types.
+

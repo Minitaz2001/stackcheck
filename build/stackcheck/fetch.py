@@ -29,6 +29,10 @@ from .enrich import enrich
 GEOSEARCH = "https://geosearch.planninglabs.nyc/v2/search"
 PLUTO = "https://data.cityofnewyork.us/resource/64uk-42ks.json"
 LL84 = "https://data.cityofnewyork.us/resource/5zyy-y8am.json"
+# Explicit non-PII $select: the columns enrich.enrich() and this module read, never ownername or any other name field.
+PLUTO_FIELDS = ["bbl", "version", "borough", "address", "zipcode", "bldgclass", "landuse", "bldgarea", "resarea",
+                "comarea", "officearea", "retailarea", "numbldgs", "unitsres", "assesstot", "exempttot", "yearbuilt",
+                "latitude", "longitude"]
 PLUTO_PINNED = "26v3"  # the PLUTO release the corpus was captured against (handoff/v0.1 sources)
 
 LL84_FIELDS = ["report_year", "property_id", "property_name", "nyc_borough_block_and_lot", "nyc_building_identification",
@@ -116,9 +120,10 @@ def cbl_rows(bbl: str, workbook: Path) -> list[dict]:
 
 def capture(bbl: str, get: Getter, workbook, captured_at: str | None = None) -> dict:
     """The raw fixture, same shape as handoff/v0.1/test_vectors/fixtures/<bbl>.json."""
-    pluto, pu = get(PLUTO, {"bbl": bbl + ".00000000"})
+    sel = ",".join(PLUTO_FIELDS)
+    pluto, pu = get(PLUTO, {"$select": sel, "bbl": bbl + ".00000000"})
     if not pluto:
-        pluto, pu = get(PLUTO, {"$where": f"bbl={bbl}"})
+        pluto, pu = get(PLUTO, {"$select": sel, "$where": f"bbl={bbl}"})
     ll84, lu = get(LL84, {"$select": ",".join(LL84_FIELDS), "$where": f"nyc_borough_block_and_lot like '%{bbl}%'",
                           "$order": "report_year DESC", "$limit": 10})
     return {"bbl": bbl, "captured_at": captured_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),

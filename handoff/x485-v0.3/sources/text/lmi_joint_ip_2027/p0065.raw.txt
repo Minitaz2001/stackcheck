@@ -1,0 +1,39 @@
+64
+HCR and HPD to accelerate the efficient electrification of affordable multifamily buildings. This
+allocation of ratepayer funds with existing housing agency programs reduces administrative overhead,
+encourages participation, and delivers a superior “user experience” to project developers in the regulated,
+affordable housing sector in NYS.
+This offering, originally launched in 2021, served both the new construction and existing buildings
+market segment during the Clean Energy Fund. For 2026 to 2030, this program will only focus on serving
+existing buildings. The goal of the program is to provide ratepayer incentives to projects that reduce the
+incremental upfront cost difference between an efficient, all-electric retrofit and a business-as-usual
+retrofit that maintains or increases the building’s reliance on fossil fuel for space heating and hot water.
+Eligible program scopes combine heating electrification measures with building envelope measures to
+ensure that the projects deliver energy savings. Additionally, projects that receive funding through these
+programs are also subject to a regulatory agreement which provides protections for tenants against bill
+increases.
+NYSERDA’s collaboration with the housing agencies through the Direct Injection program has resulted in
+sustainability practices and decarbonization being woven into the agency’s practices. NYSERDA’s
+funding has also increased the availability of decarbonization project funding and provided critical
+support to the housing agencies to deploy programs.
+3.5.2. Eligibility Criteria
+Regulated, affordable multifamily housing projects that are already participating through HCR’s programs
+or are in HPD’s preservation project pipeline are eligible for this program.
+3.5.3. Program Design
+The Direct Injection programs will continue to be administered under the established agency-branded
+programs. HCR’s programs are branded the Clean Energy Initiative (CEI)80 and HPD’s programs are
+offered under the banner of the Resilient & Equitable Decarbonization Initiative (REDi).81 For HCR, CEI
+is not a standalone program, but rather is only available to projects who are applying to existing HCR
+programs (see Leveraged Funds Section 3.3.9 for additional details on eligible programs). These
+programs are updated periodically – i.e., through the release of annual RFPs and program offerings,
+which are publicly announced by HCR. For HPD, REDi is similarly not a standalone program and
+available only to projects that are in HPD’s preservation pipeline. Updates to the REDi program are also
+done periodically and are announced by HPD.
+3.5.3.1. Program Services
+Eligible projects are assigned a dedicated technical assistance provider (TAP) as part of the project team
+throughout the design and construction process, which can be for a period of several years, and are
+assigned upon project award. The TAPs work closely with the project teams, and offer services such as a
+Design Charette and design, bidding, and construction reviews throughout the life of the project.
+80 https://hcr.ny.gov/clean-energy-initiative
+81 https://www.nyc.gov/site/hpd/services-and-information/redi.page
+

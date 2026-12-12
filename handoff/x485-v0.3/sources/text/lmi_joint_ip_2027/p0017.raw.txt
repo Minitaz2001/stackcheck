@@ -1,0 +1,42 @@
+16
+programs.21 Modifications to the Strategic Framework provided in the LMI Order include to allow certain
+measures that contribute to the energy affordability for the household to be considered “neutral”
+measures, such as lighting (through 2027), refrigerator replacements, and measures directly installed by a
+contractor such as low-flow shower heads, thermostats, and pipe insulation. Additionally, gas efficiency
+measures with an effective useful life of less than 6 years, and gas combustion systems may be considered
+neutral in limited circumstances.
+1.5.1. Electrification
+The LMI Order adopts definitions for Full, Partial, Phased, and Hybrid Electrification projects. For single
+family homes, the Commission only considers Full Electrification as a strategic measure. However, for
+larger buildings, phased electrification approaches shall be allowed, where the heating needs of the
+portion of the building that is being electrified are fully satisfied by design. The Commission considers
+phased electrification approaches to be strategic for affordable multifamily buildings. With this, the
+program offerings described in this Implementation Plan provide specific criteria and use cases for when
+phased electrification projects will be considered eligible for program incentives.
+Building upon investments made in the previous Clean Energy Fund (CEF) period to develop a “heat
+pump ready” envelope specification under the Comfort Home pilot, as well as lesson learned through the
+implementation of incentives for heat pumps installed by the EmPower+ program and advanced modeling
+to predict the impact of weatherization on heating loads, NYSERDA has developed specifications that
+will be applicable to the full range of 1-4 housing types and climates existing in NYS. The specifications
+were launched on March 18, 2026, and are included in the EmPower+ Program Manual, to form the basis
+for the pre-electrification insulation requirements for both the EmPower+ and Comfort Home (closing
+December 31, 2026) programs for consistency across portfolios and to simplify contractor participation.
+The goal is to establish a target envelope performance specification aimed at reducing energy
+consumption, maximizing the impact of ratepayer funds by minimizing the first cost of installing a heat
+pump system, improving comfort conditions in the home, and optimizing operational affordability.
+1.5.2. Pre-Weatherization Health and Safety
+The LMI Order also allows for up to 10 percent of the program budget to be used for the remediation of
+health and safety and structural barriers as part of a pre-weatherization work scope. Per the LMI Order,
+the Program Administrators will limit use of these funds to LMI customers who have applied to EE/BE
+programs and have been, or otherwise would be, deferred from receiving services due to health and safety
+barriers encountered, as well as track and report the number of projects deferred and the reasons for those
+deferrals. Applicable pre-weatherization health and safety measures are outlined for the EmPower+
+program below in Section 2.2.6. Applicable pre-weatherization health and safety efforts are outlined for
+the multifamily residential portfolio below in Section 3.
+1.6. Financing and Leveraged Funds
+21 In the Order Authorizing Non- Low- to Moderate- Income Energy Efficiency and Building Electrification
+Portfolios (issued May 15, 2025) Appendix A, summarizes proposed modifications and determinations to the
+Strategic Framework, and states that the Program Administrators shall allocate a minimum of 85 percent of portfolio
+budgets to Strategic measures or programs, up to 15 percent of portfolio budgets to Neutral measures or programs,
+and no funding to Non-Strategic measures or programs.
+

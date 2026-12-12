@@ -1,0 +1,37 @@
+                                                                                                                                                                                                              Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                             Page 53 of 141
+
+                        • The Department determines CHP minimum annual average efficiency by taking the grid electricity coefficient
+                            listed at the NYC GHG Inventory published on MOCEJ’s website (in the table “GPC Carbon Intensity of NYC
+                            Electricity Grid”) and using it to calculate the emissions for a grid-connected building with a gas-fired hot water
+                            boiler of 82% peak/80% average efficiency. Those emissions are then compared to those for a building using gas-
+                            fired CHP to generate the same amount of electricity and hot water.
+
+                        • As more renewable energy sources come online, the MOCEJ grid electricity coefficient will decrease and required
+                            CHP minimum efficiency will have to increase accordingly. By the time grid performance aligns with the 2030-
+                            2034 LL97 grid electricity coefficient published in 1 RCNY §103-14(d)(3)(ii)(a), required minimum efficiency will
+                            exceed what is technically possible.
+
+                        • Basic CHP efficiency is calculated by dividing energy produced by energy consumed. Annual average efficiency is
+                            a more complicated calculation described under “Combined heat and power – additional information” below.
+
+                   Minimum efficiency is not required for:
+                        1) CHP that is essential to power a “critical facility” as such term is defined in 1 RCNY §103-14; or
+                        2) CHP in areas identified by the Department and verified by the utility as having limited spare electrical capacity. At
+                            the time of this Guide, these areas are the ones served by the following Con Edison (“Con Ed”) substations:
+                                 o Jamaica
+                                 o Newtown/Glendale
+                                 o Brownsville No. 1 and No. 2 (Brooklyn Queens Demand Management, “BQDM”)
+
+               ii) The system does not emit levels of nitrogen oxide (“NOx”) greater than or equal to 1.6 lbs/MWh.
+
+                        • Allowable NOx levels increase to 4.4 lbs/MWh if the system’s interconnection application and/or Department of
+                            Environmental Protection (“DEP”) air permit application were accepted on or before January 1, 2017.
+
+                        • These numbers align with Con Ed’s standards for CHP systems that may be exempt from Standby Service rates,
+                            as published in the tariff on file with the NYS Public Service Commission ("PSC").
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

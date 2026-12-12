@@ -1,0 +1,38 @@
+60
+• Working with DPS, Program Administrators and other stakeholders to align programs and policies
+(e.g., Energy Affordability Program, Home Energy Assistance Program, sub-metering, etc.) that may
+better enable affordable electrification in existing multifamily buildings while mitigating potential
+cost shits and/or increases to energy burden.
+Buildings that propose to install heat pumps will be assessed to verify that the heat pump installation will
+not lead to increases in the total housing costs of tenants. If a building is approved to install a heat pump
+system, the building owner will be asked to develop and sign-off on a plan on how they intend to keep
+utility costs affordable for tenants.
+3.4.6.1. Phased Electrification:
+Phased Electrification is a practical intervention strategy to support decarbonization of larger buildings.
+As specified in the LMI Order, Phased Electrification projects that do not meet 100 percent of the
+building’s heating load are eligible for incentives and may be considered as strategic measures under the
+Commission’s Strategic Measure Framework. Custom projects that do not electrify an entire building will
+be treated as Phased if they meet the following conditions:
+• Include new equipment that uses electricity and one or more of the following sources of heat:
+geothermal heat exchanger, air-source heat pump, or recovered waste heat;
+• Permanently reduce fossil fuel use for space and water heating.
+Project types that do not fully electrify the entirety of a building’s heating needs but which NYSERDA
+considers Phased and Strategic:
+• Projects that electrify a specific area (e.g., one floor of apartments, or one line of apartments);
+• Projects that electrify a specific system (e.g., space heating, DHW or ventilation only);
+• Heat recovery systems;
+• Buildings with hydronic internal distribution systems for space heating electrify a central legacy
+heating plant in stages. As a result, there will likely be heat pumps working to heat the hydronic loop
+alongside legacy fossil equipment;
+• Ground-source heat pump projects that connect separate spaces to a shared bore field in stages;
+• Projects that electrify less than 100 percent of a building’s domestic hot water heating load with a
+central plant.
+3.4.7. Financing and Leveraged Funds
+NYSERDA acknowledges that there is a barrier for affordable multifamily building owners to implement
+EE/BE projects due to limited cash reserves and the need for upfront capital at project outset to fund
+EE/BE upgrades. In response, NYSERDA program teams are working with NY Green Bank to explore
+targeted financing solutions such as incentive-bridge loans to provide access to capital needed at early
+stages of project development. More generally, refer to Section 3.6.5 of this document for a description of
+NYGB’s primary funding pathway to support green affordable housing statewide, RFP 18: Financing
+Arrangements for High-Performance Affordable Housing.
+

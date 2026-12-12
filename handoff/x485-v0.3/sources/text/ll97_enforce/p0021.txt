@@ -1,0 +1,19 @@
+THE LL97 REPORTING PLATFORM (BEAM)
+▪ Uses a building’s characteristics, including
+
+   size and property use type, to calculate the
+   building’s emissions limit.
+
+▪ Uses energy consumption data provided
+
+   by utilities and service providers, to
+   calculate a building’s actual emissions for
+   the compliance year.
+
+▪ Supports special filing adjustments,
+
+   including unique methodologies and/or
+   deductions (offsets), with validation.
+
+                                                                                                                                                                                                          21
+

@@ -1,0 +1,26 @@
+Table 33: NYSERDA Multifamily Residential Affordable New Construction Budget and Benefit Breakdown
+
+NYSERDA Multifamily Residential                              2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+Affordable New Construction
+Program Budget Plan ($ 000s)                                        0   1,334     2,069     4,197     8,400           0         0         0         0  16,000
+Incentives & Services                                               0   1,209     1,875     3,804     7,613           0         0         0         0  14,500
+Implementation                                                      0                                                 0         0         0         0
+Marketing                                                           0         0         0         0         0         0         0         0         0         0
+Tools, Training & Replication                                       0         0         0         0         0         0         0         0         0         0
+Non-Program Budget Plan ($ 000s)                                 244       125       194       393       788       397       262        26        13     1,500
+Admin - Labor                                                    177       417       510       545       542       264       174          0         0    2,957
+Admin - Non-Labor                                                 40       283       317       341       352        44        19          0         0    1,909
+EM&V                                                                2       60        68        69        65        71        61        26        13       366
+Cost Recovery                                                     25        39        82        89        71        18          9         0         0      455
+Annual MMBtu-e Energy Savings (000s)                                0       34        42        46        54       164        18          0         0      227
+Annual MWh Savings                                                  0         0         0       30       152        18          2         0         0      365
+Annual MMBtu Savings                                                0         0         0         3       17       103        11          0         0        40
+Lifetime MMBtu-e Energy Savings (000s)                              0         0         0       19        95    2,463        274          0         0      229
+Lifetime MWh Savings                                                0         0         0      456    2,282        270        30          0         0    5,476
+Lifetime MMBtu Savings                                              0         0         0       50       250    1,542        171          0         0      600
+Participants (Dwelling Units)                                       0         0         0      286    1,429           0         0         0         0    3,429
+Participants (Buildings)                                            0   1,400     4,375     1,725           0         0         0         0         0    7,500
+Effective Useful Life: 15 years (gas) | 15 years (electric)                   8       25        12          0                                                45
+
+                                                                                                                                                                 114
+

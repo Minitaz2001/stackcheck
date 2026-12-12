@@ -1,0 +1,52 @@
+Program Tracks
+    • Energy Efficiency: electric and gas measures, weatherization, and secondary savings
+    • Building Electrification: electrification of space heating and/or hot water
+
+Project Types
+    • Prescriptive Pathway describes projects that install measures listed in the New York State Technical
+         Resource Manual (TRM) and have set incentive rates from the Utilities.
+    • Custom Pathway allows projects to install measures that are not listed in the TRM or are a TRM
+         measure with a calculation method that differs from the TRM. These are often unique and complex
+         technologies or processes. A detailed custom calculation is usually required to calculate energy savings
+         prior to installation, and incentives are offered based on the site-specific expected energy savings and
+         costs.
+
+   6.1. Project Process
+
+    1. CHECK PROJECT AND EQUIPMENT ELIGIBILITY
+    Prior to applying to the Program, the Customers and PCs must verify that:
+
+         • All installed equipment must meet or exceed specifications described in the Program Manual and
+              Technical and Inspections Guide.
+
+         • The customer must consent to proceed with the project, and construction or demolition may not
+              begin until a(NTP) is issued.
+
+    2. CHECK ACCOUNT ELIGIBILITY
+The electric and/or gas service account must be eligible for Con Edison and National Grid incentives. This can
+be confirmed by requesting account assignment via the IC’s online portal. To request account assignment, the
+customer or PC must prepare a Program Application signed by both parties and submit it via the IC’s Online
+Portal. The accounts requested for assignment must correspond with the building address and energy savings
+to be generated (electric or gas).The IC will review the initial project details and account status for eligibility.
+Projects may be determined ineligible at this stage, in the applicable Utility’s discretion, including but not limited
+to the following circumstances:
+
+         • The measure has previously been installed and incentivized at the address.
+         • The account number(s) provided do not correspond with the address or have low or no electric
+
+              and/or gas usage within the past year.
+         • The account, project, or building type does not meet program eligibility requirements described in
+
+              Section 4.
+
+Occasionally, an account requested for assignment will require further manual review due to a recent
+ownership change, oil-to-gas conversion, or other special circumstances that complicate account history. The
+applicant will be informed if this is needed, and a recent bill may be requested to support the review. Additional
+project specific eligibility requirements: An active Con Edison electric account is required for electrification
+projects, electric energy efficiency projects, and secondary savings projects. An active Con Edison or National
+Grid gas account is required for gas energy efficiency. An active Con Edison or National Grid gas account or
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 24 of 52
+

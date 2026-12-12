@@ -1,0 +1,54 @@
+Commercial and Industrial Energy Efficiency and Electrification Program
+
+4.0 Measurement & Verification (M&V)
+
+ Measurement and Verification (M&V) may be required for projects in which the technology or project
+ has a high degree of savings uncertainty, is an unknown or unique application, or is comprised of a
+ complex group of measures. The overall intent of M&V is to mitigate risk to the program by reporting
+ more accurate savings through metering and data collection. It involves a more robust approach to
+ measuring the energy conservation measure and its application. Project-specific M&V is triggered when
+ a project meets any one of the following criteria:
+
+      • Projects with high incentives, >$1 million (inclusive of bonus amount, as applicable)
+      • Projects proposing to install new technologies
+      • Unique, complex, or risky applications as determined by the Con Edison team
+
+ The M&V approach will utilize various methods to obtain insights into energy conservation measures (ECMs),
+ assess their application as well as their impact on savings. Due to the more rigorous analysis that an M&V
+ project may be subject to, the project lifecycle may be extended compared to a typical project. Each M&V project
+ will have a specific timeline developed, depending on the measure(s) being analyzed, that will be detailed in
+ the M&V plan. The International Performance Measurement and Verification Protocol (IPMVP) provide options
+ for assessment of the C&I program M&V projects:
+
+ IPMVP            Description      Definition                                           Savings Calculations
+Options
+                      Retrofit-    Measurement of a key            Calculation with baseline period
+    A             Isolation: Key   parameter that defines energy   energy and reporting period energy
+                                   consumption and demand of       from measurements of key
+    B               Parameter      the ECM’s affected system.      parameters and
+                  Measurement                                      estimated values.
+    C                              Field measurement of the
+    D                 Retrofit-    energy consumption or           Calculation with baseline and
+                   Isolation: All  demand of related variables of  reporting period energy or
+                    Parameter      the ECM affected system.        engineering computations using
+                  Measurement                                      measurements of proxies of energy
+                                   Utility level measurement of    consumption and demand with
+                  Whole Facility   whole facility consumption      routine or non-routine adjustments.
+                                   and demand.
+                                                                   Analysis of whole building baseline
+                                                                   and reporting period meter data
+                                                                   including routine and non- routine
+                                                                   adjustments
+                                                                   as required.
+
+                  Calibrated       Simulation of energy            Energy consumption and demand
+                  Simulation       consumption and demand          model calibrated with utility billing
+                                   with utility billing data.      data.
+
+2026 Version 1.1                                                                                              Page 33 of 42
+
+                              Con Edison Commercial & Industrial Energy Efficiency and
+                                                      Electrification Program
+
+                                                    Commercial@coned.com
+

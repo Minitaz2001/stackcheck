@@ -1,0 +1,58 @@
+13. Glossary of Terms
+
+This glossary provides definitions of key terms used in this Program Manual.
+
+Comprehensive Path or Pathway: An AMEEP or AMEEP-E participation track for customers undertaking
+
+comprehensive retrofits that address multiple building system categories (e.g., heating and cooling, insulation, lighting).
+Incentives are applied based on a system of accumulated points. A minimum of 80 points is required for AMEEP Energy
+Efficiency comprehensive projects, and a minimum of 50 points is required for AMEEP-E comprehensive projects.
+
+Post Inspection: An inspection conducted by the Utilities or their Implementation Contractor after installation is complete
+to verify that installed measures meet Program requirements.
+
+Custom Path, Pathway or Project: A project that includes custom measures. Custom measures are eligible measures
+that are not listed in the New York State Technical Resource Manual. Custom calculations are required to determine the
+amount of energy savings and incentive amount.
+
+Eligible Customer (AMEEP): Property owners or managers of existing affordable multifamily buildings with five (5) or
+more residential units that meet AMEEP affordability requirements.
+
+Eligible Customer (MFEEP): A property owner or property manager of an existing marketrate multifamily residential
+building with five (5) or more dwelling units that receives electric and/or gas delivery service from Consolidated Edison of
+New York, Inc., contributes to the System Benefits Charge (SBC), and otherwise meets MFEEP eligibility requirements.
+
+Energy Efficiency Measures (EEMs): Energy-using appliances, equipment, control system, or practice whose
+implementation results in reduced energy use while maintaining a comparable or higher level of service. Categories of
+EEMs include HVAC measures; base load measures such as lighting, process loads, plug loads, etc.; envelope
+measures; and non-interactive measures such as service water heating.
+
+FlexTech Program: A NYSERDA program which shares the cost of and provides additional support related to an energy
+audit to facilitate the implementation of clean energy and/or energy efficient technologies in a building.
+
+Implementation Contractor (IC): The Utility’s Implementation Contractor oversees coordination of the project on behalf
+of Utilities. Communication from the customer and/or Participating Contractor will be facilitated through the Utility’s IC.
+
+Incentive Cap: The maximum incentive an Energy Efficiency Measure or project is eligible to receive through MFEEP or
+AMEEP.
+
+In-Unit Measures: Energy Efficiency Measures installed within the primary dwelling of a resident.
+
+Market Rate Building: A non-subsidized multifamily residential building that does not meet the affordability requirements
+of AMEEP.
+
+New York State Research and Development Authority (NYSERDA): A New York State public-benefit corporation
+established in 1975. NYSERDA offers objective information and analysis, innovative programs, technical expertise, and
+support to help New Yorkers increase energy efficiency, save money, use renewable energy, and reduce reliance on
+fossil fuels.
+
+Non-Comprehensive Pathway: Track to participate in AMEEP or AMEEP-E for customers who are interested in smaller
+upgrades, or customers who have projects that do not meet the 80-point minimum for the AMEEP comprehensive
+pathway or 50-point minimum for the AMEEP-E comprehensive pathway.
+
+Non-Wires Solutions (NWS) Neighborhood Adder Incentive Program: An MFEEP or AMEEP incentive offering for
+eligible electric customers in designated NWS areas, which may, where expressly approved by Con Edison, provide
+
+                                                                 Multifamily Energy Efficiency Program
+                                 Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+

@@ -1,0 +1,35 @@
+APPENDIX C: PROGRAM ADMINISTRATORS DETAILED BUDGET AND BENEFITS TABLES
+
+This appendix contains tables with program-level breakdowns of budget and benefits plans by year, including details for budget categories, non-
+program cost considerations, and annual and lifetime energy savings by type. NYSERDA program tables contain allocations of broader non-
+program costs (Admin, EM&V, etc.) to each program across the portfolio. Workforce program tables are found in NYSERDA’s Workforce
+Implementation Plan.
+
+Table 27: NYSERDA 1 -4 Family Residential EmPower+ (Low Income) Budget and Benefit Breakdown
+
+NYSERDA 1-4 Family Residential                        2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+EmPower+ - Low Income
+Program Budget Plan ($ 000s)                          58,338    77,784    77,784    77,784    77,784    19,446           0         0         0  388,922
+Incentives & Services                                 53,942    66,174    66,209    67,453    68,361    17,094           0         0         0  339,232
+Implementation                                         2,638     7,616     7,620     7,763     7,868     1,967           0         0         0
+Marketing                                                                                                                0         0         0   35,474
+Tools, Training & Replication                             144       444       444       452       458       115          0         0         0     2,057
+Non-Program Budget Plan ($ 000s)                       1,614     3,551     3,512     2,115     1,097        270    6,374        644       326    12,159
+Admin - Labor                                          5,928    10,137    12,387    13,250    13,183     9,658     4,237           0         0   71,886
+Admin - Non-Labor                                      4,313     6,889     7,701     8,294     8,549     6,428        451          0         0   46,411
+EM&V                                                             1,465     1,664     1,686     1,575     1,077     1,475        636       323      8,886
+Cost Recovery                                             968              2,005     2,154     1,737     1,726        212          8         4   11,059
+Annual MMBtu-e Energy Savings (000s)                       46       958    1,017     1,115     1,322        427          0         0         0     5,530
+Annual MWh Savings                                        600       825                                      38          0         0         0
+Annual MMBtu Savings                                      179       151       151       151       151                    0         0         0       820
+Lifetime MMBtu-e Energy Savings (000s)                                           1         1         1         0         0         0         0          5
+Lifetime MWh Savings                                         2         1                                     37          0         0         0
+Lifetime MMBtu Savings                                    172       149       149       149       149    1,039           0         0         0       804
+Participants (Dwelling Units)                          4,950     4,157     4,157     4,157     4,157                     0         0         0   22,619
+Effective Useful Life: 27.6 years (gas) | 27.6 years       57        16                                        4
+(electric)                                             4,757     4,102         16        16        16    1,026                                       126
+                                                       5,788     7,712     4,102     4,102     4,102     1,928                                   22,190
+                                                                           7,712     7,712     7,712                                             38,564
+
+                                                                                                                                                           108
+

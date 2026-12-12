@@ -1,0 +1,39 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 75 of 141
+
+                       ESPM Category                            ESPM Property Type          BC Occupancy Group        Suggested Property Type
+               Public services*                  Courthouse                                             A-3                        Hotel
+               Religious worship*                Fire Station                                            B                         Hotel
+                                                 Library                                                 B
+               Retail                            Mailing Center/Post Office                              B                   Enclosed Mall
+                                                 Police Station                                          B      Convenience Store w/o Gas Station
+               Services                          Prison/Incarceration                                    I-3
+               Technology/science                Transportation Terminal/Station                        A-3                           -
+               Utility                           Other - Public Services                                tbd
+               Warehouse/storage                 Worship Facility                                       A-3
+                                                 Automobile [Vehicle] Dealership                         B
+                                                 Convenience Store with Gas Station                      M
+                                                 Convenience Store without Gas Station                   M
+                                                 Enclosed Mall                                           M
+                                                 Lifestyle Center                                        M
+                                                 Retail Store                                            M
+                                                 Strip Mall                                              M
+                                                 Wholesale Club/Supercenter                              M
+                                                 Other - Mall                                           tbd
+                                                 Personal Services                                       B
+                                                 Repair Services
+                                                 Other - Services                                     S-1, B
+                                                 Data Center                                            tbd
+                                                 Laboratory                                              B
+                                                 Other - Technology/Science                              B
+                                                 Utilities are not covered under LL97                   tbd
+                                                 Distribution Center                                      -
+                                                 Non-Refrigerated Warehouse                             S-1
+                                                 Refrigerated Warehouse                                 S-1
+                                                 Self-Storage Facility                                  S-2
+                                                                                                        S-1
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

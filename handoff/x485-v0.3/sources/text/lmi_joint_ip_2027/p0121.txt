@@ -1,0 +1,10 @@
+Table 45: Utility Direct Annual MMBtu Gas Savings by Program
+
+Multifamily Residential     2026     2027     2028     2029     2030  Grand Total
+Con Edison               438,378  487,414  475,451  498,222  524,309  2,423,774
+KEDLI                    344,092  366,678  389,081  410,756  434,940  1,945,547
+KEDNY                    2,746    13,003   11,372   11,633   11,894   50,648
+                         91,539   107,733  74,998   75,833   77,475   427,578
+
+                                                                                   120
+

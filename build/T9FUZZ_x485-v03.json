@@ -1,0 +1,39 @@
+{
+ "pairs": 5000,
+ "seeds": [
+  0,
+  5000
+ ],
+ "lines": [
+  "CE-PAY-001",
+  "CE-NWS-001",
+  "FT-PAY-001",
+  "MF-PAYP-001",
+  "MF-PAYC-001",
+  "MF-PAYE-001",
+  "MF-PAYM-001"
+ ],
+ "by_kind": {
+  "random": {
+   "skipped": 1153,
+   "ok": 29
+  },
+  "sequence": {
+   "ok": 1195,
+   "rose": 95
+  },
+  "forget+": {
+   "skipped": 948,
+   "rose": 49,
+   "ok": 298
+  },
+  "forget": {
+   "ok": 1118,
+   "rose": 115
+  }
+ },
+ "violations": 0,
+ "errors": 0,
+ "first": [],
+ "seconds": 34.7
+}

@@ -1,0 +1,29 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 94 of 141
+
+since the BE deduction (called a “savings” in the Rule) can only be generated during the initial compliance period (CY2024-29);
+even earlier action is further encouraged by making the negative emissions coefficient twice as large for equipment installed
+prior to 2027. The BE deduction is taken against a building’s total energy use, not just its electricity use.
+
+For buildings that are already under their emissions limits – or that have been allowed to exceed emissions limits via mediated
+resolution – one year’s BE deduction can be reserved for future years extending out to 2036. Reserved deductions must be used
+in full even if the entire deduction is not necessary to meet emissions limits – in other words, excess deduction may not be
+carried over to another reporting year. Only one reserved year may be used per reporting year; reserved deductions from
+multiple years may not be combined.
+
+Minimum equipment efficiencies required to qualify as BE are listed under the definition in 1 RCNY §103-14(a), along with
+corresponding test procedures. Equipment not explicitly listed can still qualify as BE if such equipment has better than a 1.5
+Coefficient of Performance (“COP”) at an outdoor dry bulb temperature of 5°F or below. Heat pumps are generally tested at a
+range of temperatures that may not include 5°F exactly, so any test result at ≤ 5°F showing at least a 1.5 COP (as reported by
+the manufacturer) is acceptable. Generally, equipment will need to use heat pump technology to qualify for BE.
+
+As noted in 1 RCNY §103-14(d)(4)(iii)(d), documentation must be submitted to the Department showing the installation date of
+any equipment used to calculate the BE deduction. For installations requiring a work permit, such documentation can consist
+of the Letter of Completion (“LOC”) for the associated job filing and the Certificate of Compliance (“CoC”) for each piece of
+equipment. For installations not requiring a work permit, such documentation can consist of paid itemized invoices, time-
+stamped photographs, etc. The date of the CoC or the photograph counts as the date of installation.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

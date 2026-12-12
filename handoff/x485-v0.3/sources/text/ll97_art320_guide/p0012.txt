@@ -1,0 +1,32 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 11 of 141
+
+C. 2026 Rent Regulated ≤ 35% pathway
+
+Per §28-320.3.10.1, residential buildings where at least one dwelling unit, but not more than 35% of all units, are rent regulated
+(as described in the definition of rent regulated accommodation in §28-320.1), are not obligated to comply with LL97 emission
+limits until CY2026 (i.e. their initial annual report would use 2026 benchmarking data and be due by May 1, 2027).
+
+         • Lots that may be eligible for the 2026 Rent Regulated ≤ 35% pathway are flagged under the blue “CP1” column on the
+             LL97 CBL. Properties in this category will automatically be noted within the LL97 reporting portal as not needing to
+             submit annual reports for CY2024 and CY2025.
+
+         • Lots that are not flagged under the CP1 column may still be eligible for the 2026 pathway if supporting
+             documentation, as listed in the Department’s CBL Matrix, is provided and approved per the process described in the
+             CBL FAQ under How do I dispute my building’s compliance pathway, as listed on one or more of the LL97 CBLs?
+
+Note that an Article 321 building can become a 2026 pathway building if its percentage of rent-regulated units falls from above
+35% to 35% or below, with the one-time Article 321 report superseded by annual Article 320 emissions reports beginning with
+the first full calendar year following the status change. (The reverse situation, where a 2026 pathway building becomes an
+Article 321 building, is unlikely for various reasons.)
+
+D. 2035 Income Restricted extension pathway
+
+        Residential buildings with at least one income-restricted rental unit are not obligated to comply with LL97 emission limits until
+        CY2035 (i.e. their initial annual report would use 2035 benchmarking data and be due by May 1, 2036), as outlined in §28-
+        320.3.9 and this chart developed by the Department and the Department of Housing Preservation and Development (“HPD”).
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

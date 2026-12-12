@@ -1,0 +1,37 @@
+                   must be tested using ultrasonic leak detection to verify proper operations.
+                   All steam traps found to be functioning improperly must be replaced,
+                   repaired, or rebuilt.
+
+         (ii) Documentation: For each covered building in a report, the RCx agent must
+         provide one of the following:
+
+                   (A) Proof of a completed utility orifice plate and/or steam trap incentive
+                   program; or
+                   (B) Results of a steam trap survey by a qualified RCx agent as described
+                   herein.
+
+(9) Steam system venting.
+         (i) Inspection: For one-pipe steam systems and for atmospheric (non-vacuum) two-
+         pipe steam systems, the RCx agent must confirm that master venting is installed
+         at the ends of mains, at large horizontal pipe runs, at the tops of all risers, and at
+         vertical pipes branching off a main where appropriate. Testing, pursuant to
+         guidance issued by the Department, may be employed to identify loops that are
+         not functioning properly.
+
+         (ii) Documentation:
+                   (A) Proof of a completed utility program that included installation, repair, or
+                   replacement of master venting; or
+                   (B) Schematic diagrams of the steam loops in the covered building
+                   identifying the installed vents with a schedule indicating the date of testing
+                   of each loop found to be in compliance with this subparagraph or the
+                   inspection date of each vent indicating whether the vent was in good
+                   working order, repaired, replaced, or rebuilt.
+
+(10) Upgrade lighting.
+         (i) Inspection: Lighting and lighting controls installed after July 1, 2010 must be
+         compliant with the New York City Energy Conservation Code in effect at the time
+         of installation. Lighting and lighting controls installed prior to July 1, 2010 must be
+         compliant with the New York City Energy Conservation Code in effect on July 1,
+
+                                                     9
+

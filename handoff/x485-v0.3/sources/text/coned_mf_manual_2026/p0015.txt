@@ -1,0 +1,53 @@
+                   Program Manual that are demonstrated to save energy and are pre-approved by the applicable
+                   Utility)
+    • Gas Measures: These measures focus on reducing gas consumption only.
+              o Energy Management Systems, where the boiler’s Remaining Useful Life (RUL) is greater than
+                   or equal to seven years
+              o Gas Combustion Equipment (AMEEP only), including Boiler Replacements, Instantaneous
+                   Water Heating, and Standard Domestic Hot Water Heating (subject to eligibility requirements for
+                   hard-to-electrify buildings; see the MFEEP & AMEEP Technical and Inspections Guide
+              o Pipe Insulation
+              o HVAC Controls
+              o Smart Thermostatic Radiator Enclosures
+              o Custom Other (measures not explicitly listed in the NYS Technical Resource Manual or this
+                   Program Manual that are demonstrated to save energy and are pre-approved by the applicable
+                   Utility)
+    • Secondary Savings: Secondary Steam or Oil savings are defined as secondary savings achieved by a
+         measure that reduces electric energy use as well as secondary steam or oil. The Program offers
+         incentives to Energy Efficiency and Weatherization projects that reduce both electricity and district
+         steam provided by Con Edison or oil. The limitations noted here apply solely to eligibility for Secondary
+         Steam or Oil incentives and do not affect eligibility for base energy efficiency incentives (e.g., gas
+         equipment eligibility under AMEEP non-comprehensive). To qualify for Secondary Steam or Oil
+         incentives, a project must:
+              o Have an eligible Con Edison electric account
+              o Have active Con Edison steam service for projects looking to claim secondary steam savings or
+                   provide annual oil (Fuel Oil No. 2 and 4 only) usage and proof of purchase for buildings looking
+                   to claim oil savings
+              o Buildings with interruptible gas service are not eligible.
+              o The following measure/project types do not qualify for incentives:
+
+                        • Measures that save only Con Edison steam are not eligible for the Program.
+                        • Projects that include installation of space heating and domestic hot water equipment
+
+                             fueled by gas, steam, or other delivered fuel.
+
+   5.2.2. AMEEP Comprehensive Energy Efficiency
+
+The AMEEP comprehensive pathway is for customers who undertake comprehensive retrofits, such as whole-
+building upgrades that address multiple building system categories. This pathway accepts a wider range of
+measures than non-comprehensive AMEEP projects, due to the whole-building-upgrade approach of these
+projects. Incentives are applied using a system of accumulated points and are calculated on a $/dwelling unit
+basis. A minimum of 80 points needs to be met to be classified as a comprehensive project. Comprehensive
+projects are also eligible for an optional mid-project incentive payment and subsidized technical assistance for
+activities like energy audits and retrofit scope development.
+
+Project Eligibility
+
+Eligible electric and gas measures for a comprehensive project are assigned points per measure that range
+from 10 to 40. The table below (Table 4) provides the point allocation for each eligible measure. To be eligible
+as a comprehensive project, a project must meet an 80-point minimum. For detailed minimum installation
+
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+
+                                                                               Page 15 of 52
+

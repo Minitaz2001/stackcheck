@@ -1,0 +1,29 @@
+Table 32: NYSERDA Multifamily Residential Technical Assistance Budget and Benefit Breakdown
+
+NYSERDA Multifamily Residential                                       2026      2027      2028      2029      2030      2031      2032      2033      2034      Total
+Technical Assistance
+Program Budget Plan ($ 000s)                                           1,479     4,533     6,700     9,148    19,898     5,414     3,029           0         0   50,200
+Incentives & Services                                                     848    2,567     4,507     6,687    16,458     3,231     2,570           0         0   36,867
+Implementation                                                            184                        1,039     2,019                               0         0     5,778
+Marketing                                                                    6      544       771                           761       460          0         0
+Tools, Training & Replication                                             442          0         0         0         0         0         0         0         0          6
+Non-Program Budget Plan ($ 000s)                                          765                        1,422     1,422                     0       83        42      7,550
+Admin - Labor                                                             557    1,422     1,422     1,710     1,702     1,422                     0         0     9,279
+Admin - Non-Labor                                                         125    1,308     1,599     1,071     1,103     1,247        823          0         0     5,990
+EM&V                                                                         6                                                        547        82        42      1,147
+Cost Recovery                                                              78       889       994       218       203       830        58          1         1     1,427
+Annual MMBtu-e Energy Savings (000s)                                       30       189       215       278       224       139       190          0         0
+Annual MWh Savings                                                           0      124       259       144       171       223        27          0         0       714
+Annual MMBtu Savings                                                       28       106       131       274       528        55       113          0         0     1,514
+Lifetime MMBtu-e Energy Savings (000s)                                    450       177       224                           169                    0         0
+Lifetime MWh Savings                                                         7                             4         8                   2         0         0        21
+Lifetime MMBtu Savings                                                    427          2         3      261       503          2      107          0         0     1,443
+Participants (Dwelling Units)                                                       169       213    4,247     8,069        161    1,692           0         0   23,418
+Participants (Buildings)                                               4,018     2,793     3,497         56       114    2,670         25          0         0
+Weighted Effective Useful Life: 15.5 years (gas) | 15.1 years (elec)       47        35        45    4,054     7,682         33    1,606                             315
+                                                                                 2,674     3,343    39,005    60,146     2,558    15,839                         22,344
+                                                                                27,401    33,028        746    1,430    30,612        164                       210,049
+                                                                                    562       650                           457                                    4,056
+
+                                                                                                                                                                113
+

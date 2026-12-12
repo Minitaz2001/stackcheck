@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "counts": {
+  "rules": 87,
+  "citations_checked": 336,
+  "table_rows_checked": 315,
+  "dag_edges": 22,
+  "ambiguity_entries": 48,
+  "golden_vectors": 271,
+  "dsl_expressions": 385
+ },
+ "errors": {
+  "G0_lock_hashes": [],
+  "G1_schema": [],
+  "G2_citations": [],
+  "G3_tables": [],
+  "G4_chronology": [],
+  "G5_ambiguity": [],
+  "G6_references": [],
+  "G8_dsl": [],
+  "G7_vectors": []
+ }
+}

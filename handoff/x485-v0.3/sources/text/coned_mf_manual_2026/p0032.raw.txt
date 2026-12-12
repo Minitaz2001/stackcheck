@@ -1,0 +1,47 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 32 of 52
+steps for the M&V process. The M&V plan may be revised as additional information comes to light in
+subsequent project phases, and any revised M&V plans must also be reviewed and signed. It is in the best
+interest of Customers and PCs to review the documents thoroughly to ensure smooth execution of this
+process.
+The standard M&V process entails a minimum of three different reviews that take place after project
+submission and throughout a project’s lifecycle including:
+• M&V Plan, which is shared during the initial project review stage. This outlines the steps necessary to
+perform M&V on a project and includes a timeline for all milestones, additional requirements from the
+PC or customer, the equipment necessary to acquire all data, a contingency plan if data is incorrect or
+unavailable, and other project specific material.
+• Pre-Installation Site Visit and M&V Report: Once the M&V Plan is signed, Utilities will conduct a Pre-
+Installation Site Visit to verify the existing conditions of the site, conduct interviews with site personnel
+on equipment and schedules, and determine what metering or measuring equipment will be necessary
+to capture all relevant energy data. In cases where logging and metering equipment has been deployed
+to determine the project baseline, a second site visit at the end of the baseline measuring period may
+be needed to remove the equipment. To adequately verify baseline conditions, project construction
+must not begin until after the associated M&V pre-installation site visit and data collection are
+completed. A Pre-Installation M&V Report will be issued to summarize all findings.
+• Post-Installation Site Visit and Final M&V Report: Once the proposed equipment is installed, Utilities
+and/or the IC will perform a post-installation site visit to verify equipment installation, ensure all phases
+of the project are complete and active, and collect any energy use data for the site. In certain cases,
+logging and metering equipment may be deployed to capture the post-installation energy use data. If
+metering is deployed, a second site visit will be performed at the end of the post-installation measuring
+period to remove the metering equipment. A Final M&V Report will be issued to summarize all findings
+and confirm energy savings.
+Additional reviews may be required depending on project phasing, installation timelines, or other measure- or
+install- specific items that may occur during the review or install period. For projects that include multiple
+measures, a pause on installing subsequent measures may be required if one is selected for M&V. Utilities will
+allow for scope or timeline adjustment for projects selected by M&V but incentive payments will not be issued
+until reviews have been completed. The Utilities may also allow for scope or timeline adjustments on projects
+selected for M&V, including partial incentive amounts to be paid as the project completes agreed-upon phases
+subject to successful completion of agreed-upon milestones.
+The International Performance Measurement and Verification Protocol (“IPMVP”) provides options for
+assessment of M&V projects, which will be determined in the M&V Plan:
+Table 12. M&V IPMVP Options
+IPMVP Options Description
+Option A, Retrofit-Isolation:
+Key Parameter Measurement
+Direct metering of a single key parameter that defines the energy consumption
+in both baseline (pre-install) and proposed (post-install) cases.
+Option B, Retrofit-Isolation:
+All Parameter Measurement
+Direct metering of multiple parameters that define the energy consumption in
+both baseline (pre-install) and proposed (post-install) cases.
+

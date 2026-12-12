@@ -1,0 +1,44 @@
+Questions? Email ConEdMultifamily@willdan.com and NationalGridLMI@willdan.com
+Page 33 of 52
+Option C, Whole Facility
+Utility level measurement of whole facility consumption and demand. Typically
+requires 1 year of post-installation utility meter data after ECM is installed.
+Option D, Calibrated Simulation
+Simulation of energy consumption and demand with utility billing data.
+Requires 1 year of post-installation utility meter data after ECM is installed
+7.3. Quality Assurance and Quality Control (QAQC)
+Projects going through the Program may be selected for QAQC activities, such as a secondary inspection or
+an additional engineering review. The goal of QAQC is to protect the Program from fraud and provide
+actionable insights for program consistency and efficiency. QAQC is performed by a third-party contractor on
+behalf of the Utilities.
+Projects may be selected at random, or based on other criteria including size, energy savings or incentives. By
+participating in the program, the PC and customer are expected to fully cooperate with any effort by the Utility
+or its contractors and subcontractors to make follow-up visits to customer facilities, provide supporting
+documentation, and respond to other requests in support of this effort. Failure to comply with QAQC activities
+may result in forfeiture or recovery of the incentive.
+The IC and/or Utilities will inform the PC as soon as possible if a project is selected for QAQC. Examples of
+QAQC activities can include the following:
+• Secondary Pre-Inspection: A secondary pre-inspection verifies through a third-party effort that
+existing conditions are consistent with the Program application, adhere to Program guidelines, ensures
+that no work has been completed, and validates the findings of initial pre-inspection activities completed
+during the project enrollment process. Additional data points may be collected depending on the
+proposed measure(s).
+o Project selections for secondary pre-inspections are made prior to issuance of a PIOL or NTP,
+and if selected, the QAQC activity must be completed before an NTP is issued. Installation may
+not begin until the NTP is issued.
+• Initial Technical Review (ITR): An ITR verifies the full application package and pre-inspection findings
+and confirms energy savings calculations and proposed incentives are accurate.
+o Project selections for ITR are made prior to issuance of a PIOL or NTP, and if selected, the
+QAQC activity must be complete before the NTP is granted. Installation may not begin until the
+NTP is issued.
+• Secondary Post-Inspection: A secondary post-inspection verifies all work was installed in accordance
+with the proposed scope of work and all installation procedures adhere to program guidelines.
+Additional data points may be collected depending on the installed measure(s).
+o Project finalization and incentive payment will only proceed after the secondary post-inspection
+is complete.
+• Final Technical Review (FTR): An FTR verifies the full application package and inspection findings
+and confirms energy savings calculations and proposed incentives are accurate.
+o Project finalization and incentive payment will only proceed after the FTR is complete.
+Additionally, PCs may be subject to utility-specific reviews and/or assessments to verify Program measure
+implementation and acquisition.
+

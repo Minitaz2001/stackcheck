@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 26 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+III(B). Multiple buildings on one lot
+Code language
+§28-320.1 Definitions.
+(…)
+COVERED BUILDING. The term “covered building” means, as it appears in the records of the department of finance, (i) a building that
+exceeds 25,000 gross square feet…or (ii) two or more buildings on the same tax lot that together exceed 50,000 gross square feet…or
+(iii) two or more buildings held in the condominium form of ownership that are governed by the same board of managers and that
+together exceed 50,000 gross square feet…
+1 RCNY §103-14
+(b) Reporting. (…)
+(…)
+(3) Multiple buildings that do not share energy service. Where two or more covered buildings (i) are on the same tax lot, and (ii) do
+not share energy service, the owner must submit individual and separate building emissions calculations for each covered
+building on the tax lot.
+(4) Multiple buildings that share energy service. (…)
+1 RCNY §103-17 (for Article 321 covered buildings)
+(b) Required report for certain buildings. (…)
+Where an owner has multiple covered buildings on a lot, such owner may choose to provide a separate report for each such covered
+building on the lot, or a single report pursuant to either section 28-321.3.1 or section 321.3.2 of the Administrative Code for all such
+covered buildings on the lot. (…)
+

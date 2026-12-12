@@ -1,0 +1,50 @@
+participate—in both NYSERDA-led TA offerings and AMEEP. Consistent with the LMI Order, this
+improved information exchange informs how the Program Administrators define the scope of a
+Multifamily Platform and Database to best serve identified market needs.
+
+To manage both timeline and budget considerations, the Program Administrators will leverage available
+budget and existing information management systems. The phased implementation approach includes
+Operational Discovery and Requirements Development activities to define Business and Technical needs
+alongside parallel improvements to bi-directional lead intake and project tracking coordination.
+
+Operational Discovery and Requirements Development
+
+During the Operational Discovery phase in 2026, the Program Administrators identified and documented
+the project-level systems, data structures, and operational processes that support NYSERD-led TA and
+AMEEP implementation.
+
+Findings from this effort narrowed the feasibility, sequencing, and scope of the subsequent phases to
+focus on developing the Business and Technical Requirements necessary for implementation. The
+Operational Discovery phase also included an assessment of what project-level information may be
+collected, and the specific conditions under which such information may be shared and used for defined
+business purposes.
+
+The Program Administrators will document the Business and Technical Requirements in a Scope of Work
+by the end of 2026 consistent with direction from the August Compliance Letter indicating that “specific
+budget considerations are still being developed and are expected to be available in the fourth quarter of
+2026.” This effort will include a revised implementation timeline with cost considerations that will be
+detailed in future LMI Implementation Plans, if applicable. The Program Administrators will seek to
+leverage existing budget resources and, as such, will explore using implementation funding (i.e.,
+expenditures not allocated for incentives) from the Program Administrators’ Multifamily Residential Sub-
+Portfolios to implement this effort.
+
+Parallel Lead Intake and Project Tracking Process Improvements
+
+Based on the Operational Discovery and Requirements Development activities conducted throughout
+2026, the Program Administrators identified targeted opportunities to improve existing program lead
+intake and project tracking processes. The Program Administrators reviewed interest intake pathways,
+including the MyEnergy Learning Center and the AMEEP interest form hosted on NYSERDA’s website,
+to identify opportunities for operational improvement, such as incorporating AMEEP lead intake52 and
+programmatic resources for affordable multifamily customers and stakeholders into the MyEnergy
+Learning Center. By Q4 2026, the AMEEP Administrators will have also developed a process leveraging
+an existing shared customer and project intake and back-end project management system to identify
+and send TA leads to NYSERDA when AMEEP customers express interest in a comprehensive building
+study or other TA offerings.
+
+To this end, the Program Administrators will develop targeted process improvements to streamline the
+experience for customers and enable clearer hand-offs as projects transition across programs. These
+
+52 AMEEP Lead Intake Form, https://nyserda.jotform.com/team/operations/MultifamilyContractorCustomerRef
+
+                                                                                                                   39
+

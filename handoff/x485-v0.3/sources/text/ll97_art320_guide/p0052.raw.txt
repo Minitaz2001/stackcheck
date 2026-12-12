@@ -1,0 +1,30 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 51 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+annual electric output of the plant, the coefficient for utility electricity may be utilized, and for annual heat
+output of the plant, the coefficient for district steam may be utilized, provide that:
+1. Average annual efficiency. The average annual efficiency of the plant, as calculated pursuant to
+Department guidance based on all generation units, must be no less than the efficiency of the utility
+grid identified by the Department in guidance based on the published Inventory of New York City
+Greenhouse Gas Emissions.
+Exceptions. A co-generation plant may be eligible as a qualified generation facility without
+meeting the minimum efficiency requirement if:
+(1) The co-generation plant operates year-round and is essential to prevent voltage drops serving
+a critical facility; or
+(2) The co-generation plant serves a building in an area designated by the Department as having
+limited spare electrical capacity as verified by the utility.
+2. Nitrogen oxide (NOx) emissions limit. For each power generation unit that is part of the cogeneration
+plant, the owner must confirm that the NOx emissions are below 1.6 lbs-NOx/MWh, or 4.4 lbs-
+NOx/MWh if the interconnection application and/or air permit application were accepted on or
+before January 1, 2017.
+Combined heat and power – summary
+Combined heat and power (“CHP”), also known as cogeneration / trigeneration / quadgeneration depending on how many
+useful outputs are produced, is when an engine takes a single (or blended) fuel stream and multiplies it into more than one
+energy type by harnessing the thermal energy thrown off by the prime mover. For example, the most common form of CHP is
+when a natural gas-fed turbine generates electricity and uses the waste heat to run a heating system (via steam or hot water)
+and/or a cooling system (via a heat energy source run through an absorption chiller).
+By its very nature, CHP is theoretically more energy efficient than operating a stand-alone generator, heating system, and/or
+cooling system. CHP can be a more cost-effective way to supply building needs than purchasing utility electricity, natural gas,
+

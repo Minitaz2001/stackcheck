@@ -1,0 +1,95 @@
+COMPLIANCE       PROGRAM COMPLIANCE REQUIREMENTS                                                       BUILDINGS COVERED                                                                                DOCUMENTATION REQUIREMENTS                                           DOB GUIDANCE
+  PATHWAY                                                                                                                                                               Contact the NYC Department of Finance at sustainablebuildings@finance.nyc.gov                     Article 320 Info Guide
+                 Article 320    Must comply in full with the          Local Law 97 generally covers, with some exceptions:
+        CP0       Covered       reporting requirements and            • Buildings that exceed 25,000 gross square feet;
+          -      Buildings      emissions limits of Article 320 with  • Two or more buildings on the same tax lot that together exceed 50,000 square feet;
+                                submission of the first report        • Two or more condominium buildings governed by the same board of managers and that
+    Article 320                 required for May 1, 2025 for the      together exceed 50,000 square feet.
+ beginning 2024                 first compliance year of 2024.
+
+   (28-320.3.7)
+
+      CP1                       May delay compliance with             This pathway includes covered buildings where at least one dwelling unit is required by law       1 to <35% Rent regulated
+         -                                                            or by an agreement with a governmental entity to be regulated in accordance with:                 If the units in the building are rent stabilized only: DHCR Certified Annual Registration
+                 1 to <35% Rent- annual building emissions limits     • the emergency tenant protection act of 1974,                                                    Summary from the current or previous calendar year, showing number of units under rent
+  Article 320                   until January 1, 2026, and            • the rent stabilization law of 1969,                                                             stabilization. Owners can request records here: orarecords@hcr.ny.gov
+beginning 2026   Regulated      submission of the first report        • or the local emergency housing rent control act of 1962,                                                                                                                                          Article 320 Info Guide
+(28-320.3.10.1)  Buildings      required by section 28-320.3.7        But that is not a rent regulated accommodation pursuant to the definition in 28-320.1, which      If the units in the building are rent controlled: a signed letter from a lawyer, confirming that
+                                                                      requires buildings to be more than 35% rent-regulated                                             of the dwelling units in the building, 1 or more units but less than 35% of the dwelling units
+                                until May 1, 2027                                                                                                                       are rent regulated (rent controlled or rent stabilized).
+
+                 Mitchell Lama                                                                                                                                          Mitchell Lama
+                                                                                                                                                                        Certificate of Incorporation certified by the state.
+      CP2        Income         May delay compliance with             This pathway includes covered buildings:                                                          Owners can get copies here: https://dos.ny.gov/copies-corporation-or-business-entity-
+         -                                                            • In the Mitchell-Lama program                                                                    documents
+                 Restricted (DOF annual building emissions limits     • With at least one income-restricted unit through a DOF tax exemption such as:                                                                                                                     Article 320 Info Guide
+  Article 320    Tax Exemptions) until January 1, 2035, and                                                                                                             Income Restricted (DOF Tax Exemptions)
+beginning 2035                                                           - 420-c (Exemption Code 1301)                                                                  If providing a regulatory agreement or restrictive declaration pursuant to a tax exemption
+                                      submission of the first report     - Public Housing Finance Law (“PHFL”) Article II (Exemption Code 5109)                         and only a tax exemption, provide a DOF property tax bill with proof of the exemption.
+ (28-320.3.9)                                                            - PHFL Article IV (Exemption Code 5107)
+                                required by section 28-320.3.7           - PHFL Article V (Exemption Code 5108)                                                         Obtain property tax bills from DOF’s Property Tax Public Access Web Portal:
+                                                                         - PHFL Article XI (Exemption Codes 5106, 5130)
+                                                                         - PHFL Division of Alternative Management Programs (Exemption Code 5129)                       https://a836-pts-access.nyc.gov/care/forms/htmlframe.aspx?mode=content/home.htm
+                                                                      • With at least one income-restricted unit through HPD
+                                until May 1, 2036
+
+                  Income                                                                                                                                                Income Restricted (HPD)
+                 Restricted                                                                                                                                             Copy of active Regulatory Agreement or Restrictive Declaration, executed in connection
+                                                                                                                                                                        with one of the programs at left, showing at least one unit with income restriction on it.
+                   (HPD)
+                                                                                                                                                                        Obtain regulatory agreements and restrictive declarations here: ACRIS
+                                                                                                                                                                        https://www.nyc.gov/site/finance/property/acris.page
+
+                 >35% Rent                                                                                                                                              >35% Rent regulated
+                                                                                                                                                                        If the units in the building are rent stabilized only: DHCR Certified Annual Registration
+                 Regulated May comply by submitting a report                                                                                                            Summary from the current or previous calender year, showing number of units under rent
+                                  by May 1 2025 that follows one of Covered buildings that:                                                                             regulation. Owners can request records here: orarecords@hcr.ny.gov
+
+                                two pathways:                         • are a rent regulated accommodation - more than 35% of dwelling units are subject to rent        If the units in the building are rent controlled: a signed letter from a lawyer, confirming that
+                                                                                                                                                                        of the dwelling units in the building over 35% are rent regulated (rent controlled or rent
+                                                                      regulation, in accordance with:                                                                   stabilized).
+
+                                • The Performance-Based               - the emergency tenant protection act of 1974,                                                    Project-based federal housing program
+                                                                                                                                                                        Contract showing proof of the building's active participation in a project-based assistance
+                                Pathway report, certified by an       - the rent stabilization law of 1969,                                                             program.
+
+     CP3                        RDP and showing that the              - or the local emergency housing rent control act of 1962.                                        321 HDFCs
+       -                                                                                                                                                                Certificate of Incorporation certified by the state. Owners can get copies here:
+                 Project-based building’s calculated emissions for • participate in a project-based federal housing program, such as:                                   https://dos.ny.gov/copies-corporation-or-business-entity-documents
+Article 321
+ One-Time        federal housing 2024 were under the emissions        - Section 8 Project-Based Rental Assistance (“PBRA”); or                                          Houses of Worship                                                                                 Article 321 Filing Guide
+Compliance                                                                                                                                                              A completed House of Worship Verification Form and House of Worship Verification
+                 program limit for calendar year 2030.                - Section 202 financing (supportive housing for the elderly); or                                  Sheet.These can be downloaded at
+                                                                      - Section 811 financing (supportive housing for persons with disabilities); or                    https://www.nyc.gov/assets/buildings/pdf/howveri_form.pdf and at
+                                                                                                                                                                        https://www.nyc.gov/assets/buildings/excel/how_ver.xlsx
+                                • The Prescriptive Pathway report, - Continuum of Care (“CoC”) leases serving formerly homeless individuals and families.
+
+                                     certified by a qualified retro-  • are Housing Development Funding Corporation (HDFC) co-ops - which are organized
+                 HDFCs Meeting commissioning (“RCx”) agent and        pursuant to the business corporation law and article 11 of the New York state private
+                                                                      housing finance law, or
+                   Article 321 demonstrating the completion (or       • whose main use or dominant occupancy is classified as occupancy group A-3 religious
+                   Thresholds non-applicability) of the 13
+
+                                Prescriptive Energy Conservation house of worship.
+
+                                Measures.
+
+                 Houses of
+                  Worship
+
+                                                                                                                                                                        City Buildings
+
+                                                                                                                                                                        Documentation that indicates an active lease: Lease document that indicates lessor, lessee,
+
+       CP4                                                            A building that is owned by the city or for which the city regularly pays all of the annual       lease duration and any lease extension that will be in place. Entity should also indicate if the
+         -                                                            energy bills, or a cultural institution that is in the Cultural Institutions Group as determined  entire property or part of the property is being leased.
+
+ City Portfolio  DCAS           Portfolio-wide reduction managed by the department of cultural affairs for which the city regularly pays all or part of the annual AND
+Reductions §28-  NYCHA          by DCAS and NYCHA                     energy bills.
+
+      320.1                                                           Exception: The term "city building" shall not include any senior college in the city university Documentation indicating utility payments or agreements: Document that indicates entity
+
+                                                                      of New York system.                                                                               paying ALL utility bills.
+
+                                                                                                                                                                        Verification by NYCHA
+

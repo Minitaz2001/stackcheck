@@ -1,0 +1,57 @@
+        ������������������������ = (������������������ − ������������������������) + ������������������                              (Equation 103-14.2)
+
+Where:  = the hourly time of use electricity coefficient in tCO2e per kWh, for n,
+TOUn         a given hour on a given day in the calendar year being reported.
+
+HMn     = the hourly marginal emissions coefficient in tCO2e per kWh (see
+RAMn         Equation 103-14.3).
+gue
+        = the hourly rolling average marginal emissions coefficient in tCO2e
+             per kWh (see Equation 103-14.6).
+
+        = the GHG coefficient for utility electricity for the calendar year being
+             reported, in tCO2e per kWh, as provided pursuant to Article 320 of
+             Chapter 3 of Title 28 of the Administrative Code or this paragraph.
+
+If TOUn < 0, then TOUn = 0.
+
+2. The hourly marginal emissions coefficient must be calculated as follows:
+
+        ������������������  = ������������������������ ×  1������������������������/������������ℎ ×                 ������������������       (Equation 103-14.3)
+
+                              ������������������������������/������������ℎ
+
+Where:
+
+IHRn    = the implied heat rate in MMBtu per MWh, for n every hour of the
+MFn          calendar year, see Equation 103-14.4.
+
+        = the marginal fuel emissions coefficient, in tCO2e per kBtu, for the
+             fuel that is the marginal fuel for n during the calendar year being
+             reported, provided pursuant to Article 320 of Chapter 3 of Title 28
+             of the Administrative Code or this paragraph.
+
+3. The hourly implied heat rate must be calculated as follows:
+
+        ������������������������ =           ������������������������������−������������������                               (Equation 103-14.4)
+                              ������������������+������������������������
+
+Where:
+
+LBMPn   = hourly location based marginal price, in dollars per MWh, as
+VOM          defined in subdivision (a) of this section.
+REn
+MSPn    = $3 per MWh (the variable operating and maintenance cost, as
+             defined in subdivision (a) of this section.
+
+        = Regional greenhouse gas initiative (RGGI) emissions cost, in
+             dollars per MMBtu (see Equation 103-14.5).
+
+        = Hourly marginal fuel spot price, in dollars per MMBtu.
+
+If IHRn < 5 MMBtu/MWh for a given hour n, then IHRn = 0 Btu per MWh for that
+     hour n.
+
+If IHRn > 17 MMBtu/MWh for a given hour n, then IHRn = 17 MMBtu per MWh for
+     that hour n.
+

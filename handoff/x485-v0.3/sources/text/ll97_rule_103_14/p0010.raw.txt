@@ -1,0 +1,48 @@
+Non-Refrigerated Warehouse 0.000163152
+Office 0.000581893
+Other - Education 0.000839571
+Other - Entertainment/Public Assembly 0.001355610
+Other - Lodging/Residential 0.000762093
+Other - Mall 0.000067983
+Other - Public Services 0.001904017
+Other - Recreation 0.002239785
+Other - Restaurant/Bar 0.004252537
+Other - Services 0.000911691
+Other - Specialty Hospital 0.003160910
+Other - Technology/Science 0.005223228
+Outpatient Rehabilitation/Physical
+Therapy 0.003009161
+Parking 0
+Performing Arts 0
+Personal Services (Health/Beauty, Dry
+Cleaning, etc.) 0.002421519
+Pre-school/Daycare 0.001181437
+Refrigerated Warehouse 0.001426066
+Repair Services (Vehicle, Shoe,
+Locksmith, etc.) 0.001105349
+Residence Hall/Dormitory 0.000528616
+Residential Care Facility 0.002272629
+Restaurant 0.002019187
+Retail Store 0.000176040
+Self-Storage Facility 0.000132282
+Senior Care Community 0.002277912
+Social/Meeting Hall 0.001916554
+Strip Mall 0.000038512
+Supermarket/Grocery Store 0.002030027
+Transportation Terminal/Station 0.000285834
+Urgent Care/Clinic/Other Outpatient 0.002886187
+Vocational School 0.002306561
+Wholesale Club/Supercenter 0.002132481
+Worship Facility 0.000549306
+(vi) For purposes of reporting for calendar years 2050 or later, an emissions factor of 0.00 applies to all
+Energy Star Portfolio Manager property types.
+(d) Calculations. An annual building emissions report submitted pursuant to subdivision (b) of this section must be
+prepared using the calculation methodologies set forth in this subdivision.
+(1) Gross floor area. The owner must calculate and report the gross floor area of a covered building, and the
+floor area of each occupancy group or property type in a covered building. The floor area of each
+occupancy group or property type reported must add up to the covered building’s gross floor area.
+(2) Building emissions limits.
+(i) Buildings with a single occupancy group. The building emissions limit for a covered building with a
+single occupancy group or property type must be calculated as the gross floor area multiplied by the
+emissions factor for the building’s occupancy group or property type.
+

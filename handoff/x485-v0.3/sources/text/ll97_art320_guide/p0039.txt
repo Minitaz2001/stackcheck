@@ -1,0 +1,26 @@
+                                                                                                                                                                                                      Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                                                                                     Page 38 of 141
+
+4. For covered buildings on the same lot or directly adjacent lots,
+         • Combined reports are allowed, but
+         • Individually calculated emissions (and emissions limits) are required
+
+    for buildings on the same compliance pathway, under the same owner, that do not share service:
+
+Shared energy service – additional information
+
+        1. Aggregate calculations are not allowed when using fuel cells or renewable energy credits (“RECs”).
+
+2. If buildings A and B share energy service, buildings B and C share a different energy service, and A and C do not share
+    service, then the aggregate group of A, B, and C is considered to share service and may aggregate emissions if the qualifying
+    conditions are met.
+
+3. Shared fuel oil tanks that are not able to track usage should instead report based on delivery amounts.
+
+4. Shared energy service can be reflected in ESPM by selecting a “multi-building property” where a meter is associated at the
+    “Parent” (group) level rather than at the “Child” (individual) level.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

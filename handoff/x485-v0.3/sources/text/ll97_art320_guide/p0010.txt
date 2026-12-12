@@ -1,0 +1,29 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                    Page 9 of 141
+
+II. Article 320 compliance pathways
+
+If a LL97 covered building is not one of certain types of affordable housing (as defined in the Article 321 Filing Guide) or a
+house of worship (as described in the Department’s CBL FAQ) then it cannot follow Article 321 and must instead follow one of
+the Article 320 compliance pathways. The specific pathway depends on the building’s characteristics, with affordable housing
+being a primary delineator.
+
+    • Article 320 compliance pathways for grouped buildings (i.e. multiple buildings on one lot, shared energy service) are
+         described in later sections of this Guide.
+
+The five possible Article 320 compliance pathways for a stand-alone building on a CBL are as follows:
+         A. Non-covered building
+         B. Exception
+         C. 2026 Rent Regulated ≤ 35% pathway
+         D. 2035 Income Restricted extension pathway
+         E. Article 320 typical pathway
+
+To quickly check what pathway may apply to a building, NYC Accelerator’s Building Energy Snapshot web app can be used to
+see “DOB Designated Compliance Pathway(s)” for any valid street address. And for guidance on which pathway to choose
+when more than one pathway applies – i.e., what pathway takes precedence over another – please refer to the CBL FAQ under
+Why is my building’s BBL listed on multiple LL97 CBLs?
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

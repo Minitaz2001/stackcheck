@@ -1,0 +1,10 @@
+Section of Classification Violation Cure  Stipulation  Standard  Mitigated  Default  Aggravated I  Aggravated  Aggravated II  Aggravated II
+                                                       Penalty   Penalty    Penalty  Penalty       I Default   Penalty        Default — Max
+Law             Description                                                                        Penalty                    Penalty
+
+1 RCNY Class 3  Failure to Yes Yes                     $500      Yes        $500 $500              $500        $500           $500
+103-            install a
+18(e)(2)        sub-meter
+
+                                                                 5
+

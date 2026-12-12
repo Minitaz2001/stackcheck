@@ -1,0 +1,278 @@
+program: LL97
+description: >
+  Local Law 97 (NYC Admin Code Article 320) coverage, emissions limits, emissions, and penalty exposure for
+  calendar years 2024-2029 and 2030-2034. Coverage is decided by DOB's 2026 Covered Buildings List (CBL)
+  with the statutory floor-area test as fallback and cross-check. Penalties are statutory MAXIMA ("not more than").
+params:
+  penalty_usd_per_tco2e: "268"
+  late_report_usd_per_sf_month: "0.50"
+  coef_2024_2029: {elec_kwh: "0.000288962", gas_kbtu: "0.00005311", oil2_kbtu: "0.00007421", oil4_kbtu: "0.00007529", steam_kbtu: "0.00004493"}
+  coef_2030_2034: {elec_kwh: "0.000145", gas_kbtu: "0.00005311", oil2_kbtu: "0.00007421", oil4_kbtu: "0.00007529", steam_kbtu: "0.0000432"}
+param_citations:
+  penalty_usd_per_tco2e:
+    - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6", quote: "the difference between the building emissions limit for such year and the reported building emissions for such year, multiplied by $268"}
+    - {doc_id: ll97_art320_guide, page: 118, section: "Info Guide: offsets (current v1.4 restates the penalty price)", quote: "the offset price is the same as the penalty price ($268 per tCO2e)"}
+  late_report_usd_per_sf_month: {doc_id: ll97_art320_guide, page: 17, section: "1 RCNY 103-14(g)(1) as quoted in Info Guide III", quote: "Such penalty shall be an amount equal to the gross floor area of such building, multiplied by $0.50, for each month"}
+  coef_2024_2029:
+    - {doc_id: ll97_law_2019, page: 10, section: "§ 28-320.3.1.1 item 1", quote: "shall be calculated as generating 0.000288962 tCO2e per kilowatt hour"}
+    - {doc_id: ll97_law_2019, page: 10, section: "§ 28-320.3.1.1 items 2-5", quote: "Natural gas combusted on the premises of a covered building shall be calculated as generating 0.00005311 tCO2e per kbtu"}
+    - {doc_id: ll97_law_2019, page: 10, section: "§ 28-320.3.1.1 item 3", quote: "#2 fuel oil combusted on the premises of a covered building shall be calculated as generating 0.00007421 tCO2e per kbtu"}
+    - {doc_id: ll97_law_2019, page: 10, section: "§ 28-320.3.1.1 item 4", quote: "#4 fuel oil combusted on the premises of a covered building shall be calculated as generating 0.00007529 tCO2e per kbtu"}
+    - {doc_id: ll97_law_2019, page: 10, section: "§ 28-320.3.1.1 item 5", quote: "District steam consumed on the premises of a covered building shall be calculated as generating 0.00004493tCO2e per kbtu"}
+    - {doc_id: ll97_rule_103_14, page: 11, section: "1 RCNY 103-14(c)(3)(i)", quote: "the GHG coefficients for fuel types combusted or consumed on premises provided in section 28-320.3.1.1 of the Administrative Code apply"}
+  coef_2030_2034:
+    - {doc_id: ll97_rule_103_14, page: 12, section: "1 RCNY 103-14(c)(3)(ii)a", quote: "via the electric grid shall be calculated as generating 0.000145 tCO2e per kWh"}
+    - {doc_id: ll97_rule_103_14, page: 12, section: "1 RCNY 103-14(c)(3)(ii)b", quote: "combusted or consumed on the premises of a covered building shall be calculated as generating 0.00005311 tCO2e per kBtu"}
+    - {doc_id: ll97_rule_103_14, page: 12, section: "1 RCNY 103-14(c)(3)(ii)c", quote: "District steam delivered by a utility and consumed on the premises of a covered building shall be calculated as 0.0000432 tCO2e per kBtu"}
+    - {doc_id: ll97_rule_103_14, page: 12, section: "1 RCNY 103-14(c)(3)(i)b", quote: "Number two (No. 2) fuel oil combusted on the premises of a covered building shall be calculated as 0.00007421 tCO2e per kBtu"}
+    - {doc_id: ll97_rule_103_14, page: 12, section: "1 RCNY 103-14(c)(3)(i)b", quote: "Number four (No. 4) fuel oil combusted on the premises of a covered building shall be calculated as 0.00007529 tCO2e per kBtu"}
+
+rules:
+  - rule_id: LL97-COV-001
+    program: LL97
+    kind: coverage
+    title: "Covered building per DOB 2026 Covered Buildings List (operative fact)"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["public.cbl.on_ll97_cbl == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: On LL97 CBL (Y/N)", quote: "A covered building under Local Law 97 of 2019 as amended"}
+      - {doc_id: ll97_law_2019, page: 5, section: "§ 28-320.1 COVERED BUILDING", quote: "The term \"covered building\" means, as it appears in the records of the department of finance"}
+    determinism_flag: DETERMINISTIC
+    notes: "The CBL is DOB's reading of DOF records and is 'provided for reference only'; disagreement with the statutory test is flagged by LL97-COV-003. Window starts 2024-01-01 (gate D6, 2026-12-08): coverage is the law's, in force since 2024; the CBL26 row is the evidence used to read it, not the start of coverage. LL97-COV-003, which compares against CBL26 itself, keeps 2026-03-01."
+    outputs:
+      pathways: "public.cbl.compliance_pathways"
+
+  - rule_id: LL97-COV-002
+    program: LL97
+    kind: coverage
+    title: "Statutory floor-area test (fallback and cross-check)"
+    effective_window: {start: 2024-01-01, end: null}
+    let:
+      gsf: "coalesce(public.cbl.dof_gsf, public.pluto.gsf_total)"
+      nb: "coalesce(public.cbl.dof_building_count, public.pluto.num_buildings)"
+    preconditions: ["known(public.pluto.gsf_total) or known(public.cbl.dof_gsf)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "(i) a building that exceeds 25,000 gross square feet or (ii) two or more buildings on the same tax lot that together exceed 50,000 gross square feet"
+    citation:
+      - {doc_id: ll97_law_2019, page: 5, section: "§ 28-320.1 COVERED BUILDING (i)-(ii)", quote: "(i) a building that exceeds 25,000 gross square feet or (ii) two or more buildings on the same tax lot that together exceed 50,000 gross square feet"}
+      - {doc_id: ll97_art320_guide, page: 27, section: "III(B) Multiple buildings on one lot, code language", quote: "exceeds 25,000 gross square feet…or (ii) two or more buildings on the same tax lot that together exceed 50,000 gross square feet"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-LL97-MULTIBLDG, A-LL97-CONDO]
+    notes: >
+      Single building: covered iff gsf > 25000 (25,000 exactly is NOT covered). Two or more buildings: covered if
+      the lot total > 50,000; if 25,000 < total <= 50,000 the answer depends on whether any ONE building exceeds
+      25,000, which lot-level data cannot show -> UNKNOWN. Condo test (iii) is not evaluated in v0.1.
+    outputs:
+      covered_statutory: "if(gsf <= 25000, false, if(gsf > 50000, true, if(nb == 1, true, null)))"
+
+  - rule_id: LL97-COV-003
+    program: LL97
+    kind: info
+    title: "CBL vs statutory test disagreement -> verify DOF records"
+    effective_window: {start: 2026-03-01, end: null}
+    preconditions: ["known(public.cbl.on_ll97_cbl)", "known(outputs.LL97-COV-002.covered_statutory)", "public.cbl.on_ll97_cbl != outputs.LL97-COV-002.covered_statutory"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_art320_guide, page: 28, section: "III(B) 1.a Lot should not be on CBL", quote: "then it may be that the DOF recorded GSF numbers need to be updated and that the building does not belong on the CBL"}
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary preamble", quote: "Owners should review the data shown for their buildings and notify DOB if it does not accurately reflect the building"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-LL97-CBL-VS-PLUTO]
+    missing_input_prompt: "DOB's covered list and the floor-area test disagree for this lot. Confirm the DOF-recorded GSF per building (Property Information Portal) or any DOB exemption."
+
+  - rule_id: LL97-PATH-001
+    program: LL97
+    kind: coverage
+    title: "Compliance pathway determines whether Article 320 penalties apply in a given year"
+    effective_window: {start: 2026-03-01, end: null}
+    preconditions: ["outputs.LL97-COV-001.fires == true"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: CP0", quote: "CP0: The building is subject to Article 320 of Local Law 97 beginning January 1, 2024, with the first report due May 1, 2025."}
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: CP1", quote: "The building is subject to LL97 beginning January 1, 2026, with the first report due May 1, 2027."}
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: CP2", quote: "The building is subject to LL97 beginning January 1, 2035, with the first report due May 1, 2036."}
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: CP3", quote: "The building is subject to the compliance requirements of Article 321 of Chapter 3 of Title 28"}
+      - {doc_id: ll97_cbl26, page: 1, section: "CBL Data Dictionary: CP4", quote: "A building that has been identified by the Department of Citywide Administrative Services (DCAS) as owned by the city"}
+    determinism_flag: DETERMINISTIC
+    notes: >
+      v0.1 computes Article 320 exposure only for CP0 (all years >= 2024) and CP1 (years >= 2026). CP2 -> no exposure
+      before 2035. CP3 (Article 321) and CP4 (city/NYCHA) -> OUT_OF_SCOPE, no penalty number rendered. A lot with
+      several BIN rows on different pathways -> HUMAN_REVIEW (CBL does not say which building follows which pathway).
+    outputs:
+      article_320: "0 in public.cbl.compliance_pathways or 1 in public.cbl.compliance_pathways or 2 in public.cbl.compliance_pathways"
+      first_penalty_year: "if(0 in public.cbl.compliance_pathways, 2024, if(1 in public.cbl.compliance_pathways, 2026, if(2 in public.cbl.compliance_pathways, 2035, null)))"
+      mixed_pathways: "(0 in public.cbl.compliance_pathways or 1 in public.cbl.compliance_pathways or 2 in public.cbl.compliance_pathways) and (3 in public.cbl.compliance_pathways or 4 in public.cbl.compliance_pathways)"
+
+  - rule_id: LL97-ESPM-001
+    program: LL97
+    kind: info
+    title: "'Other' and 'Mixed Use' ESPM types cannot be assigned; use the per-use breakdown"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.property_uses)"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_rule_103_14, page: 5, section: "1 RCNY 103-14(c)(2)", quote: "provided that the ESPM property types \"Other\" and \"Mixed Use\" may not be assigned to any portion of a covered building"}
+    determinism_flag: DETERMINISTIC
+    notes: "Limits are computed from LL84 list_of_all_property_use (per-use GFA), never from primary_property_type. A use named 'Other' (exactly) or absent from the factor table makes the limit UNKNOWN."
+
+  - rule_id: LL97-LIM-001
+    program: LL97
+    kind: info
+    title: "Annual emissions limit, calendar years 2024-2029"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.property_uses)", "public.ll84.report_year <= 2029"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_rule_103_14, page: 5, section: "1 RCNY 103-14(c)(3)(i)", quote: "for the purposes of reporting for calendar years 2024 – 2029, the following emissions factors apply to the following Energy Star Portfolio"}
+      - {doc_id: ll97_rule_103_14, page: 11, section: "1 RCNY 103-14 Equation 103-14.1", quote: "must be calculated as the sum of the emissions factor for each occupancy group or property type multiplied by the floor area"}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      limit_tco2e: "sum_over(public.ll84.property_uses, u, u.gfa_sf * factor('2024_2029', u.espm_type))"
+
+  - rule_id: LL97-LIM-002
+    program: LL97
+    kind: info
+    title: "Annual emissions limit, calendar years 2030-2034"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.property_uses)", "public.ll84.report_year <= 2034"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_rule_103_14, page: 6, section: "1 RCNY 103-14(c)(3)(iii)", quote: "For the purposes of reporting for calendar years 2030 – 2034, the following emissions factors apply"}
+    determinism_flag: DETERMINISTIC
+    outputs:
+      limit_tco2e: "sum_over(public.ll84.property_uses, u, u.gfa_sf * factor('2030_2034', u.espm_type))"
+
+  - rule_id: LL97-LIM-003
+    program: LL97
+    kind: info
+    title: "2024-2025 option: occupancy-group limit from § 28-320.3.1 if higher (upside only)"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["false"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_rule_103_14, page: 6, section: "1 RCNY 103-14(c)(3)(ii)", quote: "For purposes of reporting for calendar years 2024 and 2025, an owner may utilize a building emissions intensity limit for an occupancy group set forth in section 28-320.3.1"}
+    determinism_flag: HUMAN_REVIEW_REQUIRED
+    ambiguity_refs: [A-LL97-OCC-MAP]
+    notes: "Disabled in v0.1 (precondition false): the ESPM->occupancy-group conversion DOB uses is not in the corpus. Dossier mentions it as a possible reduction for CY2024-2025 only."
+
+  - rule_id: LL97-EMI-001
+    program: LL97
+    kind: info
+    title: "Annual building emissions, coefficients for 2024-2029"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.elec_grid_kwh)", "public.ll84.report_year <= 2029"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_law_2019, page: 10, section: "§ 28-320.3.1.1", quote: "Greenhouse gas coefficient of energy consumption for calendar years 2024 through 2029"}
+    determinism_flag: DETERMINISTIC
+    notes: "Inputs arrive already normalised by POL-LL84-FUEL (NA -> 0 when the row has any numeric energy field; fully-NA or MULTIPLE_CONFLICT rows -> UNKNOWN)."
+    outputs:
+      emissions_tco2e: "public.ll84.elec_grid_kwh * params.coef_2024_2029.elec_kwh + public.ll84.natural_gas_kbtu * params.coef_2024_2029.gas_kbtu + public.ll84.fuel_oil_2_kbtu * params.coef_2024_2029.oil2_kbtu + public.ll84.fuel_oil_4_kbtu * params.coef_2024_2029.oil4_kbtu + public.ll84.district_steam_kbtu * params.coef_2024_2029.steam_kbtu"
+
+  - rule_id: LL97-EMI-002
+    program: LL97
+    kind: info
+    title: "Annual building emissions, coefficients for 2030-2034 (flat grid coefficient; TOU option not modeled)"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["known(public.ll84.elec_grid_kwh)", "public.ll84.report_year <= 2034"]
+    exceptions: []
+    payout_formula: null
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    citation:
+      - {doc_id: ll97_rule_103_14, page: 12, section: "1 RCNY 103-14(c)(3)(ii)", quote: "Greenhouse gas coefficients for utility energy consumption for calendar years 2030 through 2034"}
+    determinism_flag: DETERMINISTIC
+    notes: "Assumes current energy use persists into 2030 (a projection, labelled as such in the dossier). The time-of-use electricity option (c)(3)(iii) is not modeled."
+    outputs:
+      emissions_tco2e: "public.ll84.elec_grid_kwh * params.coef_2030_2034.elec_kwh + public.ll84.natural_gas_kbtu * params.coef_2030_2034.gas_kbtu + public.ll84.fuel_oil_2_kbtu * params.coef_2030_2034.oil2_kbtu + public.ll84.fuel_oil_4_kbtu * params.coef_2030_2034.oil4_kbtu + public.ll84.district_steam_kbtu * params.coef_2030_2034.steam_kbtu"
+
+  - rule_id: LL97-PEN-001
+    program: LL97
+    kind: penalty
+    title: "Maximum annual excess-emissions penalty, 2024-2029 limits"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true", "outputs.LL97-PATH-001.first_penalty_year <= 2029", "public.ll84.report_year <= 2029"]
+    exceptions: []
+    payout_formula: "max(0, outputs.LL97-EMI-001.emissions_tco2e - outputs.LL97-LIM-001.limit_tco2e) * params.penalty_usd_per_tco2e"
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year, multiplied by $268"
+    citation:
+      - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6 Penalties", quote: "shall be liable for a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year"}
+    determinism_flag: DETERMINISTIC
+    notes: "Keyed on the LL84 reporting year, not as_of (gate D9, 2026-12-08): a 2024-2029 report is judged under 2024-2029 limits whenever the run is, and a report for 2030 or later is not. UPPER BOUND ('not more than'); § 28-320.6.1 mitigating factors can reduce it. Render as 'up to $X per year'."
+
+  - rule_id: LL97-PEN-002
+    program: LL97
+    kind: penalty
+    title: "Late-report penalty"
+    effective_window: {start: 2025-05-01, end: null}
+    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true"]
+    exceptions: []
+    payout_formula: "coalesce(public.cbl.dof_gsf, public.pluto.gsf_total) * params.late_report_usd_per_sf_month"
+    caps: [{expr: "coalesce(public.cbl.dof_gsf, public.pluto.gsf_total) * params.late_report_usd_per_sf_month * 12", basis: "accrues for each month within the 12 months following May 1", citation_ref: 2}]
+    mutual_exclusions: []
+    chronological_prerequisites:
+      - {before: ll97_report_filed, after: ll97_report_due, relation: "<=", severity: RISK, effect: "Filing more than 60 days after May 1 (i.e. after June 30) accrues $0.50/sf for each month since May 1; non-compliant late reports incur both penalties."}
+    citation:
+      - {doc_id: ll97_art320_guide, page: 17, section: "1 RCNY 103-14(g)", quote: "shall be liable for a civil penalty for failing to file a building emissions report within 60 days of the reporting deadline"}
+      - {doc_id: ll97_art320_guide, page: 18, section: "Reporting and extension requests - summary", quote: "reports submitted after June 30th will incur a $0.50/sf penalty for each month that has passed since May 1st"}
+      - {doc_id: ll97_art320_guide, page: 17, section: "1 RCNY 103-14(g)(1) Calculation", quote: "multiplied by $0.50, for each month such report is not submitted within the 12 months following May 1 of each year"}
+    determinism_flag: DETERMINISTIC
+    notes: "payout_formula is per month late; render as '$X per month late, up to $12X'. Not a cost of doing nothing if the owner files on time."
+
+  - rule_id: LL97-PEN-003
+    program: LL97
+    kind: penalty
+    title: "Maximum annual excess-emissions penalty, 2030-2034 limits (projection at current energy use)"
+    effective_window: {start: 2024-01-01, end: null}
+    preconditions: ["outputs.LL97-COV-001.fires == true", "outputs.LL97-PATH-001.article_320 == true", "outputs.LL97-PATH-001.first_penalty_year <= 2034", "public.ll84.report_year <= 2034"]
+    exceptions: []
+    payout_formula: "max(0, outputs.LL97-EMI-002.emissions_tco2e - outputs.LL97-LIM-002.limit_tco2e) * params.penalty_usd_per_tco2e"
+    caps: []
+    mutual_exclusions: []
+    chronological_prerequisites: []
+    operator_text: "a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year, multiplied by $268"
+    citation:
+      - {doc_id: ll97_law_2019, page: 15, section: "§ 28-320.6 Penalties", quote: "shall be liable for a civil penalty of not more than an amount equal to the difference between the building emissions limit for such year and the reported building emissions for such year"}
+    determinism_flag: DETERMINISTIC
+    notes: "Keyed on the LL84 reporting year (gate D9, 2026-12-08): a projection from a report for 2034 or earlier. UPPER BOUND ('not more than'); § 28-320.6.1 mitigating factors can reduce it. Render as 'up to $X per year'."
+

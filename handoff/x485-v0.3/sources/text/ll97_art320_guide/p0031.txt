@@ -1,0 +1,31 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                  Page 30 of 141
+
+6. Article 321 – multiple buildings on one lot
+
+For lots with multiple LL97 covered buildings, the orange “CP3” column on the published CBL indicates that at least one
+building may be subject to Article 321 but does not indicate which one(s). Therefore, it is up to the owner to demonstrate which
+specific buildings are covered under Article 321.
+
+As described in the Article 321 Filing Guide, there are two possible compliance pathways for Article 321 buildings:
+
+    a. Performance-based pathway
+         This requires a report certified by an RDP that describes the building as if it were subject to Article 320. In this report, the
+         building’s emissions for CY2024 must be shown to be under the emissions limit for 2030 using the 2030 emissions
+         coefficients, as described in §28-320.3.2 and expanded upon in 1 RCNY §103-14.
+
+    b. Prescriptive Pathway
+         This requires a report certified by a qualified retro-commissioning (“RCx”) agent that demonstrates the completion or
+         non-applicability of the 13 Prescriptive Energy Conservation Measures (“PECMs”) listed in §28-321.2.2 and detailed in 1
+         RCNY §103-17 and the Article 321 Filing Guide. A PECM report can include Department-provided templates and/or other
+         approved documentation, as noted in the guidance.
+
+Unlike Article 320 covered buildings which must submit emissions reports every year, Article 321 covered buildings only need
+to submit a one-time report in 2025. In certain circumstances, Article 321 buildings can apply for mediated resolution to extend
+the reporting window beyond 2025; for example, if they need more time to complete the PECMs, or if they will not be able to
+comply with 2030 emissions limits until 2030.
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

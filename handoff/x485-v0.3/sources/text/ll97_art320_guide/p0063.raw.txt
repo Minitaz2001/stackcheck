@@ -1,0 +1,26 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 62 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+Emissions calculations – summary
+LL97’s approach to compliance is straightforward. First, a building calculates its allowable emissions limit, which is the
+maximum GHG emissions amount that it can generate; this limit ratchets down in stages until it reaches zero by CY2050.
+Second, a building calculates its GHG emissions for the previous calendar year. If a building’s emissions are lower than its
+allowable emissions limit, then it is compliant under LL97.
+A building’s emissions limit is the ∑ (sigma or sum) of the emissions limits for each of its property types. Each property type’s
+emissions limit is the product of its prescribed emissions factor (as listed in the Article and/or Rule) and that property type’s
+total GFA within the building.
+• Property type refers to either ESPM property type or BC occupancy group (under limited circumstances) – see
+“Selecting ESPM categories” section of this Guide for further clarification.
+• GFA must be verified in an energy-focused way that is specific to LL97 – see “Gross floor area” section of this Guide.
+A building’s emissions are the ∑ of the emissions for each of its consumed energy types. Each energy type’s emissions are the
+product of its prescribed emissions coefficient (as listed in the Article and/or Rule) and that energy type’s annual quantity
+consumed. Covered buildings subject to LL84 Benchmarking will have already been recording energy consumption via ESPM
+since 2013; buildings that are covered under LL97 but not covered under LL84 will need to start using ESPM.
+The glide path to zero emissions is broken up into five compliance reporting periods of increasing stringency: 2024-2029, 2030-
+2034, 2035-2039, 2040-2049, and 2050 onward. Stepping down emissions limits in this way allows a building to make
+incremental changes to achieve compliance during each reporting period, rather than having to make all changes immediately.
+Alternate calculations may be possible if a building is non-compliant under the standard calculations. These include:
+• Upward adjustments for emissions limits if…
+

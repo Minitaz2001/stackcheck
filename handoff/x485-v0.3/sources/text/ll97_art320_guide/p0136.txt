@@ -1,0 +1,43 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                 Page 135 of 141
+
+VI(B). Decarbonization plan
+
+Code language
+
+        1 RCNY §103-14
+        (i) Mitigating factors during the 2024-2029 compliance period. (…)
+
+             (2) Good faith efforts. (…)
+
+                  iv. In addition to the information required by subparagraphs (i) through (iii) of this paragraph, a demonstration of good faith efforts
+                       includes one or more of the following:
+                       (a) No later than May 1, 2025, an owner submits a copy of a decarbonization plan to the Department that is being implemented
+                            at such covered building. Such plan must include:
+
+                                 (1) An energy audit prepared by a qualified energy auditor; and
+
+                                 (2) An inventory of all HVAC equipment, domestic hot water equipment, electrical equipment, lighting, and conveyance
+                                      equipment serving the building, including the date of installation of such equipment and, where applicable, whether
+                                      such equipment serves multiple buildings; and
+
+                                 (3) A description of any work that received a certificate of completion or temporary certification of occupancy on
+                                      January 1, 2013 or later, that resulted in no less than a 10% emissions reduction for the building as compared to the
+                                      emissions measured the year prior to the completion of such work; and
+
+                                 (4) A list of alterations and changes to operations and maintenance that will result in the building achieving emissions
+                                      reductions required by Article 320 of Chapter 3 of Title 28 of the Administrative Code and rules promulgated
+                                      thereunder and resulting in net zero carbon emissions in 2050, including energy conservation measures to be
+                                      undertaken during the current and future compliance periods, and the complete schedule for retrofit strategies
+                                      necessary to reach net zero carbon emissions. Compliance strategies may not include the removal of a tenant.
+                                      Each item on the list of alterations and changes must include:
+
+                                           i. A timeline for each alteration or change to operations that demonstrates when the work will be completed in
+                                                order to meet required emissions reductions during each compliance period;
+
+                                           ii. A capital plan for such work, including financing and incentives; and
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+

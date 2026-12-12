@@ -1,0 +1,49 @@
+        2028  0.000129971
+        2029  0.000113712
+
+          e. GHG coefficients for qualified generation facilities. For the purposes of reporting emissions, an
+                owner of a qualified generation facility may utilize the coefficients listed in section 28-320.3.1.1
+                of the Administrative Code for electricity and district steam where such owner is able to
+                demonstrate in a form and manner established by the Department that such co-generation plant
+                operates as a qualified generation facility. For annual electric output of the plant, the coefficient
+                for utility electricity may be utilized, and for annual heat output of the plant, the coefficient for
+                district steam may be utilized, provide that:
+
+                1. Average annual efficiency. The average annual efficiency of the plant, as calculated pursuant
+                     to Department guidance based on all generation units, must be no less than the efficiency of
+                     the utility grid identified by the Department in guidance based on the published Inventory of
+                     New York City Greenhouse Gas Emissions.
+
+                           Exceptions. A co-generation plant may be eligible as a qualified generation facility
+                           without meeting the minimum efficiency requirement if:
+                           (1) The co-generation plant operates year-round and is essential to prevent voltage drops
+
+                                serving a critical facility; or
+                           (2) The co-generation plant serves a building in an area designated by the Department as
+
+                                having limited spare electrical capacity as verified by the utility.
+
+                2. Nitrogen oxide (NOx) emissions limit. For each power generation unit that is part of the co-
+                     generation plant, the owner must confirm that the NOx emissions are below 1.6 lbs-
+                     Nox/MWh, or 4.4 lbs-Nox/MWh if the interconnection application and/or air permit
+                     application were accepted on or before January 1, 2017.
+
+     (vii) GHG Coefficient for beneficial electrification. For each building emissions report required pursuant to
+          section 28-320.3.7 of the Administrative Code, the beneficial electrification coefficient for qualifying
+          electrical equipment and systems meeting the definition of beneficial electrification shall be as
+          established herein. Such coefficient may be modified by the department as necessary.
+
+          a. Equipment installed and operating between January 1, 2027, and December 31, 2029, shall be -
+                0.00065 tCO2e/kWh.
+
+          b. Equipment installed and operating prior to January 1, 2027, shall be -0.0013 tCO2e/kWh.
+
+(4) Annual building emissions. Annual building emissions for a covered building must be calculated in
+     accordance with this paragraph (4).
+
+     (i) Calculation. Annual building emissions must be calculated as follows:
+
+        ������ = ∑������ ������������ ∙ ������������  (Equation 103-14.13)
+
+Where:
+

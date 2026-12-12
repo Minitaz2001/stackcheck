@@ -1,0 +1,27 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 17 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+professional stating that such professional was unable to complete the report on time and that the report will be
+completed and filed within 120 days of the reporting deadline; or
+(ii) The owner has challenged a determination by the Department of Finance regarding whether the square footage of the
+building qualifies such building as a covered building, provided that such owner must file the building emissions report
+within 120 days of the first determination by the Department of Finance that such building qualifies as a covered
+building following the commencement of such challenge. For purposes of this paragraph, acceptable documentation in
+support of such extension request includes an attestation signed by the owner indicating why the square footage of the
+building does not qualify such building as a covered building and all correspondence between the Department of
+Finance and such building owner related to such dispute.
+Reporting and extension requests – summary
+Starting in 2025 for most buildings, an annual LL97 compliance report is due by May 1st covering emissions and emissions
+limits from the calendar year prior (January 1st through December 31st). There is an annual grace period through June 30th where
+the report may be submitted without penalty, but reports submitted after June 30th will incur a $0.50/sf penalty for each month
+that has passed since May 1st. Calculations and floor area diagrams used to create the report should ideally be included in the
+submission; otherwise, the Department may request to see them.
+If an owner wishes to pursue penalty mitigation, the request and related documentation must be submitted with the annual
+emissions report. Non-compliant reports submitted after the end of the grace period and not pursuing penalty mitigation will
+incur fines for both late submission and non-compliance.
+Annual deadline extension requests may be submitted until June 30th and are allowed for two reasons:
+i) The RDP submitting the report needs until August 29th to finish (e.g. due to delayed utility-provided energy data); or
+ii) There is a pending dispute at DOF challenging the building’s recorded GSF, as described in Section II(A) of this Guide.
+

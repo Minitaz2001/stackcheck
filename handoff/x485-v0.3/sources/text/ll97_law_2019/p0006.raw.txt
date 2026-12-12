@@ -1,0 +1,38 @@
+6
+7. Real property owned by a housing development fund company organized pursuant to the
+business corporation law and article eleven of the private housing finance law.
+DISTRIBUTED ENERGY RESOURCE. The term “a distributed energy resource” means a
+resource comprised of one or multiple units capable of generating or storing electricity, all at a
+single location that is directly or indirectly connected to an electric utility distribution
+system. The resource may serve all or part of the electric load of one or more customers at the
+same location, and it may simultaneously or alternatively transmit all or part of the electricity it
+generates or stores onto the electric distribution system for sale to or use by other customers at
+other locations.
+GREENHOUSE GAS. The term “greenhouse gas” means a unit of greenhouse gas,
+including carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), hydrofluorocarbons
+(HFCs), perfluorocarbons (PFCs), sulfur hexafluoride (SF6), and nitrogen trifluoride (NF3).
+GREENHOUSE GAS OFFSET. The term “greenhouse gas offset” means a credit
+representing one metric ton of carbon dioxide equivalent emissions reduced, avoided, or
+sequestered by a project from a measured baseline of emissions and which has been verified by
+an independent, qualified third party in accordance with offset standards referenced by rules of
+the department.
+FINANCIAL HARDSHIP (OF A BUILDING). The term “financial hardship (of a
+building)” means a building shall be considered to be subject to financial hardship where, for the
+combined two years prior to the application for an adjustment to annual building emissions limit
+pursuant to section 28-320.7, the building:
+1. Had arrears of property taxes or water or wastewater charges that resulted in the property's
+inclusion on the department of finance's annual New York city tax lien sale list;
+2. Is exempt from real property taxes pursuant to sections 420-a, 420-b, 446 or 462 of the real
+property tax law and applicable local law and the owner had negative revenue less expenses as
+certified to the department by a certified public accountant, or by affidavit under penalties of
+perjury; or
+3. Had outstanding balances under the department of housing preservation and development's
+emergency repair program that resulted in the property's inclusion on the department of finance's
+annual New York city tax lien sale list.
+METRIC TONS OF CARBON DIOXIDE EQUIVALENT. The term “metric tons of carbon
+dioxide equivalent” means the global standard unit in carbon accounting to quantify greenhouse
+gas emissions, also expressed as tCO2e.
+RENEWABLE ENERGY CREDIT. The term “renewable energy credit” means a certificate
+representing the environmental, social and other non-power attributes of one megawatt-hour of
+electricity generated from a renewable energy resource, which certificate is recognized and
+

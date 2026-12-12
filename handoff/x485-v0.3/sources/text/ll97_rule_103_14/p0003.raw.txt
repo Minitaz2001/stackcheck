@@ -1,0 +1,80 @@
+Marginal Fuel Spot Price
+publication date for hours
+beginning at 10 AM EST or
+after
+Fri
+Spot
+Price
+Mon
+Spot
+Price
+Tue
+Spot
+Price
+Wed
+Spot
+Price
+Thu
+Spot
+Price
+Fri
+Spot
+Price
+Fri
+Spot
+Price
+Marginal Fuel Spot Price for Fuel Oil
+Calendar Day Mon* Tue* Wed* Thu* Fri* Sat Sun
+Marginal Fuel Spot Price
+publication date.
+Fri
+Spot
+Price
+Mon
+Spot
+Price
+Tue
+Spot
+Price
+Wed
+Spot
+Price
+Thu
+Spot
+Price
+Fri
+Spot
+Price
+Fri
+Spot
+Price
+*For calendar days following a holiday, the marginal fuel spot price shall be determined utilizing the
+most recently published spot price.
+Plant input energy. Plant input energy is energy, such as electricity, fossil fuel, district steam, hot water, and
+chilled water, that is purchased from a public utility or commercial energy provider and is used to generate energy in
+a central plant in a campus-style energy system.
+Qualified energy auditor. The term qualified energy auditor means a person who holds one of the following
+credentials in good standing:
+(i) Certified Energy Manager (CEM), certified by the Association of Energy Engineers (AEE);
+(ii) Certified Energy Auditor (CEA), certified by AEE;
+(iii) Certified Measurement and Verification Professional (CMVP), certified by AEE;
+(iv) High Performance Building Design Professional (HBDP), certified by ASHRAE;
+(v) Building Energy Assessment Professional (BEAP), certified by ASHRAE;
+(vi) Multifamily Building Analyst (MFBA), certified by the Building Performance Institute (BPI), for
+portions of a covered building that are classified by the US EPA’s Energy Star Portfolio Manager as a
+multifamily property type; or
+(vii) Registered Design Professional (RDP).
+Qualified generation facility. A qualified generation facility is any combined heat and power system, permitted
+prior to September 1, 2024, that (i) operates at a minimum annual average efficiency as established by this rule, (ii)
+emits levels of Nitrogen Oxide (NOx) below the limits established by this rule, (iii) is not owned by a utility, and
+(iv) meets the requirements of the New York City Air Pollution Control Code.
+Variable operating and maintenance cost. The variable operating and maintenance cost (VOM) is the total cost
+incurred by operating a generator, excluding fuel costs. For reporting purposes, VOM shall be $3.00 per megawatt
+hour (MWh).
+(b) Reporting. By May 1, 2025, a building emissions report for calendar year 2024, and by May 1 of every year
+thereafter, except as provided in paragraph 8 of this subdivision, a building emissions report for the previous
+calendar year is required to be submitted to the Department by the owner of a covered building and must be
+submitted in accordance with the requirements of this section.
+(1) Reporting tool. Energy use and emissions information for a covered building must be submitted in a form
+and manner as determined by the Department. Owners must maintain all documentation and information
+

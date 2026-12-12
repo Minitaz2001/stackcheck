@@ -1,0 +1,23 @@
+THE LL97 COVERED BUILDINGS LIST (CBL)
+
+▪ If multiple buildings on a lot have the same owner, share energy service (or utility
+
+  uploads) and follow the same compliance path, they can submit one aggregate emissions
+  report.
+
+ ALLOWED TO REPORT         NOT ALLOWED TO
+        TOGETHER               AGGREGATE
+
+▪ Two or more buildings  ▪ Two stand-alone
+
+on the same BBL                        buildings with the
+
+▪ Two or more buildings                same owner on
+                                       different BBLs that do
+  on two or more BBLs                  not share energy
+  that share an energy
+
+source
+
+                                                               15
+

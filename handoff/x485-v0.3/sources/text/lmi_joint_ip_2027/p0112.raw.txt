@@ -1,0 +1,25 @@
+111
+Table 30: NYSERDA Multifamily Residential Housing Agency Partnerships (Direct Injection) Budget and Benefit Breakdown
+NYSERDA Multifamily Residential
+Housing Agency Partnerships (Direct Injection)
+2026 2027 2028 2029 2030 2031 2032 2033 2034 Total
+Program Budget Plan ($ 000s) 28,937 21,869 29,119 27,869 24,619 611 579 0 0 133,600
+Incentives & Services 28,937 21,869 29,119 27,869 24,619 611 579 0 0 133,600
+Implementation 0 0 0 0 0 0 0 0 0 0
+Marketing 0 0 0 0 0 0 0 0 0 0
+Tools, Training & Replication 0 0 0 0 0 0 0 0 0 0
+Non-Program Budget Plan ($ 000s) 2,036 3,482 4,255 4,551 4,529 3,318 2,190 221 112 24,694
+Admin - Labor 1,482 2,366 2,645 2,849 2,937 2,208 1,455 0 0 15,943
+Admin - Non-Labor 333 503 572 579 541 370 155 0 0 3,052
+EM&V 16 329 689 740 597 593 507 218 111 3,799
+Cost Recovery 206 283 349 383 454 147 73 3 1 1,900
+Annual MMBtu-e Energy Savings (000s) 0 30 65 77 110 104 32 0 0 418
+Annual MWh Savings 0 0 0 0 0 0 0 0 0 1
+Annual MMBtu Savings 0 30 64 76 109 103 32 0 0 414
+Lifetime MMBtu-e Energy Savings (000s) 0 603 1,300 1,533 2,206 2,085 637 0 0 8,365
+Lifetime MWh Savings 0 2 4 4 6 6 2 0 0 23
+Lifetime MMBtu Savings 0 597 1,288 1,519 2,185 2,066 631 0 0 8,286
+Participants (Dwelling Units) 0 625 1,348 1,589 2,286 2,161 661 0 0 8,670
+Participants (Buildings) 0 13 27 31 46 44 13 0 0 174
+Effective Useful Life: 20 years (gas) | 20 years (electric)
+

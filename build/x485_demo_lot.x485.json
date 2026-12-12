@@ -1,0 +1,18 @@
+{
+ "bbl": "3003880021",
+ "db": "C:\\Users\\minit\\Documents\\Personal Proj\\uapcap\\build\\db\\uapcap.sqlite",
+ "filled": {
+  "private.residential.zone_485x": {
+   "value": "B",
+   "source": "uapcap lots.zone485x for BBL 3003880021 (290 BERGEN STREET); centroid-based, RPTL 485-x 1(uu)/(vv)"
+  },
+  "private.residential.zoned_units_standard": {
+   "value": 86,
+   "source": "ZR 23-22 standard FAR 4.000 (R7A, wide-street blend) x 14,740 sf / 680"
+  },
+  "private.residential.zoned_units_uap": {
+   "value": null,
+   "source": "MIH area: UAP is not available (ZR 27-111)"
+  }
+ }
+}

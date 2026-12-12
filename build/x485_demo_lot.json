@@ -1,0 +1,153 @@
+{
+ "schema_version": "0.1",
+ "as_of": "2026-12-10",
+ "public": {
+  "bbl": "3003880021",
+  "address": "290 BERGEN STREET",
+  "borough": "BK",
+  "zipcode": "11217",
+  "pluto": {
+   "bldgclass": "D6",
+   "landuse": "4",
+   "gsf_total": "98211",
+   "res_area": "92290",
+   "com_area": "5921",
+   "office_area": "0",
+   "retail_area": "5921",
+   "num_buildings": 0,
+   "units_res": 99,
+   "assessed_total_usd": "216000",
+   "exempt_total_usd": "0",
+   "year_built": 2026,
+   "latitude": "40.6833782",
+   "longitude": "-73.9826212",
+   "provenance": {
+    "doc_id": "opendata_pluto_meta",
+    "query": "https://data.cityofnewyork.us/resource/64uk-42ks.json?%24select=bbl%2Cversion%2Cborough%2Caddress%2Czipcode%2Cbldgclass%2Clanduse%2Cbldgarea%2Cresarea%2Ccomarea%2Cofficearea%2Cretailarea%2Cnumbldgs%2Cunitsres%2Cassesstot%2Cexempttot%2Cyearbuilt%2Clatitude%2Clongitude&bbl=3003880021.00000000",
+    "retrieved_at": "2026-12-12T04:23:54+00:00",
+    "fixture": "bergen.fetch.json"
+   }
+  },
+  "cbl": {
+   "on_ll97_cbl": false,
+   "compliance_pathways": [],
+   "bins": [],
+   "dof_gsf": null,
+   "dof_building_count": null,
+   "provenance": {
+    "doc_id": "ll97_cbl26",
+    "query": null,
+    "retrieved_at": "2026-12-12T04:23:54+00:00",
+    "fixture": "bergen.fetch.json"
+   }
+  },
+  "ll84": {
+   "report_year": null,
+   "calendar_year": null,
+   "selection_status": "NONE",
+   "primary_property_type": null,
+   "property_uses": null,
+   "property_gfa_sf": null,
+   "elec_grid_kwh": null,
+   "natural_gas_kbtu": null,
+   "fuel_oil_2_kbtu": null,
+   "fuel_oil_4_kbtu": null,
+   "district_steam_kbtu": null,
+   "annual_max_demand_kw": null,
+   "provenance": {
+    "doc_id": "opendata_ll84_meta",
+    "query": "https://data.cityofnewyork.us/resource/5zyy-y8am.json?%24select=report_year%2Cproperty_id%2Cproperty_name%2Cnyc_borough_block_and_lot%2Cnyc_building_identification%2Cprimary_property_type%2Clist_of_all_property_use%2Clargest_property_use_type%2Clargest_property_use_type_1%2C_2nd_largest_property_use%2C_2nd_largest_property_use_1%2C_3rd_largest_property_use%2C_3rd_largest_property_use_1%2Cproperty_gfa_self_reported%2Cproperty_gfa_calculated%2Cnumber_of_buildings%2Celectricity_use_grid_purchase%2Celectricity_use_grid_purchase_1%2Cnatural_gas_use_kbtu%2Cfuel_oil_2_use_kbtu%2Cfuel_oil_4_use_kbtu%2Cdistrict_steam_use_kbtu%2Cannual_maximum_demand_kw%2Cannual_maximum_demand_mm%2Celectric_distribution_utility%2Ctotal_location_based_ghg%2Csite_eui_kbtu_ft&%24where=nyc_borough_block_and_lot+like+%27%253003880021%25%27&%24order=report_year+DESC&%24limit=10",
+    "retrieved_at": "2026-12-12T04:23:54+00:00",
+    "fixture": "bergen.fetch.json"
+   }
+  },
+  "zones": {
+   "mn_south_of_96th_centerline": false,
+   "mn_south_of_59th_centerline": false,
+   "icap_special_commercial_abatement_area": null,
+   "coned_jamaica_network": false,
+   "nys_disadvantaged_community": null
+  }
+ },
+ "private": {
+  "coned_account": {
+   "account_class": null,
+   "directly_metered": null,
+   "rolling12_avg_peak_kw": null,
+   "gas_service_class": null,
+   "sbc_paid": null
+  },
+  "building": {
+   "is_multifamily_per_coned": null,
+   "commercial_share_of_mixed_use": null,
+   "in_operation_more_than_1yr": null,
+   "customer_controls_hvac": null,
+   "existing_equipment_fully_operational": null,
+   "gut_renovation": null,
+   "new_construction": null,
+   "rentable_sf_total": null,
+   "rentable_sf_residential": null,
+   "taxable_assessed_value_usd": null,
+   "sector_for_flextech": null,
+   "annual_energy_expenditure_usd": null
+  },
+  "study": {
+   "planned": null,
+   "study_cost_usd": null,
+   "service_type": null,
+   "first_time_flextech_participant": null,
+   "entity_flextech_2yr_total_usd": null
+  },
+  "project": {
+   "total_project_cost_usd": null,
+   "requires_dob_permit": null,
+   "planned_capex_usd": null,
+   "measures": []
+  },
+  "prior_incentives": {
+   "applied_or_received_same_project": []
+  },
+  "events": {
+   "x485_commencement": "2024-03-01"
+  },
+  "multifamily": {
+   "min_units_per_building": null,
+   "affordable_proxy_documented": null,
+   "hdfc_coop": null,
+   "rent_roll_share_units_le_80ami": null,
+   "heating_fuel": null,
+   "applying_program": null,
+   "dwelling_units_in_project": null,
+   "measures": [],
+   "ameep_pathway": null,
+   "ee_approach": null,
+   "steam_distribution": null,
+   "electrification_scope": null,
+   "be_approach": null,
+   "ameepe_pathway": null,
+   "attic_insulation_present": null,
+   "attic_insulation_installed": null,
+   "attic_insulation_sqft": null,
+   "fossil_measures_included": null,
+   "common_area_only": null,
+   "received_redi_or_ira_funding": null
+  },
+  "residential": {
+   "x485_project": true,
+   "all_rental": true,
+   "dwelling_units": 99,
+   "largest_building_units": 99,
+   "zone_485x": "B",
+   "elects_option_c": false,
+   "affordable_units": 20,
+   "uap_units": 0,
+   "weighted_ami": "0.80",
+   "income_bands": 3,
+   "max_income_band": "1.00",
+   "regulated_units": 20,
+   "planned_gsf": "92290",
+   "zoned_units_standard": 86,
+   "zoned_units_uap": null
+  }
+ }
+}

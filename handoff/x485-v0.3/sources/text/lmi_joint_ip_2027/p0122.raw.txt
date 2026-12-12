@@ -1,0 +1,47 @@
+121
+APPENDIX D: EMPOWER+ PAST PERFORMANCE DETAILS
+Table 46: EmPower+ Low-Income Projects by Electric Utility Territory
+Ratepayer
+Non-Ratepayer Total Ratepayer
+Non-Ratepayer Total Ratepayer
+Non-Ratepayer Total Ratepayer
+Non-Ratepayer Total Ratepayer
+Non-Ratepayer Total Ratepayer
+Non-Ratepayer
+TotalRatepayer
+Non-Ratepayer Total
+Central Hudson Gas & Electric 107 122 228 129 131 259 48 164 206 391 129 477 607 155 697 237 249 387 1519 950 2254
+Consolidated Edison 28 1061 1089 56 1702 1752 236 2137 2225 2171 990 2691 4731 546 5128 1398 1456 2542 8620 7892 15427
+Municipal Electric 113 43 155 189 28 217 207 78 280 623 38 649 806 56 827 337 173 440 2275 416 2568
+National Grid 1339 2760 4071 1664 3224 4829 1001 4351 5285 6885 2178 8537 8989 1661 10309 3674 2427 5228 23552 16601 38259
+NYS Electric & Gas 559 1425 1935 810 1517 2290 449 1946 2356 3006 1164 3835 3962 1152 4707 1684 1323 2459 10470 8527 17582
+Orange & Rockland 118 384 499 143 452 580 272 1730 1876 1335 1252 2185 800 1154 1850 558 546 968 3226 5518 7958
+PSEG Long Island 184 1 184 414 5 418 254 36 274 305 14 319 320 1 321 398 164 482 1875 221 1998
+Rochester Gas & Electric 333 1287 1553 433 1407 1802 277 1746 2009 3073 906 3689 4564 643 4960 2096 1321 2963 10776 7310 16976
+Total
+2020 2021 2022 2023 2024 2025
+Electric Utility Territory
+Includes all projects, grouped by electric utility. Note that there may be duplication between ratepayer and non-ratepayer project counts
+Table 47: EmPower+ Low-Income Projects by Gas Utility Territory
+RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-RatepayerTotal RatepayerNon-Ratepayer Total
+National Fuel Gas 365 1169 1520 530 1172 1678 363 1639 1965 2440 1079 3310 3158 923 3936 1550 1079 2137 8406 7061 1456
+National Grid (KEDLI) 34 34 99 6 105 111 22 127 113 8 121 164 1 165 136 66 177 657 103 729
+National Grid (KEDNY) 3 761 764 3 1127 1130 204 1707 1774 1583 647 1917 3618 250 3827 1001 999 1850 6412 5491 11262
+2020 2021 2022 2023 2024 2025 Total
+Electric Utility Territory
+Includes only projects that have a different gas utility from their electric utility. Note that there may be duplication/overlap with project counts
+reported in the electric utility service table. Note that there may be duplication between ratepayer and non-ratepayer project counts.
+Table 48: EmPower+ Moderate-Income Projects by Electric Utility Territory
+RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-Ratepayer Total RatepayerNon-RatepayerTotal RatepayerNon-Ratepayer Total
+Central Hudson Gas & Electric 26 26 70 70 25 26 19 19 5 65 65 37 32 62 42 237 268
+Consolidated Edison 31 31 30 30 20 20 30 30 5 179 179 135 75 185 140 365 475
+Municipal Electric 42 1 43 109 109 28 1 29 9 9 23 23 25 25 236 2 238
+National Grid 971 971 2219 2219 960 960 239 239 52 464 469 306 202 436 358 5055 5294
+NYS Electric & Gas 536 536 1076 1076 550 550 105 105 18 188 188 132 92 188 150 2547 2643
+Orange & Rockland 28 28 52 52 27 27 6 6 24 24 31 29 51 31 166 188
+PSEG Long Island 6 21 21 44 24 53 50 45 74
+Rochester Gas & Electric 995 995 2037 2037 1016 1016 161 161 17 309 311 126 82 188 143 4600 4708
+2022
+Electric Utility Territory
+2020 2021 2023 2024 2025 Total
+

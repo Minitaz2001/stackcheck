@@ -1,0 +1,41 @@
+24
+efficiency measures with secondary goals of electrification, addressing pre-weatherization health and
+safety barriers to energy efficiency work as funds allow, to deliver services that maximize the impacts of
+ratepayer funds and maintain affordability to as many homeowners as possible.
+Table 8. 1-4 Family Program Budgets, Savings, and Participants Forecast*
+1-4 Family Residential 2026 2027 2028 2029 2030 2031 Total
+Program Budget Plan ($ 000s) 64,820 87,867 88,347 88,347 88,347 27,772 445,500
+EmPowerPlus 64,820 87,867 88,347 88,347 88,347 27,772 445,500
+Low Income 58,338 77,784 77,784 77,784 77,784 19,446 388,922
+Moderate Income 6,482 8,643 8,643 8,643 8,643 2,161 43,213
+Utility Referral 0 1,440 1,920 1,920 1,920 6,165 13,365
+Lifetime MMBtu-e Energy Savings (000s) 5,814 4,979 4,979 4,979 4,979 1,245 26,975
+EmPowerPlus 5,814 4,979 4,979 4,979 4,979 1,245 26,975
+Low Income 4,950 4,157 4,157 4,157 4,157 1,039 22,619
+Moderate Income 864 822 822 822 822 205 4,356
+Utility Referral 0 0 0 0 0 0 0
+Participants (Dwelling Units) 6,907 9,204 9,204 9,204 9,204 2,300 46,023
+EmPowerPlus 6,907 9,204 9,204 9,204 9,204 2,300 46,023
+Low Income 5,788 7,712 7,712 7,712 7,712 1,928 38,564
+Moderate Income 1,119 1,492 1,492 1,492 1,492 372 7,459
+Utility Referral 0 0 0 0 0 0 0
+*NYSERDA's metrics forecasts are based on historical project costs. Forecasts in this table are based on ratepayer
+funds allocated through the EE/BE LMI Order and are not inclusive of other leveraged funding sources, which are
+described in Section 2.2.8. In the EE/BE LMI Order, the Commission directed NYSERDA to make available up to
+three percent of its EmPower+ and upstate multifamily program budgets, a maximum of $22.9 million, available to
+the Utilities for referral and coordination activities.
+Additional detail on budgets and benefits plans, including budget categories, non-program cost
+considerations, and annual and lifetime energy savings breakdowns can be found in Appendix C.
+2.2. Program Offering: EmPower+
+2.2.1. Program Description
+The EmPower+ program provides support to low- and moderate-income New Yorkers in 1-4 unit
+residential buildings to subsidize energy efficiency beneficial electrification upgrades, such as insulation,
+air sealing and heat pump equipment for heating and hot water.
+A participating contractor, chosen by the customer or assigned by NYSERDA, performs an energy
+assessment on the home to determine what improvements the home needs and what incentives they are
+eligible for based on program guidelines. The contractor then works with the customer to determine a
+proposed scope of work for the home. After approval of the scope of work reviewed by NYSERDA’s
+implementation contractor, the participating contractor installs the approved measures and completes
+post-installation diagnostic tests to verify results and ensure it meets program guidelines. Additionally, the
+home may receive a third-party Quality Assurance assessment to verify program standards were met.
+

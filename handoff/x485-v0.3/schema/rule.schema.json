@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stackcheck/v0.2/rule.schema.json",
+  "title": "rules/*.yaml file",
+  "type": "object",
+  "required": [
+    "program",
+    "rules"
+  ],
+  "properties": {
+    "program": {
+      "enum": [
+        "LL97",
+        "FLEXTECH",
+        "CONED_CI",
+        "ICAP",
+        "STACK",
+        "CONED_MF",
+"RPTL_485X"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "params": {
+      "type": "object",
+      "description": "named constants referenced as params.<name>; each needs a citation in param_citations"
+    },
+    "param_citations": {
+      "type": "object"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "program",
+          "kind",
+          "title",
+          "effective_window",
+          "preconditions",
+          "exceptions",
+          "payout_formula",
+          "caps",
+          "mutual_exclusions",
+          "chronological_prerequisites",
+          "citation",
+          "determinism_flag"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^(LL97|FT|CE|ICAP|STK|MF|ANNY)-[A-Z0-9]+-[0-9]{3}$"
+          },
+          "program": {
+            "enum": [
+              "LL97",
+              "FLEXTECH",
+              "CONED_CI",
+              "ICAP",
+              "STACK",
+              "CONED_MF",
+"RPTL_485X"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "eligibility",
+              "exclusion",
+              "payout",
+              "cap",
+              "sequence",
+              "penalty",
+              "coverage",
+              "window",
+              "info",
+              "trap"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "effective_window": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {},
+              "end": {}
+            }
+          },
+          "let": {
+            "type": "object"
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "payout_formula": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "expr",
+                "basis"
+              ]
+            }
+          },
+          "mutual_exclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "chronological_prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "before",
+                "after",
+                "relation",
+                "severity",
+                "effect"
+              ],
+              "properties": {
+                "relation": {
+                  "enum": [
+                    "<",
+                    "<="
+                  ]
+                },
+                "severity": {
+                  "enum": [
+                    "FATAL",
+                    "RISK"
+                  ]
+                }
+              }
+            }
+          },
+          "operator_text": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "doc_id",
+                "page",
+                "section",
+                "quote"
+              ],
+              "properties": {
+                "doc_id": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "section": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12
+                }
+              }
+            }
+          },
+          "conflicts": {
+            "type": "array"
+          },
+          "determinism_flag": {
+            "enum": [
+              "DETERMINISTIC",
+              "HUMAN_REVIEW_REQUIRED"
+            ]
+          },
+          "ambiguity_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing_input_prompt": {
+            "type": "string"
+          },
+          "upside_assumptions": {
+            "type": "object"
+          },
+          "floor_assumptions": {
+            "type": "object"
+          },
+          "outputs": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

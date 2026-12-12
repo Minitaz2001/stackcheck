@@ -1,0 +1,25 @@
+109
+Table 28: NYSERDA 1 -4 Family Residential EmPower+ (Moderate Income) Budget and Benefit Breakdown
+NYSERDA 1-4 Family Residential
+EmPower+ - Moderate Income
+2026 2027 2028 2029 2030 2031 2032 2033 2034 Total
+Program Budget Plan ($ 000s) 6,482 8,643 8,643 8,643 8,643 2,161 0 0 0 43,213
+Incentives & Services 5,919 7,395 7,395 7,395 7,641 1,910 0 0 0 37,655
+Implementation 303 851 851 851 879 220 0 0 0 3,955
+Marketing 19 50 50 50 51 13 0 0 0 232
+Tools, Training & Replication 241 347 347 347 71 18 0 0 0 1,372
+Non-Program Budget Plan ($ 000s) 659 1,126 1,376 1,472 1,465 1,073 708 72 36 7,987
+Admin - Labor 479 765 856 922 950 714 471 0 0 5,157
+Admin - Non-Labor 108 163 185 187 175 120 50 0 0 987
+EM&V 5 106 223 239 193 192 164 71 36 1,229
+Cost Recovery 67 92 113 124 147 47 24 1 0 614
+Annual MMBtu-e Energy Savings (000s) 30 29 29 29 29 7 0 0 0 151
+Annual MWh Savings 0 0 0 0 0 0 0 0 0 1
+Annual MMBtu Savings 29 28 28 28 28 7 0 0 0 149
+Lifetime MMBtu-e Energy Savings (000s) 864 822 822 822 822 205 0 0 0 4,356
+Lifetime MWh Savings 8 3 3 3 3 1 0 0 0 20
+Lifetime MMBtu Savings 836 812 812 812 812 203 0 0 0 4,288
+Participants (Dwelling Units) 1,119 1,492 1,492 1,492 1,492 372 0 0 0 7,459
+Effective Useful Life: 28.8 years (gas) | 28.8 years
+(electric)
+

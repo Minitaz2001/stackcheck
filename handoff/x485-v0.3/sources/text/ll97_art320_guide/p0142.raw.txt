@@ -1,0 +1,20 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 141 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+5. To expand the energy audit described in ASHRAE 211 into a decarb audit, DOE has published a GHG Emissions Reduction
+Audit checklist and scope of work template that are available through the DOE Better Buildings website here.
+6. NYSERDA has many decarbonization-related resources available on their website.
+7. NYSERDA also offers the Flexible Technical Assistance (“FlexTech”) Program, which provides a subsidized energy audit and
+decarb study – including financing suggestions – to eligible buildings from the commercial, industrial, institutional,
+multifamily, and school sectors. A FlexTech decarb study is potentially valid as a LL97 decarb plan if all necessary
+information is included. As noted on the related Program Opportunity Notice (“PON”), the deadline to apply for FlexTech is
+December 31, 2025.
+8. An Integrated Physical Needs Assessment (“IPNA”), as developed by HPD and others and maintained by NYSERDA, does
+not constitute a full LL97 decarb plan in and of itself. However, it can be combined with other tools and supplemented with
+additional information to become a decarb plan.
+9. LEED v5 BD+C requires a two-page decarb plan as a prerequisite – such decarb plan would need to be expanded to be
+acceptable under LL97. LEED v5 O+M has an optional decarb plan credit that is much more comprehensive than the BD+C
+prerequisite but would still need to be expanded upon for LL97 purposes.
+

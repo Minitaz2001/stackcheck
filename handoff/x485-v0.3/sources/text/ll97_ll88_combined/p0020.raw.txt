@@ -1,0 +1,29 @@
+15
+Office 0.049 per person
+Multifamily 2.031 per dwelling unit
+Religious 0.310 per 1,000 square feet
+Retail 0.151 per 1,000 square feet
+University 0.022 per student
+Warehouse 0.041 per 1,000 square feet
+Other 0.216 per 1,000 square feet
+c. Applying and reserving beneficial electrification GHG savings. Owners who have
+qualifying equipment that is installed and remains in operation in the covered building,
+may apply GHG emissions savings or accrue savings for future use in reporting emissions
+for such building, provided that in any reporting year between 2024 and 2036 in which
+such covered building’s emissions are not below the emissions limit set forth in section
+28-320.3 of the Administrative Code, any such savings must be applied. Beneficial
+electrification savings from a calendar year may be applied in whole to reporting for that
+calendar year or in whole to another future calendar year but may not be combined with
+accrued savings from other years. Such savings may be accrued as follows:
+Year equipment was
+operated
+Years eligible for application of the
+GHG savings
+2024 and prior Any 6 calendar years between 2024
+and 2036
+2025 Any 5 years between 2025 - 2035
+2026 Any 4 years between 2026 - 2034
+2027 Any 3 years between 2027 - 2034
+2028 Any 2 years between 2028 - 2034
+2029 Any 1 year between 2029 - 2034
+

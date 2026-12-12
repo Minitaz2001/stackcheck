@@ -1,0 +1,51 @@
+       3.1.1. Common Platform and Project Database
+
+Purpose and Regulatory Context
+
+Consistent with the August 2026 Compliance Letter,51 and the LMI EE/BE Order, this updated LMI
+Implementation Plan for 2027 provides status updates on the implementation schedule and budget
+considerations for how the Program Administrators will continue “to collaborate on the development of a
+common multifamily platform and project database.” This section details scoping activities at the time of
+filing this LMI Implementation Plan and describes the status of planned project scope and implementation
+milestones for activities to operationalize the common multifamily platform and project database
+(Multifamily Platform and Database).
+
+The Program Administrators structured this effort to ensure prudent use of available ratepayer funds by
+sequencing investment decisions and leveraging current project information management systems and/or
+planned upgrades to these systems. As described below, design and implementation activities are
+contingent on specific use cases and user needs defined and validated during Operational Discovery and
+Requirements Development phases.
+
+Initial Alignment
+
+Since issuance of the LMI Order, the Program Administrators have undertaken a phased approach to
+design and operationalize the Multifamily Platform and Database alongside, but separate from, similar
+such efforts previously or actively undertaken by respective Program Administrators. The key outcome
+from Program Administrator coordination meetings in November 2025, April 2026, and ongoing working
+group meetings, is a shared understanding that information exchange between the AMEEP Administrators
+and NYSERDA, as opposed to customer intake, is the primary gap in achieving coordinated and efficient
+administration of downstate affordable multifamily programs.
+
+Therefore, the primary objective of the Multifamily Platform and Database is to enable improved and
+efficient information sharing among Program Administrators to support a more seamless experience for
+affordable multifamily participants interfacing with both NYSERDA-led TA and AMEEP.
+
+The Program Administrators’ emphasis on TA-to-AMEEP lead origination and project tracking reflects
+that the AMEEP Administrators benefit from timely access to information on NYSERDA-led TA
+activities—including study completion status and key findings—to inform potential participation in
+AMEEP. Access to this information can support targeted outreach by the AMEEP Administrators to
+facilitate clear and continuous progression from TA to EE/BE project implementation.
+
+Similarly, NYSERDA-led TA offerings benefit from timely access to information on downstate affordable
+multifamily buildings that express interest in receiving these services. As such, the AMEEP
+Administrators will develop and implement a process to better identify and refer customers to NYSERDA
+for participation in available TA offerings.
+
+Consistent with these objectives, the Program Administrators will improve the collection and bi-
+directional exchange of information about affordable multifamily buildings that participate—or may
+
+51 Case 25-M-0249 in the Matter of the 2026-2030 Low- to Moderate-Income Energy Efficiency and Building
+Electrification Portfolio. LMI EE-BE Implementation Plan Compliance Letter (filed on August 11, 2026)
+
+                                                                                                                   38
+

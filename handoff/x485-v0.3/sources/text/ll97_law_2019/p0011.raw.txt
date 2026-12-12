@@ -1,0 +1,36 @@
+11
+6. The amount of greenhouse gas emissions attributable to other energy sources, including
+but not limited to distributed energy resources, shall be determined by the commissioner
+and promulgated into rules of the department.
+§ 28-320.3.2 Building emissions limits for calendar years 2030 through 2034. For calendar
+years 2030 through 2034 the annual building emissions limits for covered buildings shall be
+calculated pursuant to items 1 through 10 of this section. For the purposes of such calculation the
+department shall provide a method for converting categories of uses under the United States
+environmental protection agency Portfolio Manager tool to the equivalent uses and occupancy
+groups set forth in this section. For a covered building with spaces classified in more than one
+occupancy group, the annual building emissions limit shall be the sum of the calculated values
+from items 1 through 10 of this paragraph, as applicable for each space. The department may
+establish different limits, set forth in the rules of the department, where the department determines
+that different limits are feasible and in the public interest. Where such limits are set by rule, the
+average emission limits for all covered buildings shall not be less restrictive than the average
+emissions impact of the building emissions limits outlined in items 1 through 10 of this section. The
+advisory board and the office of long term planning and sustainability shall provide advice and
+recommendation regarding such limits.
+1. For spaces classified as occupancy group A: multiply the building emissions intensity limit
+of 0.00420 tCO2e/sf by the corresponding gross floor area (sf);
+2. For spaces classified as occupancy group B other than as described in item 6: multiply the
+building emissions intensity limit of 0.00453 tCO2e/sf by the corresponding gross floor
+area (sf);
+3. For spaces classified as occupancy groups E and I-4: multiply the building emissions
+intensity limit of 0.00344 tCO2e/sf by the corresponding gross floor area (sf);
+4. For spaces classified as occupancy group I-1: multiply the building emissions intensity
+limit of 0.00598 tCO2e/sf by the corresponding gross floor area (sf);
+5. For spaces classified as occupancy group F: multiply the building emissions intensity limit
+of 0.00167 tCO2e/sf by the corresponding gross floor area (sf);
+6. For spaces classified as occupancy groups B civic administrative facility for emergency
+response services, B non-production laboratory, Group B ambulatory health care
+facility, H, I-2 or I-3: multiply the building emissions intensity limit of 0.01193 tCO2e/sf
+by the corresponding gross floor area (sf);
+7. For spaces classified as occupancy group M: multiply the building emissions intensity
+limit of 0.00403 tCO2e/sf by the corresponding gross floor area (sf);
+

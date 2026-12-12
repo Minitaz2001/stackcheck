@@ -1,0 +1,31 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 55 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+������useful,������
+= Useful heat recovery provided for hour i (Btu)
+������������ℎoutput,������
+= Generator power output provided for hour i (kWh)
+������������ℎparasitic,������
+= Parasitic power consumption for CHP system for hour i (kWh)
+������������������input,������
+= Generator gas input for hour i (cu ft)
+������������������
+gas
+= Higher heating value for natural gas supplied at site from utility bills, average of 12 months (Btu / cu ft)
+2. “Useful heat recovery” is thermal energy that displaces fuel use in a boiler, furnace, chiller, desiccant wheel, or other
+system that serves a useful purpose such as heating, cooling, or dehumidification.
+▪ Not all heat output from a prime mover can be assumed to be useful heat.
+▪ Useful heat measurements will vary from hour to hour because thermal energy needs can vary based on time of day,
+time of year, or other factors.
+3. “Parasitic power consumption” is electricity that would not be used if the CHP system was not present. This includes loads
+such as controls, pumps, fuel compressors, fans, and heat recovery / rejection.
+▪ Parasitic power consumption can be the sum of several instruments or be derived from one-time power readings
+with component runtime information.
+▪ Parasitic loads can be approximately 3%-10% of generation.
+▪ Ideally, metering would be set up such that any measured generation is net of parasitic losses.
+4. When multiple buildings are connected to a common CHP system, the buildings are considered to share energy service.
+Guidelines for whether such buildings’ LL97 compliance reports can be combined and their emissions / emissions limits
+aggregated are the same as those described in Section III(C) of this Guide.
+

@@ -1,0 +1,26 @@
+112
+Table 31: NYSERDA Multifamily Residential Affordable Multifamily Program Upstate (AMP Up) Budget and Benefit
+Breakdown
+NYSERDA Multifamily Residential
+Affordable Multifamily Program Upstate (AMP Up)
+2026 2027 2028 2029 2030 2031 2032 2033 2034 Total
+Program Budget Plan ($ 000s) 3 4,826 12,083 19,984 43,502 17,658 18,343 0 0 116,400
+Incentives & Services 0 3,877 10,409 17,580 38,281 15,544 16,146 0 0 101,836
+Implementation 0 434 1,121 1,871 4,074 1,654 1,718 0 0 10,871
+Marketing 3 0 0 0 0 0 0 0 0 3
+Tools, Training & Replication 0 516 553 534 1,148 461 479 0 0 3,690
+Non-Program Budget Plan ($ 000s) 1,774 3,034 3,707 3,965 3,946 2,890 1,908 193 98 21,515
+Admin - Labor 1,291 2,062 2,305 2,482 2,559 1,924 1,268 0 0 13,890
+Admin - Non-Labor 290 438 498 505 471 322 135 0 0 2,660
+EM&V 14 287 600 645 520 516 441 190 97 3,310
+Cost Recovery 180 247 304 334 396 128 63 2 1 1,655
+Annual MMBtu-e Energy Savings (000s) 0 19 50 85 168 93 78 0 0 494
+Annual MWh Savings 0 0 1 1 2 1 1 0 0 7
+Annual MMBtu Savings 0 18 48 81 160 88 74 0 0 469
+Lifetime MMBtu-e Energy Savings (000s) 0 301 808 1,364 2,693 1,485 1,253 0 0 7,904
+Lifetime MWh Savings 0 4 12 20 39 22 18 0 0 116
+Lifetime MMBtu Savings 0 286 768 1,296 2,558 1,410 1,191 0 0 7,509
+Participants (Dwelling Units) 0 912 2,448 4,134 8,159 4,499 3,797 0 0 23,949
+Participants (Buildings) 0 70 188 318 627 346 292 0 0 1,841
+Effective Useful Life: 16 years (gas) | 16 years (electric)
+

@@ -1,0 +1,66 @@
+9
+Table 1. NYSERDAAuthorized Budgets and Ordered Targets
+Fuel-Type
+Funding
+Source
+Sub-Portfolio (Funding)
+PSC Authorized
+Average Annual
+LMI Portfolio
+Budget
+PSC Authorized
+Average Annual LMI
+Portfolio Savings
+Target
+(LMMBtu-e)
+PSC Authorized
+LMI Portfolio
+Budget: 2026-
+2030
+PSC Authorized LMI
+Portfolio Savings
+Target: 2026-2030
+(LMMBtu-e)
+Electric/Gas 1-4 Residential 63,642,857 9,378,894 445,500,000 65,652,257
+Multifamily Residential 45,171,429 316,200,000
+General Awareness &
+Education
+7,471,429 52,300,000
+Workforce Development 4,285,714 30,000,000
+Administration 17,142,857 120,000,000
+EM&V 3,428,571 24,000,000
+Cost Recovery Fee 1,714,286 12,000,000
+Total 142,857,143 9,378,894 1,000,000,000 65,652,257
+Note: All NYSERDA Budgets and Benefits are assumed to be split 50/50 between electric and gas fuel-
+type funding sources. Average Annual figures are assessed for NYSERDA over seven years (2026-2032)
+acknowledging that contract commitments must be made within the five-year period of 2026-2030.
+Table 2. Downstate Utilities Authorized Budgets and Ordered Targets
+Fuel-Type Funding
+Source
+Program
+Administrator
+PSC Authorized
+Average Annual
+LMI Portfolio
+Budget
+PSC Authorized
+Average Annual
+LMI Portfolio
+Savings Target
+(LMMBtu-e)
+PSC Authorized
+LMI Portfolio
+Budget: 2026-
+2030
+PSC Authorized
+LMI Portfolio
+Savings Target:
+2026-2030
+Electric Con Edison $21,929,907 664,202 $109,649,536 3,321,012
+Electric Total $21,929,907 664,202 $109,649,536 3,321,012
+Gas Con Edison $69,560,292 4,868,911 $347,801,458 24,344,553
+Gas KEDLI $3,872,840 260,995 $19,364,200 1,304,973
+Gas KEDNY $18,345,734 1,155,807 $91,728,670 5,779,033
+Gas Total $91,778,866 $6,285,713 $458,894,328 $31,428,559
+Grand Total $113,708,773 $6,949,915 $568,543,864 $34,749,571
+

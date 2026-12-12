@@ -1,0 +1,35 @@
+Article 320 Info Guide, rev. 06/30/2025
+Page 91 of 141
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems III(E). Combined heat and power IV. Emissions calculations IV(A). Selecting ESPM categories IV(B). Gross floor area IV(C). Special cases
+V. Deductions V(A). Beneficial electrification V(B). Solar generation and energy storage V(C). Offsets VI. Mediated resolution VI(A). Good faith efforts VI(B). Decarb plan
+1 RCNY §103-14
+(b) Definitions. (…)
+(…)
+Beneficial electrification: “Beneficial electrification” means the installation and use of energy efficient electric-based heating,
+cooling and domestic hot water systems to displace the use of fossil fuel sources (e.g., fuel oil, natural gas, district steam) and/or
+less efficient electric-based heating systems. Qualifying equipment shall have a minimum efficiency as determined based on the
+reference test procedure associated with the equipment as follows:
+[refer to Rule for table of qualifying electric equipment]
+Note: Equipment and systems not listed in the table that otherwise meet the definition of beneficial electrification shall have a
+coefficient of performance (COP) for the system equivalent to greater than 1.5 when the outdoor dry bulb temperature is 5°F or
+lower, where the COP of the system is calculated based on the energy required for all parts of the system to deliver the peak
+capacity.
+(…)
+(d) Calculations. (…)
+(…)
+(3) Greenhouse gas coefficients of energy consumption. (…)
+(…)
+(vii) GHG Coefficient for beneficial electrification. For each building emissions report required pursuant to section 28-
+320.3.7 of the Administrative Code, the beneficial electrification coefficient for qualifying electrical equipment and
+systems meeting the definition of beneficial electrification shall be as established herein. Such coefficient may be
+modified by the department as necessary.
+a. Equipment installed and operating between January 1, 2027, and December 31, 2029, shall be -0.00065
+tCO2e/kWh.
+b. Equipment installed and operating prior to January 1, 2027, shall be -0.0013 tCO2e/kWh.
+(4) Annual building emissions. (…)
+(…)
+(iii) GHG emissions generated under beneficial electrification. An owner may utilize the beneficial electrification coefficient
+in calculating GHG emissions resulting from the use of qualifying electric equipment as set forth in subparagraph (vii) of
+paragraph 3 of this subdivision. The annual electric energy use for beneficial electrification shall be determined based
+

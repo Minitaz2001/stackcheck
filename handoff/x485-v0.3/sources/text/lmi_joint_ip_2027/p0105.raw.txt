@@ -1,0 +1,22 @@
+104
+Table 20. Portfolio- Level Program Participants (Dwelling Units) Plan by Sector and Year by Program Administrator
+2026 2027 2028 2029 2030 2031 2032 2033 2034
+Grand
+Total
+Program Administrator Participants (Dwelling Units)
+1-4 Family Residential Sub-Portfolio 6,907 9,204 9,204 9,204 9,204 2,300 0 0 0 46,023
+NYSERDA EmPower+ 6,907 9,204 9,204 9,204 9,204 2,300 - - - 46,023
+Multifamily Residential Sub-Portfolio 144,667 175,989 192,141 207,590 244,278 37,272 20,297 - - 1,022,234
+NYSERDA Housing Agency Partnerships (Direct Injection) - 625 1,348 1,589 2,286 2,161 661 - - 8,670
+NYSERDA Affordable Multifamily Program Upstate (AMP Up) - 912 2,448 4,134 8,159 4,499 3,797 - - 23,949
+NYSERDA Technical Assistance 4,018 27,401 33,028 39,005 60,146 30,612 15,839 - - 210,049
+NYSERDA Affordable New Construction - 1,400 4,375 1,725 - - - - - 7,500
+Con Edison - Electric Affordable Multifamily Energy Efficiency Program 35,097 24,887 27,834 31,397 36,206 ` - - - 155,421
+Con Edison - Gas Affordable Multifamily Energy Efficiency Program 91,079 98,805 105,468 111,860 119,121 - - - - 526,333
+National Grid - KEDLI Affordable Multifamily Energy Efficiency Program 168 1,380 1,440 1,440 1,500 - - - - 5,928
+National Grid - KEDNY Affordable Multifamily Energy Efficiency Program 14,304 20,580 16,200 16,440 16,860 - - - - 84,384
+General Awareness and Education Sub-Portfolio * - - - - - - - - - -
+NYSERDA DAC Engagement - - - - - - - - - -
+NYSERDA General Marketing - - - - - - - - - -
+Total LMI Portfolio Participants (Dwelling Units) 151,574 185,193 201,345 216,794 253,482 39,572 20,297 - - 1,068,257
+

@@ -1,0 +1,36 @@
+                                                                                                                                    Article 320 Info Guide, rev. 06/30/2025
+                                                                                                                                                                    Page 6 of 141
+
+I(B). Definitions
+
+       The following terms are used throughout this guide and may benefit from additional information:
+
+BBL, BIN
+         Refer to Section III(A), “Building-level compliance”, of this Guide.
+
+Benchmarking
+
+         As outlined in the Department’s corresponding webpage, benchmarking is the recording of a building’s total energy and
+         water use for the previous calendar year to an online database such as the US Environmental Protection Agency
+         (“EPA”)’s Energy Star Portfolio Manager (“ESPM”).
+
+               In NYC, the local laws governing benchmarking are LL84 of 2009 as amended by LL133 of 2016, together known as
+               “LL84” and codified in 1 RCNY §103-06 and Article 309 of Chapter 3 of Title 28 of the NYC Administrative Code.
+               Historical data collected under LL84 can be accessed as lists on the NYC Open Data website and visualized on the
+               corresponding map.
+
+Energy audit
+
+         Refer to 1 RCNY §103-14(a) for definition and applicable standard, as well as how the audit differs for buildings above
+         and below a 50,000 GSF floor area threshold.
+
+Energy type
+
+         As defined in 1 RCNY §103-06, energy type is “electricity, natural gas, steam, and/or [bulk fuel]. Energy type for a building
+         may take the form of chilled or hot water when heating, cooling and/or service (domestic) hot water systems are shared
+         by multiple buildings.”
+
+I. Background II. Article 320 compliance pathways III. Reporting and extension requests III(A). Building-level compliance III(B). Multiple buildings on one lot III(C). Shared energy service
+III(D). Campus systems  III(E). Combined heat and power  IV. Emissions calculations         IV(A). Selecting ESPM categories        IV(B). Gross floor area    IV(C). Special cases
+V. Deductions  V(A). Beneficial electrification  V(B). Solar generation and energy storage  V(C). Offsets  VI. Mediated resolution  VI(A). Good faith efforts  VI(B). Decarb plan
+
