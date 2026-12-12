@@ -1,0 +1,105 @@
+# Blind re-encoding: Con Edison / National Grid multifamily rules
+
+You are encoding program rules into a small formal rule language, from the program documents alone. Work only with
+the files in this directory. Do not open, list, search or fetch anything outside it, do not use the web, and do not
+run anything except `lint.py` (command at the end). `lint.py` imports the rule-language parser and interpreter from
+outside this directory; that is expected, but do not open the files it imports or follow the path it names.
+
+No human rulings are given for this exercise. Every reading is yours, and every reading you were unsure of goes in
+the ambiguity log.
+
+## What is in this directory
+
+- `sources/coned_mf_manual_2026/pNNNN.txt`: text of the Con Edison / National Grid Multifamily Energy Efficiency
+  and Building Electrification Program Manual (MFEEP & AMEEP), labelled Version 1.1, March 31, 2026; the live
+  coned.com copy, fetched 2026-12-09, 52 pages. `pNNNN.txt` is PDF page NNNN (1-based). The PDF is
+  `sources/coned_mf_manual_2026.pdf`. doc_id: `coned_mf_manual_2026`.
+- `sources/coned_mf_factsheet_2026/pNNNN.txt`: the Con Edison Multifamily Energy Efficiency Program 2026 Incentive
+  Fact Sheet, effective October 2026, fetched 2026-12-09, 6 pages. PDF: `sources/coned_mf_factsheet_2026.pdf`.
+  doc_id: `coned_mf_factsheet_2026`.
+- `rule_dsl.md`: the rule language contract (grammar, three-valued semantics, the three evaluation modes, rule
+  object fields). Follow it exactly. One passage is marked as redacted for this exercise.
+- `rule.schema.json`: the shape a rules file must have.
+- `building_state.json`: the input schema. Expressions may read only paths that exist here (`public.*`,
+  `private.*`, `as_of`), plus `params.<name>` from your file's `params:` block, `let:` names, `rate(<id>).<field>`
+  from the rate records, and `outputs.<RULE_ID>.fires` / `.payout` / `.<output key>` of other rules in your file.
+  The multifamily facts live under `private.multifamily`; other leaves (PLUTO, project cost, events) may be read too.
+- `events.yaml`: the only event ids allowed in `chronological_prerequisites`. Event dates live at
+  `private.events.<event_id>`.
+- `coned_ci.yaml`: a finished rules file for a different program (Con Edison commercial and industrial). Use it as a
+  syntax example only. Its readings are readings of other documents and are not evidence about the multifamily ones.
+- `coned_rates.yaml`: the commercial and industrial rate records, as a format example for rate records. It holds no
+  multifamily records.
+- `rule_skeletons_mf.yaml`: the rules to write. For each: rule_id, program, kind, and `output_keys`.
+- `lint.py`: checks your files.
+- `LEAKS.md`: a note for the reviewers of this exercise. You do not need it.
+
+## What to write (create a directory `out/` here and put everything in it)
+
+1. `out/coned_mf.yaml`. Top level: `program: CONED_MF`, `description:`, `params:` (decimal values as quoted
+   strings, e.g. "0.50"), `param_citations:` (for every param, a citation whose verbatim quote states the figure), and
+   `rules:` containing every rule_id in `rule_skeletons_mf.yaml`, with the program and kind given there. Each rule has
+   the fields `rule.schema.json` requires: rule_id, program, kind, title (your own words), effective_window
+   (`end: null`, see rule_dsl.md §3a), preconditions, exceptions, let (optional), payout_formula (payout kinds; else
+   null), caps, mutual_exclusions, chronological_prerequisites (only edges a source states), operator_text when a
+   threshold appears, citation (verbatim quotes, page = PDF page), conflicts where the two documents disagree,
+   determinism_flag, ambiguity_refs, missing_input_prompt, outputs, and upside_assumptions / floor_assumptions where
+   rule_dsl.md §5a / §5b call for them. `notes:` is allowed.
+   - Define every key listed in a rule's `output_keys` in that rule's `outputs:` block; you may add more.
+   - Every rule exposes `fires`; payout rules also expose `payout`. A stack total, in a file you do not have, adds
+     `outputs.<id>.payout` of every payout rule in the skeleton behind `is_true(outputs.<id>.fires)`, in each of the
+     three modes. The reporting layer also reads the named `output_keys`.
+   - The meaning of each rule must come from the source text, not from its rule_id or kind. Where the skeleton's
+     split does not fit what the sources say, encode the closest faithful version and log the misfit.
+   - Program dollar figures and shares go in `params` (with `param_citations`) or in rate records. Thresholds may be
+     literals in expressions, with `operator_text`. No figure that is not in the two sources may enter the file.
+2. `out/coned_rates_mf.yaml`. Top level `rates:`, holding records for the multifamily incentive rates (fact sheet)
+   and for the comprehensive-pathway points (manual Table 4, and wherever else the sources assign points), in the
+   record format of `coned_rates.yaml`:
+   - ids start with `mf_`; one record per priced row or sub-row of a source table, and one per Table 4 line for
+     points (a measure that appears in both may be one record that carries both, or two records: your call, logged);
+   - each record has `measure`, `unit`, `rate_text` (verbatim from the cited page), a `citation` (doc_id, page,
+     section, quote) whose quote is taken from that row, and the numeric fields your rules need;
+   - numeric fields must be named `usd_*` or `points_*` (rule_dsl.md §2); every other field is a string. The field
+     layout beyond that is yours;
+   - rules read these records as `rate(m.rate_id).<field>`, where `m` ranges over `private.multifamily.measures`.
+     Records are matched against other encodings by their citation, so quote the row itself.
+3. `out/AMBIGUITIES.md`. One `### A-<ID>` heading per ambiguity you met (ids are yours), each giving: the source
+   passage(s) (doc_id, page, verbatim quote), the readings you considered, the reading you chose and why, and the
+   rule_ids or rate records it affects. Every rule with `determinism_flag: HUMAN_REVIEW_REQUIRED` lists its ids in
+   `ambiguity_refs`. Log also: anything the sources make a condition of payment that the input schema has no leaf
+   for; any skeleton rule whose split you found awkward; every place the manual and the fact sheet disagree; every
+   figure you chose not to encode, and why.
+4. `out/FILES_OPENED.md`. Every file you opened or read, in the order you first opened it, one per line (path
+   relative to this directory; for a PDF or a long file, the pages you read). Include files you opened only briefly
+   and the files in this directory.
+
+## Rules of the encoding
+
+- Re-read rule_dsl.md §2, §3, §3a, §4, §5, §5a and §5b before you start and again before you finish. Use only the
+  listed functions. Never `== null`. Never `known()` as an eligibility test. `coalesce` only falls back from one data
+  source to another, or in the action-window deadline form of §2. Deadlines are preconditions on the event they are
+  about (§2), never an effective_window end.
+- Missing facts are UNKNOWN and make a rule PENDING; they are never read as false or 0 except through an
+  upside_assumption (§5a). Where the rules as written read an unknown favourably, add the floor_assumption §5b asks
+  for.
+- Thresholds are written as the source words them (§4); the equality point matters.
+- Citations: every quote must occur verbatim (whitespace and line breaks aside) on the cited page of
+  `sources/<doc_id>/pNNNN.txt`.
+
+## Running the lint
+
+From this directory:
+
+    "C:/Users/minit/Documents/Personal Proj/stackcheck/.venv/Scripts/python.exe" -I lint.py
+
+It reads `out/coned_mf.yaml`, `out/coned_rates_mf.yaml` and `out/AMBIGUITIES.md`, and checks: the file shape against
+`rule.schema.json`; skeleton coverage (ids, programs, kinds, output_keys); every expression against the grammar and
+the input schema (paths, params, let order, rate fields, outputs references, string literals against enums); params
+and their citations; citations and rate_text verbatim against `sources/*.txt`; events and edge cycles; ambiguity
+references against `out/AMBIGUITIES.md`. Then it runs your rules through the interpreter in all three modes on
+synthetic input states to catch type errors, and checks floor <= planning <= upside on the sum of your payout rules.
+Errors must be fixed; warnings must be read. Failing synthetic states are written to `out/lint_smoke_failures.json`.
+`--help` lists the options. A clean lint means well-formed, not correct.
+
+Finish when lint reports 0 errors and the four files in `out/` are complete.
