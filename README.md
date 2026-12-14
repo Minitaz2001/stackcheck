@@ -1,6 +1,6 @@
 # stackcheck
 
-Stackcheck helps an NYC retrofit estimator review an incentive allowance before sending a bid or releasing equipment for installation. Start with the lot, the quote, the account bills and the filing record. The bid attachment shows the owner's modeled net cost, the missing evidence, and the sequence that preserves eligibility.
+Stackcheck helps a New York City retrofit estimator review an incentive allowance before sending a bid or releasing equipment for installation. Start with the lot, the quote, the account bills and the filing record. The bid attachment shows the owner's modeled net cost, the missing evidence, and the sequence that preserves eligibility.
 
 The CLI uses the PY2026 v0.3 rules for Con Edison commercial and multifamily incentives, the Jamaica bonus, NYSERDA FlexTech study cost-share, LL97 exposure and ICAP timing. Select a frozen edition with `--handoff`. The 485-x module is opt-in. PY2027 workbook previews belong to research until the applicable manual and rates are pinned.
 

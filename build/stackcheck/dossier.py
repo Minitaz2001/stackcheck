@@ -738,7 +738,7 @@ def _trap_usd(a: dict, t: dict) -> str:
     mt = a.get("mf_trap")
     if t["rule"] != MF_TRAP or not mt or not isinstance(mt["forfeited"], Decimal) or mt["forfeited"] <= 0:
         return ""
-    return f" — forfeits {money(mt['forfeited'])} on this scope"
+    return f" — modeled difference {money(mt['forfeited'])} on this scope"
 
 
 def _plain(text: str, describe=None) -> str:
@@ -795,9 +795,9 @@ def contractor_sections(a: dict, describe=None, top: int = 8, draft: str | None 
     mt = a.get("mf_trap")
     if mt and mt["status"] == "TRUE" and isinstance(mt["forfeited"], Decimal) and mt["forfeited"] > 0:
         # boxed, directly under the cost summary: the one line on the sheet that costs money if ignored
-        S.append({"h": "Routing trap: file under AMEEP", "cls": "trap",
-                  "p": [f"**Filed as market-rate MFEEP, this scope forfeits {money(mt['forfeited'])}: {money(mt['ameep'])} "
-                        f"under AMEEP vs {money(mt['mfeep'])} under MFEEP ({MF_TRAP}). File under AMEEP.**",
+        S.append({"h": "Compare the affordable filing route", "cls": "trap",
+                  "p": [f"**Modeled difference of {money(mt['forfeited'])}: {money(mt['ameep'])} "
+                        f"under AMEEP vs {money(mt['mfeep'])} under MFEEP ({MF_TRAP}).**",
                         "Confirm the affordable filing route with the program team before quoting the higher amount."]})
     def _shown(l):  # another program's line only shows if it pays something
         return relevant(l["rule"], act) or any(isinstance(l["usd"][m], Decimal) and l["usd"][m] > 0

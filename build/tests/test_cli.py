@@ -164,3 +164,10 @@ def test_t4_every_dossier_line_traces_to_a_cited_rule(solver, cat):
                 assert ids, (s["h"], row)
                 for rid in ids:
                     assert solver.rules[rid].get("citation"), rid
+
+
+def test_verification_uses_report_contents():
+    assert cli.verification_issues({"vector_mismatches": {"O3": ["amount"]}, "random_mismatches": 2}) == 3
+    rows = [{"status": "PROVED"}, {"status": "UNKNOWN"}, {"status": "COUNTEREXAMPLE"},
+            {"status": "COUNTEREXAMPLE", "detail": "documented limitation"}]
+    assert cli.verification_issues({"results": rows}) == 2

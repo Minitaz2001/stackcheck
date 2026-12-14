@@ -372,6 +372,18 @@ def cmd_rules(a):
     return 0
 
 
+def verification_issues(report):
+    """A completed computation can still report a failed or inconclusive check."""
+    if "vector_mismatches" in report:
+        return len(report["vector_mismatches"]) + report["random_mismatches"]
+    if "results" in report:
+        accepted = {"PROVED", "PROVED (grid)", "WITNESS FOUND", "NOT APPLICABLE"}
+        return sum(row["status"] not in accepted and not (
+            row["status"] == "COUNTEREXAMPLE" and row.get("detail")
+        ) for row in report["results"]) or int(not report["results"])
+    raise ValueError("unrecognized verification report")
+
+
 def cmd_verify(a):
     py = sys.executable
     hd = _handoff(a).resolve()
@@ -392,6 +404,12 @@ def cmd_verify(a):
         e = env if name != "pytest" else {k: v for k, v in env.items() if k != "STACKCHECK_HANDOFF"}  # tests pin their own versions
         p = subprocess.run(cmd, cwd=cwd, env=e, capture_output=True, text=True, encoding="utf-8", errors="replace")
         ok = p.returncode == 0
+        if ok and name.startswith(("theorems ", "T7 ")):
+            report = json.loads((BUILD / cmd[-1]).read_text(encoding="utf-8"))
+            issues = verification_issues(report)
+            if issues:
+                print(f"{issues} unresolved or failing checks in {cmd[-1]}")
+                ok = False
         failed += not ok
         tail = [l for l in (p.stdout + p.stderr).strip().splitlines() if l.strip()][-1:] or [""]
         print(f"{'PASS' if ok else 'FAIL'}  {name:28s} {time.time() - t:7.1f}s  {tail[0][:110]}")

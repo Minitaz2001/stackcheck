@@ -8,9 +8,9 @@
 
 The multifamily rate sheet took effect in October 2026, after this evaluation date. Confirm the earlier schedule.
 
-## Routing trap: file under AMEEP
+## Compare the affordable filing route
 
-**Filed as market-rate MFEEP, this scope forfeits $6,000: $34,000 under AMEEP vs $28,000 under MFEEP (MF-TRAP-001). File under AMEEP.**
+**Modeled difference of $6,000: $34,000 under AMEEP vs $28,000 under MFEEP (MF-TRAP-001).**
 
 Confirm the affordable filing route with the program team before quoting the higher amount.
 
@@ -58,7 +58,7 @@ New equipment cannot be installed before a Notice to Proceed is issued.
 
 | trap | rule |
 |---|---|
-| Routing trap: an AMEEP-eligible building filed under market-rate MFEEP gives up the affordable cap (85% vs 70% of… — forfeits $6,000 on this scope | MF-TRAP-001 |
+| Routing trap: an AMEEP-eligible building filed under market-rate MFEEP gives up the affordable cap (85% vs 70% of… — modeled difference $6,000 on this scope | MF-TRAP-001 |
 
 ## Sources
 

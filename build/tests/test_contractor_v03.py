@@ -94,11 +94,11 @@ def _md(analyses, cat, vid):
 
 def test_trap_forfeit_on_the_sheet(analyses, cat):
     md = _md(analyses, cat, "MF-P14")
-    assert "forfeits $6,000" in md and "$34,000 under AMEEP vs $28,000 under MFEEP (MF-TRAP-001)" in md
+    assert "Modeled difference of $6,000" in md and "$34,000 under AMEEP vs $28,000 under MFEEP (MF-TRAP-001)" in md
 
 
 def test_no_forfeit_line_when_filed_right(analyses, cat):
-    assert "forfeits $" not in _md(analyses, cat, "MF-P15")  # same scope filed under AMEEP
+    assert "Modeled difference of $" not in _md(analyses, cat, "MF-P15")  # same scope filed under AMEEP
 
 
 def test_mf_line_and_net_cost(analyses, cat):
