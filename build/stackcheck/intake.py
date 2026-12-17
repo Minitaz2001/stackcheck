@@ -28,7 +28,7 @@ def _dec(x):
 
 # Manual Table 4 (p16): one row per end use, scored once ("each measure counted once per end use"). Several v0.3 rate
 # records are variants of one row; the rules sum points over every listed measure, so listing two variants (or the
-# same measure twice) would double-count. Reading of which records share a row: build/audit/POINT_STUFFING_ARB.md.
+# same measure twice) would double-count. Reading of which records share a row: build/audit/INCENTIVE_TIER_CLIFFS.md.
 MF_END_USE = {
     "wall": ["mf_wall_cavity"], "window": ["mf_window"],
     "attic_roof": ["mf_attic_gas_none", "mf_attic_prewar_degraded", "mf_attic_oil_none", "mf_roof_spf", "mf_roof_rigid"],

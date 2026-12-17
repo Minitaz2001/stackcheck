@@ -64,7 +64,7 @@ Not fixed (v0.3 is frozen). For v0.4 this needs two things:
 - An exclusion on CE-PAYE-001 for `rate.commodity == 'electrification'` measures with `rate_id == hvac_fuel_switch` in an NWS area.
 - A zone flag for BQDM/Newtown.
 
-**Consequence for this sprint:** the cliff_arb project scenarios in family (a) (C&I + Jamaica NWS + FlexTech) must not contain `hvac_fuel_switch`. arb_cash is checked for this in CLIFF_ARB_REPORT.md.
+**Consequence for this sprint:** the cliff_arb project scenarios in family (a) (C&I + Jamaica NWS + FlexTech) must not contain `hvac_fuel_switch`. arb_cash is checked for this in INCENTIVE_CLIFF_ANALYSIS.md.
 
 ## Part B: workbook defects
 

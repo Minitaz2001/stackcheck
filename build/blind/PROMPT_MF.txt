@@ -91,7 +91,7 @@ the ambiguity log.
 
 From this directory:
 
-    "C:/Users/minit/Documents/Personal Proj/stackcheck/.venv/Scripts/python.exe" -I lint.py
+    python -I lint.py
 
 It reads `out/coned_mf.yaml`, `out/coned_rates_mf.yaml` and `out/AMBIGUITIES.md`, and checks: the file shape against
 `rule.schema.json`; skeleton coverage (ids, programs, kinds, output_keys); every expression against the grammar and

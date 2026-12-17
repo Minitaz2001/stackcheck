@@ -1,10 +1,14 @@
 # stackcheck
 
-Stackcheck helps a New York City retrofit estimator review an incentive allowance before sending a bid or releasing equipment for installation. Start with the lot, the quote, the account bills and the filing record. The bid attachment shows the owner's modeled net cost, the missing evidence, and the sequence that preserves eligibility.
+An auditable rule and bid-review engine for New York City commercial and multifamily building retrofits.
+
+- **Who it is for:** NYC retrofit estimators, mechanical contractors, and owners reviewing utility/regulatory incentive allowances before issuing a bid or authorizing equipment release.
+- **What decision it changes:** Turns a lot (BBL/address), contractor quote, utility bills, and filing timeline into conditional **floor / planning / upside** net-cost bounds—with every modeled figure traced to a verbatim page quote—and surfaces irreversible filing-order traps that forfeit eligibility.
+- **What it found:** A Z3 solver audit comparing Con Edison's published PY2026 and PY2027 Excel calculators against the official program manuals uncovered payout overstatements (missing 50% and $1M manual caps), 201 broken PY2027 workbook formulas from a deleted lookup table, and a missing Non-Wires Solutions exclusion in our own v0.3 rules ([ConEd calculator audit](build/audit/CONED_XLSX_BUGS.md)). Defects were reported to Con Edison; the engine is awaiting the delayed PY2027 manual/rate release.
+- **Verification & sample output:** Encodes 71 ConEd, NYSERDA FlexTech, ICAP, and LL97 rules across 34 hash-pinned source documents, validated on 230 golden vectors and seeded rule mutations (1,379 of 1,603 caught). See the [product and technical audit](build/audit/PRODUCT_AUDIT_2026-12-11.md) and an [illustrative contractor bid sheet (synthetic owner inputs)](build/examples/contractor/O3.pdf).
+- **How it was built:** Built with Claude Code. I own the specification, program-manual rule readings, audit and test design, and every reported number.
 
 The CLI uses the PY2026 v0.3 rules for Con Edison commercial and multifamily incentives, the Jamaica bonus, NYSERDA FlexTech study cost-share, LL97 exposure and ICAP timing. Select a frozen edition with `--handoff`. The 485-x module is opt-in. PY2027 workbook previews belong to research until the applicable manual and rates are pinned.
-
-[Product and technical audit](build/audit/PRODUCT_AUDIT_2026-12-11.md) · [Illustrative contractor sheet with synthetic owner inputs](build/examples/contractor/O3.pdf)
 
 ## Reading the estimate
 
@@ -54,8 +58,7 @@ line items as `measures[]` (`rate_id` by keyword, `quantity` only when it is in 
 `replaces`), and `total_project_cost_usd`. Every field keeps a page and a verbatim quote and is dropped unless the quote
 is on that page and the evidence for the value is in the quote. Two sources that disagree write neither. It never
 computes an incentive. The sidecar `draft.extract.json` holds the provenance, the dropped candidates, unmapped lines
-and the schema + intake check. `--extractor llm` lets a local model (the Qwen on :8096; `--spawn-llm` starts it for the
-pass and tears it down after) propose fields, which then face the same checks at confidence 0.5.
+and the schema + intake check. `--extractor llm` lets an optional local OpenAI-compatible model (`--spawn-llm` manages its lifecycle) propose fields, which then face the same checks at confidence 0.5.
 
 **Review and release.** Keep the state and its extraction sidecar together. Approval is bound to the state's bytes. On contractor exports, an outstanding extraction review, an override on an approved file, a material pricing exception or an intake error requires a labeled draft. The JSON export includes the draft reason. The audit view preserves the input and the solver result for investigation.
 

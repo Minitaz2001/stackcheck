@@ -1,4 +1,4 @@
-# CLIFF_ARB_REPORT: incentive cliffs and timing arbitrage on frozen v0.3 (Track 2)
+# Incentive cliffs and timing sensitivity on frozen v0.3 (Track 2)
 
 2026-12-10. Every dollar below is solve.py's (three modes) for a concrete BuildingState that also went through
 intake.py (`cliff_arb.certify_state`, the S3 contract). Optimizers (CP-SAT, HiGHS, Z3) only propose; each proposal's

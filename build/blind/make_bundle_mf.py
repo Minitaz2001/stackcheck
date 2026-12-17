@@ -26,6 +26,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -35,7 +36,7 @@ REPO = BUILD.parent
 H = REPO / "handoff" / "v0.3"
 PROMPT = BUILD / "blind" / "PROMPT_MF.txt"
 VENV_PY = REPO / ".venv" / "Scripts" / "python.exe"
-DEFAULT_OUT = Path("C:/Users/minit/AppData/Local/Temp/claude/s/056234050686/scratchpad/blind_mf/bundle")
+DEFAULT_OUT = Path(tempfile.gettempdir()) / "stackcheck_blind_mf" / "bundle"
 DOCS = ("coned_mf_manual_2026", "coned_mf_factsheet_2026")
 PAGE_TXT = re.compile(r"^p\d{4}\.txt$")  # cleaned text only; p0001.raw.txt does not match
 
